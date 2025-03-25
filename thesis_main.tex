@@ -1,3 +1,4 @@
+% !TeX spellcheck = en_GB
 \documentclass[a4paper, 11pt]{report}
 \usepackage{amsmath, amsthm, amssymb, atbegshi, booktabs, cancel, esvect, listings, mathtools, subcaption, tikz, xcolor, xfrac}
 \usepackage[inline]{enumitem}
@@ -195,216 +196,228 @@
 	%
 	%
 	%
-	\chapter{The SQD---MNP System}\label{chap:SQD---MNP System Description}
+%	\chapter{The SQD---MNP System}\label{chap:SQD---MNP System Description}
+%	%
+%	\section{Quantum System Dynamics}\label{sec:Quantum System Dynamics}
+%	%
+%	\edcom{Some general stuff about quantum systems and their dynamics, like:
+%		\begin{itemize}
+%			\item The Schr\"odinger equation, focusing on the two level system.
+%			\item The density matrix and its key properties.
+%			\item The von Neumann equation plus the Lindbland operators (i.e., the ``master'' equation) and some useful operators in our case (or, maybe, leave that for the corresponding section?).
+%			\item Adiabatic states (probably).
+%			\item Maybe, also, present here a more detailed view of the adiabatic framework, how the master equation is transformed in that case etc (or, again, leave it for the corresponding section).
+%	\end{itemize}}
+%	%
+%	%
+%	%
+%	\section{System Dynamics Without Decays}\label{sec:System Dynamics}
+%	%
+%	\edcom{This part includes a presentation of system dynamics without any decays in both the regular and the adiabatic frame as well as their Bloch--sphere formulation form.}
+%	\edcom{In the final version it might make sense to start directly from the density matrix formulation to make the presentation more smooth the the next section, where you introduce decays and the density matrix is needed.}
+%	
+%	The SQD--MNP System Hamiltonian, as presented in \cite{Stefanatos2022EfficientEG} read as follows:
+%	\begin{equation}\label{eq:301}
+%		H=\hbar\omega_0\ket{2}\bra{2}-\mu\esqd(t)\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}
+%	\end{equation}
+%	where $\hbar=h/2\pi$ is the reduced Planck constant, $\mu$ is the dipole moment of the quantum dot, and $\esqd(t)$ is the electric field inside the quantum dot due to the externally applied electric field and the electric field induced by the MNP (due to polarisation), given by the following equation:
+%	\begin{equation}\label{eq:302}
+%		\esqd(t)=\frac{\hbar}{\mu}\pn{\frac{\Omega(t)}{2}e^{-i(\omega t+\phi(t))}+G\rho_{21}(t)+\frac{\Omega^*(t)}{2}e^{i(\omega t+\phi(t))}+G^*\rho_{12}(t)}
+%	\end{equation}
+%	where $\rho_{12}(t)$ and $\rho_{21}(t)$ are the off--diagonal elements of the density matrix, $\Omega(t)$ is the time dependent Rabi frequency of the externally applied electric field, having the general form $\Omega(t)=\Omega_0f(t)$, with $f(t)$ being the pulse's envelope and $\Omega_0$ given by:
+%	\begin{equation}\label{eq:303}
+%		\Omega_0=\frac{\mu\epsilon_0}{\epseffs}\pn{1+\frac{s_a\gamma_1a^3}{R^3}}
+%	\end{equation}
+%	where $a$ denotes the MNP radius, $R$ the distance between the quantum dot and the MNP and, in our case, $R>a$.
+%	\edcom{Add a few more words here about how $\esqd(t)$ is derived.}
+%	\edcom{Explain $s_a$, $\gamma_1$, $G$, $\epseffs$ etc.}
+%	
+%	\edcom{In what follows, fill in any required computations (eigenvalues, eigenvectors etc).}
+%	In matrix notation, the Hamiltonian of Equation~\eqref{eq:301} takes the following form, dropping time--dependence for simplicity:
+%	\begin{equation}\label{eq:304}
+%		H=\qmatr{0}{-\mu\esqd}{-\mu\esqd}{\hbar\omega_0}.
+%	\end{equation}
+%	The (time--dependent) eigenvalues of $H$ are, thus:
+%	\begin{equation}\label{eq:305}
+%		E_{\pm}=\frac{\hbar\omega_0\pm\sqrt{\hbar^2\omega_0^2+4\mu^2\esqd^2}}{2}.
+%	\end{equation}
+%	The corresponding (time--dependent) eigenvectors are, then:
+%	\begin{subequations}\label{eq:306}
+%		\begin{align}
+%			\ket{+}&=k_+\dCol{\frac{\hbar\omega_0-\sqrt{\hbar^2\omega_0^2+4\mu^2\esqd}}{2}}{\mu\esqd^2},\quad k_+\neq0\label{eq:306a}\\
+%			\ket{-}&=k_-\dCol{\mu\esqd}{\frac{-\hbar\omega_0+\sqrt{\hbar^2\omega_0^2+4\mu^2\esqd^2}}{2}},\quad k_-\neq 0.\label{eq:306b}
+%		\end{align}
+%	\end{subequations}
+%	Observe that the above can be rewritten as:
+%	\begin{subequations}\label{eq:307}
+%		\begin{align}
+%			\ket{+}&=k_+\dCol{E_-}{\mu\esqd},\quad k_+\neq0\label{eq:307a}\\
+%			\ket{-}&=k_-\dCol{\mu\esqd}{-E_-},\quad k_-\neq0.\label{eq:307b}
+%		\end{align}
+%	\end{subequations}
+%	Setting in the above:
+%	\begin{equation}\label{eq:308}
+%		k_+=k_-=\frac{1}{\sqrt{\mu^2\esqd^2+E_-^2}}
+%	\end{equation}
+%	we get the following \emph{normalised eigenvectors} for $H$:
+%	\begin{subequations}\label{eq:309}
+%		\begin{align}
+%			\ket{+}&=\frac{1}{\sqrt{\mu^2\esqd^2+E_-^2}}\dCol{E_-}{\mu\esqd},\quad k_+\neq0\label{eq:309a}\\
+%			\ket{-}&=\frac{1}{\sqrt{\mu^2\esqd^2+E_-^2}}\dCol{\mu\esqd}{-E_-},\quad k_-\neq0.\label{eq:309b}
+%		\end{align}
+%	\end{subequations}
+%	From now on, whenever we refer to $\ket{\pm}$ we shall imply the two normalised eigenvectors shown in Equations~\eqref{eq:308} unless it is stated otherwise.
+%	
+%	Observe that by setting:
+%	\begin{equation}\label{eq:310}
+%		\tan\theta=\frac{\mu\esqd}{\frac{\hbar\omega_0}{2}}=\frac{2\mu\esqd}{\hbar\omega_0}
+%	\end{equation}
+%	we get\footnote{\edcom{Explain this by using trigonometry in this footnote.}}:
+%	\begin{subequations}\label{eq:311}
+%		\begin{align}
+%			\cos\frac{\theta}{2}&=\frac{E_-}{\sqrt{\mu^2\esqd^2+E_-^2}}\label{eq:311a}\\
+%			\sin\frac{\theta}{2}&=\frac{\mu\esqd}{\sqrt{\mu^2\esqd^2+E_-^2}}\label{eq:311b}
+%		\end{align}
+%	\end{subequations}
+%	so the two eigenvectors of Equations~\eqref{eq:309} are written in the more convenient form:
+%	\begin{subequations}\label{eq:312}
+%		\begin{align}
+%			\ket{+}&=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\label{eq:312a}\\
+%			\ket{-}&=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.\label{eq:312b}
+%		\end{align}
+%	\end{subequations}
+%	Also, using the time dependent angle $\theta$, we can also express the eigenvalues shown in Equations~\eqref{eq:305} in a more compact form, as follows:
+%	\begin{equation}\label{eq:313}
+%		E_\pm=\frac{\hbar\omega_0}{2}\pn{1\pm\sqrt{1+\tan^2\theta}}
+%	\end{equation}
+%	which, since $1+\tan^2\theta=\sec^2\theta$ can be rewritten as:
+%	\begin{equation}\label{eq:314}
+%		E_\pm=\frac{\hbar\omega_0}{2}\pn{1\pm\sec\theta}
+%	\end{equation}
+%	since $-\frac{\pi}{2}<\theta<\frac{\pi}{2}$.
+%	
+%	The Hamiltonian of Equation~\eqref{eq:301} can be diagonalised, as follows:
+%	\begin{equation}\label{eq:315}
+%		UHU^\dagger=\hd=\qmatr{E_+}{0}{0}{E_-}.
+%	\end{equation}
+%	where $U$ is the $2\times2$ matrix occurring by merging $\ket{+}$ and $\ket{-}$, i.e.:
+%	\begin{equation}\label{eq:316}
+%		U=\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=U^\dagger.
+%	\end{equation}
+%	Then, the adiabatic Hamiltonian in our case, $\had$, reads as follows:
+%	\begin{align}\notag
+%		\had&=UHU^\dagger-i\hbar U\dot U^\dagger=\\\notag
+%		&=\hd-i\hbar U\dot U=\\\notag
+%		&=\qmatr{E_+}{0}{0}{E_-}-i\hbar\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\dd{}{t}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
+%		&=\qmatr{E_+}{0}{0}{E_-}-i\hbar\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{-\frac{\dot\theta}{2}\sin\frac{\theta}{2}}{\frac{\dot\theta}{2}\cos\frac{\theta}{2}}{\frac{\dot\theta}{2}\cos\frac{\theta}{2}}{\frac{\dot\theta}{2}\sin\frac{\theta}{2}}=\\\notag
+%		&=\qmatr{E_+}{0}{0}{E_-}-i\hbar\frac{\dot\theta}{2}\qmatr{0}{1}{-1}{0}=\\
+%		&=\qmatr{\frac{\hbar\omega_0}{2}+\frac{\hbar\omega_0}{2}\sec\theta}{-i\hbar\frac{\dot\theta}{2}}{i\hbar\frac{\dot\theta}{2}}{\frac{\hbar\omega_0}{2}-\frac{\hbar\omega_0}{2}\sec\theta}\label{eq:317}
+%	\end{align}
+%	Using Pauli matrices, we can write Equation~\eqref{eq:318} as follows:
+%	\begin{equation}\label{eq:318}
+%		\had=\frac{\hbar\omega_0}{2}I+\frac{\hbar\dot\theta}{2}\sigma_y+\frac{\hbar\omega_0}{2}\sec\theta\sigma_z
+%	\end{equation}
+%	
+%	Now, since we have moved to the adiabatic frame, we need to also compute the adiabaticity condition in our case, i.e.:
+%	\begin{equation}\label{eq:319}
+%		\frac{\abs{\bra{+}\dot H\ket{-}}}{g^2}\ll 1.
+%	\end{equation}
+%	Regarding the energy gap, $g$, between the two adiabatic eigenstates it reads:
+%	\begin{align}\notag
+%		g(t)&=E_+(t)-E_-(t)=\\\notag
+%		&=\frac{\hbar\omega_0}{2}\pn{1+\sec\theta}-\frac{\hbar\omega_0}{2}\pn{1-\sec\theta}=\\
+%		&=\hbar\omega_0\sec\theta=\frac{\hbar\omega_0}{\cos\theta}.
+%		\label{eq:320}
+%	\end{align}	
+%	As for the derivative of $H$, we get:
+%	\begin{align}\notag
+%		\dot H&=\dd{}{t}\pn{\hbar\omega_0\ket{2}\bra{2}-\mu\esqd\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}}=\\
+%		&=-\mu{\dot E}_{\rm SQD}\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}.\label{eq:321}
+%	\end{align}
+%	Regarding ${\dot E}_{\rm SQD}$, observe that, taking derivatives on Equation~\eqref{eq:310} we obtain:
+%	\begin{equation}\label{eq:322}
+%		\frac{\dot\theta}{\cos^2\theta}=\frac{2\mu{\dot E}_{\rm SQD}}{\hbar\omega_0}\Leftrightarrow\mu{\dot E}_{\rm SQD}=\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta.
+%	\end{equation}
+%	So, the derivative of the SQD--MNP system reads:
+%	\begin{equation}\label{eq:323}
+%		\dot H=-\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}.
+%	\end{equation}
+%	Computing its off--diagonal elements in the $\ket{\pm}$ basis, we get:
+%	\begin{align}\notag
+%		\bra{+}\dot H\ket{-}&=\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\pn{-\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\qmatr{0}{1}{1}{0}}\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
+%		&=-\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\dCol{-\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}=\\\notag
+%		&=\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}=\\\notag
+%		&=\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\cos\theta=\\
+%		&=\frac{\hbar\omega_0}{2\cos\theta}\dot\theta.\label{eq:324}
+%	\end{align}
+%	
+%	Given the above, the adiabaticity condition reads:
+%	\begin{equation}\label{eq:325}
+%		\frac{\abs{\bra{+}\dot H\ket{-}}}{g^2}\ll 1\Leftrightarrow\frac{\cos\theta}{2\hbar\omega_0}\dot\theta\ll 1.
+%	\end{equation}
+%	Inspired from the above, we can move to a rescaled dimensionless time, $\tau$ by making the following substitution:
+%	\begin{equation}\label{eq:326}
+%		d\tau=\frac{\omega_0}{\cos\theta}dt.
+%	\end{equation}
+%	Using $\dot\Phi=\dd{\Phi}{t}$ and $\Phi^\prime=\dd{\Phi}{\tau}$ for any function $\Phi$, observe that it holds:
+%	\begin{equation}\label{eq:327}
+%		\dot\Phi=\dd{\Phi}{t}=\dd{\Phi}{\tau}\dd{\tau}{t}\Leftrightarrow\dot\Phi=\frac{\omega_0}{\cos\theta}\Phi^\prime.
+%	\end{equation}
+%	In rescaled time $\tau$ the adiabaticity condition reads:
+%	\begin{equation}\label{eq:328}
+%		\frac{\theta^\prime}{2\hbar}\ll 1.
+%	\end{equation}
+%	The Schr\"odinger equation in the original time frame reads:
+%	\begin{equation}\label{eq:329}
+%		i\hbar\dot{a}=Ha,
+%	\end{equation}
+%	where $H$ is as in Equation~\eqref{eq:301} and $a=\dRow{a_0}{a_1}^T$ are the probability amplitudes, i.e., $\ket{\psi}=a_0\ket{0}+a_1\ket{1}$. Thus, in the adiabatic frame of reference, where $\ket{\psi}=b_0\ket{+}+b_1\ket{-}$, $b=\dRow{b_0}{b_1}^T$, we have:
+%	\begin{equation}\label{eq:330}
+%		i\hbar\dot b=\had b,
+%	\end{equation}
+%	where $\had$ as in Equation~\eqref{eq:318}. In rescaled time $\tau$ Equation~\eqref{eq:330} reads:
+%	\begin{equation}\label{eq:331}
+%		i\hbar b^\prime=\thad b,
+%	\end{equation}
+%	where:
+%	%
+%	%
+%	%
+%	\section{System Dynamics Including Spontaneous Emission and Dephasing}\label{sec:System Dynamics Including Spontaneous Emission and Dephasing}
+%	%
+%	\edcom{Similarly to the previous section, additionally introducing both spontaneous emission and dephasing within the density matrix formulation.}
+%	\edcom{Given that the corresponding dynamics are a bit more messy, including imaginary factors for both decays (in the Bloch--Sphere formulation), a small discussion could be made either here or in the next section about some simplifying assumptions, e.g., $T_1=T_2$, which leads to a simpler system of equations.}
+%	\edcom{At this stage, prior to solving the optimal control problem, a few words about the effect of SQD--MNP distance in this case could be made, in the spirit of \cite{Stefanatos2022EfficientEG}. This could be included either in a separate section here or as a separate section in the next chapter (?).}
+%	%
+%	%
+%	%
+%	\chapter{The Optimal Solution}\label{chap:The Optimal Solution}
+%	%
+%	\section{Optimal Control in the Absence of Decays}\label{sec:Optimal Control in the Absence of Decays}
+%	%
+%	\edcom{Solution of the Optimal Control Problem in the absence of decays, more or less in the way presented in \cite{Stefanatos2019SpeedingUA}. This is a section used to warm--up the reader for the main part which follows, so it should be kept relatively short and focused on that purpose.}
+%	%
+%	%
+%	%
+%	\section{Introducing Decays}\label{sec:Introducing Decays}
+%	%
+%	\edcom{The main part of the optimisation part of the solution, addressing the problem first with $T_1=T_2$ and then for uncorrelated $T_1,T_2$.}
+%	\edcom{At this stage, various pulse shapes should be examined alongside the effects of SQD--MNP distance, so this might go in a different section (?).}
 	%
-	\section{Quantum System Dynamics}\label{sec:Quantum System Dynamics}
 	%
-	\edcom{Some general stuff about quantum systems and their dynamics, like:
-		\begin{itemize}
-			\item The Schr\"odinger equation, focusing on the two level system.
-			\item The density matrix and its key properties.
-			\item The von Neumann equation plus the Lindbland operators (i.e., the ``master'' equation) and some useful operators in our case (or, maybe, leave that for the corresponding section?).
-			\item Adiabatic states (probably).
-			\item Maybe, also, present here a more detailed view of the adiabatic framework, how the master equation is transformed in that case etc (or, again, leave it for the corresponding section).
-	\end{itemize}}
+	%
+	\chapter{Modified Roland--Cerf Protocol}\label{chap:Modified Roland Cerf Protocol}
+	%
+	\edcom{In this Chapter we follow the approach in \cite{Stefanatos2019SpeedingUA} fully justified, as a tutorial to the approach we will be using in our approach}
 	%
 	%
 	%
-	\section{System Dynamics Without Decays}\label{sec:System Dynamics}
+	\chapter{Application On The SQD--MNP System}\label{chap:Application On The SQD--MNP System}
 	%
-	\edcom{This part includes a presentation of system dynamics without any decays in both the regular and the adiabatic frame as well as their Bloch--sphere formulation form.}
-	\edcom{In the final version it might make sense to start directly from the density matrix formulation to make the presentation more smooth the the next section, where you introduce decays and the density matrix is needed.}
-	
-	The SQD--MNP System Hamiltonian, as presented in \cite{Stefanatos2022EfficientEG} read as follows:
-	\begin{equation}\label{eq:301}
-		H=\hbar\omega_0\ket{2}\bra{2}-\mu\esqd(t)\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}
-	\end{equation}
-	where $\hbar=h/2\pi$ is the reduced Planck constant, $\mu$ is the dipole moment of the quantum dot, and $\esqd(t)$ is the electric field inside the quantum dot due to the externally applied electric field and the electric field induced by the MNP (due to polarisation), given by the following equation:
-	\begin{equation}\label{eq:302}
-		\esqd(t)=\frac{\hbar}{\mu}\pn{\frac{\Omega(t)}{2}e^{-i(\omega t+\phi(t))}+G\rho_{21}(t)+\frac{\Omega^*(t)}{2}e^{i(\omega t+\phi(t))}+G^*\rho_{12}(t)}
-	\end{equation}
-	where $\rho_{12}(t)$ and $\rho_{21}(t)$ are the off--diagonal elements of the density matrix, $\Omega(t)$ is the time dependent Rabi frequency of the externally applied electric field, having the general form $\Omega(t)=\Omega_0f(t)$, with $f(t)$ being the pulse's envelope and $\Omega_0$ given by:
-	\begin{equation}\label{eq:303}
-		\Omega_0=\frac{\mu\epsilon_0}{\epseffs}\pn{1+\frac{s_a\gamma_1a^3}{R^3}}
-	\end{equation}
-	where $a$ denotes the MNP radius, $R$ the distance between the quantum dot and the MNP and, in our case, $R>a$.
-	\edcom{Add a few more words here about how $\esqd(t)$ is derived.}
-	\edcom{Explain $s_a$, $\gamma_1$, $G$, $\epseffs$ etc.}
-	
-	\edcom{In what follows, fill in any required computations (eigenvalues, eigenvectors etc).}
-	In matrix notation, the Hamiltonian of Equation~\eqref{eq:301} takes the following form, dropping time--dependence for simplicity:
-	\begin{equation}\label{eq:304}
-		H=\qmatr{0}{-\mu\esqd}{-\mu\esqd}{\hbar\omega_0}.
-	\end{equation}
-	The (time--dependent) eigenvalues of $H$ are, thus:
-	\begin{equation}\label{eq:305}
-		E_{\pm}=\frac{\hbar\omega_0\pm\sqrt{\hbar^2\omega_0^2+4\mu^2\esqd^2}}{2}.
-	\end{equation}
-	The corresponding (time--dependent) eigenvectors are, then:
-	\begin{subequations}\label{eq:306}
-		\begin{align}
-			\ket{+}&=k_+\dCol{\frac{\hbar\omega_0-\sqrt{\hbar^2\omega_0^2+4\mu^2\esqd}}{2}}{\mu\esqd^2},\quad k_+\neq0\label{eq:306a}\\
-			\ket{-}&=k_-\dCol{\mu\esqd}{\frac{-\hbar\omega_0+\sqrt{\hbar^2\omega_0^2+4\mu^2\esqd^2}}{2}},\quad k_-\neq 0.\label{eq:306b}
-		\end{align}
-	\end{subequations}
-	Observe that the above can be rewritten as:
-	\begin{subequations}\label{eq:307}
-		\begin{align}
-			\ket{+}&=k_+\dCol{E_-}{\mu\esqd},\quad k_+\neq0\label{eq:307a}\\
-			\ket{-}&=k_-\dCol{\mu\esqd}{-E_-},\quad k_-\neq0.\label{eq:307b}
-		\end{align}
-	\end{subequations}
-	Setting in the above:
-	\begin{equation}\label{eq:308}
-		k_+=k_-=\frac{1}{\sqrt{\mu^2\esqd^2+E_-^2}}
-	\end{equation}
-	we get the following \emph{normalised eigenvectors} for $H$:
-	\begin{subequations}\label{eq:309}
-		\begin{align}
-			\ket{+}&=\frac{1}{\sqrt{\mu^2\esqd^2+E_-^2}}\dCol{E_-}{\mu\esqd},\quad k_+\neq0\label{eq:309a}\\
-			\ket{-}&=\frac{1}{\sqrt{\mu^2\esqd^2+E_-^2}}\dCol{\mu\esqd}{-E_-},\quad k_-\neq0.\label{eq:309b}
-		\end{align}
-	\end{subequations}
-	From now on, whenever we refer to $\ket{\pm}$ we shall imply the two normalised eigenvectors shown in Equations~\eqref{eq:308} unless it is stated otherwise.
-	
-	Observe that by setting:
-	\begin{equation}\label{eq:310}
-		\tan\theta=\frac{\mu\esqd}{\frac{\hbar\omega_0}{2}}=\frac{2\mu\esqd}{\hbar\omega_0}
-	\end{equation}
-	we get\footnote{\edcom{Explain this by using trigonometry in this footnote.}}:
-	\begin{subequations}\label{eq:311}
-		\begin{align}
-			\cos\frac{\theta}{2}&=\frac{E_-}{\sqrt{\mu^2\esqd^2+E_-^2}}\label{eq:311a}\\
-			\sin\frac{\theta}{2}&=\frac{\mu\esqd}{\sqrt{\mu^2\esqd^2+E_-^2}}\label{eq:311b}
-		\end{align}
-	\end{subequations}
-	so the two eigenvectors of Equations~\eqref{eq:309} are written in the more convenient form:
-	\begin{subequations}\label{eq:312}
-		\begin{align}
-			\ket{+}&=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\label{eq:312a}\\
-			\ket{-}&=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.\label{eq:312b}
-		\end{align}
-	\end{subequations}
-	Also, using the time dependent angle $\theta$, we can also express the eigenvalues shown in Equations~\eqref{eq:305} in a more compact form, as follows:
-	\begin{equation}\label{eq:313}
-		E_\pm=\frac{\hbar\omega_0}{2}\pn{1\pm\sqrt{1+\tan^2\theta}}
-	\end{equation}
-	which, since $1+\tan^2\theta=\sec^2\theta$ can be rewritten as:
-	\begin{equation}\label{eq:314}
-		E_\pm=\frac{\hbar\omega_0}{2}\pn{1\pm\sec\theta}
-	\end{equation}
-	since $-\frac{\pi}{2}<\theta<\frac{\pi}{2}$.
-	
-	The Hamiltonian of Equation~\eqref{eq:301} can be diagonalised, as follows:
-	\begin{equation}\label{eq:315}
-		UHU^\dagger=\hd=\qmatr{E_+}{0}{0}{E_-}.
-	\end{equation}
-	where $U$ is the $2\times2$ matrix occurring by merging $\ket{+}$ and $\ket{-}$, i.e.:
-	\begin{equation}\label{eq:316}
-		U=\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=U^\dagger.
-	\end{equation}
-	Then, the adiabatic Hamiltonian in our case, $\had$, reads as follows:
-	\begin{align}\notag
-		\had&=UHU^\dagger-i\hbar U\dot U^\dagger=\\\notag
-		&=\hd-i\hbar U\dot U=\\\notag
-		&=\qmatr{E_+}{0}{0}{E_-}-i\hbar\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\dd{}{t}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
-		&=\qmatr{E_+}{0}{0}{E_-}-i\hbar\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{-\frac{\dot\theta}{2}\sin\frac{\theta}{2}}{\frac{\dot\theta}{2}\cos\frac{\theta}{2}}{\frac{\dot\theta}{2}\cos\frac{\theta}{2}}{\frac{\dot\theta}{2}\sin\frac{\theta}{2}}=\\\notag
-		&=\qmatr{E_+}{0}{0}{E_-}-i\hbar\frac{\dot\theta}{2}\qmatr{0}{1}{-1}{0}=\\
-		&=\qmatr{\frac{\hbar\omega_0}{2}+\frac{\hbar\omega_0}{2}\sec\theta}{-i\hbar\frac{\dot\theta}{2}}{i\hbar\frac{\dot\theta}{2}}{\frac{\hbar\omega_0}{2}-\frac{\hbar\omega_0}{2}\sec\theta}\label{eq:317}
-	\end{align}
-	Using Pauli matrices, we can write Equation~\eqref{eq:318} as follows:
-	\begin{equation}\label{eq:318}
-		\had=\frac{\hbar\omega_0}{2}I+\frac{\hbar\dot\theta}{2}\sigma_y+\frac{\hbar\omega_0}{2}\sec\theta\sigma_z
-	\end{equation}
-	
-	Now, since we have moved to the adiabatic frame, we need to also compute the adiabaticity condition in our case, i.e.:
-	\begin{equation}\label{eq:319}
-		\frac{\abs{\bra{+}\dot H\ket{-}}}{g^2}\ll 1.
-	\end{equation}
-	Regarding the energy gap, $g$, between the two adiabatic eigenstates it reads:
-	\begin{align}\notag
-		g(t)&=E_+(t)-E_-(t)=\\\notag
-		&=\frac{\hbar\omega_0}{2}\pn{1+\sec\theta}-\frac{\hbar\omega_0}{2}\pn{1-\sec\theta}=\\
-		&=\hbar\omega_0\sec\theta=\frac{\hbar\omega_0}{\cos\theta}.
-		\label{eq:320}
-	\end{align}	
-	As for the derivative of $H$, we get:
-	\begin{align}\notag
-		\dot H&=\dd{}{t}\pn{\hbar\omega_0\ket{2}\bra{2}-\mu\esqd\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}}=\\
-		&=-\mu{\dot E}_{\rm SQD}\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}.\label{eq:321}
-	\end{align}
-	Regarding ${\dot E}_{\rm SQD}$, observe that, taking derivatives on Equation~\eqref{eq:310} we obtain:
-	\begin{equation}\label{eq:322}
-		\frac{\dot\theta}{\cos^2\theta}=\frac{2\mu{\dot E}_{\rm SQD}}{\hbar\omega_0}\Leftrightarrow\mu{\dot E}_{\rm SQD}=\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta.
-	\end{equation}
-	So, the derivative of the SQD--MNP system reads:
-	\begin{equation}\label{eq:323}
-		\dot H=-\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\pn{\ket{1}\bra{2}+\ket{2}\bra{1}}.
-	\end{equation}
-	Computing its off--diagonal elements in the $\ket{\pm}$ basis, we get:
-	\begin{align}\notag
-		\bra{+}\dot H\ket{-}&=\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\pn{-\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\qmatr{0}{1}{1}{0}}\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
-		&=-\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\dCol{-\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}=\\\notag
-		&=\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}=\\\notag
-		&=\frac{\hbar\omega_0}{2\cos^2\theta}\dot\theta\cos\theta=\\
-		&=\frac{\hbar\omega_0}{2\cos\theta}\dot\theta.\label{eq:324}
-	\end{align}
-	
-	Given the above, the adiabaticity condition reads:
-	\begin{equation}\label{eq:325}
-		\frac{\abs{\bra{+}\dot H\ket{-}}}{g^2}\ll 1\Leftrightarrow\frac{\cos\theta}{2\hbar\omega_0}\dot\theta\ll 1.
-	\end{equation}
-	Inspired from the above, we can move to a rescaled dimensionless time, $\tau$ by making the following substitution:
-	\begin{equation}\label{eq:326}
-		d\tau=\frac{\omega_0}{\cos\theta}dt.
-	\end{equation}
-	Using $\dot\Phi=\dd{\Phi}{t}$ and $\Phi^\prime=\dd{\Phi}{\tau}$ for any function $\Phi$, observe that it holds:
-	\begin{equation}\label{eq:327}
-		\dot\Phi=\dd{\Phi}{t}=\dd{\Phi}{\tau}\dd{\tau}{t}\Leftrightarrow\dot\Phi=\frac{\omega_0}{\cos\theta}\Phi^\prime.
-	\end{equation}
-	In rescaled time $\tau$ the adiabaticity condition reads:
-	\begin{equation}\label{eq:328}
-		\frac{\theta^\prime}{2\hbar}\ll 1.
-	\end{equation}
-	The Schr\"odinger equation in the original time frame reads:
-	\begin{equation}\label{eq:329}
-		i\hbar\dot{a}=Ha,
-	\end{equation}
-	where $H$ is as in Equation~\eqref{eq:301} and $a=\dRow{a_0}{a_1}^T$ are the probability amplitudes, i.e., $\ket{\psi}=a_0\ket{0}+a_1\ket{1}$. Thus, in the adiabatic frame of reference, where $\ket{\psi}=b_0\ket{+}+b_1\ket{-}$, $b=\dRow{b_0}{b_1}^T$, we have:
-	\begin{equation}\label{eq:330}
-		i\hbar\dot b=\had b,
-	\end{equation}
-	where $\had$ as in Equation~\eqref{eq:318}. In rescaled time $\tau$ Equation~\eqref{eq:330} reads:
-	\begin{equation}\label{eq:331}
-		i\hbar b^\prime=\thad b,
-	\end{equation}
-	where:
+	\edcom{In this chapter we implement the approach presented in Chapter~\ref{chap:Modified Roland Cerf Protocol} to the SQD--MNP system.}
 	%
 	%
-	%
-	\section{System Dynamics Including Spontaneous Emission and Dephasing}\label{sec:System Dynamics Including Spontaneous Emission and Dephasing}
-	%
-	\edcom{Similarly to the previous section, additionally introducing both spontaneous emission and dephasing within the density matrix formulation.}
-	\edcom{Given that the corresponding dynamics are a bit more messy, including imaginary factors for both decays (in the Bloch--Sphere formulation), a small discussion could be made either here or in the next section about some simplifying assumptions, e.g., $T_1=T_2$, which leads to a simpler system of equations.}
-	\edcom{At this stage, prior to solving the optimal control problem, a few words about the effect of SQD--MNP distance in this case could be made, in the spirit of \cite{Stefanatos2022EfficientEG}. This could be included either in a separate section here or as a separate section in the next chapter (?).}
-	%
-	%
-	%
-	\chapter{The Optimal Solution}\label{chap:The Optimal Solution}
-	%
-	\section{Optimal Control in the Absence of Decays}\label{sec:Optimal Control in the Absence of Decays}
-	%
-	\edcom{Solution of the Optimal Control Problem in the absence of decays, more or less in the way presented in \cite{Stefanatos2019SpeedingUA}. This is a section used to warm--up the reader for the main part which follows, so it should be kept relatively short and focused on that purpose.}
-	%
-	%
-	%
-	\section{Introducing Decays}\label{sec:Introducing Decays}
-	%
-	\edcom{The main part of the optimisation part of the solution, addressing the problem first with $T_1=T_2$ and then for uncorrelated $T_1,T_2$.}
-	\edcom{At this stage, various pulse shapes should be examined alongside the effects of SQD--MNP distance, so this might go in a different section (?).}
-	%
-	%
-	%
+	%	
 	\chapter{Conclusions}\label{chap:Conclusions}
 	%
 	\tbc

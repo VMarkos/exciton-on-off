@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  25 MAR 2025 12:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  25 MAR 2025 13:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1193,56 +1193,37 @@ Chapter 1.
 ]
 Chapter 2.
 
-LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 3 undefined on input
- line 194.
+LaTeX Warning: Reference `sec:Optimal Control in the Absence of Decays' on page
+ 3 undefined on input line 194.
 
 [3
 
 ]
 Chapter 3.
-
-LaTeX Warning: Citation 'Stefanatos2022EfficientEG' on page 4 undefined on inpu
-t line 218.
-
-
-Overfull \hbox (10.31622pt too wide) in paragraph at lines 218--219
-[]\OT1/cmr/m/n/10.95 The SQD--MNP Sys-tem Hamil-to-nian, as pre-sented in [[]]
- []
-
 [4
 
-] [5] [6] [7]
-
-LaTeX Warning: Citation 'Stefanatos2022EfficientEG' on page 8 undefined on inpu
-t line 389.
-
-
-Overfull \hbox (63.09216pt too wide) in paragraph at lines 389--393
-\OT1/cmss/m/n/10.95 ef-fect of SQD--MNP dis-tance in this case could be made, i
-n the spirit of [[]].
- []
-
-[8] [9]
+]
 Chapter 4.
-
-LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 10 undefined on inpu
-t line 397.
-
-[10
+[5
 
 ]
 Chapter 5.
+[6
 
-LaTeX Warning: Empty bibliography on input line 414.
+]
+Overfull \hbox (4.069pt too wide) in paragraph at lines 427--427
+[]\OT1/cmr/m/n/10.95 Dionisis Ste-fanatos et al. ``Ef-fi-cient ex-ci-ton gen-er
+-a-tion in a semi-con-duc-tor quantum-
+ []
 
-[11
+[7
 
 ] (./thesis_main.aux)
 
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `thesis_main.out' has not changed.
-(rerunfilecheck)             Checksum: B32B65FA50D7272CA03D7F4C45E03DCF;2602.
+(rerunfilecheck)             Checksum: 6041F4F0DA9278D9089BB8DC38F31CFE;1548.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                thesis_main
@@ -1253,36 +1234,27 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35629 strings out of 476091
- 696485 string characters out of 5794081
- 1883330 words of memory out of 5000000
- 55426 multiletter control sequences out of 15000+600000
- 525559 words of font info for 85 fonts, out of 8000000 for 9000
+ 35545 strings out of 476091
+ 696172 string characters out of 5794081
+ 1854330 words of memory out of 5000000
+ 55398 multiletter control sequences out of 15000+600000
+ 523021 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 102i,18n,104p,1154b,1230s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/font
-s/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-r12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/s
-hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/texlive/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type
-1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
-ic/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sf
-rm1095.pfb>
-Output written on thesis_main.pdf (13 pages, 251458 bytes).
+ 102i,6n,104p,1154b,1325s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmtt10.pfb>
+Output written on thesis_main.pdf (9 pages, 152416 bytes).
 PDF statistics:
- 298 PDF objects out of 1000 (max. 8388607)
- 242 compressed objects within 3 object streams
- 68 named destinations out of 1000 (max. 500000)
- 117 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 156 PDF objects out of 1000 (max. 8388607)
+ 123 compressed objects within 2 object streams
+ 20 named destinations out of 1000 (max. 500000)
+ 77 words of extra memory for PDF output out of 10000 (max. 10000000)
 
