@@ -156,6 +156,7 @@
 \newtheorem{problem}{Problem}
 \newtheorem{question}{Question}
 \newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
 
 \theoremstyle{remark}
 \newtheorem*{hint}{Hint}
@@ -448,7 +449,7 @@
 	\begin{equation}
 		i\hbar\dot{\vec{a}}=H\vec{a}.
 	\end{equation}
-	Correspondingly, the adiabatic eigenstates of the Hamiltonian can be computed by first computing the characteristic polynomial $\chi_X(x)$ of\footnote{} $H$:\ednote{Again, define here if not elsewhere above the notation $I_n$ for the identity matrix of dimension $n$.}
+	Correspondingly, the adiabatic eigenstates of the Hamiltonian can be computed by first computing the characteristic polynomial $\chi_X(x)$ of $H$:
 	\begin{align}\notag
 		\chi_H(x)&=\det\pn{H-xI_2}=\\\notag
 		&=\frac{\Omega^2}{4\sin^2\theta}\det\qmatr{\cos\theta-\frac{2\sin\theta x}{\Omega}}{\sin\theta}{\sin\theta}{-\cos\theta-\frac{2\sin\theta x}{\Omega}}=\\\notag
@@ -478,8 +479,8 @@
 	%
 	In this Appendix we present any mathematical results utilized throughout this thesis.
 	
-	\begin{lemma}
-		For a two--dimensional matrix $A=(a_{ij})\in\Co^{2\times 2}$ its characteristic polynomial is given by:
+	\begin{lemma}\label{lem:eigenstuff}
+		For a two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ its characteristic polynomial is given by:
 		\begin{equation}\label{eq:appa char polynomial}
 			\chi_A(x)=x^2-\tr A x+\det A,
 		\end{equation}
@@ -489,15 +490,58 @@
 		\end{equation}
 		while the corresponding normalized eigenvectors $v_{\pm}$ are given by:
 		\begin{equation}
-			v_{\pm}=.
+			v_{\pm}=\frac{1}{\sqrt{a_{12}^2+(a_{11}-\lambda_{\pm})^2}}\dCol{a_{12}}{a_{11}-\lambda_{\pm}}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{\pm})^2}}\dCol{a_{22}-\lambda_{\pm}}{a_{21}}.
 		\end{equation}
 	\end{lemma}
 
 	\begin{proof}
-		We start by proving \eqref{eq:appa char polynomial}. By definition, we have:
+		We start by proving \eqref{eq:appa char polynomial}. By definition, we have:\ednote{Again, define here if not elsewhere above the notation $I_n$ for the identity matrix of dimension $n$.}
 		\begin{align}\notag
-			\chi_A(x)&=
+			\chi_A(x)&=\det\pn{A-xI_2}=\\\notag
+			&=\det\qmatr{a_{11}-x}{a_{12}}{a_{21}}{a_{22}-x}=\\\notag
+			&=(a_{11}-x)(a_{22}-x)-a_{12}a_{21}=\\\notag
+			&=x^2-(a_{11}+a_{22})x+a_{11}a_{22}-a_{12}a_{21}=\\
+			&=x^2-\tr Ax+\det A.
 		\end{align}
+		As far as the corresponding eigenvalues are concerned, we compute the roots of $\chi_A$:
+		\begin{equation}
+			\lambda_{\pm}=\frac{-(-\tr A)\pm\sqrt{(\tr A)^2-4\det A}}{2\cdot 1}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2}.
+		\end{equation}
+		To compute the eigenvectors we have to solve the degenerate system\footnote{Since $\det(A-\lambda I_2)=\chi_A(\lambda_{\pm})=0$, so the two equations are linearly dependent.}:
+		\begin{align}\notag
+			(A-\lambda_{\pm}I_2)\vec{x}=\vec{0}&\Leftrightarrow\qmatr{a_{11}-\lambda_{\pm}}{a_{12}}{a_{21}}{a_{22}-\lambda_{\pm}}\dCol{x_1}{x_2}=\dCol{0}{0}\\\notag
+			&\Leftrightarrow\begin{cases}
+				(a_{11}-\lambda_{\pm})x_1+a_{12}x_2=0\\
+				a_{21}x_1+(a_{22}-\lambda_{\pm})x_2=0
+			\end{cases}.
+		\end{align}
+		Since the two equations are linearly dependent, we can solve whichever of the two. Using the first one we obtain:
+		\begin{equation}
+			x_1=a_{12},\quad x_{2}=a_{11}-\lambda_{\pm},
+		\end{equation}
+		while using the second one we obtain:
+		\begin{equation}
+			x_1=a_{22}-\lambda_{\pm},\quad x_2=a_{21}.
+		\end{equation}
+		Normalizing both solutions we obtain, as required:
+		\begin{equation}
+			v_{\pm}=\frac{1}{\sqrt{a_{12}^2+(a_{11}-\lambda_{\pm})^2}}\dCol{a_{12}}{a_{11}-\lambda_{\pm}}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{\pm})^2}}\dCol{a_{22}-\lambda_{\pm}}{a_{21}}.
+		\end{equation}
+	\end{proof}
+
+	\begin{cor}[of Lemma~\ref{lem:eigenstuff}]
+		For a symmetric two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ the normalized eigenvectors can be written in the form:
+		\begin{equation}
+			v_{\pm}=,
+		\end{equation}
+		where:
+		\begin{equation}
+			\theta=.
+		\end{equation}
+	\end{cor}
+
+	\begin{proof}
+		content...
 	\end{proof}
 
 	\end{appendices}
