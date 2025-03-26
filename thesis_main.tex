@@ -1,9 +1,10 @@
-% !TeX spellcheck = en_GB
-\documentclass[a4paper, 11pt]{report}
+% !TeX spellcheck = en_US
+\documentclass[a4paper, 10pt]{report}
 \usepackage{amsmath, amsthm, amssymb, atbegshi, booktabs, cancel, esvect, listings, mathtools, subcaption, tikz, xcolor, xfrac}
+\usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
 \usepackage{tcolorbox}
-\usepackage[margin=1.3in]{geometry}
+\usepackage[margin=1.3in, marginparwidth=1.1in, marginparsep=0.15in]{geometry}
 \usepackage[colorlinks=true, allcolors=black, urlcolor=cyan!60!black, citecolor=cyan!60!black]{hyperref}
 
 \usepackage[backend=biber, sorting=none]{biblatex}
@@ -88,6 +89,14 @@
 \DeclareMathOperator{\sech}{sech}
 \DeclareMathOperator{\Ei}{Ei}
 \DeclareMathOperator{\Cyc}{Cyc}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\tr}{tr}
+
+\renewcommand{\vec}[1]{{\mathbf{#1}}}
+
+\renewcommand{\appendixname}{Appendix}
+\renewcommand{\appendixtocname}{Appendix}
+\renewcommand{\appendixpagename}{Appendix}
 
 \newcommand{\Co}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -146,6 +155,7 @@
 
 \newtheorem{problem}{Problem}
 \newtheorem{question}{Question}
+\newtheorem{lemma}{Lemma}
 
 \theoremstyle{remark}
 \newtheorem*{hint}{Hint}
@@ -158,6 +168,7 @@
 %%%% Editor's commands %%%%
 \newcommand{\edcom}[1]{{\sf \par{\color{red}$>>>$ #1}}}
 \newcommand{\tbc}{\edcom{To be completed\ldots}}
+\newcommand{\ednote}[1]{\marginpar{\flushleft\tiny\sf\color{red}{#1}}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
@@ -409,6 +420,41 @@
 	\chapter{Modified Roland--Cerf Protocol}\label{chap:Modified Roland Cerf Protocol}
 	%
 	\edcom{In this Chapter we follow the approach in \cite{Stefanatos2019SpeedingUA} fully justified, as a tutorial to the approach we will be using in our approach}
+	
+	In this Chapter we first present a modification of the Roland--Cerf protocol, which has been originally devised to accelerate quantum search in adiabatic quantum computation \cite{Roland2002QuantumSB}. We will follow and further discuss and analyze the approach presented by \cite{Stefanatos2019SpeedingUA} for the case of a two--level system with detuning control, deriving an optimal pulse sequence for this specific setting, which we are then going to apply to the SQD--MNP System. Essentially, this Chapter serves as a tutorial to help the reader get accustomed with the core methodology adopted in this thesis and also present the proposed methodology in a simplified setting. In what follows, we mostly stick to the notation adopted by \cite{Stefanatos2019SpeedingUA}, while any deviations from that are stated where needed.
+	\edcom{Remember to define RC as an abbreviation in its very first occurrence and substitute it elsewhere in text.}
+	%
+	%
+	%
+	\section{Roland--Cerf And Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}\label{sec:Roland--Cerf And Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}
+	%
+	In this section we present RC in the simple case of a two--level system using detuning control. The Hamiltonian of such a system using a constant real Rabi frequency $\Omega$ and a time--dependent detuning $\Delta(t)$ is:
+	\begin{equation}\label{eq:RC Two level system}
+		H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x=\frac{1}{2}\qmatr{\Delta(t)}{\Omega}{\Omega}{-\Delta(t)},
+	\end{equation}
+	where $\sigma_x,\sigma_z$ are the Pauli matrices. \ednote{Remember to define them in some previous section or here if needed.} We can re--write Eq.~\eqref{eq:RC Two level system} using the polar angle of the total field, defined as:
+	\begin{equation}\label{eq:RC polar angle}
+		\theta(t)=\arccot\frac{\Delta(t)}{\Omega}\Leftrightarrow\Delta(t)=\Omega\cot\theta(t).
+	\end{equation}
+	In that case, substituting Eq.~\eqref{eq:RC polar angle} into Eq.~\eqref{eq:RC Two level system} we get:
+	\begin{equation}
+		H=\frac{1}{2}\qmatr{\Omega\cot\theta(t)}{\Omega}{\Omega}{-\Omega\cot\theta(t)}.
+	\end{equation}
+	Since $\cot\theta(t)=\frac{\cos\theta(t)}{\sin\theta(t)}$, we can re--write the above as:
+	\begin{equation}
+		H=\frac{\Omega}{2\sin\theta(t)}\qmatr{\cos\theta(t)}{\sin\theta(t)}{\sin\theta(t)}{-\cos\theta(t)}.
+	\end{equation}
+	In what follows, we drop dependency of the polar angle of the total field on $t$ to simplify notation (with the exception of certain cases). Denoting the quantum state vector as $\ket{\psi}=a_0\ket{0}+a_1\ket{1}$, where $\ket{)},\ket{1}$ are the two base states of the two--level system, the corresponding probability amplitudes, $\vec{a}=(a_0,a_1)^T$ satisfy the following equations\footnote{In \cite{Stefanatos2019SpeedingUA} $\hbar=1$ is chosen to simplify notation. We maintain $\hbar$ in our computations mostly for clarity.}:
+	\begin{equation}
+		i\hbar\dot{\vec{a}}=H\vec{a}.
+	\end{equation}
+	Correspondingly, the adiabatic eigenstates of the Hamiltonian can be computed by first computing the characteristic polynomial $\chi_X(x)$ of\footnote{} $H$:\ednote{Again, define here if not elsewhere above the notation $I_n$ for the identity matrix of dimension $n$.}
+	\begin{align}\notag
+		\chi_H(x)&=\det\pn{H-xI_2}=\\\notag
+		&=\frac{\Omega^2}{4\sin^2\theta}\det\qmatr{\cos\theta-\frac{2\sin\theta x}{\Omega}}{\sin\theta}{\sin\theta}{-\cos\theta-\frac{2\sin\theta x}{\Omega}}=\\\notag
+		&=\frac{\Omega^2}{4\sin^2\theta}\pn{\frac{4\sin^2\theta}{\Omega^2}x^2-\cos^2\theta-\sin^2\theta}=\\
+		&=\frac{\Omega^2}{4\sin^2\theta}\pn{x^2-1}
+	\end{align}
 	%
 	%
 	%
@@ -425,4 +471,34 @@
 	%
 	%
 	\printbibliography
+	
+	\begin{appendices}
+	
+	\chapter{Mathematical Results}\label{app:Mathematical Results}
+	%
+	In this Appendix we present any mathematical results utilized throughout this thesis.
+	
+	\begin{lemma}
+		For a two--dimensional matrix $A=(a_{ij})\in\Co^{2\times 2}$ its characteristic polynomial is given by:
+		\begin{equation}\label{eq:appa char polynomial}
+			\chi_A(x)=x^2-\tr A x+\det A,
+		\end{equation}
+		where $\tr A=a_{11}+a_{22}$ is the trace of $A$ and $\det A=a_{11}a_{22}-a_{12}a_{21}$. Moreover, its eigenvalues $\lambda_{\pm}$ are given by:
+		\begin{equation}
+			\lambda_{\pm}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2},
+		\end{equation}
+		while the corresponding normalized eigenvectors $v_{\pm}$ are given by:
+		\begin{equation}
+			v_{\pm}=.
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		We start by proving \eqref{eq:appa char polynomial}. By definition, we have:
+		\begin{align}\notag
+			\chi_A(x)&=
+		\end{align}
+	\end{proof}
+
+	\end{appendices}
 \end{document}

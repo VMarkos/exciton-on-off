@@ -1,15 +1,17 @@
-[0] Config.pm:306> INFO - This is Biber 2.18
-[0] Config.pm:309> INFO - Logfile is 'thesis_main.blg'
-[50] biber:340> INFO - === Tue Mar 25, 2025, 13:38:43
-[59] Biber.pm:418> INFO - Reading 'thesis_main.bcf'
-[100] Biber.pm:978> INFO - Found 2 citekeys in bib section 0
-[107] Biber.pm:4401> INFO - Processing section 0
-[113] Biber.pm:4592> INFO - Looking for bibtex file 'references.bib' for section 0
-[114] bibtex.pm:1713> INFO - LaTeX decoding ...
-[121] bibtex.pm:1518> INFO - Found BibTeX data source 'references.bib'
-[148] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[148] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[148] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
-[148] Biber.pm:4227> INFO - No sort tailoring available for locale 'en-US'
-[152] bbl.pm:654> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
-[153] bbl.pm:757> INFO - Output to thesis_main.bbl
+[0] Config.pm:308> INFO - This is Biber 2.20
+[1] Config.pm:311> INFO - Logfile is 'thesis_main.blg'
+[171] biber:340> INFO - === Wed Mar 26, 2025, 07:37:25
+[202] Biber.pm:420> INFO - Reading 'thesis_main.bcf'
+[346] Biber.pm:994> INFO - Found 2 citekeys in bib section 0
+[373] Biber.pm:4463> INFO - Processing section 0
+[396] Biber.pm:4654> INFO - Looking for bibtex file 'references.bib' for section 0
+[398] bibtex.pm:1713> INFO - LaTeX decoding ...
+[427] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[511] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[511] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[511] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[512] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[523] bbl.pm:676> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
+[525] bbl.pm:779> INFO - Output to thesis_main.bbl
+[526] Biber.pm:131> WARN - legacy month field 'Mar' in entry 'Roland2002QuantumSB' is not an integer - this will probably not sort properly.
+[526] Biber.pm:133> INFO - WARNINGS: 1
