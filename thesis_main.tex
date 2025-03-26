@@ -489,7 +489,7 @@
 			\lambda_{\pm}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2},
 		\end{equation}
 		while the corresponding normalized eigenvectors $v_{\pm}$ are given by:
-		\begin{equation}
+		\begin{equation}\label{eq:appa eigenvectors generic}
 			v_{\pm}=\frac{1}{\sqrt{a_{12}^2+(a_{11}-\lambda_{\pm})^2}}\dCol{a_{12}}{a_{11}-\lambda_{\pm}}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{\pm})^2}}\dCol{a_{22}-\lambda_{\pm}}{a_{21}}.
 		\end{equation}
 	\end{lemma}
@@ -532,16 +532,29 @@
 	\begin{cor}[of Lemma~\ref{lem:eigenstuff}]
 		For a symmetric two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ the normalized eigenvectors can be written in the form:
 		\begin{equation}
-			v_{\pm}=,
+			v_{\pm}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\quad v_-=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
 		\end{equation}
 		where:
 		\begin{equation}
-			\theta=.
+			\theta=\arccot\frac{a_{11}}{a_{21}}.
 		\end{equation}
 	\end{cor}
 
 	\begin{proof}
-		content...
+		Since $A$ is symmetric, we get $a_{12}=a_{21}$. Also, observe that, using Vieta's formulas, $\lambda_++\lambda_-=\tr A$, so:
+		\begin{equation}
+			\pn{a_{11}-\lambda_{\pm}}+\pn{a_{22}-\lambda_{\mp}}=a_{11}+a_{22}-(\lambda_{\pm}+\lambda_{\mp})=\tr A-2\tr A=0.
+		\end{equation}
+		In particular:
+		\begin{equation}\label{eq:appa root symmetry}
+			a_{22}-\lambda_+=-\pn{a_{11}-\lambda_-}.
+		\end{equation}
+		So, given Eq.~\eqref{eq:appa root symmetry}, Eq.~\eqref{eq:appa eigenvectors generic} reads:
+		\begin{equation}
+			\begin{subequations}
+				v_{+}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{+})^2}}\dCol{a_{22}-\lambda_{+}}{a_{21}}.\\
+			\end{subequations}
+		\end{equation}
 	\end{proof}
 
 	\end{appendices}
