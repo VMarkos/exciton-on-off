@@ -155,8 +155,8 @@
 
 \newtheorem{problem}{Problem}
 \newtheorem{question}{Question}
-\newtheorem{lemma}{Lemma}
-\newtheorem{cor}{Corollary}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{cor}{Corollary}[chapter]
 
 \theoremstyle{remark}
 \newtheorem*{hint}{Hint}
@@ -530,7 +530,7 @@
 	\end{proof}
 
 	\begin{cor}[of Lemma~\ref{lem:eigenstuff}]
-		For a symmetric two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ the normalized eigenvectors can be written in the form:
+		For a symmetric and traceless ($\tr A=0$) two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ the normalized eigenvectors can be written in the form:
 		\begin{equation}
 			v_{\pm}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\quad v_-=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
 		\end{equation}
@@ -541,21 +541,44 @@
 	\end{cor}
 
 	\begin{proof}
-		Since $A$ is symmetric, we get $a_{12}=a_{21}$. Also, observe that, using Vieta's formulas, $\lambda_++\lambda_-=\tr A$, so:
+		Since $A$ is symmetric, $a_{12}=a_{21}$. Also, observe that, using Vieta's formulas, $\lambda_++\lambda_-=\tr A=0$, so:
 		\begin{equation}
-			\pn{a_{11}-\lambda_{\pm}}+\pn{a_{22}-\lambda_{\mp}}=a_{11}+a_{22}-(\lambda_{\pm}+\lambda_{\mp})=\tr A-2\tr A=0.
+			\pn{a_{11}-\lambda_{\pm}}+\pn{a_{22}-\lambda_{\mp}}=a_{11}+a_{22}-(\lambda_{\pm}+\lambda_{\mp})=\tr A-\tr A=0.
 		\end{equation}
 		In particular:
 		\begin{equation}\label{eq:appa root symmetry}
-			a_{22}-\lambda_+=-\pn{a_{11}-\lambda_-}.
+			a_{11}-\lambda_-=-\pn{a_{22}-\lambda_+}.
 		\end{equation}
 		So, given Eq.~\eqref{eq:appa root symmetry}, Eq.~\eqref{eq:appa eigenvectors generic} reads:
+		\begin{subequations}
+			\begin{equation}
+				v_{+}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{+})^2}}\dCol{a_{22}-\lambda_{+}}{a_{21}}.
+			\end{equation}
+			\begin{equation}
+				v_{-}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_+)^2}}\dCol{a_{21}}{-(a_{22}-\lambda_+)}.
+			\end{equation}
+		\end{subequations}
+		Also, since $\tr A=0\Leftrightarrow a_{22}=-a_{11}$:
 		\begin{equation}
-			\begin{subequations}
-				v_{+}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{+})^2}}\dCol{a_{22}-\lambda_{+}}{a_{21}}.\\
-			\end{subequations}
+			\lambda_{\pm}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2}=\pm\sqrt{-\det A}=\pm\sqrt{a_{11}^2+a_{21}^2}
 		\end{equation}
-	\end{proof}
-
+		Now, setting $\theta=\arccot\frac{a_{11}}{a_{21}}$ we get:
+		\begin{subequations}
+			\begin{align}
+				\cos\theta&=\cos\arccot\frac{a_{11}}{a_{21}}=\frac{a_{11}}{\sqrt{a_{11}^2+a_{21}^2}}.\\
+				\sin\theta&=\sin\arccot\frac{a_{11}}{a_{21}}=\frac{a_{21}}{\sqrt{a_{11}^2+a_{21}^2}}.
+			\end{align}
+		\end{subequations}
+		For the corresponding half angle values, we have:
+		\begin{subequations}
+			\begin{align}\notag
+				\cos^2\frac{\theta}{2}&=\frac{1+\cos\theta}{2}=\\\notag
+				&=\frac{1+\frac{a_{11}}{\sqrt{a_{11}^2+a_{21}^2}}}{2}=\\\notag
+				&=\frac{\sqrt{a_{11}^2+a_{21}^2}+a_{11}}{2\sqrt{a_{11}^2+a_{21}^2}}=\\\notag
+				&=\frac{\pn{\sqrt{a_{11}^2+a_{21}^2}+a_{11}}\pn{\sqrt{a_{11}^2a_{21}^2}-a_{11}}}{2\sqrt{a_{11}^2+a_{21}^2}\pn{\sqrt{a_{11}^2+a_{21}^2}-a_{11}}}=\\\notag
+				&=\frac{\cancel{a_{11}^2}+a_{21}^2-\cancel{a_{11}^2}}{2\pn{a_{11}^2+a_{21}^2}-2a_{11}\sqrt{a_{11}^2+a_{21}^2}}=\\\notag
+			\end{align}
+		\end{subequations}
+	\end{proof}		
 	\end{appendices}
 \end{document}
