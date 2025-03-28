@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  27 MAR 2025 08:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  28 MAR 2025 12:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -145,6 +145,9 @@ Package: cancel 2013/04/12 v2.2 Cancel math terms
 (/usr/local/texlive/2024/texmf-dist/tex/latex/esvect/esvect.sty
 Package: esvect 
 \symesvector=\mathgroup6
+)
+(/usr/local/texlive/2024/texmf-dist/tex/latex/extarrows/extarrows.sty
+Package: extarrows 2020/03/12 v1.2.0 Some extensible arrows
 )
 (/usr/local/texlive/2024/texmf-dist/tex/latex/listings/listings.sty
 (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/keyval.sty
@@ -1230,7 +1233,7 @@ LaTeX Warning: Reference `sec:Optimal Control in the Absence of Decays' on page
 ]
 Chapter 3.
 
-Overfull \hbox (0.9525pt too wide) in paragraph at lines 430--430
+Overfull \hbox (0.9525pt too wide) in paragraph at lines 220--220
 []\OT1/cmr/bx/n/14.4 Roland--Cerf And Mod-i-fied Roland--Cerf Pro-to-col For
  []
 
@@ -1287,13 +1290,13 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35573 strings out of 473579
- 692276 string characters out of 5728234
- 1495258 words of memory out of 5000000
- 57909 multiletter control sequences out of 15000+600000
+ 35633 strings out of 473579
+ 693655 string characters out of 5728234
+ 1494251 words of memory out of 5000000
+ 57952 multiletter control sequences out of 15000+600000
  570963 words of font info for 88 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 102i,19n,107p,1154b,1330s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 102i,17n,107p,1154b,1329s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb>
@@ -1319,12 +1322,11 @@ onts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist/fon
 ts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2024/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/fonts/
 type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/t
-ype1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/2024/texmf-dist/fo
-nts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on thesis_main.pdf (14 pages, 320052 bytes).
+ype1/public/amsfonts/symbols/msbm10.pfb>
+Output written on thesis_main.pdf (14 pages, 319474 bytes).
 PDF statistics:
- 328 PDF objects out of 1000 (max. 8388607)
- 255 compressed objects within 3 object streams
- 58 named destinations out of 1000 (max. 500000)
+ 376 PDF objects out of 1000 (max. 8388607)
+ 275 compressed objects within 3 object streams
+ 71 named destinations out of 1000 (max. 500000)
  101 words of extra memory for PDF output out of 10000 (max. 10000000)
 
