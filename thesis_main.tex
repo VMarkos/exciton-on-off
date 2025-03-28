@@ -253,8 +253,23 @@
 	The corresponding matrix element for the rate of change between the two adiabatic eigenstates, $\ket{\phi_{\pm}}$ is given by\ednote{Remember to mention that dot indicates time derivative, maybe, include an ``abbreviations'' sections or something like that.}:
 	\begin{align}\notag
 		\bra{\phi_{+}}\dd{H}{t}\ket{\phi_-}&=\frac{\Omega}{2}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\qmatr{\frac{1}{\sin^2\theta}\dot{\theta}}{0}{0}{-\frac{1}{\sin^2\theta}\dot{\theta}}\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
-		&=
+		&=\frac{\Omega}{2}\dot{\theta}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\dCol{\frac{\sin\frac{\theta}{2}}{\sin^2\theta}}{\frac{\cos\frac{\theta}{2}}{\sin^2\theta}}=\\\notag
+		&=\frac{\Omega}{2}\frac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{\sin^2\theta}\dot{\theta}=\\\notag
+		&=\frac{\Omega}{2}\frac{\sin\theta}{\sin^2\theta}\dot{\theta}=\\
+		&=\frac{\Omega}{2\sin\theta}\dot{\theta}.\label{eq:rc transition element}
 	\end{align}
+	Since the instantaneous energy gap, i.e., the energy difference between the two adiabatic eigenstates at time $t$ is:
+	\begin{equation}\label{eq:rc energy gap}
+		g(t)=E_+(t)-E_-(t)=2\frac{\Omega}{2\sin\theta}=\frac{\Omega}{\sin\theta},
+	\end{equation}
+	and by demanding that the adiabatic eigenstate rate is proportional to the square of the energy gap, as computed above, we obtain:
+	\begin{equation}\label{eq:rc adiabaticity assumption}
+		\bra{\phi_+(t)}\dd{H}{t}\ket{\phi_-(t)}=\frac{1}{2}ug^2(t),
+	\end{equation}
+	where $u$ is constant. Substituting Eq.~\eqref{eq:rc transition element} and Eq.~\eqref{eq:rc energy gap} into Eq.~\eqref{eq:rc adiabaticity assumption} we get:
+	\begin{equation}\label{eq:rc u value}
+		\frac{\Omega}{2\sin\theta}\dot{\theta}=\frac{1}{2}u\frac{\Omega^2}{\sin^2\theta}
+	\end{equation}
 	%
 	%
 	%
