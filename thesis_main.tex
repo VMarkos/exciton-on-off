@@ -239,16 +239,22 @@
 	\begin{equation}
 		i\hbar\dot{\vec{a}}=H\vec{a}.
 	\end{equation}
-	S, the adiabatic eigenvalues and the corresponding eigenstates of the Hamiltonian can be computed by utilizing Corollary~\ref{cor:trig eigenvectors} since $H$ is symmetric and traceless:
+	So, the adiabatic eigenvalues and the corresponding eigenstates of the Hamiltonian can be computed by utilizing Corollary~\ref{cor:trig eigenvectors} since $H$ is symmetric and traceless:
 	\begin{equation}\label{eq:rc adiabatic eigenvalues}
 		E_{\pm}=\pm\frac{\Omega}{2\sin\theta},
 	\end{equation}
 	and:
 	\begin{subequations}\label{eq:rc adiabatic eigenvectors}
 		\begin{align}
-			v_{+}&=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\\ v_-&=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
+			\ket{\phi_{+}}&=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\\ \ket{\phi_-}&=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
 		\end{align}
 	\end{subequations}
+
+	The corresponding matrix element for the rate of change between the two adiabatic eigenstates, $\ket{\phi_{\pm}}$ is given by\ednote{Remember to mention that dot indicates time derivative, maybe, include an ``abbreviations'' sections or something like that.}:
+	\begin{align}\notag
+		\bra{\phi_{+}}\dd{H}{t}\ket{\phi_-}&=\frac{\Omega}{2}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\qmatr{\frac{1}{\sin^2\theta}\dot{\theta}}{0}{0}{-\frac{1}{\sin^2\theta}\dot{\theta}}\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
+		&=
+	\end{align}
 	%
 	%
 	%
