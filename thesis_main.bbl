@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 3.3 $
+% $ biblatex bbl format version 3.2 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -18,8 +18,8 @@
 
 
 \refsection{0}
-  \datalist[entry]{none/global//global/global/global}
-    \entry{Stefanatos2019SpeedingUA}{article}{}{}
+  \datalist[entry]{none/global//global/global}
+    \entry{Stefanatos2019SpeedingUA}{article}{}
       \name{author}{2}{}{%
         {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
            family={Stefanatos},
@@ -34,12 +34,10 @@
       }
       \strng{namehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{fullhash}{15055f5bd73f658f5bb906b16bcf903e}
-      \strng{fullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{bibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorbibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authornamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
-      \strng{authorfullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -55,7 +53,7 @@
       \verb https://api.semanticscholar.org/CorpusID:195767180
       \endverb
     \endentry
-    \entry{Roland2002QuantumSB}{article}{}{}
+    \entry{Roland2002QuantumSB}{article}{}
       \name{author}{2}{}{%
         {{hash=7a49fa4783119dda2f89dbc76c00b06e}{%
            family={Roland},
@@ -73,12 +71,10 @@
       }
       \strng{namehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{fullhash}{79de92fed9c3e85f46a6a67a66b21fa4}
-      \strng{fullhashraw}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{bibnamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authorbibnamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authornamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authorfullhash}{79de92fed9c3e85f46a6a67a66b21fa4}
-      \strng{authorfullhashraw}{79de92fed9c3e85f46a6a67a66b21fa4}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}

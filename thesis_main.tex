@@ -104,6 +104,10 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 
+\newcommand{\Bc}{{\mathcal{B}}}
+
+\newcommand{\ad}{{\rm ad}}
+
 \newcommand{\bigO}{\mathcal{O}}
 
 \newcommand{\rcal}{\mathcal{R}}
@@ -112,6 +116,7 @@
 \newcommand{\esqd}{\ensuremath{E_{\rm SQD}}}
 \newcommand{\epseffs}{\ensuremath{\varepsilon_{{\rm eff}S}}}
 \newcommand{\had}{H_{\rm ad}}
+\newcommand{\hadt}{H_{\rm ad}^{\tau}}
 \newcommand{\thad}{H_{\rm ad}^{(\tau)}}
 \newcommand{\hd}{H_{\rm D}}
 
@@ -134,6 +139,14 @@
 \newcommand{\oip}[2]{\left\langle{#1},{#2}\right\rangle}
 \newcommand{\ep}[2]{{\left|\,{#1}\left\rangle\vphantom{#1}\vphantom{#2}\right\langle{#2}\,\right|}}
 \newcommand{\dCol}[2]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right]}}
+\newcommand{\ldCol}[2]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right.}}
+\newcommand{\rdCol}[2]{{\left.\begin{array}{c}
 			{#1} \\[1.4ex]
 			{#2}
 		\end{array}\right]}}
@@ -236,7 +249,7 @@
 		H=\frac{\Omega}{2\sin\theta(t)}\qmatr{\cos\theta(t)}{\sin\theta(t)}{\sin\theta(t)}{-\cos\theta(t)}.
 	\end{equation}
 	In what follows, we drop dependency of the polar angle of the total field on $t$ to simplify notation (with the exception of certain cases). Denoting the quantum state vector as $\ket{\psi}=a_0\ket{0}+a_1\ket{1}$, where $\ket{0},\ket{1}$ are the two base states of the two--level system, the corresponding probability amplitudes, $\vec{a}=(a_0,a_1)^T$ satisfy the following equations\footnote{In \cite{Stefanatos2019SpeedingUA} $\hbar=1$ is chosen to simplify notation. We maintain $\hbar$ in our computations mostly for clarity.}:
-	\begin{equation}
+	\begin{equation}\label{eq:rc two level system H}
 		i\hbar\dot{\vec{a}}=H\vec{a}.
 	\end{equation}
 	So, the adiabatic eigenvalues and the corresponding eigenstates of the Hamiltonian can be computed by utilizing Corollary~\ref{cor:trig eigenvectors} since $H$ is symmetric and traceless:
@@ -268,8 +281,93 @@
 	\end{equation}
 	where $u$ is constant. Substituting Eq.~\eqref{eq:rc transition element} and Eq.~\eqref{eq:rc energy gap} into Eq.~\eqref{eq:rc adiabaticity assumption} we get:
 	\begin{equation}\label{eq:rc u value}
-		\frac{\Omega}{2\sin\theta}\dot{\theta}=\frac{1}{2}u\frac{\Omega^2}{\sin^2\theta}
+		\frac{\Omega}{2\sin\theta}\dot{\theta}=\frac{1}{2}u\frac{\Omega^2}{\sin^2\theta},
 	\end{equation}
+	so, in our case:
+	\begin{equation}\label{eq:rc theta per u}
+		\dot{\theta}=\frac{\Omega}{\sin\theta}u.		
+	\end{equation}
+	Eq.~\eqref{eq:rc two level system H} can be re--written in the adiabatic reference frame if we consider the transition matrix $P\in\R^{2\times 2}$ from the original (ordered) basis, $\Bc_0=(\ket{0},\ket{1})$ to the instantaneous adiabatic basis\footnote{We denote by an appropriate index the basis used to represent states wherever needed. So, for instance, $\ket{\phi_+}_{\Bc_0}=\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}^T$, while $\ket{\phi_+}_{\Bc_{\ad}}=\dRow{1}{0}^T$.} $\Bc_{\ad}=(\ket{\phi_+},\ket{\phi_-})$:
+	\begin{equation}\label{eq:rc transition matrix}
+		P=\qn{\ket{\phi_+};\ket{\phi_-}}_{\Bc_0}=\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.
+	\end{equation}
+	Observe that $P^2=I_2$ and, since $P$ ($\det P=-\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}=-1\neq0$) is invertible, $P^{-1}=P$. Indeed:
+	\begin{align}\notag
+		P^2&=\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
+		&=\qmatr{\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}}{\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}-\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}}{\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}-\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}}{\sin^2\frac{\theta}{2}+\cos^2\frac{\theta}{2}}=\\
+		&=\qmatr{1}{0}{0}{2}=I_2
+	\end{align}
+	Now, denoting by $\vec{b}=\dRow{b_0}{b_1}^T$ the state vector coordinates in the adiabatic reference frame, i.e., we have:
+	\begin{equation}
+		\ket{\psi}=a_0\ket{0}+a_1\ket{1}=b_0\ket{\phi_+}+b_1\ket{\phi_-}.
+	\end{equation}
+	Using $P$, it holds that:
+	\begin{equation}
+		\ket{\psi}_{\Bc_{\ad}}=P\ket{\psi}_{\Bc_0}.
+	\end{equation}
+	Equivalently, using $\vec{b}$ and $\vec{a}$:
+	\begin{equation}\label{eq:rc a to b}
+		\vec{b}=P\vec{a}\Leftrightarrow\vec{a}=P^{-1}\vec{b}\xLongleftrightarrow{P^{-1}=P}\vec{a}=P\vec{b}.
+	\end{equation}
+	Substituting Eq.~\eqref{eq:rc a to b} into Eq.~\eqref{eq:rc two level system H} we obtain:
+	\begin{align}\notag
+		&\hphantom{{}\Leftrightarrow{}} i\hbar\dot{\vec{a}}=H\vec{a}\\\notag
+		&\Leftrightarrow i\hbar\dd{}{t}\pn{P\vec{b}}=HP\vec{b}\\\notag
+		&\Leftrightarrow i\hbar\dd{P}{t}\vec{b}+i\hbar P\dot{\vec{b}}=HP\vec{b}\\\notag
+		&\Leftrightarrow i\hbar P\dot{\vec{b}}=\pn{HP-i\hbar\dot{P}}\vec{b}\\\notag
+		&\Leftrightarrow i\hbar\dot{\vec{b}}=P^{-1}\pn{HP-i\hbar\dot{P}}\vec{b}\\
+		&\Leftrightarrow i\hbar\dot{\vec{b}}=\underbrace{\pn{PHP-i\hbar P\dot{P}}}_{\had}\vec{b}.\label{eq:rc adiabatic two level system}
+	\end{align}
+	In order to compute $\had$ we first compute:
+	\begin{subequations}\label{eq:rc had utils}
+		\begin{align}
+			\dot{P}&=\dd{}{t}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\frac{\dot{\theta}}{2}\qmatr{-\sin\frac{\theta}{2}}{\cos\frac{\theta}{2}}{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\\\notag
+			P\dot{P}&=\frac{\dot{\theta}}{2}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{-\sin\frac{\theta}{2}}{\cos\frac{\theta}{2}}{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}=\\
+			&=\frac{\dot{\theta}}{2}\qmatr{\cancel{-\cos\frac{\theta}{2}\sin\frac{\theta}{2}}+\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}}{\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}}{-\sin^2\frac{\theta}{2}-\cos^2\frac{\theta}{2}}{\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}-\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}}=\\\notag
+			&=\frac{\dot{\theta}}{2}\qmatr{0}{1}{-1}{0}=\\
+			&=\frac{1}{2}\qmatr{0}{\dot{\theta}}{-\dot{\theta}}{0}.\\\notag
+			PHP&=\frac{\Omega}{2}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cot\theta}{1}{1}{-\cot\theta}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cot\theta\cos\frac{\theta}{2}+\sin\frac{\theta}{2}}{\cot\theta\sin\frac{\theta}{2}-\cos\frac{\theta}{2}}{\cos\frac{\theta}{2}-\cot\theta\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}+\cot\theta\cos\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\ldCol{\cot\theta\cos^2\frac{\theta}{2}+\cos\frac{\theta}{2}\sin\frac{\theta}{2}+\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cot\theta\sin^2\frac{\theta}{2}}{\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}+\sin^2\frac{\theta}{2}-\cos^2\frac{\theta}{2}+\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}}\\\notag
+			&\hphantom{=\frac{\Omega}{2}}\quad\quad\quad\rdCol{\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}+\cot\theta\cos\frac{\theta}{2}\sin\frac{\theta}{2}}{\cot\theta\sin^2\frac{\theta}{2}-\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cot\theta\cos^2\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\ldCol{\cot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}+2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}}\\\notag
+			&\hphantom{\frac{\Omega}{2}}\hspace{4cm}\rdCol{2\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}}{-\cot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}-2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\cot\theta\cos\theta+\sin\theta}{\cot\theta\sin\theta-\cos\theta}{\cot\theta\sin\theta-\cos\theta}{-\cot\theta\cos\theta-\sin\theta}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\frac{\cos^2\theta}{\sin\theta}+\sin\theta}{\cos\theta-\cos\theta}{\cos\theta-\cos\theta}{-\frac{\cos^2\theta}{\sin\theta}-\sin\theta}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\frac{\cos^2\theta+\sin^2\theta}{\sin\theta}}{0}{0}{-\frac{\cos^2\theta+\sin^2\theta}{\sin\theta}}=\\
+			&=\frac{1}{2}\qmatr{\frac{\Omega}{\sin\theta}}{0}{0}{-\frac{\Omega}{\sin\theta}}.
+		\end{align}
+	\end{subequations}
+	So, using Eqs.~\eqref{eq:rc had utils}, the corresponding (instantaneous) adiabatic Hamiltonian is:
+	\begin{align}
+		\had&=PHP-i\hbar P\dot{P}=\\\notag
+		&=\frac{1}{2}\qmatr{\frac{\Omega}{\sin\theta}}{0}{0}{\frac{\Omega}{\sin\theta}}-\frac{i\hbar}{2}\qmatr{0}{\dot{\theta}}{-\dot{\theta}}{0}=\\
+		&=\frac{1}{2}\qmatr{\frac{\Omega}{\sin\theta}}{-i\hbar\dot{\theta}}{i\hbar\dot{\theta}}{-\frac{\Omega}{\sin\theta}}.\label{eq:rc had}
+	\end{align}
+	Following \cite{Stefanatos2019SpeedingUA}, we transition to a dimensionless time $\tau$ given by:
+	\begin{equation}\label{eq:rc tau def}
+		d\tau=\frac{\Omega}{\sin\theta}dt.
+	\end{equation}
+	In the sequel, we shall denote by $\Phi^\prime$ the time derivative of a quantity $\Phi$ with respect to $\tau$, i.e., $\Phi^\prime=\dd{\Phi}{\tau}$. To compute $\had$ using $\tau$, we first observe that, by the chain rule:
+	\begin{subequations}\label{eq:rc tau utils}
+		\begin{align}
+			\vec{b}^\prime&=\dd{\vec{b}}{\tau}=\dd{\vec{b}}{t}\dd{t}{\tau}=\frac{\sin\theta}{\Omega}\dot{\vec{b}}\Rightarrow\dot{\vec{b}}=\frac{\Omega}{\sin\theta}\vec{b}^\prime.\\
+			\theta^\prime&=\dd{\theta}{\tau}=\dd{\theta}{t}\dd{t}{\tau}=\frac{\sin\theta}{\Omega}\dot{\theta}\Rightarrow\dot{\theta}=\frac{\Omega}{\sin\theta}\theta^\prime.\label{eq:rc theta tau}
+		\end{align}
+	\end{subequations}
+	Now, using Eqs.~\eqref{eq:rc tau utils} with Eq.~\eqref{eq:rc adiabatic two level system}, we obtain:
+	\begin{align}\notag
+		&\hphantom{{}\Leftrightarrow{}}i\hbar\dot{\vec{b}}=\had\vec{b}\\\notag
+		&\Leftrightarrow i\hbar\frac{\Omega}{\sin\theta}\vec{b}^\prime=\had\vec{b}\\
+		&\Leftrightarrow i\hbar\vec{b}^\prime=\underbrace{\frac{\sin\theta}{\Omega}\had}_{\hadt}\vec{b}.\label{eq:rc two system had tau}
+	\end{align}
+	Regarding $\hadt$, we have:
+	\begin{align}\notag
+		\hadt&=\frac{\sin\theta}{\Omega}\had=\\\notag
+		&=\frac{\sin\theta}{2\Omega}\qmatr{\frac{\Omega}{\sin\theta}}{-i\hbar\dot{\theta}}{i\hbar\dot{\theta}}{-\frac{\Omega}{\sin\theta}}=\\\notag
+		&=\frac{1}{2}\qmatr{1}{-i\hbar\frac{\sin\theta}{\Omega}\dot\theta}{i\hbar\frac{\sin\theta}{\Omega}\dot\theta}{-1}\xlongequal{\eqref{eq:rc theta tau}}\\
+		&=\frac{1}{2}\qmatr{1}{-i\hbar\theta^\prime}{i\hbar\theta^\prime}{1}.
+	\end{align}
 	%
 	%
 	%
