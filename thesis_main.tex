@@ -262,31 +262,6 @@
 			\ket{\phi_{+}}&=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\\ \ket{\phi_-}&=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
 		\end{align}
 	\end{subequations}
-
-	The corresponding matrix element for the rate of change between the two adiabatic eigenstates, $\ket{\phi_{\pm}}$ is given by\ednote{Remember to mention that dot indicates time derivative, maybe, include an ``abbreviations'' sections or something like that.}:
-	\begin{align}\notag
-		\bra{\phi_{+}}\dd{H}{t}\ket{\phi_-}&=\frac{\Omega}{2}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\qmatr{\frac{1}{\sin^2\theta}\dot{\theta}}{0}{0}{-\frac{1}{\sin^2\theta}\dot{\theta}}\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
-		&=\frac{\Omega}{2}\dot{\theta}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\dCol{\frac{\sin\frac{\theta}{2}}{\sin^2\theta}}{\frac{\cos\frac{\theta}{2}}{\sin^2\theta}}=\\\notag
-		&=\frac{\Omega}{2}\frac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{\sin^2\theta}\dot{\theta}=\\\notag
-		&=\frac{\Omega}{2}\frac{\sin\theta}{\sin^2\theta}\dot{\theta}=\\
-		&=\frac{\Omega}{2\sin\theta}\dot{\theta}.\label{eq:rc transition element}
-	\end{align}
-	Since the instantaneous energy gap, i.e., the energy difference between the two adiabatic eigenstates at time $t$ is:
-	\begin{equation}\label{eq:rc energy gap}
-		g(t)=E_+(t)-E_-(t)=2\frac{\Omega}{2\sin\theta}=\frac{\Omega}{\sin\theta},
-	\end{equation}
-	and by demanding that the adiabatic eigenstate rate is proportional to the square of the energy gap, as computed above, we obtain:
-	\begin{equation}\label{eq:rc adiabaticity assumption}
-		\bra{\phi_+(t)}\dd{H}{t}\ket{\phi_-(t)}=\frac{1}{2}ug^2(t),
-	\end{equation}
-	where $u$ is constant. Substituting Eq.~\eqref{eq:rc transition element} and Eq.~\eqref{eq:rc energy gap} into Eq.~\eqref{eq:rc adiabaticity assumption} we get:
-	\begin{equation}\label{eq:rc u value}
-		\frac{\Omega}{2\sin\theta}\dot{\theta}=\frac{1}{2}u\frac{\Omega^2}{\sin^2\theta},
-	\end{equation}
-	so, in our case:
-	\begin{equation}\label{eq:rc theta per u}
-		\dot{\theta}=\frac{\Omega}{\sin\theta}u.		
-	\end{equation}
 	Eq.~\eqref{eq:rc two level system H} can be re--written in the adiabatic reference frame if we consider the transition matrix $P\in\R^{2\times 2}$ from the original (ordered) basis, $\Bc_0=(\ket{0},\ket{1})$ to the instantaneous adiabatic basis\footnote{We denote by an appropriate index the basis used to represent states wherever needed. So, for instance, $\ket{\phi_+}_{\Bc_0}=\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}^T$, while $\ket{\phi_+}_{\Bc_{\ad}}=\dRow{1}{0}^T$.} $\Bc_{\ad}=(\ket{\phi_+},\ket{\phi_-})$:
 	\begin{equation}\label{eq:rc transition matrix}
 		P=\qn{\ket{\phi_+};\ket{\phi_-}}_{\Bc_0}=\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.
@@ -366,8 +341,69 @@
 		\hadt&=\frac{\sin\theta}{\Omega}\had=\\\notag
 		&=\frac{\sin\theta}{2\Omega}\qmatr{\frac{\Omega}{\sin\theta}}{-i\hbar\dot{\theta}}{i\hbar\dot{\theta}}{-\frac{\Omega}{\sin\theta}}=\\\notag
 		&=\frac{1}{2}\qmatr{1}{-i\hbar\frac{\sin\theta}{\Omega}\dot\theta}{i\hbar\frac{\sin\theta}{\Omega}\dot\theta}{-1}\xlongequal{\eqref{eq:rc theta tau}}\\
-		&=\frac{1}{2}\qmatr{1}{-i\hbar\theta^\prime}{i\hbar\theta^\prime}{1}.
+		&=\frac{1}{2}\qmatr{1}{-i\hbar\theta^\prime}{i\hbar\theta^\prime}{-1}.
 	\end{align}
+
+	Observe that for the time rescaling described in \eqref{eq:rc tau def}, we have to demand $\sin\theta>0$, i.e., $\theta \in(2k\pi,(2k+1)\pi)$ for some $k\in\Z$. For simplicity, we assume that $\theta\in(0,\pi)$ in the sequel, as in most relevant works. Also, typically, in Adiabatic Rapid Passage (ARP)\ednote{Maybe ARP has already been defined as an abbreviation above.} one starts from large negative detunings, i.e., $\Delta(0)\ll0$, and, in particular, $\abs{\Delta(0)}\gg\abs{\Omega}$, which means that:
+	\begin{equation}
+		\frac{\Delta(0)}{\Omega}\ll-1\Rightarrow\arccot\frac{\Delta(0)}{\Omega}\approx\pi\Rightarrow\theta(0)\approx\pi.
+	\end{equation}
+	At the end of ARP at time $T$, the system is brought to large positive detunings, i.e., $\abs{\Delta(T)}\gg\abs{\Omega}$, so:
+	\begin{equation}
+		\frac{\Delta(T)}{\Omega}\gg1\Rightarrow\arccot\frac{\Delta(T)}{\Omega}\approx 0\Rightarrow\theta(T)\approx 0.
+	\end{equation}
+	Also, typically, $\theta$ is linearly varied from its initial value $\theta_i\approx\pi$ to its final value $\theta_f\approx 0$. Given the linearity of the process and the fact that $\theta_f>\theta_i$, it follows that $\dot\theta<0$ so $\theta^\prime<0$. We set $u=-\theta^\prime>0$ and observe that the corresponding matrix element for the rate of change between the two adiabatic eigenstates, $\ket{\phi_{\pm}}$ is given by\ednote{Remember to mention that dot indicates time derivative, maybe, include an ``abbreviations'' sections or something like that.}:
+	\begin{align}\notag
+		\bra{\phi_{+}}\dd{H}{t}\ket{\phi_-}&=\frac{\Omega}{2}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\qmatr{\frac{1}{\sin^2\theta}\dot{\theta}}{0}{0}{-\frac{1}{\sin^2\theta}\dot{\theta}}\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
+		&=\frac{\Omega}{2}\dot{\theta}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\dCol{\frac{\sin\frac{\theta}{2}}{\sin^2\theta}}{\frac{\cos\frac{\theta}{2}}{\sin^2\theta}}=\\\notag
+		&=\frac{\Omega}{2}\frac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{\sin^2\theta}\dot{\theta}=\\\notag
+		&=\frac{\Omega}{2}\frac{\sin\theta}{\sin^2\theta}\dot{\theta}=\\\notag
+		&=\frac{\Omega}{2\sin\theta}\dot{\theta}=\\\notag
+		&=\theta^\prime=\\
+		&=-u<0.\label{eq:rc transition element}
+	\end{align}
+	Since the instantaneous energy gap, i.e., the energy difference between the two adiabatic eigenstates at time $t$ is:
+	\begin{equation}\label{eq:rc energy gap}
+		g(t)=E_+(t)-E_-(t)=2\frac{\Omega}{2\sin\theta}=\frac{\Omega}{\sin\theta},
+	\end{equation}
+	we observe that the local adiabaticity condition:
+	\begin{equation}\label{eq:rc local ad cond}
+		\abs{\frac{\bra{\phi_+(t)}\dd{H}{t}\ket{\phi_-(t)}}{g^2}}=\abs{\frac{\frac{\Omega}{2\sin\theta}\dot\theta}{\frac{\Omega^2}{\sin^2\theta}}}=\abs{\frac{\sin\theta}{2\Omega}\dot\theta}\xlongequal{\eqref{eq:rc theta tau}}=\frac{1}{2}\abs{\theta^\prime}=\frac{u}{2}\ll 1,
+	\end{equation}
+	is equivalent to $u\ll 1$.\ednote{Remember to also verify this in the numerical simulations in the next chapter.} Using $u$ and the Pauli matrices:\ednote{Pauli matrices might have been defined before, so it might be wise not to present them here as well\ldots}
+	\begin{subequations}\label{eq:rc pauli matrices}
+		\begin{align}
+			\sigma_x&=\qmatr{0}{1}{1}{0},\\
+			\sigma_y&=\qmatr{0}{-i}{i}{0},\\
+			\sigma_z&=\qmatr{1}{0}{0}{-1},\\
+		\end{align}
+	\end{subequations}
+	we can express $\hadt$ as follows:
+	\begin{align}\notag
+		\hadt&=\frac{1}{2}\qmatr{1}{-i\hbar\theta^\prime}{i\hbar\theta^\prime}{-1}=\\\notag
+		&=\frac{1}{2}\qmatr{1}{0}{0}{-1}-\frac{\hbar u}{2}\qmatr{0}{-i}{+i}{0}=\\
+		&=\frac{1}{2}\sigma_z-\frac{\hbar u}{2}\sigma_y.\label{eq:rc hadt pauli}
+	\end{align}
+	
+	Denoting by $U_T$ the propagator operator such that $\vec{b}(T)=U_T\vec{b}(0)$, we have:
+	\begin{equation}\label{eq:rc ut initial}
+		U_T=\exp\pn{-i\hadt T}=\exp\pn{-\frac{iT}{2}\pn{\sigma_z-\hbar u\sigma_y}}.
+	\end{equation}
+	From Eq.~\eqref{eq:rc hadt pauli} we observe that $\hadt$ is constant, so we can use the following identity:
+	\begin{equation}\label{eq:rc pauli vector}
+		e^{i\theta \vec{v}\cdot\sigma}=I\cos\theta+i(\vec{v}\cdot\sigma)\sin\theta,
+	\end{equation}
+	where $\sigma=\qn{\sigma_x,\sigma_y,\sigma_z}$ is the Pauli vector.
+	
+	Before doing so, we re--write Eq.~\eqref{eq:rc ut initial} so as to bring it to the form of the LHS of Eq.~\eqref{eq:rc pauli vector}, as follows:
+	\begin{equation}\label{eq:rc ut omega}
+		U_T=\exp\pn{-\frac{i\omega T}{2}\pn{n_z\sigma_z-n_y\sigma_y}}=\exp\pn{-\frac{i\omega T}{2}\vec{n}\cdot\sigma},
+	\end{equation}
+	where $\vec{n}=(n_x,n_y,n_z)$, $\omega=\sqrt{1+\hbar^2u^2}$ and $n_x=0$, $n_y=u/\omega$ and $n_z=1/\omega$. Now, using Eq.~\eqref{eq:rc pauli vector}, we obtain:
+	\begin{equation}
+		U_T=I\cos\frac{\omega T}{2}-i\sin\frac{\omega T}{2}\pn{n_z\sigma_z-n_y\sigma_y}.
+	\end{equation}
+	\edcom{At this moment, you are about to resume onto page 6 of the paper and explain what the ARP period is and seek motivation to move to a modified RC.}
 	%
 	%
 	%
