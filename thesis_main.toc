@@ -4,8 +4,9 @@
 \contentsline {section}{\numberline {2.2}Adiabatic Passage and Shortcuts to Adiabaticity}{3}{section.2.2}%
 \contentsline {section}{\numberline {2.3}The Pontryagin Maximum Principle}{3}{section.2.3}%
 \contentsline {chapter}{\numberline {3}Modified Roland--Cerf Protocol}{4}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Roland--Cerf And Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{4}{section.3.1}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{10}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Conclusions}{11}{chapter.5}%
-\contentsline {chapter}{Appendix}{13}{section*.3}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{14}{appendix.a.A}%
+\contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{4}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{10}{section.3.2}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{11}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Conclusions}{12}{chapter.5}%
+\contentsline {chapter}{Appendix}{14}{section*.3}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{15}{appendix.a.A}%

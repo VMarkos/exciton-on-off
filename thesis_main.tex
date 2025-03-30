@@ -103,6 +103,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\Zpos}{\Z_{>0}}
 
 \newcommand{\Bc}{{\mathcal{B}}}
 
@@ -230,7 +231,7 @@
 	%
 	%
 	%
-	\section{Roland--Cerf And Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}\label{sec:Roland--Cerf And Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}
+	\section{Roland--Cerf Protocol For A Two--Level System With Detuning Control}\label{sec:Roland--Cerf Protocol For A Two--Level System With Detuning Control}
 	%
 	In this section we present RC in the simple case of a two--level system using detuning control. The Hamiltonian of such a system using a constant real Rabi frequency $\Omega$ and a time--dependent detuning $\Delta(t)$ is:
 	\begin{equation}\label{eq:RC Two level system}
@@ -368,7 +369,7 @@
 	\end{equation}
 	we observe that the local adiabaticity condition:
 	\begin{equation}\label{eq:rc local ad cond}
-		\abs{\frac{\bra{\phi_+(t)}\dd{H}{t}\ket{\phi_-(t)}}{g^2}}=\abs{\frac{\frac{\Omega}{2\sin\theta}\dot\theta}{\frac{\Omega^2}{\sin^2\theta}}}=\abs{\frac{\sin\theta}{2\Omega}\dot\theta}\xlongequal{\eqref{eq:rc theta tau}}=\frac{1}{2}\abs{\theta^\prime}=\frac{u}{2}\ll 1,
+		\abs{\frac{\bra{\phi_+(t)}\dd{H}{t}\ket{\phi_-(t)}}{g^2}}=\abs{\frac{\frac{\Omega}{2\sin\theta}\dot\theta}{\frac{\Omega^2}{\sin^2\theta}}}=\abs{\frac{\sin\theta}{2\Omega}\dot\theta}\xlongequal{\eqref{eq:rc theta tau}}\frac{1}{2}\abs{\theta^\prime}=\frac{u}{2}\ll 1,
 	\end{equation}
 	is equivalent to $u\ll 1$.\ednote{Remember to also verify this in the numerical simulations in the next chapter.} Using $u$ and the Pauli matrices:\ednote{Pauli matrices might have been defined before, so it might be wise not to present them here as well\ldots}
 	\begin{subequations}\label{eq:rc pauli matrices}
@@ -393,17 +394,87 @@
 	\begin{equation}\label{eq:rc pauli vector}
 		e^{i\theta \vec{v}\cdot\sigma}=I\cos\theta+i(\vec{v}\cdot\sigma)\sin\theta,
 	\end{equation}
-	where $\sigma=\qn{\sigma_x,\sigma_y,\sigma_z}$ is the Pauli vector.
+	where $\sigma=\qn{\sigma_x,\sigma_y,\sigma_z}$ is the Pauli vector and $\vec{v}$ is any (normalized, for convenience) vector.
 	
 	Before doing so, we re--write Eq.~\eqref{eq:rc ut initial} so as to bring it to the form of the LHS of Eq.~\eqref{eq:rc pauli vector}, as follows:
 	\begin{equation}\label{eq:rc ut omega}
 		U_T=\exp\pn{-\frac{i\omega T}{2}\pn{n_z\sigma_z-n_y\sigma_y}}=\exp\pn{-\frac{i\omega T}{2}\vec{n}\cdot\sigma},
 	\end{equation}
 	where $\vec{n}=(n_x,n_y,n_z)$, $\omega=\sqrt{1+\hbar^2u^2}$ and $n_x=0$, $n_y=u/\omega$ and $n_z=1/\omega$. Now, using Eq.~\eqref{eq:rc pauli vector}, we obtain:
-	\begin{equation}
+	\begin{equation}\label{eq:rc propagator pauli}
 		U_T=I\cos\frac{\omega T}{2}-i\sin\frac{\omega T}{2}\pn{n_z\sigma_z-n_y\sigma_y}.
 	\end{equation}
-	\edcom{At this moment, you are about to resume onto page 6 of the paper and explain what the ARP period is and seek motivation to move to a modified RC.}
+	Now, in order to compute the ARP period, assume that initially the system is in $\ket{\phi_+}$, i.e., that:
+	\begin{equation}
+		\ket{\psi(0)}=1\cdot\ket{\phi_+}+0\cdot\ket{\phi_-}\Rightarrow\vec{b}(0)=\dRow{1}{0}.
+	\end{equation}
+	Then, at rescaled time $\tau=T$ the system should be again at its initial state modulo some phase, $\phi$, i.e., $\vec{b}(T)=\dRow{e^{i\phi}}{0}$, so, in particular\footnote{Since we only care about populations, the introduction of a phase does not actually affect the outcome of the process, hence we can safely ignore it.}, $b_1(T)=0$, so:
+	\begin{equation}\label{eq:rc termination condition}
+		U_T\vec{b}(0)=\vec{b}(T)\Rightarrow U_T\dCol{1}{0}=\dCol{e^{i\phi}}{0}.
+	\end{equation}
+	We first compute $U_T\vec{b}(0)$ explicitly, using Eq.~\eqref{eq:rc propagator pauli}:
+	\begin{align}\notag
+		U_T\vec{b}(0)&=\pn{I\cos\frac{\omega T}{2}-i\sin\frac{\omega T}{2}\pn{n_z\sigma_z-n_y\sigma_y}}\vec{b}(0)=\\\notag
+		&=\cos\frac{\omega T}{2}I\vec{b}(0)-i\sin\frac{\omega T}{2}\pn{n_z\sigma_z\vec{b}(0)-n_y\sigma_y\vec{b}(0)}=\\\notag
+		&=\cos\frac{\omega T}{2}\vec{b}(0)-i\sin\frac{\omega T}{2}\pn{n_z\sigma_z\vec{b}(0)-n_y\sigma_y\vec{b}(0)}=\\\notag
+		&=\cos\frac{\omega T}{2}\dCol{1}{0}-i\sin\frac{\omega T}{2}\pn{n_z\qmatr{1}{0}{0}{-1}\dCol{1}{0}-n_y\qmatr{0}{-i}{i}{0}\dCol{1}{0}}=\\\notag
+		&=\cos\frac{\omega T}{2}\dCol{1}{0}-i\sin\frac{\omega T}{2}\pn{n_z\dCol{1}{0}-n_y\dCol{0}{i}}=\\
+		&=\dCol{\cos\frac{\omega T}{2}-in_z\sin\frac{\omega T}{2}}{-n_y\sin\frac{\omega T}{2}}.\label{eq:rc utb0}
+	\end{align}
+	Now, for Eq.~\ref{eq:rc termination condition} to hold, given that $\phi$ is arbitrary the following condition is necessary and sufficient:
+	\begin{equation}\label{eq:rc arp period}
+		-n_u\sin\frac{\omega T}{2}=0\Leftrightarrow\sin\frac{\omega T}{2}=0\Leftrightarrow\frac{\omega T}{2}=k\pi\Leftrightarrow T=\frac{2k\pi}{\omega}=\frac{2k\pi}{\sqrt{1+\hbar^2u^2}},\quad k\in\Zpos.
+	\end{equation}
+	In the above, the rescaled durations have been computed as a function of the (negative) rate of change of the polar field angle, $\theta$, so we need to also compute the values of $u$. To do so, following \cite{Stefanatos2019SpeedingUA}, recall that the rate of change $\Delta\theta/\Delta\tau$ of the total polar angle $\theta$ is constant, so:
+	\begin{equation}\label{eq:rc theta rate of change}
+		\frac{\Delta\theta}{\Delta\tau}=\theta^\prime=-u\Rightarrow\frac{\theta_f-\theta_i}{T}=-u\Rightarrow T=\frac{\theta_i-\theta_f}{u}.
+	\end{equation}
+	Combining Eqs.~\eqref{eq:rc arp period} and \eqref{eq:rc theta rate of change} we obtain:
+	\begin{align}\notag
+		&\hphantom{{}\Leftrightarrow{}}\frac{2k\pi}{\sqrt{1+\hbar^2u^2}}=\frac{\theta_i-\theta_f}{u}\\\notag
+		&\Leftrightarrow 2k\pi u=(\theta_i-\theta_f)\sqrt{1+\hbar^2u^2}\\\notag
+		&\Leftrightarrow 4k^2\pi^2u^2=\pn{\theta_i-\theta_f}^2\pn{1+\hbar^2u^2}\\\notag
+		&\Leftrightarrow 4k^2\pi^2u^2=\pn{\theta_i-\theta_f}^2+\pn{\theta_i-\theta_f}^2\hbar^2u^2\\\notag
+		&\Leftrightarrow 4k^2\pi^2u^2-\pn{\theta_i-\theta_f}^2\hbar^2u^2=\pn{\theta_i-\theta_f}^2\\\notag
+		&\Leftrightarrow \pn{4k^2\pi^2 -\pn{\theta_i-\theta_f}^2}\hbar^2u^2=\pn{\theta_i-\theta_f}^2\\
+		&\Leftrightarrow u=\frac{\theta_i-\theta_f}{\hbar\sqrt{4k^2\pi^2 -\pn{\theta_i-\theta_f}^2}},\quad k\in\Zpos,\label{eq:rc uk}
+	\end{align}
+	taking into account that $u>0$ and that $\theta_i>\theta_f$. Substituting Eq.~\eqref{eq:rc uk} to Eq.~\eqref{eq:rc theta rate of change} we get:
+	\begin{equation}
+		T=\frac{\theta_i-\theta_f}{\frac{\theta_i-\theta_f}{\hbar\sqrt{4k^2\pi^2 -\pn{\theta_i-\theta_f}^2}}}=\hbar\sqrt{4k^2\pi^2 -\pn{\theta_i-\theta_f}^2}.
+	\end{equation}
+	We can re--write the above results in a more uniform way as follows:
+	\begin{subequations}\label{eq:rc rescaled uk tk}
+		\begin{align}
+			u_k&=\frac{\theta_k}{\hbar\sqrt{1-\theta_k^2}},\\
+			T_k&=2k\pi\hbar\sqrt{1-\theta_k^2},\\
+			\theta_k&=\frac{\theta_i-\theta_f}{2k\pi}.
+		\end{align}
+	\end{subequations}
+	\edcom{Consider adding a few numerical examples here, accompanied by corresponding plots, in the spirit of \cite{Stefanatos2019SpeedingUA} and maybe a brief discussion of the results.}
+	%
+	%
+	%
+	\section{Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}\label{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}
+	%
+	In Section~\ref{sec:Roland--Cerf Protocol For A Two--Level System With Detuning Control} we have presented the application of the RC protocol in a two--level system with constant Rabi frequency $\Omega$ and time--dependent detuning $\Delta(t)$, using a constant control function $u$ in a rescaled time frame. We shall now generalize this approach and work with a bounded non--constant control $u=u(\tau)$ such that $u(\tau)\in[0,v]$ for a constant maximum value $v$. We shall demonstrate through optimal control theory that this approach results to a certain shape of pulse sequences and explore into further detail their properties, following the approach presented in \cite{Stefanatos2019SpeedingUA}.
+	
+	To begin with, we will use the Bloch vector formalization for Eq.~\eqref{eq:rc two system had tau} in the rescaled time $\tau$, by defining the Bloch vector components as follows:
+	\begin{subequations}\label{eq:mrc bloch eqns}
+		\begin{align}
+			s_x&=b_0^*b_1+b_0b_1^*,\\
+			s_y&=\frac{b_0^*b_1-b_0b_1^*}{i},\\
+			s_z&=\abs{b_0}^2-\abs{b_1}^2.
+		\end{align}
+	\end{subequations}
+	We compute the (rescaled) time derivatives for each of the three components of the Bloch vector $\vec{s}=\qn{s_x,s_y,s_z}^T$ as follows:\ednote{More compactly, we might define $\vec{s}=\Bc\vec{b}$, where $\Bc$ maps $\vec{b}$ to $\vec{s}$ and then compute $\vec{s}^\prime$ by using the chain rule: $\vec{s}^\prime=\pd{B}{\vec{b}}\vec{b}^\prime$. However, $\pd{\Bc}{\vec{b}}$ is not well defined wrt its first component (revisit this if time allows).}
+	\begin{subequations}\label{eq:mrc bloch derivatives}
+		\begin{align}\notag
+			s_x^\prime&=,\\\notag
+			s_y^\prime&=,\\\notag
+			s_z^\prime&=.
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
