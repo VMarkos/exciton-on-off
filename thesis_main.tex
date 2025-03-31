@@ -122,6 +122,7 @@
 \newcommand{\hadt}{H_{\rm ad}^{\tau}}
 \newcommand{\thad}{H_{\rm ad}^{(\tau)}}
 \newcommand{\hd}{H_{\rm D}}
+\newcommand{\hmax}{H_{\rm max}}
 
 \newcommand{\kon}{{E}}
 
@@ -543,17 +544,25 @@
 	\begin{equation}\label{eq:mrc pmp min quantity}
 		T=\int_0^T1d\tau,
 	\end{equation}
-	so, using the notation adopted in \cite{Boscain2021IntroductionPMP}, $f_0(\vec{s})=1$ in our case, for $\tau\in[0,T]$ (where $T$ is free).
+	so, using the notation adopted in \cite{Boscain2021IntroductionPMP}, $f_0(\vec{s})=1$ in our case, for $\tau\in[0,T]$ (where $T$ is free). Moreover, the bounded control function $u(\tau)$ should also obey, as in the constant control case, a constraint similar to Eq.~\eqref{eq:rc theta rate of change}, i.e.:
+	\begin{equation}\label{eq:mrc integral condition}
+		\int_0^Tu(\tau)d\tau=\theta_i-\theta_f,
+	\end{equation}
+	that is, the total rate of change on $[0,T]$ should be equal to the total variation in $\theta$ on the same time interval.
 	
-	Denoting by $\vec{\lambda}=\qn{\lambda_1,\lambda_2,\lambda_3}^T$ and letting $\lambda_0\leq0$ the corresponding Lagrange multipliers, the corresponding pre--Hamiltonian $H_c$ is given by:
+	We now introduce the following Lagrange multiplies: \begin{itemize}
+		\item $\vec{\lambda}=\qn{\lambda_x,\lambda_y,\lambda_z}^T$, corresponding to the Bloch state vector, $\vec{s}$; \item $\lambda_0\leq0$, corresponding to the object function\footnote{As commented in \cite{Boscain2021IntroductionPMP}, $\lambda_0$ is set to some ``convenient'' constant value, typically $\lambda_0=-\frac{1}{2}$ in most cases. We shall keep $\lambda_0$ as is for the time being, as it barely affects our computations.}, $f_0\equiv 1$, and;
+		\item $\mu\in\R$, corresponding to the integral constraint, Eq.~\eqref{eq:mrc integral condition}.
+	\end{itemize}
+	Then, the corresponding pre--Hamiltonian $H_c$ is given by:
 	\begin{equation}\label{eq:mrc prehamiltonian}
-		H_c=\ip{\vec{\lambda}}{f(\vec{s})}+\lambda_0f_0(\vec{s}).
+		H_c=\ip{\vec{\lambda}}{f(\vec{s})}+\lambda_0f_0(\vec{s})+\mu u.
 	\end{equation}
 	Substituting the values obtained above, we get:
 	\begin{equation}
-		H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\lambda_0.
+		H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0.
 	\end{equation}
-	Following \cite{Boscain2021IntroductionPMP}, the following conditions should be satisfied:
+	Following \cite{Boscain2021IntroductionPMP}, the conditions below should be satisfied:
 	\begin{enumerate}[label=C\arabic*.]
 		\item Regarding system dynamics:
 		\begin{equation}
@@ -570,18 +579,34 @@
 		\end{equation}
 		To compute this, observe that, given Eq.~\eqref{eq:appa mixed product cyclic invariance} from Lemma~\ref{lemma:mixed product cyclic permutation}, we can write:
 		\begin{equation}
-			H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\lambda_0=\ip{\vec{s}}{\vec{\lambda}\times\vec{m}}+\lambda_0.
+			H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0=\ip{\vec{s}}{\vec{\lambda}\times\vec{m}}+\mu u+\lambda_0.
 		\end{equation}
 		Consequently, differentiating with respect to $\vec{s}$, we get:
 		\begin{equation}
-			\pd{H_c}{\vec{s}}=\pd{}{\vec{s}}\pn{\ip{\vec{s}}{\vec{\lambda}\times\vec{m}}+\lambda_0}=\vec{\lambda}\times\vec{m}.
+			\pd{H_c}{\vec{s}}=\pd{}{\vec{s}}\pn{\ip{\vec{s}}{\vec{\lambda}\times\vec{m}}+\mu u+\lambda_0}=\vec{\lambda}\times\vec{m}.
 		\end{equation}
 		So, Eq.~\eqref{eq:mrc Lagrange init} we have:
 		\begin{equation}
-			\vec{\lambda}^\prime=-\vec{\lambda}\times\vec{m}.
+			\vec{\lambda}^\prime=-\vec{\lambda}\times\vec{m}=\vec{m}\times\vec{\lambda}=M\vec{\lambda}.
 		\end{equation}
-		\item 
+		\item The quantity $\hmax:=\max_{v}H_c(\vec{s},\vec{\lambda},v,\lambda_0)$, i.e., the maximum value of $H_c$ with respect to the control function, $v$, is well defined and does exist and is attained by the optimal control function $u$. Given that the sought control function is bounded, $\hmax$ is well defined for our case.
+		\item There exists a constant $c\geq 0$ such that $\hmax=c$ and, in particular, in our case where the final time $T$ is free, $c=0$, so $\hmax=0$.
 	\end{enumerate}
+	Observe that $H_c$ can also be written as follows, using again Eq.~\eqref{eq:appa mixed product cyclic invariance} from Lemma~\ref{lemma:mixed product cyclic permutation}:
+	\begin{equation}
+		H_c=\ip{\vec{m}}{\vec{s}\times\vec{\lambda}}+\mu u+\lambda_0.
+	\end{equation}
+	Since $\vec{m}=\qn{0,-u,\frac{1}{\hbar}}^T$, the only components of $H_c$ that are dependent on the control function $u$ are $\mu u$ and the $\vec{j}$--coordinate of $\vec{s}\times\vec{\lambda}$. Denoting by $\vec{\phi}=\qn{\phi_x,\phi_y,\phi_z}^T$ the cross product $\vec{s}\times\vec{\lambda}$, we can write $H_c$ as follows:
+%	\begin{equation}
+%		\vec{\phi}=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{s_x}{s_y}{s_z}{\lambda_x}{\lambda_y}{\lambda_z}=\tCol{s_y\lambda_z-s_z\lambda_y}{-(s_x\lambda_z-s_z\lambda_x)}{s_x\lambda_y-s_y\lambda_x}=\tCol{s_y\lambda_z-s_z\lambda_y}{s_z\lambda_x-s_x\lambda_z}{s_x\lambda_y-s_y\lambda_x}=\tCol{\phi_x}{\phi_y}{\phi_z}.
+%	\end{equation}
+	\begin{equation}\label{eq:mrc hc as linear function of u}
+		H_c=-u\phi_y+\frac{1}{\hbar}\phi_z+\mu u+\lambda_0=\lambda_0+\frac{1}{\hbar}\phi_z+\pn{\mu-\phi_y}u.
+	\end{equation}
+	This is clearly a linear function of $u$ so, maximizing $H_c$ with respect to $u$ boils down to studying the sign of the quantity $\hat{\phi}_y:=\mu-\phi_y$, since:
+	\begin{itemize}
+		\item 
+	\end{itemize}
 	%
 	%
 	%
