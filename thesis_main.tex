@@ -154,6 +154,12 @@
 			{#2}
 		\end{array}\right]}}
 \newcommand{\dRow}[2]{{\left[{#1},{#2}\right]}}
+\newcommand{\tCol}[3]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2} \\[1.4ex]
+			{#3}
+		\end{array}\right]}}
+
 \newcommand{\qmatr}[4]{{\left[\begin{array}{cc}
 			{#1} & {#2}\\[1.4ex]
 			{#3} & {#4}
@@ -465,7 +471,7 @@
 	%
 	\section{Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}\label{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}
 	%
-	In Section~\ref{sec:Roland--Cerf Protocol For A Two--Level System With Detuning Control} we have presented the application of the RC protocol in a two--level system with constant Rabi frequency $\Omega$ and time--dependent detuning $\Delta(t)$, using a constant control function $u$ in a rescaled time frame. We shall now generalize this approach and work with a bounded non--constant control $u=u(\tau)$ such that $u(\tau)\in[0,v]$ for a constant maximum value $v$. We shall demonstrate through optimal control theory that this approach results to a certain shape of pulse sequences and explore into further detail their properties, following the approach presented in \cite{Stefanatos2019SpeedingUA}.
+	In Section~\ref{sec:Roland--Cerf Protocol For A Two--Level System With Detuning Control} we have presented the application of the RC protocol in a two--level system with constant Rabi frequency $\Omega$ and time--dependent detuning $\Delta(t)$, using a constant control function $u$ in a rescaled time frame. We shall now generalize this approach and work with a bounded non--constant control $u=u(\tau)$ such that $u(\tau)\in[0,v]$ for a constant maximum value $v$. We shall demonstrate through optimal control theory that this approach results to a certain shape of pulse sequences achieving minimum inversion duration, $T$, and explore into further detail their properties, following the approach presented in \cite{Stefanatos2019SpeedingUA}.
 	
 	To begin with, we will use the Bloch vector formalization for Eq.~\eqref{eq:rc two system had tau} in the rescaled time $\tau$, by defining the Bloch vector components as follows:
 	\begin{subequations}\label{eq:mrc bloch eqns}
@@ -523,6 +529,27 @@
 	\begin{equation}\label{eq:rc m matrix}
 		M=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0}.
 	\end{equation}
+	Using Eq.~\eqref{eq:appa mult to cross} from Lemma~\ref{lem:appa skew-symmetric to cross-product} we can also write Eq.~\eqref{eq:rc m matrix} as follows:
+	\begin{equation}\label{eq:rc m cross}
+		\vec{s}^\prime=\vec{m}\times\vec{s},
+	\end{equation}
+	where $\vec{m}=\qn{0,-u,\frac{1}{\hbar}}^T$.
+	
+	As discussed above, we seek to find a bounded non--negative control $u(\tau)\in\qn{0,v}$ for some predetermined constant value $v$, such that the final time $T$ of inversion is minimized. We are going to use Pontryagin's Maximum Principle \cite{Boscain2021IntroductionPMP} to derive a closed formula for this optimal control and study the corresponding pulse sequences. To that end, we first formalize the problem as an optimization problem, where system dynamics are described by:\ednote{PMP might have already been discussed, in which case it might be more appropriate to refer to the specific section as well (?).}
+	\begin{equation}\label{eq:mrc pmp system dynamics}
+		\vec{s}^\prime=M\vec{s}=\vec{m}\times\vec{s}:=f(\vec{s}),
+	\end{equation}
+	and we seek to minimize the quantity:
+	\begin{equation}\label{eq:mrc pmp min quantity}
+		T=\int_0^T1d\tau,
+	\end{equation}
+	so, using the notation adopted in \cite{Boscain2021IntroductionPMP}, $f_0(\tau)=1$ in our case, for $\tau\in[0,T]$ (where $T$ is free).
+	
+	Denoting by $\vec{\lambda}=\qn{\lambda_1,\lambda_2,\lambda_3}^T$ and letting $\lambda_0\leq0$ the corresponding Lagrange multipliers, the corresponding pre--Hamiltonian $H_c$ is given by:
+	\begin{equation}\label{eq:mrc prehamiltonian}
+		H_c=\ip{\lambda}{f(\vec{s})}+\lambda_)f_0(\vec{s}).
+	\end{equation}
+	Substituting the values obtained above, we get:
 	%
 	%
 	%
@@ -680,19 +707,77 @@
 	\end{proof}
 
 	\begin{lemma}\label{lem:appa skew-symmetric to cross-product}
-		\ednote{Remember that in cross products vectors are (agreed in the context of this thesis) to be rows, so be consistent!}If $M=(m_{ij})\in\Co^{3\times 3}$ is a skew--symmetric matrix, i.e., $m_{ij}=-m_{ji}$, and $v\in\Co^{3\times 1}$ is an arbitrary vector then:
-		\begin{equation}
-			M\vec{v}=\vec{m}\times\vec{v}^T,
+		If $M=(m_{ij})\in\Co^{3\times 3}$ is a skew--symmetric matrix, i.e., $m_{ij}=-m_{ji}$, and $\vec{v}\in\Co^{3\times 1}$ is an arbitrary vector then:
+		\begin{equation}\label{eq:appa mult to cross}
+			M\vec{v}=\vec{m}\times\vec{v},
 		\end{equation}
-		where $\vec{m}=\qn{m_{32},-m_{31},m_{21}}$.
+		where $\vec{m}=\qn{m_{32},-m_{31},m_{21}}^T=\qn{-m_{23},m_{13},-m_{12}}^T$.
 	\end{lemma}
 
 	\begin{proof}
-		\tbc
+		We start by computing $M\vec{v}$, assuming $\vec{v}=\qn{v_1,v_2,v_3}^T$:
+		\begin{align}\notag
+			M\vec{v}&=\tmatr{0}{m_{12}}{m_{13}}{m_{21}}{0}{m_{23}}{m_{31}}{m_{32}}{0}\tCol{v_1}{v_2}{v_3}=\\\notag
+			&=\tCol{m_{12}v_2+m_{13}v_3}{m_{21}v_1+m_{23}v_3}{m_{31}v_1+m_{32}v_2}\xlongequal{m_{ij}=-m_{ji}}\\
+			&=\tCol{-m_{21}v_2-m_{31}v_3}{m_{21}v_1-m_{32}v_3}{m_{31}v_1+m_{32}v_2}.\label{eq:appa mv}
+		\end{align}
+		Similarly, computing $\vec{m}\times\vec{v}$ we get:
+		\begin{align}\notag
+			\vec{m}\times\vec{v}&=\qn{m_{32},-m_{31},m_{21}}^T\times\qn{v_1,v_2,v_3}^T=\\\notag
+			&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{m_{32}}{-m_{31}}{m_{21}}{v_1}{v_2}{v_3}=\\\notag
+			&=(-m_{31}v_3-m_{21}v_2)\vec{i}-(m_{32}v_3-m_{21}v_1)\vec{j}+(m_{32}v_2+m_{31}v_1)\vec{k}=\\
+			&=\tCol{-m_{31}v_3-m_{21}v_2}{-m_{32}v_3+m_{21}v_1}{m_{32}v_2+m_{31}v_1}.\label{eq:appa mcv}
+		\end{align}
+		Comparing \eqref{eq:appa mv} and \eqref{eq:appa mcv} we observe that:
+		\begin{equation}
+			M\vec{v}=\vec{m}\times\vec{v}.
+		\end{equation}
+		Finally, due to the skew--symmetry of $M$, it follows that:
+		\begin{equation}
+			\vec{m}=\qn{m_{32},-m_{31},m_{21}}^T=\qn{-m_{23},m_{13},-m_{12}}^T,
+		\end{equation}
+		which completes the proof.
 	\end{proof}
 
-	\begin{lemma}\label{appa:triple product cyclic permutation}
-		For any $\vec{a},\vec{b},\vec{c}\in\Co^{1\times 3}$
+	\begin{lemma}[Mixed product invariance under cyclic permutations]\label{appa:triple product cyclic permutation}
+		For any $\vec{a},\vec{b},\vec{c}\in\Co^{1\times 3}$ if holds that:
+		\begin{equation}\label{eq:appa mixed product cyclic invariance}
+			\ip{\vec{a}}{\vec{b}\times\vec{c}}=\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}}.
+		\end{equation}
 	\end{lemma}
+
+	\begin{proof}
+		Assume that $\vec{a}=\qn{a_1,a_2,a_3}^T$, $\vec{b}=\qn{b_1,b_2,b_3}^T$, $\vec{c}=\qn{c_1,c_2,c_3}^T$. Then:
+		\begin{subequations}\label{eq:appa cross products}
+			\begin{align}\notag
+				\vec{b}\times\vec{c}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{b_1}{b_2}{b_3}{c_1}{c_2}{c_3}=\\\notag
+				&=\pn{b_2c_3-b_3c_2}\vec{i}-\pn{b_1c_3-b_3c_1}\vec{j}+\pn{b_1c_2-b_2c_1}\vec{k}=\\
+				&=\tCol{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1},\\\notag
+				\vec{c}\times\vec{a}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{c_1}{c_2}{c_3}{a_1}{a_2}{a_3}=\\\notag
+				&=\pn{c_2a_3-c_3a_2}\vec{i}-\pn{c_1a_3-c_3a_1}\vec{j}+\pn{c_1a_2-c_2a_1}\vec{k}=\\
+				&=\tCol{c_2a_3-c_3a_2}{c_3a_1-c_1a_3}{c_1a_2-c_2a_1}.
+			\end{align}
+		\end{subequations}
+		Then, we compute the corresponding mixed products:
+		\begin{subequations}\label{eq:appa mixed products}
+			\begin{align}
+				\ip{\vec{a}}{\vec{b}\times\vec{c}}&=\qn{a_1,a_2,a_3}\tCol{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1}=\\\notag
+				&=a_1\pn{b_2c_3-b_3c_2}+a_2\pn{b_3c_1-b_1c_3}+a_3\pn{b_1c_2-b_2c_1}=\\
+				&=a_1b_2c_3-a_1b_3c_2+a_2b_3c_1-a_2b_1c_3+a_3b_1c_2-a_3b_2c_1,\label{eq:appa mp 1}\\\notag
+				\ip{\vec{b}}{\vec{c}\times\vec{a}}&=\qn{b_1,b_2,b_3}\tCol{c_2a_3-c_3a_2}{c_3a_1-c_1a_3}{c_1a_2-c_2a_1}=\\\notag
+				&=b_1\pn{c_2a_3-c_3a_2}+b_2\pn{c_3a_1-c_1a_3}+b_3\pn{c_1a_2-c_2a_1}=\\
+				&=a_3b_1c_2-a_2b_1c_3+a_1b_2c_3-a_3b_2c_1+a_2b_3c_1-a_1b_3c_2.\label{eq:appa mp 2}
+			\end{align}
+		\end{subequations}
+		Now, by comparing Eqs.~\eqref{eq:appa mp 1} and \eqref{eq:appa mp 2} we observe that:
+		\begin{equation}\label{eq:appa mp first}
+			\ip{\vec{a}}{\vec{b}\times\vec{c}}=\ip{\vec{b}}{\vec{c}\times\vec{a}}.
+		\end{equation}
+		Substituting in Eq.~\eqref{eq:appa mp first} $\vec{a}\leftarrow\vec{b}$, $\vec{b}\leftarrow\vec{c}$, $\vec{c}\leftarrow\vec{a}$ we also obtain:
+		\begin{equation}
+			\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}},
+		\end{equation}
+		which completes the proof.
+	\end{proof}
 	\end{appendices}
 \end{document}

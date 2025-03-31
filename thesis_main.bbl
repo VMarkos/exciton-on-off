@@ -101,6 +101,57 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevA.65.042308
       \endverb
     \endentry
+    \entry{Boscain2021IntroductionPMP}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=499c5d1f021519cf1c08313269b8c631}{%
+           family={Boscain},
+           familyi={B\bibinitperiod},
+           given={U.},
+           giveni={U\bibinitperiod}}}%
+        {{hash=a98548543a215589d5944b95075744bd}{%
+           family={Sigalotti},
+           familyi={S\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=024698b875730cabd85a7928964c92eb}{%
+           family={Sugny},
+           familyi={S\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{fullhash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{fullhashraw}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{bibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authorbibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authornamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authorfullhash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authorfullhashraw}{4f4ef93459093388c88a6487ec4e01ec}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{3}
+      \field{journaltitle}{PRX Quantum}
+      \field{month}{9}
+      \field{title}{Introduction to the Pontryagin Maximum Principle for Quantum Optimal Control}
+      \field{volume}{2}
+      \field{year}{2021}
+      \field{pages}{030203}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PRXQuantum.2.030203
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PRXQuantum.2.030203
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PRXQuantum.2.030203
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

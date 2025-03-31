@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  31 MAR 2025 12:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  31 MAR 2025 14:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1070,24 +1070,24 @@ File: t1txtt.fd 2000/12/15 v3.1
 (./thesis_main.aux)
 \openout1 = `thesis_main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 197.
-LaTeX Font Info:    ... okay on input line 197.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 203.
+LaTeX Font Info:    ... okay on input line 203.
 \c@lstlisting=\count480
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
@@ -1149,7 +1149,7 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 197.
+Package hyperref Info: Link coloring ON on input line 203.
 (./thesis_main.out) (./thesis_main.out)
 \@outlinefile=\write5
 \openout5 = `thesis_main.out'.
@@ -1169,22 +1169,22 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'thesis_main.bbl' found.
 
 (./thesis_main.bbl)
-Package biblatex Info: Reference section=0 on input line 197.
-Package biblatex Info: Reference segment=0 on input line 197.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 199
+Package biblatex Info: Reference section=0 on input line 203.
+Package biblatex Info: Reference segment=0 on input line 203.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 205
 .
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 199
+LaTeX Font Info:    Trying to load font information for U+msb on input line 205
 .
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+esvect on input line 
-199.
+205.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/esvect/uesvect.fd
 File: uesvect.fd 
@@ -1199,7 +1199,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.202 	\end{abstract}
+l.208 	\end{abstract}
                       [1] (./thesis_main.toc)
 \tf@toc=\write6
 \openout6 = `thesis_main.toc'.
@@ -1211,7 +1211,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.206 	\chapter
+l.212 	\chapter
                {Introduction}\label{chap:Introduction} [1
 
 ]
@@ -1224,7 +1224,7 @@ Chapter 1.
 Chapter 2.
 
 LaTeX Warning: Reference `sec:Optimal Control in the Absence of Decays' on page
- 3 undefined on input line 229.
+ 3 undefined on input line 235.
 
 
 
@@ -1251,14 +1251,14 @@ LaTeX Warning: Marginpar on page 8 moved.
 [8]
 
 [9]
-Overfull \hbox (2.40735pt too wide) in paragraph at lines 466--466
+Overfull \hbox (2.40735pt too wide) in paragraph at lines 472--472
 []\OT1/cmr/bx/n/14.4 Modified Roland--Cerf Pro-to-col For A Two--Level Sys-
  []
 
 
 
 [10]
-Overfull \hbox (13.05069pt too wide) detected at line 516
+Overfull \hbox (13.05069pt too wide) detected at line 522
 []
  []
 
@@ -1297,7 +1297,11 @@ Appendix A.
 
 [18]
 
-[19] (./thesis_main.aux)
+[19]
+
+[20]
+
+[21] (./thesis_main.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-08-30>
@@ -1313,10 +1317,10 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35744 strings out of 473579
- 695312 string characters out of 5728234
- 1531450 words of memory out of 5000000
- 57994 multiletter control sequences out of 15000+600000
+ 35782 strings out of 473579
+ 696087 string characters out of 5728234
+ 1532569 words of memory out of 5000000
+ 58011 multiletter control sequences out of 15000+600000
  570963 words of font info for 88 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,26n,107p,1154b,1331s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1352,10 +1356,10 @@ e1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type
 1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/2024/texmf-dist/fonts
 /type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/f
 onts/type1/public/amsfonts/symbols/msbm7.pfb>
-Output written on thesis_main.pdf (21 pages, 412029 bytes).
+Output written on thesis_main.pdf (23 pages, 422532 bytes).
 PDF statistics:
- 614 PDF objects out of 1000 (max. 8388607)
- 425 compressed objects within 5 object streams
- 140 named destinations out of 1000 (max. 500000)
+ 658 PDF objects out of 1000 (max. 8388607)
+ 467 compressed objects within 5 object streams
+ 161 named destinations out of 1000 (max. 500000)
  109 words of extra memory for PDF output out of 10000 (max. 10000000)
 
