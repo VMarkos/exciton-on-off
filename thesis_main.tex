@@ -1,6 +1,6 @@
 % !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
-\usepackage{amsmath, amsthm, amssymb, atbegshi, booktabs, cancel, esvect, extarrows, listings, mathtools, subcaption, tikz, xcolor, xfrac}
+\usepackage{amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, esvect, extarrows, listings, mathtools, subcaption, tikz, xcolor, xfrac}
 \usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
 \usepackage{tcolorbox}
@@ -92,7 +92,7 @@
 \DeclareMathOperator{\arccot}{arccot}
 \DeclareMathOperator{\tr}{tr}
 
-\renewcommand{\vec}[1]{{\mathbf{#1}}}
+\renewcommand{\vec}[1]{{\boldsymbol{#1}}}
 
 \renewcommand{\appendixname}{Appendix}
 \renewcommand{\appendixtocname}{Appendix}
@@ -543,13 +543,45 @@
 	\begin{equation}\label{eq:mrc pmp min quantity}
 		T=\int_0^T1d\tau,
 	\end{equation}
-	so, using the notation adopted in \cite{Boscain2021IntroductionPMP}, $f_0(\tau)=1$ in our case, for $\tau\in[0,T]$ (where $T$ is free).
+	so, using the notation adopted in \cite{Boscain2021IntroductionPMP}, $f_0(\vec{s})=1$ in our case, for $\tau\in[0,T]$ (where $T$ is free).
 	
 	Denoting by $\vec{\lambda}=\qn{\lambda_1,\lambda_2,\lambda_3}^T$ and letting $\lambda_0\leq0$ the corresponding Lagrange multipliers, the corresponding pre--Hamiltonian $H_c$ is given by:
 	\begin{equation}\label{eq:mrc prehamiltonian}
-		H_c=\ip{\lambda}{f(\vec{s})}+\lambda_)f_0(\vec{s}).
+		H_c=\ip{\vec{\lambda}}{f(\vec{s})}+\lambda_0f_0(\vec{s}).
 	\end{equation}
 	Substituting the values obtained above, we get:
+	\begin{equation}
+		H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\lambda_0.
+	\end{equation}
+	Following \cite{Boscain2021IntroductionPMP}, the following conditions should be satisfied:
+	\begin{enumerate}[label=C\arabic*.]
+		\item Regarding system dynamics:
+		\begin{equation}
+			\vec{s}^\prime=\pd{H_c}{\vec{\lambda}},
+		\end{equation}
+		which, after observing that $\vec{m}\times\vec{s}$ is independent of $\vec{\lambda}$, reads:
+		\begin{equation}
+			\vec{s}^\prime=\vec{m}\times\vec{s},
+		\end{equation}
+		i.e., the two--level system dynamics, as described in the Bloch sphere formulation in the rescaled time frame.
+		\item Regarding the Lagrange multipliers:
+		\begin{equation}\label{eq:mrc Lagrange init}
+			\vec{\lambda}^\prime=-\pd{H_c}{\vec{s}}.
+		\end{equation}
+		To compute this, observe that, given Eq.~\eqref{eq:appa mixed product cyclic invariance} from Lemma~\ref{lemma:mixed product cyclic permutation}, we can write:
+		\begin{equation}
+			H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\lambda_0=\ip{\vec{s}}{\vec{\lambda}\times\vec{m}}+\lambda_0.
+		\end{equation}
+		Consequently, differentiating with respect to $\vec{s}$, we get:
+		\begin{equation}
+			\pd{H_c}{\vec{s}}=\pd{}{\vec{s}}\pn{\ip{\vec{s}}{\vec{\lambda}\times\vec{m}}+\lambda_0}=\vec{\lambda}\times\vec{m}.
+		\end{equation}
+		So, Eq.~\eqref{eq:mrc Lagrange init} we have:
+		\begin{equation}
+			\vec{\lambda}^\prime=-\vec{\lambda}\times\vec{m}.
+		\end{equation}
+		\item 
+	\end{enumerate}
 	%
 	%
 	%
@@ -739,7 +771,7 @@
 		which completes the proof.
 	\end{proof}
 
-	\begin{lemma}[Mixed product invariance under cyclic permutations]\label{appa:triple product cyclic permutation}
+	\begin{lemma}[Mixed product invariance under cyclic permutations]\label{lemma:mixed product cyclic permutation}
 		For any $\vec{a},\vec{b},\vec{c}\in\Co^{1\times 3}$ if holds that:
 		\begin{equation}\label{eq:appa mixed product cyclic invariance}
 			\ip{\vec{a}}{\vec{b}\times\vec{c}}=\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}}.
