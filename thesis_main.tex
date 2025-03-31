@@ -30,7 +30,7 @@
 
 \newcommand{\legendrule}[1]{{\color{#1}\rule[0.1ex]{1em}{1ex}}}
 
-\AtBeginShipout{\ifnum\value{page}=14\pagecolor{gray!20}\fi}
+%\AtBeginShipout{\ifnum\value{page}=14\pagecolor{gray!20}\fi}
 
 \DeclareCaptionFormat{custom}
 {%
@@ -98,6 +98,8 @@
 \renewcommand{\appendixtocname}{Appendix}
 \renewcommand{\appendixpagename}{Appendix}
 
+\newcommand{\lrapad}{\hphantom{{}\Leftrightarrow{}}}
+
 \newcommand{\Co}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -156,6 +158,12 @@
 			{#1} & {#2}\\[1.4ex]
 			{#3} & {#4}
 		\end{array}\right]}}
+\newcommand{\tmatr}[9]{{\left[\begin{array}{*{9}{c}}
+			#1 & #2 & #3\\[1.4ex]
+			#4 & #5 & #6\\[1.4ex]
+			#7 & #8 & #9
+		\end{array}\right]}}
+	
 \newcommand{\pn}[1]{\left({#1}\right)}
 \newcommand{\qn}[1]{\left[{#1}\right]}
 \newcommand{\mn}[1]{\left\{{#1}\right\}}
@@ -467,14 +475,54 @@
 			s_z&=\abs{b_0}^2-\abs{b_1}^2.
 		\end{align}
 	\end{subequations}
-	We compute the (rescaled) time derivatives for each of the three components of the Bloch vector $\vec{s}=\qn{s_x,s_y,s_z}^T$ as follows:\ednote{More compactly, we might define $\vec{s}=\Bc\vec{b}$, where $\Bc$ maps $\vec{b}$ to $\vec{s}$ and then compute $\vec{s}^\prime$ by using the chain rule: $\vec{s}^\prime=\pd{B}{\vec{b}}\vec{b}^\prime$. However, $\pd{\Bc}{\vec{b}}$ is not well defined wrt its first component (revisit this if time allows).}
+	To compute the (rescaled) time derivatives for each of the three components of the Bloch vector $\vec{s}=\qn{s_x,s_y,s_z}^T$ we first write Eq.~\eqref{eq:rc two system had tau} explicitly as follows:\ednote{More compactly, we might define $\vec{s}=\Bc\vec{b}$, where $\Bc$ maps $\vec{b}$ to $\vec{s}$ and then compute $\vec{s}^\prime$ by using the chain rule: $\vec{s}^\prime=\pd{B}{\vec{b}}\vec{b}^\prime$. However, $\pd{\Bc}{\vec{b}}$ is not well defined wrt its $z$ component (revisit this if time allows).}
+	\begin{align}\notag
+		&\lrapad i\hbar\vec{b}^\prime=\hadt\vec{b}\\\notag
+		&\Leftrightarrow i\hbar\vec{b}^\prime=\frac{1}{2}\pn{\sigma_z-\hbar u\sigma_y}\vec{b}\\\notag
+		&\Leftrightarrow i\hbar\dd{}{\tau}\dCol{b_0}{b_1}=\frac{1}{2}\qmatr{1}{i\hbar u}{-i\hbar u}{-1}\dCol{b_0}{b_1}\\
+		&\Leftrightarrow\begin{cases}
+			b_0^\prime=-\dfrac{i}{2\hbar}b_0+\dfrac{u}{2}b_1\\
+			b_1^\prime=-\dfrac{u}{2}b_0+\dfrac{i}{2\hbar}b_1
+		\end{cases}.\label{eq:rc b prime explicit}
+	\end{align}
+	%
+	Then, we compute $\vec{s}^\prime$ as follows:	
 	\begin{subequations}\label{eq:mrc bloch derivatives}
 		\begin{align}\notag
-			s_x^\prime&=,\\\notag
-			s_y^\prime&=,\\\notag
-			s_z^\prime&=.
+			s_x^\prime&=\dd{s_x}{\tau}=\\\notag
+			&=\dd{}{\tau}\pn{b_0^*b_1+b_0b_1^*}=\\\notag
+			&=\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime+b_0^\prime b_1^*+b_0\pn{b_1^\prime}^*\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
+			&=\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1+b_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}+\pn{-\frac{i}{2\hbar}b_0+\frac{u}{2}b_1}b_1^*+b_0\pn{-\frac{u}{2}b_0^*-\frac{i}{2\hbar}b_1^*}=\\\notag
+			&=\frac{i}{2\hbar}b_0^*b_1+\frac{u}{2}b_1^*b_1-\frac{u}{2}b_0^*b_0+\frac{i}{2\hbar}b_0^*b_1-\frac{i}{2\hbar}b_1^*b_0+\frac{u}{2}b_1^*b_1-\frac{u}{2}b_0^*b_0-\frac{i}{2\hbar}b_1^*b_0=\\\notag
+			&=\frac{i}{\hbar}\pn{b_0^*b_1-b_0b_1^*}-u\pn{b_0^*b_0-b_1^*b_1}=\\\notag
+			&=-\frac{1}{\hbar}\frac{b_0^*b_1-b_1b_1^*}{i}-u\pn{\abs{b_0}^2-\abs{b_1}^2}=\\
+			&=-\frac{1}{\hbar}s_y-us_z,\\\notag
+			s_y^\prime&=\dd{s_y}{\tau}=\\\notag
+			&=\dd{}{\tau}\frac{b_0^*b_1-b_0b_1^*}{i}=\\\notag
+			&=\frac{\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime}{i}-\frac{b_0^\prime b_1^*+b_0\pn{b_1^\prime}^*}{i}=\\\notag
+			&=-i\pn{b_0^\prime}^*b_1-ib_0^*b_1^\prime+ib_0^\prime b_1^*+ib_0\pn{b_1^\prime}^*\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
+			&=-i\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1-ib_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}+i\pn{-\frac{i}{2\hbar}b_0+\frac{u}{2}b_1}b_1^*+ib_0\pn{-\frac{u}{2}b_0^*-\frac{i}{2\hbar}b_1^*}=\\\notag
+			&=\frac{1}{2\hbar}b_0^*b_1-\cancel{\frac{iu}{2}b_1^*b_1+\frac{iu}{2}b_0^*b_0}+\frac{1}{2\hbar}b_0^*b_1+\frac{1}{2\hbar}b_0b_1^*+\cancel{\frac{iu}{2}b_1^*b_1-\frac{iu}{2}b_0^*b_0}+\frac{1}{2\hbar}b_0b_1^*=\\\notag
+			&=\frac{1}{\hbar}\pn{b_0^*b_1+b_0b_1^*}=\\
+			&=\frac{1}{\hbar}s_x,\\\notag
+			s_z^\prime&=\dd{s_z}{\tau}=\\\notag
+			&=\dd{}{\tau}\pn{\abs{b_0}^2-\abs{b_1}^2}=\\\notag
+			&=\dd{}{\tau}\pn{b_0^*b_0-b_1^*b_1}=\\\notag
+			&=\pn{b_0^\prime}^*b_0+b_0^*b_0^\prime-\pn{b_1^\prime}^*b_1-b_1^*b_1^\prime\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
+			&=\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_0+b_0^*\pn{-\frac{i}{2\hbar}b_0+\frac{u}{2}b_1}-\pn{-\frac{u}{2}b_0^*-\frac{i}{2\hbar}b_1^*}b_1-b_1^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}=\\\notag
+			&=\cancel{\frac{i}{2\hbar}b_0^*b_0}+\frac{u}{2}b_1^*b_0-\cancel{\frac{i}{2\hbar}b_0^*b_0}+\frac{u}{2}b_0^*b_1+\frac{u}{2}b_0^*b_1+\cancel{\frac{i}{2\hbar}b_1^*b_1}+\frac{u}{2}b_1^*b_0-\cancel{\frac{i}{2\hbar}b_1^*b_1}=\\\notag
+			&=u\pn{b_0^*b_1+b_0b_1^*}=\\
+			&=us_x.
 		\end{align}
 	\end{subequations}
+	Summarizing the above results in matrix notation:
+	\begin{equation}\label{eq:rc bloch matrix}
+		\vec{s}^\prime=M\vec{s},
+	\end{equation}
+	where:
+	\begin{equation}\label{eq:rc m matrix}
+		M=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0}.
+	\end{equation}
 	%
 	%
 	%
@@ -629,6 +677,22 @@
 		\begin{equation}
 			v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\quad v_-=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.
 		\end{equation}
-	\end{proof}		
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa skew-symmetric to cross-product}
+		\ednote{Remember that in cross products vectors are (agreed in the context of this thesis) to be rows, so be consistent!}If $M=(m_{ij})\in\Co^{3\times 3}$ is a skew--symmetric matrix, i.e., $m_{ij}=-m_{ji}$, and $v\in\Co^{3\times 1}$ is an arbitrary vector then:
+		\begin{equation}
+			M\vec{v}=\vec{m}\times\vec{v}^T,
+		\end{equation}
+		where $\vec{m}=\qn{m_{32},-m_{31},m_{21}}$.
+	\end{lemma}
+
+	\begin{proof}
+		\tbc
+	\end{proof}
+
+	\begin{lemma}\label{appa:triple product cyclic permutation}
+		For any $\vec{a},\vec{b},\vec{c}\in\Co^{1\times 3}$
+	\end{lemma}
 	\end{appendices}
 \end{document}
