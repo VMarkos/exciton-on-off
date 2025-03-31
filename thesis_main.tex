@@ -603,10 +603,18 @@
 	\begin{equation}\label{eq:mrc hc as linear function of u}
 		H_c=-u\phi_y+\frac{1}{\hbar}\phi_z+\mu u+\lambda_0=\lambda_0+\frac{1}{\hbar}\phi_z+\pn{\mu-\phi_y}u.
 	\end{equation}
-	This is clearly a linear function of $u$ so, maximizing $H_c$ with respect to $u$ boils down to studying the sign of the quantity $\hat{\phi}_y:=\mu-\phi_y$, since:
+	This is clearly a linear function of $u$ so, maximizing $H_c$ with respect to $u$ boils down to studying the sign of the quantity $\hat{\phi}_y:=\mu-\phi_y$, since\ednote{Maybe add here a simple figure demonstrating the relationship between the sign of $\hat{\phi}_y$ and $u$ either by drawing simple lines or some example cases.}:
 	\begin{itemize}
-		\item 
+		\item if $\hat{\phi}_y(\tau)>0$ then $u(\tau)$ should attain its maximum value for $H_c$ to be maximum, so $u(\tau)=v$;
+		\item if $\hat{\phi}_y(\tau)<0$ then $u(\tau)$ should attain its minimum value for $H_c$ to be maximum, so $u(\tau)=0$;
+		\item if $\hat{\phi}_y(\tau)=0$ and $\phi(\tau)>0$ or $\phi(\tau)<0$ in a neighborhood of $\tau$, then this resolves to one of the above cases, accordingly;
+		\item if $\hat{\phi}_y(\tau)=0$ and $\phi(\tau)\neq0$ and changes its sign in a neighborhood of $\tau$, then $u$ must rapidly change its value from $0$ to $v$ or vice versa, so we call such solutions ``bang--bang'';
+		\item if $\hat{\phi}_y(\tau)=0$ and $\phi(\tau)=0$ on some neighborhood of $\tau$ (or in any other case) then we cannot reach any conclusion using optimal control theory.
 	\end{itemize}
+	Disregarding the degenerate (under the lens of optimal control theory and the Pontryagin Maximum Principle, of course) cases in the above list, we focus on ``bang--bang'' solutions, i.e., solutions where $\hat{\phi}_y$ has singular zeros, i.e., the set \begin{equation}
+		Z(\hat{\phi}_y):=\mn{\tau\in[0,T]:\hat{\phi}_y(\tau)=0},
+	\end{equation}
+	has no limit points, so $u(\tau)$ changes rapidly values between $0$ and $v$. In that case, we shall show that $u(\tau)$ has a certain shape. To do so, we have to study $\hat{\phi}_y$ and, in particular, its roots, as these are the points of interest for the bang--bangs of $u(\tau)$.
 	%
 	%
 	%
