@@ -91,6 +91,7 @@
 \DeclareMathOperator{\Cyc}{Cyc}
 \DeclareMathOperator{\arccot}{arccot}
 \DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\proj}{proj}
 
 \renewcommand{\vec}[1]{{\boldsymbol{#1}}}
 
@@ -139,7 +140,7 @@
 \newcommand{\bra}[1]{{\left\langle{#1}\right|}} 
 \newcommand{\ket}[1]{{\left|{#1}\right\rangle}} 
 \newcommand{\abs}[1]{{\left|{#1}\right|}}
-\newcommand{\ip}[2]{{\left.\left\langle{#1}|{#2}\right.\right\rangle}}
+\newcommand{\ip}[2]{{\left\langle{#1}\left|\vphantom{{#1}#2}\right.{#2}\right\rangle}}
 \newcommand{\oip}[2]{\left\langle{#1},{#2}\right\rangle}
 \newcommand{\ep}[2]{{\left|\,{#1}\left\rangle\vphantom{#1}\vphantom{#2}\right\langle{#2}\,\right|}}
 \newcommand{\dCol}[2]{{\left[\begin{array}{c}
@@ -630,6 +631,12 @@
 	\begin{equation}\label{eq:mrc phi prime}
 		\vec{\phi}^\prime=\vec{m}\times\vec{\phi}.
 	\end{equation}
+	As discussed in Lemma~\ref{lem:appa spehrical move lemma}, Eq.~\eqref{eq:mrc phi prime} has two major implications:
+	\begin{itemize}
+		\item $\vec{\phi}$ is constrained on a sphere $S$ centered at the axes' origin, $\vec{0}=\qn{0,0,0}$, and:
+		\item on time intervals that $\vec{m}$ is constant, $\vec{\phi}$ moves on a circle on $S$, with its center lying on the straight line defined by $\vec{m}$ and passing through the origin.
+	\end{itemize}
+	The second implication above further implies, in particular, that during the ``on'' and ``off'' pulses, i.e., when the optimal control function $u(\tau)$ attains its maximum and minimum values, $v$ and $0$ respectively, $\vec{m}$ is constant, so $\vec{\phi}$ moves rotating around $\vec{m}$ describing a circle on $S$.
 	%
 	%
 	%
@@ -888,6 +895,63 @@
 		\begin{equation}
 			\vec{a}\times\pn{\vec{b}\times\vec{c}}=\ip{\vec{a}}{\vec{c}}\vec{b}-\ip{\vec{a}}{\vec{b}}\vec{c}.
 		\end{equation}
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa spehrical move lemma}
+		Let $\vec{v}\in\R^3$ be a real three--dimensional vector that evolves according to the following dynamics:
+		\begin{equation}\label{eq:appa vector rotation dynamics}
+			\dd{\vec{v}}{t}=\vec{a}\times\vec{v},
+		\end{equation}
+		Then:
+		\begin{enumerate}[label=\roman*)]
+			\item $\vec{v}$ moves on a sphere $S$ with center $\vec{0}=\qn{0,0,0}$, and;
+			\item in case $\vec{a}$ is constant (with respect to $t$), then $\vec{v}$ rotates around $\vec{a}$, i.e., it moves on the circle defined by the intersection of $S$ with some plane perpendicular to $\vec{a}$.
+		\end{enumerate}
+	\end{lemma}
+
+	\begin{proof}
+		The main takeaway from Eq.~\eqref{eq:appa vector rotation dynamics} is that $\dd{\vec{v}}{t}$ is perpendicular to the plane defined by $\vec{a}$ and $\vec{v}$, in particular, to both $\vec{a}$ and $\vec{v}$, so, equivalently:
+		\begin{subequations}
+			\begin{align}
+				\ip{\dd{\vec{v}}{t}}{\vec{a}}&=0.\label{eq:appa dv perp a}\\
+				\ip{\dd{\vec{v}}{t}}{\vec{v}}&=0.\label{eq:appa dv perp v}
+			\end{align}
+		\end{subequations}
+		\begin{enumerate}[label=\roman*)]
+			\item We start by proving that if Eq.~\eqref{eq:appa vector rotation dynamics} holds then $\vec{v}$ moves on a sphere with center $\vec{0}$. To prove that, we shall prove that the (squared) measure of $\vec{\phi}$ is constant, i.e., that:
+			\begin{equation}
+				\dd{\vec{\norm{\vec{v}}}^2}{t}=0.
+			\end{equation}
+			Indeed, observe that:
+			\begin{align}\notag
+				\dd{\norm{\vec{v}}^2}{t}&=\dd{}{t}\ip{\vec{v}}{\vec{v}}=\\\notag
+				&=\ip{\dd{\vec{v}}{t}}{\vec{v}}+\ip{\vec{v}}{\dd{\vec{v}}{t}}=\\\notag
+				&=\ip{\dd{\vec{v}}{t}}{\vec{v}}+\ip{\dd{\vec{v}}{t}}{\vec{v}}=\\
+				&=2\ip{\dd{\vec{v}}{t}}{\vec{v}}\xlongequal{\eqref{eq:appa dv perp v}}\\
+				&=0.
+			\end{align}
+			So, $\norm{\vec{v}}$ is constant, i.e., $\vec{v}$ is moving on a sphere with center $\vec{0}$.
+			\item We shall prove that the distance of $\vec{v}$ from the straight line defined by $\vec{a}$ is constant which, in combination with the fact that $\vec{v}$ is constrained on a sphere, implies that $\vec{v}$ is moving on a circle on $S$. In particular, we shall prove that the distance of $\vec{v}$ from its projection $\proj_{\vec{m}}\vec{v}$ on $\vec{m}$ is constant. We start by computing this distance first:
+			\begin{align}\notag
+				\norm{\vec{v}-\proj_{\vec{m}}\vec{v}}^2&=\ip{\vec{v}-\proj_{\vec{m}}\vec{v}}{\vec{v}-\proj_{\vec{m}}\vec{v}}=\\\notag
+				&=\ip{\vec{v}-\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}{\vec{v}-\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}=\\\notag
+				&=\ip{\vec{v}}{\vec{v}}-\ip{\vec{v}}{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}-\ip{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}{\vec{v}}+\ip{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}=\\\notag
+				&=\ip{\vec{v}}{\vec{v}}-2\ip{\vec{v}}{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}+\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}^{\cancel{2}}}\cancel{\ip{\vec{a}}{\vec{a}}}=\\\notag
+				&=\ip{\vec{v}}{\vec{v}}-2\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\ip{\vec{v}}{\vec{a}}+\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}=\\\notag
+				&=\ip{\vec{v}}{\vec{v}}-2\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}+\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}=\\
+				&=\ip{\vec{v}}{\vec{v}}-\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}.\label{eq:appa v projmv distance}
+			\end{align}
+			Now, differentiating Eq.~\eqref{eq:appa v projmv distance} we obtain:
+			\begin{align}\notag
+				\dd{}{t}\norm{\vec{v}-\proj_{\vec{m}}\vec{v}}^2&=\dd{}{t}\pn{\ip{\vec{v}}{\vec{v}}-\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}}=\\\notag
+				&=\dd{}{t}\ip{\vec{v}}{\vec{v}}-\dd{}{t}\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}=\\\notag
+				&=\ip{\dd{\vec{v}}{t}}{\vec{v}}+\ip{\vec{v}}{\dd{\vec{v}}{t}}-\frac{1}{\ip{\vec{a}}{\vec{a}}}\dd{}{t}\ip{\vec{v}}{\vec{a}}^2=\\\notag
+				&=2\ip{\dd{\vec{v}}{t}}{\vec{v}}-2\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\ip{\dd{\vec{v}}{t}}{\vec{a}}\xlongequal[\eqref{eq:appa dv perp a}]{\eqref{eq:appa dv perp v}}\\\notag
+				&=2\cdot 0-2\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\cdot0=\\
+				&=0.
+			\end{align}
+			So, as desired, $\vec{v}$ has a constant distance from $\vec{a}$, so, combined with the fact that $\vec{v}$ is constrained on a sphere\footnote{Strictly speaking, $\norm{\vec{v}-\proj_{\vec{m}}\vec{v}}$ being constant implies that $\vec{v}$ moves on a \emph{cylinder} around $\vec{a}$. This cylinder's intersection with $S$ yields (at most) two circles on which $\vec{v}$ can be located. The smoothness of the motion of $\vec{v}$, as silently assumed above, restricts motion to just one of those (in general) two circles.}, implies that $\vec{v}$ moves on a circle around $\vec{a}$.
+		\end{enumerate}
 	\end{proof}
 	\end{appendices}
 \end{document}

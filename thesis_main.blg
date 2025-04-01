@@ -1,18 +1,18 @@
-[0] Config.pm:306> INFO - This is Biber 2.18
-[0] Config.pm:309> INFO - Logfile is 'thesis_main.blg'
-[49] biber:340> INFO - === Mon Mar 31, 2025, 18:25:00
-[59] Biber.pm:418> INFO - Reading 'thesis_main.bcf'
-[99] Biber.pm:978> INFO - Found 3 citekeys in bib section 0
-[106] Biber.pm:4401> INFO - Processing section 0
-[113] Biber.pm:4592> INFO - Looking for bibtex file 'references.bib' for section 0
-[113] bibtex.pm:1713> INFO - LaTeX decoding ...
-[121] bibtex.pm:1518> INFO - Found BibTeX data source 'references.bib'
-[151] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[151] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[151] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
-[151] Biber.pm:4227> INFO - No sort tailoring available for locale 'en-US'
-[155] bbl.pm:654> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
-[156] bbl.pm:757> INFO - Output to thesis_main.bbl
-[156] Biber.pm:130> WARN - legacy month field 'Mar' in entry 'Roland2002QuantumSB' is not an integer - this will probably not sort properly.
-[156] Biber.pm:130> WARN - legacy month field 'Sep' in entry 'Boscain2021IntroductionPMP' is not an integer - this will probably not sort properly.
-[156] Biber.pm:132> INFO - WARNINGS: 2
+[0] Config.pm:308> INFO - This is Biber 2.20
+[1] Config.pm:311> INFO - Logfile is 'thesis_main.blg'
+[128] biber:340> INFO - === Tue Apr  1, 2025, 21:21:20
+[158] Biber.pm:420> INFO - Reading 'thesis_main.bcf'
+[289] Biber.pm:994> INFO - Found 3 citekeys in bib section 0
+[314] Biber.pm:4463> INFO - Processing section 0
+[333] Biber.pm:4654> INFO - Looking for bibtex file 'references.bib' for section 0
+[335] bibtex.pm:1713> INFO - LaTeX decoding ...
+[360] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[452] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[452] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[452] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[452] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[464] bbl.pm:676> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
+[467] bbl.pm:779> INFO - Output to thesis_main.bbl
+[467] Biber.pm:131> WARN - legacy month field 'Mar' in entry 'Roland2002QuantumSB' is not an integer - this will probably not sort properly.
+[467] Biber.pm:131> WARN - legacy month field 'Sep' in entry 'Boscain2021IntroductionPMP' is not an integer - this will probably not sort properly.
+[468] Biber.pm:133> INFO - WARNINGS: 2
