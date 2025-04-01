@@ -569,7 +569,7 @@
 			\vec{s}^\prime=\pd{H_c}{\vec{\lambda}},
 		\end{equation}
 		which, after observing that $\vec{m}\times\vec{s}$ is independent of $\vec{\lambda}$, reads:
-		\begin{equation}
+		\begin{equation}\label{eq:mrc s prime}
 			\vec{s}^\prime=\vec{m}\times\vec{s},
 		\end{equation}
 		i.e., the two--level system dynamics, as described in the Bloch sphere formulation in the rescaled time frame.
@@ -586,7 +586,7 @@
 			\pd{H_c}{\vec{s}}=\pd{}{\vec{s}}\pn{\ip{\vec{s}}{\vec{\lambda}\times\vec{m}}+\mu u+\lambda_0}=\vec{\lambda}\times\vec{m}.
 		\end{equation}
 		So, Eq.~\eqref{eq:mrc Lagrange init} we have:
-		\begin{equation}
+		\begin{equation}\label{eq:mrc lambda prime}
 			\vec{\lambda}^\prime=-\vec{\lambda}\times\vec{m}=\vec{m}\times\vec{\lambda}=M\vec{\lambda}.
 		\end{equation}
 		\item The quantity $\hmax:=\max_{v}H_c(\vec{s},\vec{\lambda},v,\lambda_0)$, i.e., the maximum value of $H_c$ with respect to the control function, $v$, is well defined and does exist and is attained by the optimal control function $u$. Given that the sought control function is bounded, $\hmax$ is well defined for our case.
@@ -614,7 +614,22 @@
 	Disregarding the degenerate (under the lens of optimal control theory and the Pontryagin Maximum Principle, of course) cases in the above list, we focus on ``bang--bang'' solutions, i.e., solutions where $\hat{\phi}_y$ has singular zeros, i.e., the set \begin{equation}
 		Z(\hat{\phi}_y):=\mn{\tau\in[0,T]:\hat{\phi}_y(\tau)=0},
 	\end{equation}
-	has no limit points, so $u(\tau)$ changes rapidly values between $0$ and $v$. In that case, we shall show that $u(\tau)$ has a certain shape. To do so, we have to study $\hat{\phi}_y$ and, in particular, its roots, as these are the points of interest for the bang--bangs of $u(\tau)$.
+	has no limit points, so $u(\tau)$ changes rapidly values between $0$ and $v$. In that case, we shall show that $u(\tau)$ has a certain shape. To do so, we have to study $\hat{\phi}_y$ and, in particular, its roots, as these are the points of interest for the bang--bangs of $u(\tau)$. To begin with, observe that:
+	\begin{align}\notag
+		\vec{\phi}^\prime&=\dd{}{\tau}\pn{\vec{s}\times\vec{\lambda}}=\\\notag
+		&=\vec{s}^\prime\times\vec{\lambda}+\vec{s}\times\vec{\lambda}^\prime\xlongequal[\eqref{eq:mrc lambda prime}]{\eqref{eq:mrc s prime}}\\\notag
+		&=\pn{\vec{m}\times\vec{s}}\times\vec{\lambda}+\vec{s}\times\pn{\vec{m}\times\vec{\lambda}}=\\\notag
+		&=-\vec{\lambda}\times\pn{\vec{m}\times\vec{s}}+\vec{s}\times\pn{\vec{m}\times\vec{\lambda}}\eqref{eq:appa triple cross product}\\\notag
+		&=-\pn{\ip{\vec{\lambda}}{\vec{s}}\vec{m}-\ip{\vec{\lambda}}{\vec{m}}\vec{s}}+\ip{\vec{s}}{\vec{\lambda}}\vec{m}-\ip{\vec{s}}{\vec{m}}\vec{\lambda}=\\\notag
+		&=-\ip{\vec{\lambda}}{\vec{s}}\vec{m}+\ip{\vec{\lambda}}{\vec{m}}\vec{s}+\ip{\vec{s}}{\vec{\lambda}}\vec{m}-\ip{\vec{s}}{\vec{m}}\vec{\lambda}=\\\notag
+		&=-\cancel{\ip{\vec{s}}{\vec{\lambda}}\vec{m}}+\ip{\vec{m}}{\vec{\lambda}}\vec{s}+\cancel{\ip{\vec{s}}{\vec{\lambda}}\vec{m}}-\ip{\vec{m}}{\vec{s}}\vec{\lambda}=\\\notag
+		&=\ip{\vec{m}}{\vec{\lambda}}\vec{s}-\ip{\vec{m}}{\vec{s}}\vec{\lambda}\xlongequal{\eqref{eq:appa triple cross product}}\\
+		&=\vec{m}\times\pn{\vec{s}\times\vec{\lambda}}.\label{eq:mrc triple cross}
+	\end{align}
+	Recalling that $\vec{\phi}=\vec{s}\times\vec{\lambda}$, Eq.~\eqref{eq:mrc triple cross} reads:
+	\begin{equation}\label{eq:mrc phi prime}
+		\vec{\phi}^\prime=\vec{m}\times\vec{\phi}.
+	\end{equation}
 	%
 	%
 	%
@@ -772,7 +787,7 @@
 	\end{proof}
 
 	\begin{lemma}\label{lem:appa skew-symmetric to cross-product}
-		If $M=(m_{ij})\in\Co^{3\times 3}$ is a skew--symmetric matrix, i.e., $m_{ij}=-m_{ji}$, and $\vec{v}\in\Co^{3\times 1}$ is an arbitrary vector then:
+		If $M=(m_{ij})\in\R^{3\times 3}$ is a skew--symmetric matrix, i.e., $m_{ij}=-m_{ji}$, and $\vec{v}\in\Co^{3\times 1}$ is an arbitrary vector then:
 		\begin{equation}\label{eq:appa mult to cross}
 			M\vec{v}=\vec{m}\times\vec{v},
 		\end{equation}
@@ -805,14 +820,14 @@
 	\end{proof}
 
 	\begin{lemma}[Mixed product invariance under cyclic permutations]\label{lemma:mixed product cyclic permutation}
-		For any $\vec{a},\vec{b},\vec{c}\in\Co^{1\times 3}$ if holds that:
+		For any $\vec{a},\vec{b},\vec{c}\in\R^{3}$ if holds that:\ednote{Here we denote the real three dimensional space by $\R^3$, however all those vectors are implicitly columns in the rest of the thesis. Maybe then treat them as columns here as well for uniformity?}
 		\begin{equation}\label{eq:appa mixed product cyclic invariance}
 			\ip{\vec{a}}{\vec{b}\times\vec{c}}=\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}}.
 		\end{equation}
 	\end{lemma}
 
 	\begin{proof}
-		Assume that $\vec{a}=\qn{a_1,a_2,a_3}^T$, $\vec{b}=\qn{b_1,b_2,b_3}^T$, $\vec{c}=\qn{c_1,c_2,c_3}^T$. Then:
+		Let $\vec{a}=\qn{a_1,a_2,a_3}^T$, $\vec{b}=\qn{b_1,b_2,b_3}^T$, $\vec{c}=\qn{c_1,c_2,c_3}^T$. Then:
 		\begin{subequations}\label{eq:appa cross products}
 			\begin{align}\notag
 				\vec{b}\times\vec{c}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{b_1}{b_2}{b_3}{c_1}{c_2}{c_3}=\\\notag
@@ -843,6 +858,36 @@
 			\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}},
 		\end{equation}
 		which completes the proof.
+	\end{proof}
+
+	\begin{lemma}[Triple Cross Product]\label{lem:triple cross product}
+		For vectors $\vec{a},\vec{b},\vec{c}\in\R^{3}$ it holds that:
+		\begin{equation}\label{eq:appa triple cross product}
+			\vec{a}\times\pn{\vec{b}\times\vec{c}}=\ip{\vec{a}}{\vec{c}}\vec{b}-\ip{\vec{a}}{\vec{b}}\vec{c}.
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		Let $\vec{a}=\qn{a_1,a_2,a_3}^T$, $\vec{b}=\qn{b_1,b_2,b_3}^T$, $\vec{c}=\qn{c_1,c_2,c_3}^T$. Then:
+		\begin{subequations}
+			\begin{align}
+				\vec{b}\times\vec{c}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{b_1}{b_2}{b_3}{c_1}{c_2}{c_3}=\tCol{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1},\\\notag
+				\vec{a}\times\pn{\vec{b}\times\vec{c}}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{a_1}{a_2}{a_3}{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1}=\\\notag
+				&=\tCol{a_2\pn{b_1c_2-b_2c_1}-a_3\pn{b_3c_1-b_1c_3}}{a_3\pn{b_2c_3-b_3c_2}-a_1\pn{b_1c_2-b_2c_1}}{a_1\pn{b_3c_1-b_1c_3}-a_2\pn{b_2c_3-b_3c_2}}=\\
+				&=\tCol{a_2b_1c_2-a_2b_2c_1-a_3b_3c_1+a_3b_1c_3}{a_3b_2c_3-a_3b_3c_2-a_1b_1c_2+a_1b_2c_1}{a_1b_3c_1-a_1b_1c_3-a_2b_2c_3+a_2b_3c_2}.\label{eq:triple cross outer}
+			\end{align}
+		\end{subequations}
+		Regarding the RHS of Eq.~\eqref{eq:appa triple cross product}, we have:
+		\begin{align}\notag
+			\ip{\vec{a}}{\vec{c}}\vec{b}-\ip{\vec{a}}{\vec{b}}\vec{c}&=\pn{a_1c_1+a_2c_2+a_3c_3}\tCol{b_1}{b_2}{b_3}-\pn{a_1b_1+a_2b_2+a_3b_3}\tCol{c_1}{c_2}{c_3}=\\\notag
+			&=\tCol{\pn{a_1c_1+a_2c_2+a_3c_3}b_1-\pn{a_1b_1+a_2b_2+a_3b_3}c_1}{\pn{a_1c_1+a_2c_2+a_3c_3}b_2-\pn{a_1b_1+a_2b_2+a_3b_3}c_2}{\pn{a_1c_1+a_2c_2+a_3c_3}b_3-\pn{a_1b_1+a_2b_2+a_3b_3}c_3}=\\\notag
+			&=\tCol{\cancel{a_1b_1c_1}+a_2b_1c_2+a_3b_1c_3-\cancel{a_1b_1c_1}-a_2b_2c_1-a_3b_3c_1}{a_1b_2c_1+\cancel{a_2b_2c_2}+a_3b_2c_3-a_1b_1c_2-\cancel{a_2b_2c_2}-a_3b_3c_2}{a_1b_3c_1+a_2b_3c_2+\cancel{a_3b_3c_3}-a_1b_1c_3-a_2b_2c_3-\cancel{a_3b_3c_3}}=\\
+			&=\tCol{a_2b_1c_2-a_2b_2c_1-a_3b_3c_1+a_3b_1c_3}{a_3b_2c_3-a_3b_3c_2-a_1b_1c_2+a_1b_2c_1}{a_1b_3c_1-a_1b_1c_3-a_2b_2c_3+a_2b_3c_2}.\label{eq:triple dots}
+		\end{align}
+		Comparing Eqs.~\eqref{eq:triple cross outer} and \eqref{eq:triple dots} we get, as desired:
+		\begin{equation}
+			\vec{a}\times\pn{\vec{b}\times\vec{c}}=\ip{\vec{a}}{\vec{c}}\vec{b}-\ip{\vec{a}}{\vec{b}}\vec{c}.
+		\end{equation}
 	\end{proof}
 	\end{appendices}
 \end{document}
