@@ -654,13 +654,40 @@
 	\begin{equation}\label{eq:mrc phi y tau 0}
 		\hat{\phi}_y(\tau_0)=0\Leftrightarrow\mu-\phi_y(\tau_0)=0\Leftrightarrow\phi_y(\tau_0)=\mu.
 	\end{equation}
-	Recall that $\vec{\phi}$ is constrained on a sphere $S$, while \eqref{eq:mrc phi y tau 0} also implies that $\vec{\phi}$ lies on the plane $P$ defined by $y=\mu$, so $\vec{\phi}$ lies on the intersection $P\cap S$, and, in particular, $\vec{\phi}=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$. During the time interval $(\tau_0,\tau_0,\tau_2)$, $\hat{\phi}_y(\tau)<0$ and, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $u(\tau)=0$, so, in this case, $\vec{m}=\qn{0,0,\frac{1}{\hbar}}^T$. Since $\vec{m}$ is constant on this time interval, as discussed above, $\vec{\phi}$ rotates on a circular arc $C_-$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}.\ednote{This figure should contain some subfigures in the spirit of \cite{Stefanatos2019SpeedingUA} depicting $S$ and the trajectory of $\vec{\phi}$ on it, especially since we are using a different coordinate system (reflected on $y=\mu$). Maybe include a figure depicting the intersecting plane $P$ and the sphere as well as another one depicting the trajectory of $\vec{\phi}$ maybe from different angles to clarify its shape.} Since for all this time interval, $\hat{\phi}_y<0\Leftrightarrow\phi_y>\mu$, $\vec{\phi}$ does not intersect $P$ again and, in fact, it is constrained on one of the two subspaces defined by $P$.
+	Recall that $\vec{\phi}$ is constrained on a sphere $S$, while \eqref{eq:mrc phi y tau 0} also implies that $\vec{\phi}$ lies on the plane $P$ defined by $\phi_y=\mu$, so $\vec{\phi}$ lies on the intersection $P\cap S$, and, in particular, $\vec{\phi}(\tau_0)=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$. During the time interval $(\tau_0,\tau_0,\tau_2)$, $\hat{\phi}_y(\tau)<0$ and, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $u(\tau)=0$, so, in this case, $\vec{m}=\qn{0,0,\frac{1}{\hbar}}^T$. Since $\vec{m}$ is constant on this time interval, as discussed above, $\vec{\phi}$ rotates on a circular arc $C_-$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}.\ednote{This figure should contain some subfigures in the spirit of \cite{Stefanatos2019SpeedingUA} depicting $S$ and the trajectory of $\vec{\phi}$ on it, especially since we are using a different coordinate system (reflected on $y=\mu$). Maybe include a figure depicting the intersecting plane $P$ and the sphere as well as another one depicting the trajectory of $\vec{\phi}$ maybe from different angles to clarify its shape.} Since for all this time interval, $\hat{\phi}_y<0\Leftrightarrow\phi_y>\mu$, $\vec{\phi}$ does not intersect $P$ again and, in fact, it is constrained on one of the two subspaces defined by $P$.
 	
 	The next time $\vec{\phi}$ intersects $P$ is at time $\tau_0+\tau_2$, when:
 	\begin{equation}
 		\hat{\phi}_y(\tau_0+\tau_2)=0\Leftrightarrow\phi_y(\tau_0+\tau_2)=\mu,
 	\end{equation}
-	so the intersection point in this case is $\vec{\phi}(\tau_0+\tau_2)=\qn{\phi_x(\tau_0+\tau_2),\mu,\phi_z(\tau_0+\tau_2)}$. In the time interval $(\tau_0+\tau_2,\tau_0+\tau_2+\tau_3)$, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $\hat{\phi}_y(\tau)>0$, so $\phi_y(\tau)<\mu$, and $u(\tau)=v$, so, again $\vec{m}=\qn{0,-v,\frac{1}{\hbar}}^T$, which is constant. Consequently, in this time interval, $\vec{\phi}$ rotates around $\vec{m}$ on a circular arc $C_+$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}.
+	so the intersection point in this case is $\vec{\phi}(\tau_0+\tau_2)=\qn{\phi_x(\tau_0+\tau_2),\mu,\phi_z(\tau_0+\tau_2)}$. Moreover, $\vec{\phi}(\tau_0+\tau_2)$ is the symmetric of $\vec{\phi}(\tau_0)$ with respect to the $\phi_x\phi_z$ plane, so, in particular\footnote{\label{foot:right handedness}More formally, since $\vec{m}$, $\vec{\phi}$ and $\vec{\phi}^\prime=\vec{m}\times\vec{\phi}$ form a right--handed (not necessarily orthogonal) basis of the space, so $\vec{\phi}$ moves along $C_-$ from point $\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$ to point $\qn{-\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$.}:
+	\begin{equation}
+		\vec{\phi}(\tau_0+\tau_2)=\qn{-\phi_x(\tau_0),\mu,\phi_z(\tau_0)}^T.
+	\end{equation}
+	In the time interval $(\tau_0+\tau_2,\tau_0+\tau_2+\tau_3)$, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $\hat{\phi}_y(\tau)>0$, so $\phi_y(\tau)<\mu$, and $u(\tau)=v$, so, again $\vec{m}=\qn{0,-v,\frac{1}{\hbar}}^T$, which is constant. Consequently, in this time interval, $\vec{\phi}$ rotates around $\vec{m}$ on a circular arc $C_+$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}. Also, as with $C_-$, since $\phi_y<\mu$, $\vec{\phi}$ is constrained on the (relative) interior of $C_+$, i.e., it does not cross $P$ for $\tau\in(\tau_0+\tau_2,\tau_0+\tau_2+\tau_3)$. At the end of this time interval, the vector $\vec{\phi}$ is at the intersection $P\cap S$, since again, at time $\tau_0+\tau_2+\tau_3$ we have:
+	\begin{equation}
+		\hat{\phi}_y(\tau_0+\tau_2+\tau_3)=0\Leftrightarrow\phi_y(\tau_0+\tau_2+\tau_3)=\mu.
+	\end{equation}
+	Given that $\vec{\phi}$ is also constrained on $C_+$ for the given time interval, $\vec{\phi}$ might be on either of the two intersection points of $C_+$ with $P$, i.e., exactly one of the following holds:
+	\begin{subequations}\label{eq:mrc intersection points}
+		\begin{align}
+			\vec{\phi}(\tau_0+\tau_2+\tau_3)&=\vec{\phi}(\tau_0)=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}^T.\label{eq:mrc ip start}\\
+			\vec{\phi}(\tau_0+\tau_2+\tau_3)&=\vec{\phi}(\tau_0+\tau_2)=\qn{-\phi_x(\tau_0),\mu,\phi_z(\tau_0)}^T.\label{eq:mrc ip end}
+		\end{align}
+	\end{subequations}
+	Indeed, to begin with, observe that since $\vec{\phi}$ rotates around $\vec{m}$, then the angle between the two is constant, i.e.:
+	\begin{equation}\label{eq:mrc constant phi m angle}
+		\ip{\vec{\phi}}{\vec{m}}=C\Rightarrow 0\cdot\phi_x-v\phi_y+\frac{1}{\hbar}\phi_z=C\Rightarrow\phi_z=\hbar(C+v\phi_y).
+	\end{equation}
+	At times $\tau_0+\tau_2$ and $\tau_2+\tau_2+\tau_3$ we have $\phi_y=\mu$ so, from Eq.~\eqref{eq:mrc constant phi m angle} we get:
+	\begin{equation}
+		\phi_z(\tau_0+\tau_2)=\phi_z(\tau_0+\tau_2+\tau_3)=\phi_z(\tau_0).
+	\end{equation}
+	Then, we are left with two choices for $\phi_x(\tau_0+\tau_2+\tau_3)$, since:
+	\begin{equation}
+		\norm{\vec{\phi}(\tau_0+\tau_2+\tau_3)}\xlongequal[\phi_z(\tau_0+\tau_2+\tau_3)=\phi_z(\tau_0)]{\phi_y(\tau_0+\tau_2+\tau_3)=\phi_y(\tau_0)}\norm{\vec{\phi}(\tau_0)}\Rightarrow\phi_x(\tau_0+\tau_2+\tau_3)=\pm\phi_x(\tau_0).
+	\end{equation}
+	As with the previous time interval, $(\tau_0,\tau_0+\tau_2)$, the starting and ending points are different\footnote{See footnote~\ref{foot:right handedness} above.}, consequently Eq.~\eqref{eq:mrc ip start} should hold, i.e., $\vec{\phi}$ returns to its starting point at the end of an ``off'' followed by an intermediate ``on'' pulse. That is, the process repeats itself, which implies that the ``off'' and intermediate ``on'' pulse durations are equal to some constant values, let $\tau_2$ and $\tau_3$ respectively. Finally, as for the initial and final ``on'' pulses we consider them of equal duration, let $\tau_1$, given the symmetry of the process, since, as noted in \cite{Stefanatos2019SpeedingUA}, both the starting and the ending states are at the north pole.
 	
 	\begin{figure}[!tb]
 		\centering
@@ -674,6 +701,22 @@
 		\end{subfigure}
 		\caption{The motion of the vector $\vec{\phi}$ on the sphere $S$.}
 		\label{fig:mrc phi movement}
+	\end{figure}
+
+	So, the optimal control function $u(\tau)$ has a shape as the one shown in Figure~\ref{fig:mrc optimal u shape}, given by the formula:
+	\begin{equation}\label{eq:mrc optimal u}
+		u(\tau)=\begin{cases}
+			v & \\
+			0 & 
+		\end{cases}.
+	\end{equation}
+	\edcom{You have to compute the time intervals above!}
+	
+	\begin{figure}[!tb]
+		\centering
+		\tbc
+		\caption{The shape of the optimal control in the case of bang--bang solutions to our problem.}
+		\label{fig:mrc optimal u shape}.
 	\end{figure}
 	%
 	%

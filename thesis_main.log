@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  2 APR 2025 09:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  2 APR 2025 16:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1284,18 +1284,16 @@ c}]
 [14]
 
 [15]
+
+[16]
 Chapter 4.
-
-
-[16
-
-]
-Chapter 5.
 
 
 [17
 
 ]
+Chapter 5.
+
 
 [18
 
@@ -1303,16 +1301,18 @@ Chapter 5.
 
 [19
 
+]
+
+[20
+
 
 ]
 Appendix A.
 
 
-[20
+[21
 
 ]
-
-[21]
 
 [22]
 
@@ -1322,7 +1322,9 @@ Appendix A.
 
 [25]
 
-[26] (./thesis_main.aux)
+[26]
+
+[27] (./thesis_main.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-08-30>
@@ -1332,16 +1334,16 @@ L3 programming layer <2024-08-30>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `thesis_main.out' has not changed.
-(rerunfilecheck)             Checksum: 3679F48C545387457E74730F7E427E63;2650.
+(rerunfilecheck)             Checksum: 180B52BFCB520E95E116243A61456AE5;2650.
 Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 \openout1 = `thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 36002 strings out of 473579
- 699300 string characters out of 5728234
- 1536169 words of memory out of 5000000
- 58163 multiletter control sequences out of 15000+600000
+ 36022 strings out of 473579
+ 699620 string characters out of 5728234
+ 1536850 words of memory out of 5000000
+ 58170 multiletter control sequences out of 15000+600000
  576222 words of font info for 105 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,26n,107p,1418b,1435s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1385,10 +1387,10 @@ xmf-dist/fonts/type1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/20
 e/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb></usr/local/tex
 live/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/
 texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on thesis_main.pdf (28 pages, 523354 bytes).
+Output written on thesis_main.pdf (29 pages, 530317 bytes).
 PDF statistics:
- 913 PDF objects out of 1000 (max. 8388607)
- 602 compressed objects within 7 object streams
- 212 named destinations out of 1000 (max. 500000)
+ 941 PDF objects out of 1000 (max. 8388607)
+ 629 compressed objects within 7 object streams
+ 225 named destinations out of 1000 (max. 500000)
  109 words of extra memory for PDF output out of 10000 (max. 10000000)
 
