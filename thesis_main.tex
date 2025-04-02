@@ -706,11 +706,10 @@
 	So, the optimal control function $u(\tau)$ has a shape as the one shown in Figure~\ref{fig:mrc optimal u shape}, given by the formula:
 	\begin{equation}\label{eq:mrc optimal u}
 		u(\tau)=\begin{cases}
-			v & \\
-			0 & 
+			v & \tau\in[0,T]\setminus\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}\\
+			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
 		\end{cases}.
 	\end{equation}
-	\edcom{You have to compute the time intervals above!}
 	
 	\begin{figure}[!tb]
 		\centering
