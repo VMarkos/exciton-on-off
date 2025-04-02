@@ -34,7 +34,7 @@
 
 \DeclareCaptionFormat{custom}
 {%
-	\textbf{#1#2}{\footnotesize #3}
+	{\sf\footnotesize\textbf{#1#2}{#3}}
 }
 \captionsetup{format=custom}
 
@@ -631,12 +631,50 @@
 	\begin{equation}\label{eq:mrc phi prime}
 		\vec{\phi}^\prime=\vec{m}\times\vec{\phi}.
 	\end{equation}
-	As discussed in Lemma~\ref{lem:appa spehrical move lemma}, Eq.~\eqref{eq:mrc phi prime} has two major implications:
+	As discussed in Lemma~\ref{lem:appa spehrical move lemma}, Eq.~\eqref{eq:mrc phi prime} has two major implications\footnote{In what follows we mostly follow the arguments presented in Section~4 at \cite{Stefanatos2019SpeedingUA} with minor differences in notation and selection of the vector $\vec{\phi}$.}:
 	\begin{itemize}
 		\item $\vec{\phi}$ is constrained on a sphere $S$ centered at the axes' origin, $\vec{0}=\qn{0,0,0}$, and:
 		\item on time intervals that $\vec{m}$ is constant, $\vec{\phi}$ moves on a circle on $S$, with its center lying on the straight line defined by $\vec{m}$ and passing through the origin.
 	\end{itemize}
-	The second implication above further implies, in particular, that during the ``on'' and ``off'' pulses, i.e., when the optimal control function $u(\tau)$ attains its maximum and minimum values, $v$ and $0$ respectively, $\vec{m}$ is constant, so $\vec{\phi}$ moves rotating around $\vec{m}$ describing a circle on $S$.
+	The second implication above in particular implies, in particular, that during the ``on'' and ``off'' pulses, i.e., when the optimal control function $u(\tau)$ attains its maximum and minimum values, $v$ and $0$ respectively, $\vec{m}$ is constant, so $\vec{\phi}$ moves rotating around $\vec{m}$ describing a circle on $S$. We shall now use this to prove that all time durations of the ``off'' pulses and the corresponding durations of the intermediate ``on'' pulses are equal. To begin with, assume that at time $\tau_0$ there is a sign switch of $\hat{\phi}_y$ from positive to negative values. Then, for some duration\footnote{We are intentionally skipping $\tau_1$, following \cite{Stefanatos2019SpeedingUA}, which we shall use to denote the duration of the first (and last) ``on'' pulses.} $\tau_2$, $\hat{\phi}_y$ stays negative (the ``off'' part of the pulse) and then, at time $\tau_0+\tau_2$, another sign switch occurs, with $\hat{\phi}_y$ changing again from negative to positive values. Finally, for some time duration $\tau_3$, $\hat{\phi}_y$ stays positive while at time $\tau_0+\tau_2+\tau_3$ another switching occurs. All this is more compactly shown in Table~\ref{tab:mrc hat phi sign with u values}, where we also present the values of the control function $u(\tau)$ with respect to the sign of $\hat{\phi}_y$.
+	
+	\begin{table}[!tb]
+		\centering
+		\renewcommand*{\arraystretch}{1.6}
+		\[\begin{array}{r|ccccccc}
+			\tau 	      	 &   & \tau_0 &   & \tau_0 + \tau_2 &   & \tau_0+\tau_2+\tau_3 &   \\\hline
+			\hat{\phi}_y(\tau) & + &    0   & - & 		0		& + & 			0		   & - \\\hline
+			u(\tau)			 & v &	 ??   & 0 &		   ??		& v & 			??		   & 0
+		\end{array}\]
+		\caption{The sign of $\hat{\phi}_y$ and the corresponding values of the control function $u(\tau)$. As discussed above, $u(\tau)=v$ whenever $\hat{\phi}_y(\tau)>0$ and $u(\tau)=0$ whenever $\hat{\phi}_y(\tau)<0$. For times such that $\hat{\phi}_y(\tau)=0$, the value of $u$ is undetermined, which is denoted here by ``??''.}
+		\label{tab:mrc hat phi sign with u values}
+	\end{table}
+
+	Since at $\tau_0$, as discussed above, $\hat{\phi}_y(\tau_0)=0$, it follows that:
+	\begin{equation}\label{eq:mrc phi y tau 0}
+		\hat{\phi}_y(\tau_0)=0\Leftrightarrow\mu-\phi_y(\tau_0)=0\Leftrightarrow\phi_y(\tau_0)=\mu.
+	\end{equation}
+	Recall that $\vec{\phi}$ is constrained on a sphere $S$, while \eqref{eq:mrc phi y tau 0} also implies that $\vec{\phi}$ lies on the plane $P$ defined by $y=\mu$, so $\vec{\phi}$ lies on the intersection $P\cap S$, and, in particular, $\vec{\phi}=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$. During the time interval $(\tau_0,\tau_0,\tau_2)$, $\hat{\phi}_y(\tau)<0$ and, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $u(\tau)=0$, so, in this case, $\vec{m}=\qn{0,0,\frac{1}{\hbar}}^T$. Since $\vec{m}$ is constant on this time interval, as discussed above, $\vec{\phi}$ rotates on a circular arc $C_-$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}.\ednote{This figure should contain some subfigures in the spirit of \cite{Stefanatos2019SpeedingUA} depicting $S$ and the trajectory of $\vec{\phi}$ on it, especially since we are using a different coordinate system (reflected on $y=\mu$). Maybe include a figure depicting the intersecting plane $P$ and the sphere as well as another one depicting the trajectory of $\vec{\phi}$ maybe from different angles to clarify its shape.} Since for all this time interval, $\hat{\phi}_y<0\Leftrightarrow\phi_y>\mu$, $\vec{\phi}$ does not intersect $P$ again and, in fact, it is constrained on one of the two subspaces defined by $P$.
+	
+	The next time $\vec{\phi}$ intersects $P$ is at time $\tau_0+\tau_2$, when:
+	\begin{equation}
+		\hat{\phi}_y(\tau_0+\tau_2)=0\Leftrightarrow\phi_y(\tau_0+\tau_2)=\mu,
+	\end{equation}
+	so the intersection point in this case is $\vec{\phi}(\tau_0+\tau_2)=\qn{\phi_x(\tau_0+\tau_2),\mu,\phi_z(\tau_0+\tau_2)}$. In the time interval $(\tau_0+\tau_2,\tau_0+\tau_2+\tau_3)$, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $\hat{\phi}_y(\tau)>0$, so $\phi_y(\tau)<\mu$, and $u(\tau)=v$, so, again $\vec{m}=\qn{0,-v,\frac{1}{\hbar}}^T$, which is constant. Consequently, in this time interval, $\vec{\phi}$ rotates around $\vec{m}$ on a circular arc $C_+$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}.
+	
+	\begin{figure}[!tb]
+		\centering
+		\begin{subfigure}[t]{0.5\textwidth}
+			\centering
+			\tbc
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.5\textwidth}
+			\centering
+			\tbc
+		\end{subfigure}
+		\caption{The motion of the vector $\vec{\phi}$ on the sphere $S$.}
+		\label{fig:mrc phi movement}
+	\end{figure}
 	%
 	%
 	%
