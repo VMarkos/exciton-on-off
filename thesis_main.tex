@@ -717,6 +717,18 @@
 		\caption{The shape of the optimal control in the case of bang--bang solutions to our problem.}
 		\label{fig:mrc optimal u shape}.
 	\end{figure}
+
+	Given the above representation and considering $v$ as a constant parameter we can manipulate, computing $u$ has been reduced to computing the values of $\tau_i$, $i=1,2,3$ as functions of our system's constants. To begin with, observe that in the general case, the total duration of $T$ of the phenomenon comprises of:
+	\begin{itemize}
+		\item an initial ``on'' pulse of duration $\tau_1$, followed by;
+		\item a sequence of $k$ ``off'' pulses of the same duration, $\tau_2$, alternating with;
+		\item a sequence of $k-1$ ``on'' pulses of the same duration, $\tau_3$, followed by;
+		\item a final ``on'' pulse of duration $\tau_1$, same as the initial one.
+	\end{itemize}
+	Summing up the above, it must hold that:
+	\begin{equation}\label{eq:mrc taui sum}
+		T=2\tau_1+k\tau_2+(k-1)\tau_3.
+	\end{equation}
 	%
 	%
 	%
