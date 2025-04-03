@@ -1,0 +1,31 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{amsmath} % For math mode
+
+\begin{document}
+	\tdplotsetmaincoords{70}{110} % Adjust these angles for desired perspective
+	
+	\begin{tikzpicture}[tdplot_main_coords]
+		
+		% Draw axes
+		\draw[->] (0,0,0) -- (3,0,0) node[anchor=north east]{$\phi_1$};
+		\draw[->] (0,0,0) -- (0,3,0) node[anchor=north west]{$\phi_2$};
+		\draw[->] (0,0,0) -- (0,0,3) node[anchor=south]{$\phi_3$};
+		
+		% Draw sphere (simplified as a circle)
+		\draw[thick, samples=50, variable=\t, domain=0:2*pi] plot ({2*cos(\t)}, {2*sin(\t)}, 0); % Circle in the xy-plane
+		
+		% Draw plane (simplified)
+		\fill[green!50, opacity=0.5] (-2, -1, -2) -- (-2, -1, 2) -- (2, -1, 2) -- (2, -1, -2) -- cycle;
+		\node[anchor=north] at (0, -1, 0) {$\phi_2 = -\mu$};
+		
+		% Parametric ellipse (approximate)
+		\draw[red, thick, samples=50, variable=\t, domain=0:2*pi] plot ({2*cos(\t)}, {-1 + sin(\t)}, {1.5*sin(\t)});
+		
+		% Add points P and Q (simplified)
+		\node[above right] at (0,0,0) {P};
+		\node[above left] at (-1.5, 0.5, 0) {Q};
+		
+	\end{tikzpicture}
+\end{document}
