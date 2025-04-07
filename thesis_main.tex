@@ -128,6 +128,15 @@
 \newcommand{\hd}{H_{\rm D}}
 \newcommand{\hmax}{H_{\rm max}}
 
+\newcommand{\vecx}{{\hat{\vec{x}}}}
+\newcommand{\vecy}{{\hat{\vec{y}}}}
+\newcommand{\vecz}{{\hat{\vec{z}}}}
+
+\newcommand{\vo}{{\hat{\vec{v}}_0}}
+\newcommand{\vpm}{{\hat{\vec{v}}_{\pm}}}
+\newcommand{\vp}{{\hat{\vec{v}}_{+}}}
+\newcommand{\vm}{{\hat{\vec{v}}_{-}}}
+
 \newcommand{\kon}{{E}}
 
 \newcommand{\bw}{\mathbf{W}}
@@ -732,6 +741,117 @@
 	\begin{equation}\label{eq:mrc taui sum}
 		T=2\tau_1+k\tau_2+(k-1)\tau_3.
 	\end{equation}
+	Now, we shall study the time evolution of the Bloch vector $\vec{\phi}$ the Lagrange coefficients $\vec{\lambda}$ and their cross product, $\vec{\phi}$. Recall Eqs.~\eqref{eq:mrc s prime}, \eqref{eq:mrc lambda prime}, and \eqref{eq:mrc phi prime}, which all have the same form:
+	\begin{equation}\label{eq:mrc general exponential ode}
+		\vec{x}^\prime=\vec{m}\times\vec{x}\Leftrightarrow\vec{x}^\prime=M\vec{x},
+	\end{equation}
+	where, as in Lemma~\ref{lem:appa skew-symmetric to cross-product}, if $\vec{m}=\qn{m_1,m_2,m_3}^T$, then:
+	\begin{equation}\label{eq:mrc cross product to skew-symmetric}
+		M=\tmatr{0}{-m_3}{m_2}{m_3}{0}{-m_1}{-m_2}{m_1}{0}.
+	\end{equation}
+	Using the matrix form of Eq.~\eqref{eq:mrc general exponential ode}, we obtain a solution of the form\ednote{Maybe add proof in Appendix~\ref{app:Mathematical Results}?}:
+	\begin{equation}\label{eq:mrc exp ode general solution}
+		\vec{x}(t)=e^{Mt}\vec{x}(0),
+	\end{equation}
+	where the matrix exponential is defined as follows\ednote{Again, maybe add a few comments / properties of the matrix exponential in Appendix~\ref{app:Mathematical Results}.}:
+	\begin{equation}\label{eq:mrc matrix exponential}
+		e^{Mt}=\sum_{k=0}^\infty\frac{t^k}{k!}M^k.
+	\end{equation}
+	Now, recall that in every switching point, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $\hat{\phi}_y(\tau)=0$, or, equivalently, $\phi_y(\tau)=\mu$. In particular, for the first three switching points, $\tau=\tau_1$, $\tau=\tau_1+\tau_2$ and $\tau=\tau_1+\tau_2+\tau_3$, we have:
+	\begin{equation}\label{eq:mrc switching point phiy}
+		\phi_y(\tau_1)=\phi_y(\tau_1+\tau_2)=\phi_y(\tau_1+\tau_2+\tau_3)=\mu.
+	\end{equation}
+	Recalling that $\vec{\phi}=\vec{s}\times\vec{\lambda}$, we have\ednote{In Appendices $i,j,k$ are used to denote the usual orthonormal basis of $\R^3$, so maybe align notation (either $i,j,k$ or $x,y,z$).}:
+	\begin{align}\notag
+		\mu&=\ip{\vecy}{\vec{s}(\tau_1)\times\vec{\lambda}(\tau_1)}=\\\notag
+		&=\ip{\vecy}{\vec{s}(\tau_1+\tau_2)\times\vec{\lambda}(\tau_1+\tau_2)}=\\
+		&=\ip{\vecy}{\vec{s}(\tau_1+\tau_2+\tau_3)\times\vec{\lambda}(\tau_1+\tau_2+\tau_3)}.\label{eq:mrc mixed product on phiy}
+	\end{align}
+	Using Eq.~\eqref{eq:appa mixed product cyclic invariance} from Lemma~\ref{lemma:mixed product cyclic permutation} we can re--write Eq.~\eqref{eq:mrc mixed product on phiy} as follows:
+	\begin{align}\notag
+		\mu&=\ip{\vec{\lambda}(\tau_1)}{\vecy\times\vec{s}(\tau_1)}=\\\notag
+		&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
+		&=\ip{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}{\vecy\times\vec{s}(\tau_1+\tau_2+\tau_3)}.\label{eq:mrc convenient mixed product}
+	\end{align}
+	We will now express the first and last inner products in Eq.~\eqref{eq:mrc convenient mixed product} at time $\tau_1+\tau_2$. To that end, we first observe that the time evolution operators for the first three time intervals (between the first three switching points) are, given Eq.~\eqref{eq:mrc exp ode general solution}:
+	\begin{subequations}\label{eq:mrc time evolution operators}
+		\begin{align}
+			U_1(\tau)&=e^{M_+\tau},\quad0\leq\tau\leq\tau_1,\\
+			U_2(\tau)&=e^{M_-\tau},\quad\tau_1<\tau\leq\tau_1+\tau_2,\\
+			U_3(\tau)&=e^{M_+\tau},\quad\tau_1+\tau_2<\tau\leq\tau_1+\tau_2+\tau_3,
+		\end{align}
+	\end{subequations}
+	where:
+	\begin{subequations}\label{eq:mrc mpm}
+		\begin{align}
+			M_+&=\tmatr{0}{-\frac{1}{\hbar}}{-v}{\frac{1}{\hbar}}{0}{0}{v}{0}{0},\\
+			M_-&=\tmatr{0}{-\frac{1}{\hbar}}{0}{\frac{1}{\hbar}}{0}{0}{0}{0}{0}.
+		\end{align}
+	\end{subequations}
+	We are interested, in particular, into the time evolution operators that concern transition of the system between the first three switching points, denoted by $U_i$, $i=1,2,3$, for simplicity, and defined as follows:
+	\begin{subequations}\label{eq:mrc time evolution}
+		\begin{align}
+			U_1&=e^{M_+\tau_1},\\
+			U_2&=e^{M_-\tau_2},\\
+			U_3&=e^{M_+\tau_3}.
+		\end{align}
+	\end{subequations}
+	Now, in order to compute the above matrix exponentials, we first compute the diagonalisation of $M_{\pm}$, by computing the characteristic polynomial of:
+	\begin{equation}
+		M_0=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},
+	\end{equation}
+	where $u$ is constant. According to Lemma~\ref{lem:appa m0 diagonalisation}, its eigenvalues are:
+	\begin{subequations}\label{eq:mrc m0 eigenvalues text}
+		\begin{align}
+			\lambda_0&=0,\\
+			\lambda_\pm&=\pm i\norm{\vec{m}_0},
+		\end{align}
+	\end{subequations}
+	while the corresponding eigenvectors are:
+	\begin{subequations}\label{eq:mrc normalized eigenvecs text}
+		\begin{align}
+			\vo&=\frac{1}{\norm{\vec{m}_0}}\vec{m}_0=\qn{0,-\frac{u}{\norm{\vec{m}_0}},\frac{1}{\hbar\norm{\vec{m}_0}}}^T,\\
+			\vpm&=\qn{\pm\frac{i}{\sqrt{2}},\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}},\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}^T.
+		\end{align}
+	\end{subequations}
+	Moreover, the orthonormal diagonalisation matrix, $P_0$, such that:
+	\begin{equation}
+		M_0=P_0\Delta_0P_0^*,
+	\end{equation}
+	reads:
+	\begin{equation}\label{eq:mrc p0 text}
+		P_0=\qn{\vo;\vp;\vm}=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\hbar\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}.
+	\end{equation}
+	Also, the diagonal matrix $\Delta_0$ is:
+	\begin{equation}\label{eq:mrc delta 0 text}
+		\Delta_0=\diag\pn{0,i\norm{\vec{m}_0},-i\norm{\vec{m}_0}}.
+	\end{equation}
+	In particular, for the two matrices $M_+$, $M_-$, from Eq.~\eqref{eq:mrc mpm}, where $u=-v$ and $u=0$, respectively, we have:
+	\begin{subequations}\label{eq:mrc diagonalisations}
+		\begin{align}
+			M_+&=P_+\Delta_+P_+^\dagger,\\
+			M_-&=P_-\Delta_-P_-^\dagger,
+		\end{align}
+	\end{subequations}
+	where:
+	\begin{subequations}\label{eq:mrc diagonilsation p delta}
+		\begin{align}
+			\vec{m}_+&=\qn{0,-u,\frac{1}{\hbar}}^T,\\
+			\vec{m}_-&=\qn{0,0,\frac{1}{\hbar}}^T,\\
+			P_+&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_+}}},\\
+			P_-&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0},\\
+			\Delta_+&=\diag\pn{0,i\norm{\vec{m}_+},-i\norm{\vec{m}_+}},\\
+			\Delta_-&=\diag\pn{0,\frac{i}{\hbar},-\frac{i}{\hbar}}.
+		\end{align}
+	\end{subequations}
+	Using Eq.~\eqref{eq:appa diagonal exponential} we can re--write the time evolution operators from Eq.~\eqref{eq:mrc time evolution} as follows:
+	\begin{subequations}\label{eq:mrc time evol exp}
+		\begin{align}
+			U_1&=e^{M_+\tau_1}=e^{P_+\Delta_+P_+^{-1}\tau_1}=e^{P_+\Delta_+\tau_1P_+^{-1}}=P_+e^{\Delta_+\tau_1}P_+^{-1}=P_+e^{\Delta_+\tau_1}P_+^\dagger,\\
+			U_2&=e^{M_-\tau_2}=e^{P_-\Delta_-P_-^{-1}\tau_2}=e^{P_-\Delta_-\tau_2P_-^{-1}}=P_-e^{\Delta_-\tau_2}P_-^{-1}=P_-e^{\Delta_-\tau_2}P_-^\dagger,\\
+			U_3&=e^{M_+\tau_3}=e^{P_+\Delta_+P_+^{-1}\tau_3}=e^{P_+\Delta_+\tau_3P_+^{-1}}=P_+e^{\Delta_+\tau_3}P_+^{-1}=P_+e^{\Delta_+\tau_3}P_+^\dagger.
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
@@ -1047,6 +1167,133 @@
 			\end{align}
 			So, as desired, $\vec{v}$ has a constant distance from $\vec{a}$, so, combined with the fact that $\vec{v}$ is constrained on a sphere\footnote{Strictly speaking, $\norm{\vec{v}-\proj_{\vec{m}}\vec{v}}$ being constant implies that $\vec{v}$ moves on a \emph{cylinder} around $\vec{a}$. This cylinder's intersection with $S$ yields (at most) two circles on which $\vec{v}$ can be located. The smoothness of the motion of $\vec{v}$, as silently assumed above, restricts motion to just one of those (in general) two circles.}, implies that $\vec{v}$ moves on a circle around $\vec{a}$.
 		\end{enumerate}
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa m0 diagonalisation}
+		Given a matrix $M_0$ as follows:
+		\begin{equation}
+			M_0=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},
+		\end{equation}
+		where $u$ is constant, its eigenvalues are:
+		\begin{subequations}\label{eq:appa m0 eigenvalues}
+			\begin{align}
+				\lambda_0&=0,\\
+				\lambda_\pm&=\pm i\norm{\vec{m}_0},
+			\end{align}
+		\end{subequations}
+		while the corresponding eigenvectors are:
+		\begin{subequations}\label{eq:appa normalized eigenvecs}
+			\begin{align}
+				\vo&=\frac{1}{\norm{\vec{m}_0}}\vec{m}_0=\qn{0,-\frac{u}{\norm{\vec{m}_0}},\frac{1}{\hbar\norm{\vec{m}_0}}}^T,\\
+				\vpm&=\qn{\pm\frac{i}{\sqrt{2}},\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}},\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}^T.
+			\end{align}
+		\end{subequations}
+		Moreover, the orthonormal diagonalisation matrix, $P_0$, such that:
+		\begin{equation}
+			M_0=P_0\Delta_0P_0^\dagger,
+		\end{equation}
+		reads:
+		\begin{equation}\label{eq:appa p0}
+			P_0=\qn{\vo;\vp;\vm}=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\hbar\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}.
+		\end{equation}
+		Also, the diagonal matrix $\Delta_0$ is:
+		\begin{equation}\label{eq:appa delta 0}
+			\Delta_0=\diag\pn{0,i\norm{\vec{m}_0},-i\norm{\vec{m}_0}}.
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		The characteristic polynomial of $M$, $\chi_{M_0}(x)$ is:
+		\begin{align}\notag
+			\chi_{M_0}(x)&=\det\pn{M_0-xI_3}=\\\notag
+			&=\det\tmatr{-x}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{-x}{0}{u}{0}{-x}=\\\notag
+			&=u(-ux)-x\pn{x^2+\frac{1}{\hbar^2}}=\\
+			&=-x\pn{x^2+u^2+\frac{1}{\hbar^2}}.\label{eq:mrc m0 char poly}
+		\end{align}
+		Defining the corresponding cross product vector for $M_0$:
+		\begin{equation}\label{eq:mrc m0 cross vec}
+			\vec{m}_0=\qn{0,-u,\frac{1}{\hbar}}^T,
+		\end{equation}
+		we observe the Eq.~\eqref{eq:mrc m0 char poly} can be written as follows:
+		\begin{equation}\label{eq:mrc m0 vec char poly}
+			\chi_{M_0}(x)=-x\pn{x^2+\norm{\vec{m}_0}^2}.
+		\end{equation}
+		The corresponding eigenvalues are:
+		\begin{subequations}\label{eq:mrc m0 eigenvalues}
+			\begin{align}
+				\lambda_0&=0,\\
+				\lambda_\pm&=\pm i\norm{\vec{m}_0}.
+			\end{align}
+		\end{subequations}
+		Correspondingly, $M_0$ is diagonisable, with eigenvectors\footnote{We make for each eigenvector specific choices out of the infinite available in each case.}:
+		\begin{subequations}\label{eq:mrc m0 eigenvecs}
+			\begin{align}\notag
+				&\lrapad (M_0-0I_3)\vec{x}=\vec{0}\\\notag
+				&\Leftrightarrow \tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0}\tCol{x}{y}{z}=\tCol{0}{0}{0}\\\notag
+				&\Leftrightarrow\begin{cases}
+					&-\frac{1}{\hbar}y-uz=0\\
+					&\frac{1}{\hbar}x=0\\
+					&ux=0
+				\end{cases}\\\notag
+				&\Rightarrow x=0,\quad y=-u,\quad z=\frac{1}{\hbar}\\
+				&\Leftrightarrow\vec{x}=\vec{m}_0.\label{eq:mrc 0 eigenvec}\\\notag
+				&\lrapad(M_0\mp i\norm{\vec{m}_0} I_3)\vec{x}=\vec{0}\\\notag
+				&\Leftrightarrow \tmatr{\mp i\norm{\vec{m}_0}}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{\mp i\norm{\vec{m}_0}}{0}{u}{0}{\mp i\norm{\vec{m}_0}}\tCol{x}{y}{z}=\tCol{0}{0}{0}\\\notag
+				&\Leftrightarrow \begin{cases}
+					\mp i\norm{\vec{m}_0}x-\frac{1}{\hbar}y-uz=0\\
+					\frac{1}{\hbar}x\mp i\norm{\vec{m}_0}y=0\\
+					ux\mp i\norm{\vec{m}_0}z=0
+				\end{cases}\\\notag
+				&\Rightarrow x=\mp i\norm{\vec{m}_0},\quad y=-\frac{1}{\hbar},\quad z=-u\\
+				&\Leftrightarrow\vec{x}_{\pm}=\qn{\mp i\norm{\vec{m}_0},-\frac{1}{\hbar},-u}^T.\label{eq:mrc pm eigenvec}
+			\end{align}
+		\end{subequations}
+		Given Eqs.~\eqref{eq:mrc m0 eigenvecs} we can compute normalized eigenvectors of $M_0$ as follows:
+		\begin{subequations}\label{eq:mrc normalized eigenvecs}
+			\begin{align}
+				\vo&=\frac{1}{\norm{\vec{m}_0}}\vec{m}_0=\qn{0,-\frac{u}{\norm{\vec{m}_0}},\frac{1}{\hbar\norm{\vec{m}_0}}}^T,\\
+				\vpm&=\qn{\pm\frac{i}{\sqrt{2}},\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}},\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}^T.
+			\end{align}
+		\end{subequations}
+		Correspondingly, the diagonalisation matrix, $P_0$ is given by:
+		\begin{equation}\label{eq:mrc p0}
+			P_0=\qn{\vo;\vp;\vm}=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\hbar\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}.
+		\end{equation}
+		Also, observe that:
+		\begin{subequations}\label{eq:mrc eigenvec orthognality}
+			\begin{align}
+				\ip{\vo}{\vpm}&=0\pn{\pm\frac{i}{\sqrt{2}}}-\cancel{\frac{u}{\sqrt{2}\hbar\norm{\vec{m}_0}}}+\cancel{\frac{u}{\sqrt{2}\hbar\norm{\vec{m}_0}}}=0,\\\notag
+				\ip{\vp}{\vm}&=\overline{\frac{i}{\sqrt{2}}}\frac{-i}{\sqrt{2}}+\frac{1}{\pn{\sqrt{2}\hbar\norm{\vec{m}_0}}^2}+\frac{u^2}{\pn{\sqrt{2}\norm{\vec{m}_0}}^2}=\\\notag
+				&=\frac{i^2}{2}+\frac{1}{2\hbar^2\norm{\vec{m}_0}^2}+\frac{u^2}{2\norm{\vec{m}_0}^2}=\\\notag
+				&=-\frac{1}{2}+\frac{1}{2}\frac{\frac{1}{\hbar^2}+u^2}{\norm{\vec{m}_0}^2}=\\\notag
+				&=-\frac{1}{2}+\frac{1}{2}\frac{\cancel{\norm{\vec{m}_0}^2}}{\cancel{\norm{\vec{m}_0}^2}}=\\\notag
+				&=-\frac{1}{2}+\frac{1}{2}=\\
+				&=0.
+			\end{align}
+		\end{subequations}
+		So, given the normality of $\vo$ and $\vpm$, $P_0$ is orthonormal, i.e.:
+		\begin{equation}
+			P_0^{-1}=P_0^\dagger.
+		\end{equation}
+		Finally, the corresponding diagonal matrix $\Delta_0$ such that:
+		\begin{equation}\label{eq:mrc diagonalisation condition}
+			M_0=P_0\Delta_0P_0^{-1},
+		\end{equation}
+		is:
+		\begin{equation}\label{eq:mrc delta 0}
+			\Delta_0=\diag\pn{0,i\norm{\vec{m}_0},-i\norm{\vec{m}_0}}.
+		\end{equation}
+	\end{proof}
+
+	\begin{lemma}\label{lem:matrix exponential diagonal}
+		For two matrices $A,B\in\Co^{n\times n}$ such that $B$ is invertible, it holds that:
+		\begin{equation}\label{eq:appa diagonal exponential}
+			e^{BAB^{-1}}=Be^AB^{-1}.
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		
 	\end{proof}
 	\end{appendices}
 \end{document}
