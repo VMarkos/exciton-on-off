@@ -669,7 +669,7 @@
 	Recall that $\vec{\phi}$ is constrained on a sphere $S$, while \eqref{eq:mrc phi y tau 0} also implies that $\vec{\phi}$ lies on the plane $P$ defined by $\phi_y=\mu$, so $\vec{\phi}$ lies on the intersection $P\cap S$, and, in particular, $\vec{\phi}(\tau_0)=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$. During the time interval $(\tau_0,\tau_0,\tau_2)$, $\hat{\phi}_y(\tau)<0$ and, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $u(\tau)=0$, so, in this case, $\vec{m}=\qn{0,0,\frac{1}{\hbar}}^T$. Since $\vec{m}$ is constant on this time interval, as discussed above, $\vec{\phi}$ rotates on a circular arc $C_-$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}.\ednote{This figure should contain some subfigures in the spirit of \cite{Stefanatos2019SpeedingUA} depicting $S$ and the trajectory of $\vec{\phi}$ on it, especially since we are using a different coordinate system (reflected on $y=\mu$). Maybe include a figure depicting the intersecting plane $P$ and the sphere as well as another one depicting the trajectory of $\vec{\phi}$ maybe from different angles to clarify its shape.} Since for all this time interval, $\hat{\phi}_y<0\Leftrightarrow\phi_y>\mu$, $\vec{\phi}$ does not intersect $P$ again and, in fact, it is constrained on one of the two subspaces defined by $P$.
 	
 	The next time $\vec{\phi}$ intersects $P$ is at time $\tau_0+\tau_2$, when:
-	\begin{equation}
+	\begin{equation}\label{eq:mrc phiy eq mu}
 		\hat{\phi}_y(\tau_0+\tau_2)=0\Leftrightarrow\phi_y(\tau_0+\tau_2)=\mu,
 	\end{equation}
 	so the intersection point in this case is $\vec{\phi}(\tau_0+\tau_2)=\qn{\phi_x(\tau_0+\tau_2),\mu,\phi_z(\tau_0+\tau_2)}$. Moreover, $\vec{\phi}(\tau_0+\tau_2)$ is the symmetric of $\vec{\phi}(\tau_0)$ with respect to the $\phi_x\phi_z$ plane, so, in particular\footnote{\label{foot:right handedness}More formally, since $\vec{m}$, $\vec{\phi}$ and $\vec{\phi}^\prime=\vec{m}\times\vec{\phi}$ form a right--handed (not necessarily orthogonal) basis of the space, so $\vec{\phi}$ moves along $C_-$ from point $\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$ to point $\qn{-\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$.}:
@@ -757,6 +757,10 @@
 	\begin{equation}\label{eq:mrc matrix exponential}
 		e^{Mt}=\sum_{k=0}^\infty\frac{t^k}{k!}M^k.
 	\end{equation}
+	In particular, observe that for skew--symmetric matrices, i.e., $A^\dagger=-A$, we have\ednote{Again, maybe move this into the Appendix.}:
+	\begin{equation}\label{eq:mrc skew-symmetry}
+		e^{At}\pn{e^{At}}^\dagger=e^{At}e^{A^\dagger t}=e^{At}e^{-At}=e^{(A-A)t}=I_n\Rightarrow \pn{e^{At}}^{-1}=\pn{e^{At}}^\dagger.
+	\end{equation}
 	Now, recall that in every switching point, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $\hat{\phi}_y(\tau)=0$, or, equivalently, $\phi_y(\tau)=\mu$. In particular, for the first three switching points, $\tau=\tau_1$, $\tau=\tau_1+\tau_2$ and $\tau=\tau_1+\tau_2+\tau_3$, we have:
 	\begin{equation}\label{eq:mrc switching point phiy}
 		\phi_y(\tau_1)=\phi_y(\tau_1+\tau_2)=\phi_y(\tau_1+\tau_2+\tau_3)=\mu.
@@ -785,9 +789,11 @@
 	\begin{subequations}\label{eq:mrc mpm}
 		\begin{align}
 			M_+&=\tmatr{0}{-\frac{1}{\hbar}}{-v}{\frac{1}{\hbar}}{0}{0}{v}{0}{0},\\
-			M_-&=\tmatr{0}{-\frac{1}{\hbar}}{0}{\frac{1}{\hbar}}{0}{0}{0}{0}{0}.
+			M_-&=\tmatr{0}{-\frac{1}{\hbar}}{0}{\frac{1}{\hbar}}{0}{0}{0}{0}{0},
 		\end{align}
 	\end{subequations}
+	Also, since $M_\pm$ are skew--symmetric and given Eq.~\eqref{eq:mrc skew-symmetry}, $U_i$ are all orthogonal. i.e., $U_i^{-1}=U_i^{\dagger}$.
+	
 	We are interested, in particular, into the time evolution operators that concern transition of the system between the first three switching points, denoted by $U_i$, $i=1,2,3$, for simplicity, and defined as follows:
 	\begin{subequations}\label{eq:mrc time evolution}
 		\begin{align}
@@ -849,9 +855,24 @@
 		\begin{align}
 			U_1&=e^{M_+\tau_1}=e^{P_+\Delta_+P_+^{-1}\tau_1}=e^{P_+\Delta_+\tau_1P_+^{-1}}=P_+e^{\Delta_+\tau_1}P_+^{-1}=P_+e^{\Delta_+\tau_1}P_+^\dagger,\\
 			U_2&=e^{M_-\tau_2}=e^{P_-\Delta_-P_-^{-1}\tau_2}=e^{P_-\Delta_-\tau_2P_-^{-1}}=P_-e^{\Delta_-\tau_2}P_-^{-1}=P_-e^{\Delta_-\tau_2}P_-^\dagger,\\
-			U_3&=e^{M_+\tau_3}=e^{P_+\Delta_+P_+^{-1}\tau_3}=e^{P_+\Delta_+\tau_3P_+^{-1}}=P_+e^{\Delta_+\tau_3}P_+^{-1}=P_+e^{\Delta_+\tau_3}P_+^\dagger.
+			U_3&=e^{M_+\tau_3}=e^{P_+\Delta_+P_+^{-1}\tau_3}=e^{P_+\Delta_+\tau_3P_+^{-1}}=P_+e^{\Delta_+\tau_3}P_+^{-1}=P_+e^{\Delta_+\tau_3}P_+^\dagger.		
 		\end{align}
 	\end{subequations}
+	Now, given the above expressions for the time evolution operators, observe that:
+	\begin{subequations}\label{eq:mrc lambda t1 t2}
+		\begin{align}
+			\ket{\vec{\lambda}(\tau_1+\tau_2)}=U_2\ket{\vec{\lambda}(\tau_1)}\Rightarrow\ket{\vec{\lambda}(\tau_1)}&=U_2^{-1}\ket{\vec{\lambda}(\tau_1+\tau_2)},\\
+			\ket{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}&=U_3\ket{\vec{\lambda}(\tau_1+\tau_2)}.
+		\end{align}
+	\end{subequations}
+	Taking conjugates in Eqs.~\eqref{eq:mrc lambda t1 t2} and taking into account that $U_2^{-1}=U_2^\dagger$, we obtain:
+	\begin{subequations}
+		\begin{align}
+			\bra{\vec{\lambda}(\tau_1)}&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2,\\
+			\bra{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger.
+		\end{align}
+	\end{subequations}
+	Similarly, for $\vec{s}$ we have:
 	%
 	%
 	%
