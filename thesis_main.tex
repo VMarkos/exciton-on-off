@@ -775,8 +775,16 @@
 	\begin{align}\notag
 		\mu&=\ip{\vec{\lambda}(\tau_1)}{\vecy\times\vec{s}(\tau_1)}=\\\notag
 		&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
-		&=\ip{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}{\vecy\times\vec{s}(\tau_1+\tau_2+\tau_3)}.\label{eq:mrc convenient mixed product}
+		&=\ip{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}{\vecy\times\vec{s}(\tau_1+\tau_2+\tau_3)},\label{eq:mrc convenient mixed product}
 	\end{align}
+	where $\vecx$, $\vecy$, $\vecz$ are the usual orthonormal basis of $\R^{3\times 1}$, i.e.:
+	\begin{subequations}\label{eq:mrc r3 orthonormal basis}
+		\begin{align}
+			\vecx&=\qn{1,0,0}^T,\\
+			\vecy&=\qn{0,1,0}^T,\\
+			\vecz&=\qn{0,0,1}^T.
+		\end{align}
+	\end{subequations}
 	We will now express the first and last inner products in Eq.~\eqref{eq:mrc convenient mixed product} at time $\tau_1+\tau_2$. To that end, we first observe that the time evolution operators for the first three time intervals (between the first three switching points) are, given Eq.~\eqref{eq:mrc exp ode general solution}:
 	\begin{subequations}\label{eq:mrc time evolution operators}
 		\begin{align}
@@ -866,13 +874,59 @@
 		\end{align}
 	\end{subequations}
 	Taking conjugates in Eqs.~\eqref{eq:mrc lambda t1 t2} and taking into account that $U_2^{-1}=U_2^\dagger$, we obtain:
-	\begin{subequations}
+	\begin{subequations}\label{eq:mrc lambda rev}
 		\begin{align}
 			\bra{\vec{\lambda}(\tau_1)}&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2,\\
 			\bra{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger.
 		\end{align}
 	\end{subequations}
 	Similarly, for $\vec{s}$ we have:
+	\begin{subequations}\label{eq:mrc s rev}
+		\begin{align}
+			\ket{\vec{s}(\tau_1+\tau_2)}=U_2\ket{\vec{s}(\tau_1)}\Rightarrow\ket{\vec{s}(\tau_1)}&=U_2^\dagger\ket{\vec{s(\tau_1+\tau_2)}},\\
+			\ket{\vec{s}(\tau_1+\tau_2+\tau_3)}&=U_3\ket{\vec{s}(\tau_1+\tau_2)}.
+		\end{align}
+	\end{subequations}
+	Given Eqs.~\eqref{eq:mrc lambda rev} and Eqs.~\eqref{eq:mrc s rev}, Eq.~\eqref{eq:mrc convenient mixed product} can be re--written as follows:
+	\begin{align}\notag
+		\mu&=\ip{\vec{\lambda}(\tau_1)}{\vecy\times\vec{s}(\tau_1)}=\\\notag
+		&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\\notag
+		&=\ip{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}{\vecy\times\vec{s}(\tau_1+\tau_2+\tau_3)}\\\notag
+		\Leftrightarrow\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2\ket{\vecy\times\pn{U_2^\dagger\vec{s}(\tau_1+\tau_2)}}=\\\notag
+		&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
+		&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger\ket{\vecy\times\pn{U_3\vec{s}(\tau_1+\tau_2)}}.\label{eq:mrc convenient mp modified}
+	\end{align}
+	Recall that, as per Lemma~\ref{lem:appa skew-symmetric to cross-product}, we can express the cross product $\vecy\times\vec{v}$ for any vector $\vec{v}$ as matrix multiplication $Y\vec{v}$, where:
+	\begin{equation}\label{eq:mrc Y definition}
+		Y=\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}.
+	\end{equation}
+	Then, Eq.~\eqref{eq:mrc convenient mp modified} can be further simplified as follows:
+	\begin{align}\notag
+		\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2\ket{\vecy\times\pn{U_2^\dagger\vec{s}(\tau_1+\tau_2)}}=\\\notag
+		&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\\notag
+		&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger\ket{\vecy\times\pn{U_3\vec{s}(\tau_1+\tau_2)}}\\\notag
+		\Leftrightarrow\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2YU_2^\dagger\ket{\vec{s}(\tau_1+\tau_2)}=\\\notag
+		&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y\ket{\vec{s}(\tau_1+\tau_2)}=\\\notag
+		&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger YU_3\ket{\vec{s}(\tau_1+\tau_2)}\\\notag
+		\Leftrightarrow\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_2\ket{\vec{s}(\tau_1+\tau_2)}=\\\notag
+		&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y\ket{\vec{s}(\tau_1+\tau_2)}=\\
+		&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_3\ket{\vec{s}(\tau_1+\tau_2)},\label{eq:mrc convenient mp yi}
+	\end{align}
+	where:
+	\begin{subequations}
+		\begin{align}
+			Y_2&=U_2YU_2^\dagger,\\
+			Y_3&=U_3^\dagger YU_3.
+		\end{align}
+	\end{subequations}
+	Then, subtracting the first two equations of Eq.~\eqref{eq:mrc convenient mp yi} and then the last two we get:
+	\begin{subequations}
+		\begin{align}
+			\bra{\vec{\lambda}(\tau_1+\tau_2)}\pn{Y-Y_2}\ket{\vec{s}(\tau_1+\tau_2)}&=0,\\
+			\bra{\vec{\lambda}(\tau_1+\tau_2)}\pn{Y-Y_3}\ket{\vec{s}(\tau_1+\tau_2)}&=0.
+		\end{align}
+	\end{subequations}
+	Given that
 	%
 	%
 	%
