@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  8 APR 2025 22:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  9 APR 2025 10:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1291,21 +1291,24 @@ c}]
 
 [18]
 
+LaTeX Warning: Reference `eq:appa diagonal exponential' on page 19 undefined on
+ input line 861.
+
+
+
 [19]
 
 [20]
+
+[21]
 Chapter 4.
-
-
-[21
-
-]
-Chapter 5.
 
 
 [22
 
 ]
+Chapter 5.
+
 
 [23
 
@@ -1313,16 +1316,18 @@ Chapter 5.
 
 [24
 
+]
+
+[25
+
 
 ]
 Appendix A.
 
 
-[25
+[26
 
 ]
-
-[26]
 
 [27]
 
@@ -1338,7 +1343,11 @@ Appendix A.
 
 [33]
 
-[34] (./thesis_main.aux)
+[34]
+
+[35]
+
+[36] (./thesis_main.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-08-30>
@@ -1354,10 +1363,10 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 36433 strings out of 473579
- 707590 string characters out of 5728234
- 1541032 words of memory out of 5000000
- 58471 multiletter control sequences out of 15000+600000
+ 36457 strings out of 473579
+ 707962 string characters out of 5728234
+ 1541488 words of memory out of 5000000
+ 58476 multiletter control sequences out of 15000+600000
  576222 words of font info for 105 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,26n,107p,1418b,1435s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1402,10 +1411,10 @@ f-dist/fonts/type1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/2024
 2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb></usr/local/texli
 ve/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/te
 xlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on thesis_main.pdf (36 pages, 572887 bytes).
+Output written on thesis_main.pdf (38 pages, 580638 bytes).
 PDF statistics:
- 1127 PDF objects out of 1200 (max. 8388607)
- 803 compressed objects within 9 object streams
- 331 named destinations out of 1000 (max. 500000)
+ 1176 PDF objects out of 1200 (max. 8388607)
+ 835 compressed objects within 9 object streams
+ 350 named destinations out of 1000 (max. 500000)
  109 words of extra memory for PDF output out of 10000 (max. 10000000)
 

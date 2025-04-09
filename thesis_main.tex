@@ -920,13 +920,44 @@
 		\end{align}
 	\end{subequations}
 	Then, subtracting the first two equations of Eq.~\eqref{eq:mrc convenient mp yi} and then the last two we get:
-	\begin{subequations}
+	\begin{subequations}\label{eq:mrc convenient as matrices}
 		\begin{align}
 			\bra{\vec{\lambda}(\tau_1+\tau_2)}\pn{Y-Y_2}\ket{\vec{s}(\tau_1+\tau_2)}&=0,\\
 			\bra{\vec{\lambda}(\tau_1+\tau_2)}\pn{Y-Y_3}\ket{\vec{s}(\tau_1+\tau_2)}&=0.
 		\end{align}
 	\end{subequations}
-	Given that
+	Also, observe that since $Y$ is skew--symmetric, $Y_2$ and $Y_3$ are too, since\ednote{$Y_i$ are also real matrices, which is necessary to talk about cross products, maybe this should also be proven here or in an appendix (it is generally true for products of this form).}:
+	\begin{subequations}\label{eq:mrc convenient matrices as cross products}
+		\begin{align}\notag
+			Y_2^\dagger&=\pn{U_2YU_2^\dagger}^\dagger=\\\notag
+			&=\pn{U_2^\dagger}^\dagger Y^\dagger U_2^\dagger=\\\notag
+			&=U_2(-Y)U_2^\dagger=\\\notag
+			&=-U_2YU_2^\dagger=\\
+			&=-Y_2.\\\notag
+			Y_3^\dagger&=\pn{U_3^\dagger YU_3}^\dagger=\\\notag
+			&=U_3^\dagger Y^\dagger\pn{U_3^\dagger}^\dagger=\\\notag
+			&=U_3^\dagger(-Y)U_3=\\\notag
+			&=-U_3^\dagger YU_3=\\
+			&=-Y_3.
+		\end{align}
+	\end{subequations}
+	So, $Y_2$ and $Y_3$ acting by left multiplication can also be represented as vectors $\vec{y}_2$ and $\vec{y}_3$, respectively, acting by cross product from the left, as per Lemma~\ref{lem:appa skew-symmetric to cross-product}. Therefore Eqs.~\eqref{eq:mrc convenient as matrices} can be re--written as:
+	\begin{subequations}\label{eq:mrc convenient as cross}
+		\begin{align}
+			\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vec{y}_2)\times\vec{s}(\tau_1+\tau_2)}&=0,\\
+			\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vec{y}_3)\times\vec{s}(\tau_1+\tau_2)}&=0.
+		\end{align}
+	\end{subequations}
+	Recalling that the Lagrange multiplier vector $\vec{\lambda}$, corresponding to inequality\ednote{This can also be formalized as $\vec{\lambda}(\tau_1+\tau_2)$ being member of both spaces perpendicular to $Y-Y_2$ and $Y-Y_3$, i.e., it has dimension at least $1$, and then proceed from there, however, it seems a bit more complex to handle.} constraints, is non--zero at any time, we have, in particular, that $\vec{\lambda}(\tau_1+\tau_2)\neq\vec{0}$, so, from Eqs.~\eqref{eq:mrc convenient as cross} we infer that $\vec{\lambda}(\tau_1+\tau_2)$ is perpendicular to the plane defined by $\vecy-\vec{y}_2$ and $\vec{s}(\tau_1+\tau_2)$ and the plane defined by $\vecy-\vec{y}_3$ and $\vec{s}(\tau_1+\tau_2)$. Since all vectors are three--dimensional, those two planes coincide, so all three vectors $\vecy-\vec{y}_2$, $\vecy-\vec{y}_3$, and $\vec{s}(\tau_1+\tau_2)$ are coplanar, i.e.:
+	\begin{equation}\label{eq:mrc det coplanar}
+		\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0.
+	\end{equation}
+	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, as follows:
+	\begin{subequations}
+		\begin{align}
+			Y_2&=
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
@@ -1361,14 +1392,43 @@
 	\end{proof}
 
 	\begin{lemma}\label{lem:matrix exponential diagonal}
-		For two matrices $A,B\in\Co^{n\times n}$ such that $B$ is invertible, it holds that:
-		\begin{equation}\label{eq:appa diagonal exponential}
-			e^{BAB^{-1}}=Be^AB^{-1}.
+		Let two matrices $A,B\in\Co^{n\times n}$ and define $e^{A}$ as:\ednote{Since we provide the definition, we might also need to prove that the matrix exponential is well defined (?).}
+		\begin{equation}
+			e^{A}=\sum_{k=0}^\infty\frac{1}{k!}A^k.
 		\end{equation}
+		Then, the following hold:
+		\begin{enumerate}
+			\item $\pn{e^A}^\dagger=e^{A^\dagger}$.
+			\item If $A$, $B$ commute, then $e^{A}e^{B}=e^{A+B}$.
+			\item If $B$ is invertible, then $e^{BAB^{-1}}=Be^AB^{-1}$.
+		\end{enumerate}
 	\end{lemma}
 
 	\begin{proof}
-		
+		\begin{enumerate}
+			\item Observe that, by the definition of the matrix exponential, we have:
+			\begin{align}\notag
+				\pn{e^A}^\dagger&=\pn{\sum_{k=0}^\infty\frac{1}{k!}A^k}^\dagger=\\\notag
+				&=\sum_{k=0}^\infty\frac{1}{k!}\pn{A^k}^\dagger=\\\notag
+				&=\sum_{k=0}^\infty\frac{1}{k!}\pn{A^\dagger}^k=\\
+				&=e^{A^\dagger}.
+			\end{align}
+			\item Given that $AB=BA$ we have:
+			\begin{equation}\label{eq:appa binomial thm}
+				\pn{A+B}^n=\sum_{k=0}^n\binom{n}{k}A^kB^{n-k}.
+			\end{equation}
+			Given the above binomial expansion, we have:
+			\begin{align}\notag
+				e^{A+B}&=\sum_{n=0}^\infty\frac{1}{n!}\pn{A+B}^n\xlongequal{\eqref{eq:appa binomial thm}}\\\notag
+				&=\sum_{n=0}^\infty\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}A^kB^{n-k}=\\\notag
+				&=\sum_{n=0}^\infty\frac{1}{n!}\sum_{k=0}^n\frac{n!}{k!(n-k)!}A^kB^{n-k}=\\\notag
+				&=\sum_{n=0}^\infty\sum_{k=0}^n\frac{1}{k!(n-k)!}A^kB^{n-k}=\\\notag
+				&=\sum_{k=0}^\infty\sum_{n=k}^\infty\frac{1}{k!(n-k)!}A^kB^{n-k}\xlongequal[m\in\N]{m=n-k}\\\notag
+				&=\sum_{n=0}^\infty\sum_{m=0}^\infty\frac{1}{k!m!}A^{k}B^m=\\\notag
+				&=\sum_{n=0}^\infty\frac{1}{k!}A^k\sum_{m=0}^\infty\frac{1}{m!}B^m=\\
+				&=e^{A}e^{B}.
+			\end{align}
+		\end{enumerate}
 	\end{proof}
 	\end{appendices}
 \end{document}
