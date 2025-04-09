@@ -852,13 +852,13 @@
 		\begin{align}
 			\vec{m}_+&=\qn{0,-u,\frac{1}{\hbar}}^T,\\
 			\vec{m}_-&=\qn{0,0,\frac{1}{\hbar}}^T,\\
-			P_+&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_+}}},\\
+			P_+&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}},\\
 			P_-&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0},\\
 			\Delta_+&=\diag\pn{0,i\norm{\vec{m}_+},-i\norm{\vec{m}_+}},\\
 			\Delta_-&=\diag\pn{0,\frac{i}{\hbar},-\frac{i}{\hbar}}.
 		\end{align}
 	\end{subequations}
-	Using Eq.~\eqref{eq:appa diagonal exponential} we can re--write the time evolution operators from Eq.~\eqref{eq:mrc time evolution} as follows:
+	Using Lemma~\ref{lem:matrix exponential diagonal} we can re--write the time evolution operators from Eq.~\eqref{eq:mrc time evolution} as follows:
 	\begin{subequations}\label{eq:mrc time evol exp}
 		\begin{align}
 			U_1&=e^{M_+\tau_1}=e^{P_+\Delta_+P_+^{-1}\tau_1}=e^{P_+\Delta_+\tau_1P_+^{-1}}=P_+e^{\Delta_+\tau_1}P_+^{-1}=P_+e^{\Delta_+\tau_1}P_+^\dagger,\\
@@ -954,8 +954,28 @@
 	\end{equation}
 	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, as follows:
 	\begin{subequations}
-		\begin{align}
-			Y_2&=
+		\begin{align}\notag
+			U_2&=P_-e^{\Delta_-\tau_2}P_-^\dagger=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0}\tmatr{1}{0}{0}{0}{e^{i\tau_2/\hbar}}{0}{0}{0}{e^{-i\tau_2/\hbar}}\tmatr{0}{0}{1}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{0}{\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{0}=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0}\tmatr{0}{0}{1}{-\frac{i}{\sqrt{2}}e^{i\tau_2/\hbar}}{\frac{1}{\sqrt{2}}e^{i\tau_2/\hbar}}{0}{\frac{i}{\sqrt{2}}e^{-i\tau_2/\hbar}}{\frac{1}{\sqrt{2}}e^{-i\tau_2/\hbar}}{0}=\\\notag
+			&=\tmatr{\frac{1}{2}\pn{e^{i\tau_2/\hbar}+e^{-i\tau_2/\hbar}}}{\frac{i}{2}\pn{e^{i\tau_2/\hbar}-e^{-i\tau_2/\hbar}}}{0}{-\frac{i}{2}\pn{e^{i\tau_2/\hbar}-e^{-i\tau_2/\hbar}}}{\frac{1}{2}\pn{e^{i\tau_2/\hbar}+e^{-i\tau_2/\hbar}}}{0}{0}{0}{1}=\\
+			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}.\\\notag
+			Y_2&=U_2YU_2^\dagger=\\\notag
+			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
+			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}%
+			\tmatr{\cos\frac{\tau_2}{\hbar}}{\sin\frac{\tau_2}{\hbar}}{0}{-\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}=\\\notag
+			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
+			\tmatr{0}{0}{1}{0}{0}{0}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}=\\
+			&=\tmatr{0}{0}{\cos\frac{\tau_2}{\hbar}}{0}{0}{\sin\frac{\tau_2}{\hbar}}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}.\label{eq:mrc Y2 expression}\\\notag
+			U_3&=P_+e^{\Delta_+\tau_3}P_+^\dagger=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}%
+			\tmatr{1}{0}{0}{0}{e^{i\norm{\vec{m}_+}\tau_3}}{0}{0}{0}{e^{-i\norm{\vec{m}_+}\tau_3}}\\\notag%
+			&\hphantom{{}={}}\times\tmatr{0}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}} {\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}\\\notag%
+			&\hphantom{{}={}}\times\tmatr{0}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}%
+			{-\frac{i}{\sqrt{2}}e^{i\norm{\vec{m}_+}\tau_3}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}e^{i\norm{\vec{m}_+}\tau_3}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}e^{i\norm{\vec{m}_+}\tau_3}}%
+			{\frac{i}{\sqrt{2}}e^{-i\norm{\vec{m}_+}\tau_3}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}e^{-i\norm{\vec{m}_+}\tau_3}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}e^{-i\norm{\vec{m}_+}\tau_3}}=\\\notag
+			&=\tmatr{}{}{}{}{}{}{}{}{}
 		\end{align}
 	\end{subequations}
 	%
@@ -1427,6 +1447,20 @@
 				&=\sum_{n=0}^\infty\sum_{m=0}^\infty\frac{1}{k!m!}A^{k}B^m=\\\notag
 				&=\sum_{n=0}^\infty\frac{1}{k!}A^k\sum_{m=0}^\infty\frac{1}{m!}B^m=\\
 				&=e^{A}e^{B}.
+			\end{align}
+			\item Assuming that $B$ is invertible, observe at first that:
+			\begin{align}\notag
+				\pn{BAB^{-1}}^k&=\underbrace{(BAB^{-1})(BAB^{-1})\cdots(BAB^{-1})}_{k\text{ times}}=\\\notag
+				&=B\underbrace{(A\cancelto{I}{B^{-1}B})(A\cancelto{I}{B^{-1}B})\cdots(A\cancelto{I}{B^{-1}B})}_{k-1\text{ times}}AB^{-1}=\\\notag
+				&=B\underbrace{AA\cdots A}_{k-1\text{ times}}AB^{-1}=\\
+				&=BA^kB^{-1}.\label{eq:appa a to k}
+			\end{align}
+			Using Eq.\eqref{eq:appa a to k} we get:
+			\begin{align}\notag
+				e^{BAB^{-1}}&=\sum_{k=0}^\infty\frac{1}{k!}\pn{BAB^{-1}}^k\xlongequal{\eqref{eq:appa a to k}}\\\notag
+				&=\sum_{k=0}^\infty\frac{1}{k!}BA^kB^{-1}=\\\notag
+				&=B\pn{\sum_{k=0}^\infty\frac{1}{k!}A^k}B^{-1}=\\
+				&=Be^AB^{-1}.
 			\end{align}
 		\end{enumerate}
 	\end{proof}
