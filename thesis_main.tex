@@ -1016,9 +1016,18 @@
 	\begin{subequations}\label{eq:mrc y2 y3 vectors}
 		\begin{align}
 			\vec{y}_2&=\qn{-\sin\frac{\tau_2}{\hbar},\cos\frac{\tau_2}{\hbar},0}^T,\\
-			\vec{y}_3&=\qn{\frac{1}{\hbar\omega_+}\sin(\omega_+\tau_3),\frac{1}{\omega_+^2}\pn{v^2+\frac{1}{\hbar^2}\cos(\omega_+\tau_3)},-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}^T.
+			\vec{y}_3&=\qn{\frac{1}{\hbar\omega_+}\sin(\omega_+\tau_3),\frac{1}{\omega_+^2}\pn{v^2+\frac{1}{\hbar^2}\cos(\omega_+\tau_3)},-\frac{v}{\hbar\omega_+^2}\pn{1-\cos(\omega_+\tau_3)}}^T.
 		\end{align}
 	\end{subequations}
+	Now, we compute $\vec{s}(\tau_1+\tau_2)$, assuming that we start from $\vec{b}(0)=\qn{1,0}^T$, i.e., $\vec{s}(0)=\qn{0,0,1}^T$ (see Eqs.~\eqref{eq:mrc bloch eqns}). Prior to that, observe that $U_1$ can be computed from the expression of $U_3$ by substituting $\tau_3$ with $\tau_1$, i.e.:
+	\begin{equation}\label{eq:mrc u1}
+		U_1=
+	\end{equation}
+	So, we compute $\vec{s}(\tau_1+\tau_2)$ as follows:
+	\begin{align}\notag
+		\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)\xlongequal{}\\\notag
+		&=
+	\end{align}
 	%
 	%
 	%
