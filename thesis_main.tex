@@ -952,7 +952,7 @@
 	\begin{equation}\label{eq:mrc det coplanar}
 		\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0.
 	\end{equation}
-	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, as follows:\ednote{In what follows, alignment has to be fixed quite a bit\ldots}
+	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$. We denote $\norm{\vec{m}_+}$ by $\omega_+$ and $\omega_+\tau_3$ by $\theta_+$ to simplify notation in the following computations:
 	\begin{subequations}
 		\begin{align}\notag
 			U_2&=P_-e^{\Delta_-\tau_2}P_-^\dagger=\\\notag
@@ -966,41 +966,57 @@
 			\tmatr{\cos\frac{\tau_2}{\hbar}}{\sin\frac{\tau_2}{\hbar}}{0}{-\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}=\\\notag
 			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
 			\tmatr{0}{0}{1}{0}{0}{0}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}=\\
-			&=\tmatr{0}{0}{\cos\frac{\tau_2}{\hbar}}{0}{0}{\sin\frac{\tau_2}{\hbar}}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}.\label{eq:mrc Y2 expression}\\\notag
+			&=\tmatr{0}{0}{\cos\frac{\tau_2}{\hbar}}{0}{0}{\sin\frac{\tau_2}{\hbar}}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}.\label{eq:mrc Y2 matrix}\\\notag
 			U_3&=P_+e^{\Delta_+\tau_3}P_+^\dagger=\\\notag
-			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}%
-			\tmatr{1}{0}{0}{0}{e^{i\norm{\vec{m}_+}\tau_3}}{0}{0}{0}{e^{-i\norm{\vec{m}_+}\tau_3}}\\\notag%
-			&\hphantom{{}={}}\times\tmatr{0}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}} {\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}=\\\notag
-			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}\\\notag%
-			&\hphantom{{}={}}\times\tmatr{0}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}%
-			{-\frac{i}{\sqrt{2}}e^{i\norm{\vec{m}_+}\tau_3}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}e^{i\norm{\vec{m}_+}\tau_3}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}e^{i\norm{\vec{m}_+}\tau_3}}%
-			{\frac{i}{\sqrt{2}}e^{-i\norm{\vec{m}_+}\tau_3}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}e^{-i\norm{\vec{m}_+}\tau_3}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}e^{-i\norm{\vec{m}_+}\tau_3}}=\\\notag
-			&=\tmatr{\frac{1}{2}\pn{e^{i\norm{\vec{m}_+}\tau_3}+e^{-i\norm{\vec{m}_+}\tau_3}}}{\frac{i\pn{e^{i\norm{\vec{m}_+}\tau_3}-e^{-i\norm{\vec{m}_+}\tau_3}}}{2\hbar\norm{\vec{m}_+}}}{\frac{iv\pn{e^{i\norm{\vec{m}_+}\tau_3}-e^{-i\norm{\vec{m}_+}\tau_3}}}{2\norm{\vec{m}_+}}}%
-			{-\frac{i\pn{e^{i\norm{\vec{m}_+}\tau_3}-e^{-i\norm{\vec{m}_+}\tau_3}}}{2\hbar\norm{\vec{m}_+}}}{\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{e^{i\norm{\vec{m}_+}\tau_3}+e^{-i\norm{\vec{m}_+}\tau_3}}{2\hbar^2\norm{\vec{m}_+}^2}}{-\frac{v}{\hbar\norm{\vec{m}_+}^2}+\frac{v\pn{e^{i\norm{\vec{m}_+}\tau_3}+e^{-i\norm{\vec{m}_+}\tau_3}}}{2\hbar\norm{\vec{m}_+}^2}}%
-			{-\frac{iv\pn{e^{i\norm{\vec{m}_+}\tau_3}-e^{-i\norm{\vec{m}_+}\tau_3}}}{2\norm{\vec{m}_+}}}{-\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{v\pn{e^{i\norm{\vec{m}_+}\tau_3}+e^{-i\norm{\vec{m}_+}\tau_3}}}{2\hbar\norm{\vec{m}_+}^2}}{\frac{1}{\hbar^2\norm{\vec{m}_+}^2}+\frac{v^2\pn{e^{i\norm{\vec{m}_+}\tau_3}+e^{-i\norm{\vec{m}_+}\tau_3}}}{2\norm{\vec{m}_+}^2}}=\\
-			&=\tmatr{\cos\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{1}{\hbar\norm{\vec{\vec{m}_+}}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}%
-			{\frac{1}{\hbar\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{1}{\hbar^2\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v}{\hbar\norm{\vec{m}_+}^2}\pn{1-\cos\pn{\norm{\vec{m}_+}\tau_3}}}%
-			{\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{v}{\hbar\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{1}{\hbar^2\norm{\vec{m}_+}^2}+\frac{v^2}{\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\omega_+}}{\frac{1}{\sqrt{2}\hbar\omega_+}}{\frac{1}{\sqrt{2}\hbar\omega_+}}{\frac{1}{\hbar\omega_+}}{\frac{v}{\sqrt{2}\omega_+}}{\frac{v}{\sqrt{2}\omega_+}}%
+			\tmatr{1}{0}{0}{0}{e^{i\theta_+}}{0}{0}{0}{e^{-i\theta_+}}%
+			\tmatr{0}{-\frac{v}{\omega_+}}{\frac{1}{\hbar\omega_+}}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\omega_+}}{\frac{v}{\sqrt{2}\omega_+}} {\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\omega_+}}{\frac{v}{\sqrt{2}\omega_+}}=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\omega_+}}{\frac{1}{\sqrt{2}\hbar\omega_+}}{\frac{1}{\sqrt{2}\hbar\omega_+}}{\frac{1}{\hbar\omega_+}}{\frac{v}{\sqrt{2}\omega_+}}{\frac{v}{\sqrt{2}\omega_+}}%
+			\tmatr{0}{-\frac{v}{\omega_+}}{\frac{1}{\hbar\omega_+}}%
+			{-\frac{i}{\sqrt{2}}e^{i\theta_+}}{\frac{1}{\sqrt{2}\hbar\omega_+}e^{i\theta_+}}{\frac{v}{\sqrt{2}\omega_+}e^{i\theta_+}}%
+			{\frac{i}{\sqrt{2}}e^{-i\theta_+}}{\frac{1}{\sqrt{2}\hbar\omega_+}e^{-i\theta_+}}{\frac{v}{\sqrt{2}\omega_+}e^{-i\theta_+}}=\\\notag
+			&=\tmatr{\frac{1}{2}\pn{e^{i\theta_+}+e^{-i\theta_+}}}{\frac{i\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\hbar\omega_+}}{\frac{iv\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\omega_+}}%
+			{-\frac{i\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\hbar\omega_+}}{\frac{v^2}{\omega_+^2}+\frac{e^{i\theta_+}+e^{-i\theta_+}}{2\hbar^2\omega_+^2}}{-\frac{v}{\hbar\omega_+^2}+\frac{v\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\hbar\omega_+^2}}%
+			{-\frac{iv\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\omega_+}}{-\frac{v}{\hbar\omega_+^2}+\frac{v\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\hbar\omega_+^2}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\omega_+^2}}=\\
+			&=\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega_+}\sin\theta_+}{-\frac{v}{\omega_+}\sin\theta_+}%
+			{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}%
+			{\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}\\\notag
 			Y_3&=U_3^\dagger YU_3=\\\notag
-			&=\tmatr{\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{1}{\hbar\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}
+			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v}{\omega_+}\sin\theta_+}
 			%
-			{-\frac{1}{\hbar\norm{\vec{\vec{m}_+}}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{1}{\hbar^2\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{v}{\hbar\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}%
-			{-\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v}{\hbar\norm{\vec{m}_+}^2}\pn{1-\cos\pn{\norm{\vec{m}_+}\tau_3}}}{\frac{1}{\hbar^2\norm{\vec{m}_+}^2}+\frac{v^2}{\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}\\\notag
-			&\hphantom{{}={}}\times\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}\\\notag
-			&\hphantom{{}={}}\times\tmatr{\cos\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{1}{\hbar\norm{\vec{\vec{m}_+}}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}%
-			{\frac{1}{\hbar\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{1}{\hbar^2\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v}{\hbar\norm{\vec{m}_+}^2}\pn{1-\cos\pn{\norm{\vec{m}_+}\tau_3}}}%
-			{\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{v}{\hbar\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{1}{\hbar^2\norm{\vec{m}_+}^2}+\frac{v^2}{\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}=\\\notag
-			&=\tmatr{\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{1}{\hbar\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}
+			{-\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}%
+			{-\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}%
+			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}\\\notag
+			&\hphantom{{}={}}\times\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega_+}\sin\theta_+}{-\frac{v}{\omega_+}\sin\theta_+}%
+			{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}%
+			{\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}=\\\notag
+			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v}{\omega_+}\sin\theta_+}
 			%
-			{-\frac{1}{\hbar\norm{\vec{\vec{m}_+}}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{1}{\hbar^2\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{v}{\hbar\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}%
-			{-\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v}{\hbar\norm{\vec{m}_+}^2}\pn{1-\cos\pn{\norm{\vec{m}_+}\tau_3}}}{\frac{1}{\hbar^2\norm{\vec{m}_+}^2}+\frac{v^2}{\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}\\\notag
-			&\hphantom{{}={}}\times\tmatr{\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{-\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{v}{\hbar\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{1}{\hbar^2\norm{\vec{m}_+}^2}+\frac{v^2}{\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}%
+			{-\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}%
+			{-\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}\\\notag
+			&\hphantom{{}={}}\times\tmatr{\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}%
 			{0}{0}{0}%
-			{-\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{1}{\hbar\norm{\vec{\vec{m}_+}}}\sin\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v}{\norm{\vec{m}_+}}\sin\pn{\norm{\vec{m}_+}\tau_3}}
-			=\\
-			&=\tmatr{0}{\frac{v}{\hbar\norm{\vec{m}_+}^2}-\frac{v^2}{\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v^2}{\norm{\vec{m}_+}^2}+\frac{1}{\hbar^2\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}%
-			{-\frac{v}{\hbar\norm{\vec{m}_+}^2}+\frac{v^2}{\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{0}{-\frac{v^3+\frac{1}{\hbar^3}}{\norm{\vec{m}_+}^3}\sin(\norm{\vec{m}_+}\tau_3)}%
-			{-\frac{v^2}{\norm{\vec{m}_+}^2}-\frac{1}{\hbar^2\norm{\vec{m}_+}^2}\cos\pn{\norm{\vec{m}_+}\tau_3}}{\frac{v^3+\frac{1}{\hbar^3}}{\norm{\vec{m}_+}^3}\sin(\norm{\vec{m}_+}\tau_3)}{0}.\label{eq:mrc Y3 matrix}
+			{-\cos\theta_+}{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v}{\omega_+}\sin\theta_+}
+			=\\\notag
+			&=\tmatr{0}{\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}%
+			{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{0}{-\frac{\frac{v^2}{\hbar}+\frac{1}{\hbar^3}}{\omega_+^3}\sin\theta_+}%
+			{-\frac{v^2}{\omega_+^2}-\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{\frac{\frac{v^2}{\hbar}+\frac{1}{\hbar^3}}{\omega_+^3}\sin\theta_+}{0}=\\\notag
+			&=\tmatr{0}{\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}%
+			{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{0}{-\frac{v^2+\frac{1}{\hbar^2}}{\hbar\omega_+^3}\sin\theta_+}%
+			{-\frac{v^2}{\omega_+^2}-\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{\frac{v^2+\frac{1}{\hbar^2}}{\hbar\omega_+^3}\sin\theta_+}{0}=\\\notag
+			&=\tmatr{0}{\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}%
+			{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{0}{-\frac{\omega_+^2}{\hbar\omega_+^3}\sin\theta_+}%
+			{-\frac{v^2}{\omega_+^2}-\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{\frac{\omega_+^2}{\hbar\omega_+^3}\sin\theta_+}{0}=\\
+			&=\tmatr{0}{\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}%
+			{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{0}{-\frac{1}{\hbar\omega_+}\sin\theta_+}%
+			{-\frac{v^2}{\omega_+^2}-\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{\frac{1}{\hbar\omega_+}\sin\theta_+}{0}.\label{eq:mrc Y3 matrix}
+		\end{align}
+	\end{subequations}
+	Given Eqs.~\eqref{eq:mrc Y2 matrix} and \eqref{eq:mrc Y3 matrix}, $\vec{y}_2$ and $\vec{y}_3$ read, substituting $\theta_+$ by $\omega_+\tau_3$:
+	\begin{subequations}\label{eq:mrc y2 y3 vectors}
+		\begin{align}
+			\vec{y}_2&=\qn{-\sin\frac{\tau_2}{\hbar},\cos\frac{\tau_2}{\hbar},0}^T,\\
+			\vec{y}_3&=\qn{\frac{1}{\hbar\omega_+}\sin(\omega_+\tau_3),\frac{1}{\omega_+^2}\pn{v^2+\frac{1}{\hbar^2}\cos(\omega_+\tau_3)},-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}^T.
 		\end{align}
 	\end{subequations}
 	%
