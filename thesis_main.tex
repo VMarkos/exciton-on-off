@@ -1070,12 +1070,12 @@
 		{0}{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
 		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}%
 		{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}\\\notag%
-		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\det\qmatr{-\hatm_z\sin\pn{\omega_+\tau_3}}{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}%
+		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\det\qmatr{-\hatm_z\sin\pn{\omega_+\tau_3}}{\hatm_y\sin\pn{\omega_+\tau_1}\cos\frac{\tau_2}{\hbar}-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\sin\frac{\tau_2}{\hbar}}%
 		{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
 		&=\sin\frac{\tau_2}{\hbar}\lpn{\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
 		&\hphantom{=\sin\frac{\tau_2}{\hbar}}\rpn{\times\pn{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}}\\\notag
-		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\lpn{-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}}\\
-		&\eqpad\hphantom{-\pn{1-\cos\frac{\tau_2}{\hbar}}}\rpn{\times\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}.\label{eq:mrc det on col 1}
+		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\lpn{-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\
+		&\eqpad\hphantom{-\pn{1-\cos\frac{\tau_2}{\hbar}}}\rpn{\times\hatm_y\sin\pn{\omega_+\tau_1}\cos\frac{\tau_2}{\hbar}-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\sin\frac{\tau_2}{\hbar}}.\label{eq:mrc det on col 1}
 	\end{align}
 	Evaluating the integral condition \eqref{eq:mrc integral condition} using the shape of the optimal control function $u(\tau)$ as in Eq.~\eqref{eq:mrc optimal u} we obtain:
 	\begin{equation}
@@ -1084,9 +1084,20 @@
 	so we can express $\tau_1$ as a function of $\tau_3$ (or vice--versa). Consequently, it should be more convenient to factor out any terms containing $\tau_2$ in Eq.~\eqref{eq:mrc det on col 1} and then solve for $\tau_2$. To that end, we set:
 	\begin{subequations}\label{eq:mrc det shorthands}
 		\begin{align}
-			A_1&=
+			A_1&=\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}},\\
+			A_2&=\hatm_y^2\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1},\\
+			A_3&=\hatm_y^2\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{1-\cos\pn{\omega_+\tau_1}},\\
+			A_4&=-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}.
 		\end{align}
 	\end{subequations}
+	Using Eqs.~\eqref{eq:mrc det shorthands} we can re--write Eq.~\eqref{eq:mrc det on col 1} as follows:
+	\begin{align}\notag
+		&\eqpad\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=\\\notag
+		&=\sin\frac{\tau_2}{\hbar}\pn{A_1+A_2\sin\frac{\tau_2}{\hbar}+A_3\cos\frac{\tau_2}{\hbar}}-\pn{1-\cos\frac{\tau_2}{\hbar}}\pn{A_4+A_2\cos\frac{\tau_2}{\hbar}-A_3\sin\frac{\tau_2}{\hbar}}=\\\notag
+		&=A_1\sin\frac{\tau_2}{\hbar}+A_2\sin^2\frac{\tau_2}{\hbar}+\cancel{A_3\sin\frac{\tau_2}{\hbar}\cos\frac{\tau_2}{\hbar}}-A_4-A_2\cos\frac{\tau_2}{\hbar}+A_3\sin\frac{\tau_2}{\hbar}+A_4\cos\frac{\tau_2}{\hbar}+\\\notag
+		&\eqpad+A_2\cos^2\frac{\tau_2}{\hbar}-\cancel{A_3\sin\frac{\tau_2}{\hbar}\cos\frac{\tau_2}{\hbar}}=\\\notag
+		&=
+	\end{align}
 	%
 	%
 	%
