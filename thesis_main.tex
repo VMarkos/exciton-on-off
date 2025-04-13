@@ -731,7 +731,7 @@
 		\centering
 		\input{./assets/u_shape.tex}
 		\caption{The shape of the optimal control in the case of bang--bang solutions to our problem. Below the $\tau$ axis we also present the sign of $\hat{\phi}_y=\mu-\phi_y$ for juxtaposition with $u(\tau)$ --- see also Table~\ref{tab:mrc hat phi sign with u values}.}
-		\label{fig:mrc optimal u shape}.
+		\label{fig:mrc optimal u shape}
 	\end{figure}
 
 	Given the above representation and considering $v$ as a constant parameter we can manipulate, computing $u$ has been reduced to computing the values of $\tau_i$, $i=1,2,3$ as functions of our system's constants. To begin with, observe that in the general case, the total duration of $T$ of the phenomenon comprises of:
@@ -1074,10 +1074,19 @@
 		{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
 		&=\sin\frac{\tau_2}{\hbar}\lpn{\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
 		&\hphantom{=\sin\frac{\tau_2}{\hbar}}\rpn{\times\pn{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}}\\\notag
-		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\lpn{-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}}\\\notag
-		&\eqpad\hphantom{-\pn{1-\cos\frac{\tau_2}{\hbar}}}\rpn{\times\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}=\\\notag
-		&=
+		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\lpn{-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}}\\
+		&\eqpad\hphantom{-\pn{1-\cos\frac{\tau_2}{\hbar}}}\rpn{\times\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}.\label{eq:mrc det on col 1}
 	\end{align}
+	Evaluating the integral condition \eqref{eq:mrc integral condition} using the shape of the optimal control function $u(\tau)$ as in Eq.~\eqref{eq:mrc optimal u} we obtain:
+	\begin{equation}
+		\theta_i-\theta_f=\int_0^Tu(\tau)d\tau\Rightarrow\theta_i-\theta_f=v\pn{2\tau_1+(k-1)\tau_3},
+	\end{equation}
+	so we can express $\tau_1$ as a function of $\tau_3$ (or vice--versa). Consequently, it should be more convenient to factor out any terms containing $\tau_2$ in Eq.~\eqref{eq:mrc det on col 1} and then solve for $\tau_2$. To that end, we set:
+	\begin{subequations}\label{eq:mrc det shorthands}
+		\begin{align}
+			A_1&=
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
