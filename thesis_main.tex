@@ -103,6 +103,7 @@
 \renewcommand{\appendixpagename}{Appendix}
 
 \newcommand{\lrapad}{\hphantom{{}\Leftrightarrow{}}}
+\newcommand{\eqpad}{\hphantom{{}\Leftrightarrow{}}}
 
 \newcommand{\Co}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -131,6 +132,7 @@
 \newcommand{\vecx}{{\hat{\vec{x}}}}
 \newcommand{\vecy}{{\hat{\vec{y}}}}
 \newcommand{\vecz}{{\hat{\vec{z}}}}
+\newcommand{\hatm}{{\hat{\vec{m}}}}
 
 \newcommand{\vo}{{\hat{\vec{v}}_0}}
 \newcommand{\vpm}{{\hat{\vec{v}}_{\pm}}}
@@ -185,6 +187,8 @@
 		\end{array}\right]}}
 	
 \newcommand{\pn}[1]{\left({#1}\right)}
+\newcommand{\lpn}[1]{\left({#1}\right.}
+\newcommand{\rpn}[1]{\left.{#1}\right)}
 \newcommand{\qn}[1]{\left[{#1}\right]}
 \newcommand{\mn}[1]{\left\{{#1}\right\}}
 \newcommand{\norm}[1]{\left\lVert{#1}\right\rVert}
@@ -987,14 +991,14 @@
 			{-\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}%
 			{-\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}%
 			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}\\\notag
-			&\hphantom{{}={}}\times\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega_+}\sin\theta_+}{-\frac{v}{\omega_+}\sin\theta_+}%
+			&\eqpad\times\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega_+}\sin\theta_+}{-\frac{v}{\omega_+}\sin\theta_+}%
 			{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}%
 			{\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}=\\\notag
 			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v}{\omega_+}\sin\theta_+}
 			%
 			{-\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}%
 			{-\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}\\\notag
-			&\hphantom{{}={}}\times\tmatr{\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}%
+			&\eqpad\times\tmatr{\frac{v}{\omega_+}\sin\theta_+}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\theta_+}%
 			{0}{0}{0}%
 			{-\cos\theta_+}{\frac{1}{\hbar\omega_+}\sin\theta_+}{\frac{v}{\omega_+}\sin\theta_+}
 			=\\\notag
@@ -1016,16 +1020,62 @@
 	\begin{subequations}\label{eq:mrc y2 y3 vectors}
 		\begin{align}
 			\vec{y}_2&=\qn{-\sin\frac{\tau_2}{\hbar},\cos\frac{\tau_2}{\hbar},0}^T,\\
-			\vec{y}_3&=\qn{\frac{1}{\hbar\omega_+}\sin(\omega_+\tau_3),\frac{1}{\omega_+^2}\pn{v^2+\frac{1}{\hbar^2}\cos(\omega_+\tau_3)},-\frac{v}{\hbar\omega_+^2}\pn{1-\cos(\omega_+\tau_3)}}^T.
+			\vec{y}_3&=\qn{\frac{1}{\hbar\omega_+}\sin(\omega_+\tau_3),\frac{1}{\omega_+^2}\pn{v^2+\frac{1}{\hbar^2}\cos(\omega_+\tau_3)},-\frac{v}{\hbar\omega_+^2}\pn{1-\cos(\omega_+\tau_3)}}^T.\label{eq:mrc y3}
 		\end{align}
 	\end{subequations}
 	Now, we compute $\vec{s}(\tau_1+\tau_2)$, assuming that we start from $\vec{b}(0)=\qn{1,0}^T$, i.e., $\vec{s}(0)=\qn{0,0,1}^T$ (see Eqs.~\eqref{eq:mrc bloch eqns}). Prior to that, observe that $U_1$ can be computed from the expression of $U_3$ by substituting $\tau_3$ with $\tau_1$, i.e.:
 	\begin{equation}\label{eq:mrc u1}
-		U_1=
+		U_1=\tmatr{\cos\pn{\omega_+\tau_1}}{-\frac{1}{\hbar\omega_+}\sin\pn{\omega_+\tau_1}}{-\frac{v}{\omega_+}\sin\pn{\omega_+\tau_1}}%
+		{\frac{1}{\hbar\omega_+}\sin\pn{\omega_+\tau_1}}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\pn{\omega_+\tau_1}}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\pn{\omega_+\tau_1}}}%
+		{\frac{v}{\omega_+}\sin\pn{\omega_+\tau_1}}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\pn{\omega_+\tau_1}}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\pn{\omega_+\tau_1}}.
 	\end{equation}
 	So, we compute $\vec{s}(\tau_1+\tau_2)$ as follows:
 	\begin{align}\notag
 		\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)\xlongequal{}\\\notag
+		&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}\\\notag%
+		&\eqpad\times\tmatr{\cos\pn{\omega_+\tau_1}}{-\frac{1}{\hbar\omega_+}\sin\pn{\omega_+\tau_1}}{-\frac{v}{\omega_+}\sin\pn{\omega_+\tau_1}}%
+		{\frac{1}{\hbar\omega_+}\sin\pn{\omega_+\tau_1}}{\frac{v^2}{\omega_+^2}+\frac{1}{\hbar^2\omega_+^2}\cos\pn{\omega_+\tau_1}}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\pn{\omega_+\tau_1}}}%
+		{\frac{v}{\omega_+}\sin\pn{\omega_+\tau_1}}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\pn{\omega_+\tau_1}}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\pn{\omega_+\tau_1}}%
+		\tCol{0}{0}{1}=\\\notag
+		&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
+		\tCol{-\frac{v}{\omega_+}\sin\pn{\omega_+\tau_1}}{-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\pn{\omega_+\tau_1}}}{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\pn{\omega_+\tau_1}}=\\%
+		&=\tCol{-\frac{v}{\omega_+}\sin\pn{\omega_+\tau_1}\cos\frac{\tau_2}{\hbar}+\frac{v}{\hbar\omega_+^2}\pn{1-\cos\pn{\omega_+\tau_1}}\sin\frac{\tau_2}{\hbar}}%
+		{-\frac{v}{\omega_+}\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}-\frac{v}{\hbar\omega_+^2}\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}%
+		{\frac{1}{\hbar^2\omega_+^2}+\frac{v^2}{\omega_+^2}\cos\pn{\omega_+\tau_1}}.\label{eq:mrc s tau1 tau2}
+	\end{align}
+	Observe that by defining:
+	\begin{equation}\label{eq:mrc hatm}
+		\hatm:=\frac{1}{\norm{\vec{m}_+}}\vec{m}_+=\frac{1}{\omega_+}\vec{m}_+=\qn{0,-\frac{v}{\omega_+},\frac{1}{\hbar\omega_+}}^T,
+	\end{equation}
+	and denoting by $\hatm_x$, $\hatm_y$ and $\hatm_z$ its coordinates, we can re--write Eq.~\eqref{eq:mrc s tau1 tau2} as follows:\ednote{This appears to be reducible to some form of vector product between $\hatm$, $\vec{s}(0)$ and, maybe, $\vec{m}_-$\ldots}
+	\begin{equation}\label{eq:mrc s tau1 tau2 compact}
+		\vec{s}(\tau_1+\tau_2)=\tCol{\hatm_y\sin\pn{\omega_+\tau_1}\cos\frac{\tau_2}{\hbar}-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\sin\frac{\tau_2}{\hbar}}%
+		{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}%
+		{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}.
+	\end{equation}
+	We now proceed to compute $\vecy-\vec{y}_2$ and $\vecy-\vec{y}_3$, substituting $\hatm_x$, $\hatm_y$ and $\hatm_z$ in Eq.~\eqref{eq:mrc y3}:
+	\begin{subequations}\label{eq:mrc y-y2 y-y3}
+		\begin{align}
+			\vecy-\vec{y}_2&=\tCol{0}{1}{0}-\tCol{-\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}=\tCol{\sin\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{0},\\\notag
+			\vecy-\vec{y}_3&=\tCol{0}{1}{0}-\tCol{\hatm_z\sin\pn{\omega_+\tau_3}}{\hatm_y^2+\hatm_z^2\cos\pn{\omega_+\tau_3}}{\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}=\\\notag
+			&=\tCol{-\hatm_z\sin\pn{\omega_+\tau_3}}{1-\hatm_y^2-\hatm_z^2\cos\pn{\omega_+\tau_3}}{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\xlongequal{\hatm_y^2+\hatm_z^2=1\Rightarrow1-\hatm_y^2=\hatm_z^2}\\
+			&=\tCol{-\hatm_z\sin\pn{\omega_+\tau_3}}{\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}}{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}
+		\end{align}
+	\end{subequations}
+	Now, we compute the determinant of Eq.~\eqref{eq:mrc det coplanar}:\ednote{Alignment issues to be addressed below!}
+	\begin{align}\notag
+		&\eqpad\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=\\\notag
+		&=\det\tmatr{\sin\frac{\tau_2}{\hbar}}{-\hatm_z\sin\pn{\omega_+\tau_3}}{\hatm_y\sin\pn{\omega_+\tau_1}\cos\frac{\tau_2}{\hbar}-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\sin\frac{\tau_2}{\hbar}}%
+		{1-\cos\frac{\tau_2}{\hbar}}{\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}%
+		{0}{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
+		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}%
+		{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}\\\notag%
+		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\det\qmatr{-\hatm_z\sin\pn{\omega_+\tau_3}}{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}%
+		{-\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
+		&=\sin\frac{\tau_2}{\hbar}\lpn{\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
+		&\hphantom{=\sin\frac{\tau_2}{\hbar}}\rpn{\times\pn{\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}}\\\notag
+		&\eqpad-\pn{1-\cos\frac{\tau_2}{\hbar}}\lpn{-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}}\\\notag
+		&\eqpad\hphantom{-\pn{1-\cos\frac{\tau_2}{\hbar}}}\rpn{\times\hatm_y\sin\pn{\omega_+\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos\pn{\omega_+\tau_1}}\cos\frac{\tau_2}{\hbar}}=\\\notag
 		&=
 	\end{align}
 	%
