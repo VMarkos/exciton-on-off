@@ -455,7 +455,7 @@
 	\end{align}
 	Now, for Eq.~\ref{eq:rc termination condition} to hold, given that $\phi$ is arbitrary the following condition is necessary and sufficient:
 	\begin{equation}\label{eq:rc arp period}
-		-n_u\sin\frac{\omega T}{2}=0\Leftrightarrow\sin\frac{\omega T}{2}=0\Leftrightarrow\frac{\omega T}{2}=k\pi\Leftrightarrow T=\frac{2k\pi}{\omega}=\frac{2k\pi}{\sqrt{1+\hbar^2u^2}},\quad k\in\Zpos.
+		-n_y\sin\frac{\omega T}{2}=0\Leftrightarrow\sin\frac{\omega T}{2}=0\Leftrightarrow\frac{\omega T}{2}=k\pi\Leftrightarrow T=\frac{2k\pi}{\omega}=\frac{2k\pi}{\sqrt{1+\hbar^2u^2}},\quad k\in\Zpos.
 	\end{equation}
 	In the above, the rescaled durations have been computed as a function of the (negative) rate of change of the polar field angle, $\theta$, so we need to also compute the values of $u$. To do so, following \cite{Stefanatos2019SpeedingUA}, recall that the rate of change $\Delta\theta/\Delta\tau$ of the total polar angle $\theta$ is constant, so:
 	\begin{equation}\label{eq:rc theta rate of change}
@@ -505,7 +505,7 @@
 		&\Leftrightarrow i\hbar\vec{b}^\prime=\frac{1}{2}\pn{\sigma_z-\hbar u\sigma_y}\vec{b}\\\notag
 		&\Leftrightarrow i\hbar\dd{}{\tau}\dCol{b_0}{b_1}=\frac{1}{2}\qmatr{1}{i\hbar u}{-i\hbar u}{-1}\dCol{b_0}{b_1}\\
 		&\Leftrightarrow\begin{cases}
-			b_0^\prime=-\dfrac{i}{2\hbar}b_0+\dfrac{u}{2}b_1\\
+			b_0^\prime=-\dfrac{i}{2\hbar}b_0+\dfrac{u}{2}b_1\\[1.4ex]
 			b_1^\prime=-\dfrac{u}{2}b_0+\dfrac{i}{2\hbar}b_1
 		\end{cases}.\label{eq:rc b prime explicit}
 	\end{align}
@@ -834,7 +834,7 @@
 	\end{subequations}
 	Moreover, the orthonormal diagonalisation matrix, $P_0$, such that:
 	\begin{equation}
-		M_0=P_0\Delta_0P_0^*,
+		M_0=P_0\Delta_0P_0^\dagger,
 	\end{equation}
 	reads:
 	\begin{equation}\label{eq:mrc p0 text}
@@ -1135,11 +1135,27 @@
 		&\lrapad\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0\\
 		&\Leftrightarrow A\sin\frac{\tau_2}{\hbar}+B\pn{1-\cos\frac{\tau_2}{\hbar}}=0.\label{eq:mrc optimality condition for tau2}
 	\end{align}
-	Then, solving for $\tau_2$ we obtain:
+	Dividing by $A$ we obtain:
+	\begin{equation}\label{eq:mrc optimality condition with lambda}
+		\sin\frac{\tau_2}{\hbar}+\frac{B}{A}\pn{1-\cos\frac{\tau_2}{\hbar}}=0.
+	\end{equation}
+	So, for $\lambda=\frac{B}{A}$ in the context of Lemma~\ref{lem:appa cot eq}, the solution of Eq.~\eqref{eq:mrc optimality condition with lambda} reads:
+	\begin{equation}\label{eq:mrc optimality solution}
+		\frac{\tau_2}{\hbar}=2\arccot\pn{-\frac{B}{A}}\Leftrightarrow\tau_2=2\hbar\arccot\pn{-\frac{B}{A}}.
+	\end{equation}
+	We can also simplify the quantity $\frac{B}{A}$ as follows:
 	\begin{align}\notag
-		&\lrapad A\sin\frac{\tau_2}{\hbar}+B\pn{1-\cos\frac{\tau_2}{\hbar}}=0\\
-		&\Leftrightarrow A\sin\frac{\tau_2}{\hbar}+B-B\cos\frac{\tau_2}{\hbar}=0
+		&\eqpad\frac{B}{A}=\\\notag
+		&=\frac{\hatm_y^2\cancel{\hatm_z}\pn{\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1}-\sin\pn{\omega_+\tau_3}\pn{1-\cos\pn{\omega_+\tau_1}}}+\cancel{\hatm_z}\sin\pn{\omega_+\tau_3}}{\hatm_z^{\cancel{2}}\pn{1-\cos\pn{\omega_+\tau_3}}}=\\\notag
+		&=\frac{\hatm_y^2\pn{\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1}-\sin\pn{\omega_+\tau_3}\pn{1-\cos\pn{\omega_+\tau_1}}}+\sin\pn{\omega_+\tau_3}}{\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
+		&=\frac{\hatm_y^2\pn{\sin\pn{\omega_+\tau_1}-\cos\pn{\omega_+\tau_3}\sin\pn{\omega_+\tau_1}-\sin\pn{\omega_+\tau_3}+\sin\pn{\omega_+\tau_3}\cos\pn{\omega_+\tau_1}}+\sin\pn{\omega_+\tau_3}}{\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
+		&=\frac{\hatm_y^2\pn{\sin\pn{\omega_+\tau_1}+\sin\pn{\omega_+\tau_3}\cos\pn{\omega_+\tau_1}-\cos\pn{\omega_+\tau_3}\sin\pn{\omega_+\tau_1}-\sin\pn{\omega_+\tau_3}}+\sin\pn{\omega_+\tau_3}}{\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
+		&=\frac{\hatm_y^2\pn{\sin\pn{\omega_+\tau_1}+\sin\pn{\omega_+(\tau_3-\tau_1)}-\sin\pn{\omega_+\tau_3}}+\sin\pn{\omega_+\tau_3}}{\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
+		&=\frac{\hatm_y^2\sin\pn{\omega_+\tau_1}+\hatm_y^2\sin\pn{\omega_+(\tau_3-\tau_1)}-\hatm_y^2\sin\pn{\omega_+\tau_3}+\sin\pn{\omega_+\tau_3}}{\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\\notag
+		&=\frac{\hatm_y^2\sin\pn{\omega_+\tau_1}+\hatm_y^2\sin\pn{\omega_+(\tau_3-\tau_1)}+\pn{1-\hatm_y^2}\sin\pn{\omega_+\tau_3}}{\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}\\
+		&=\frac{\hatm_y^2\sin\pn{\omega_+\tau_1}+\hatm_z^2\sin\pn{\omega_+\tau_3}+\hatm_y^2\sin\pn{\omega_+(\tau_3-\tau_1)}}{\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}}.\label{eq:mrc b over a simplified}
 	\end{align}
+	
 	%
 	%
 	%
@@ -1627,7 +1643,7 @@
 		\end{enumerate}
 	\end{proof}
 
-	\begin{lemma}\label{lem:appa cot eq}
+	\begin{lemma}\label{lem:appa cot eq negative}
 		Let $\lambda<0$ and $\theta\in\pn{0,\pi}$. Then the equation:
 		\begin{equation}\label{eq:appa cot eq}
 			\sin\theta+\lambda(1-\cos\theta)=0,
@@ -1697,9 +1713,46 @@
 		\begin{figure}[!tb]
 			\centering
 			\input{./assets/cot_eq_01.tex}
-			\caption{A graphical representation of solutions to Eq.~\eqref{eq:appa cot eq} for $\theta\in(0,\pi)$ and $\lambda<0$. Observe that for $\lambda<-1$ the solution $\theta\in\pn{0,\frac{\pi}{2}}$ and that for $-1<\lambda<0$ the solution $\theta\in\pn{\frac{\pi}{2},\pi}$. Also, for $\lambda=-1$ we obtain $\theta=\frac{\pi}{2}$.}
+			\caption{A graphical representation of solutions to Eq.~\eqref{eq:appa cot eq} for $\theta\in(0,\pi)$ and $\lambda<0$. Eq.~\eqref{eq:appa cot eq} can be re--written as $\sin\theta=-\lambda(1-\cos\theta)$, so solutions to Eq.~\eqref{eq:appa cot eq} correspond to intersection points of $y=\sin\theta$ (\legendrule{main}) with $y=-\lambda(1-\cos\theta)$ (\legendrule{secondary}). Observe that for $\lambda<-1$ the solution $\theta\in\pn{0,\frac{\pi}{2}}$ and that for $-1<\lambda<0$ the solution $\theta\in\pn{\frac{\pi}{2},\pi}$. Also, for $\lambda=-1$ we obtain $\theta=\frac{\pi}{2}$.}
 			\label{fig:appa cot eq}
 		\end{figure}
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa cot eq positive}
+		Let $\lambda>0$ and $\theta\in\pn{\pi,2\pi}$. Then the equation:
+		\begin{equation}\label{eq:appa cot eq pos}
+			\sin\theta+\lambda(1-\cos\theta)=0,
+		\end{equation}
+		has a unique solution:
+		\begin{equation}\label{eq:appa cot eq sol pos}
+			\theta=2\arccot(-\lambda).
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		Similar to the proof of Lemma~\ref{lem:appa cot eq negative}. For a visual illustration of the existence of the solution, see Figure~\ref{fig:appa cot eq pos}.
+		
+		\begin{figure}[!tb]
+			\centering
+			\input{./assets/cot_eq_02.tex}
+			\caption{A graphical representation of solutions to Eq.~\eqref{eq:appa cot eq pos} for $\theta\in(\pi,2\pi)$ and $\lambda>0$. Eq.~\eqref{eq:appa cot eq pos} can be re--written as $\sin\theta=-\lambda(1-\cos\theta)$, so solutions to Eq.~\eqref{eq:appa cot eq pos} correspond to intersection points of $y=\sin\theta$ (\legendrule{main}) with $y=-\lambda(1-\cos\theta)$ (\legendrule{secondary}). Observe that for $\lambda>1$ the solution $\theta\in\pn{\frac{3\pi}{2},2\pi}$ and that for $0<\lambda<1$ the solution $\theta\in\pn{\pi,\frac{3\pi}{2}}$. Also, for $\lambda=1$ we obtain $\theta=\frac{3\pi}{2}$.}
+			\label{fig:appa cot eq pos}
+		\end{figure}
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa cot eq}
+		Let $\lambda\in\R$ and $\theta\in\pn{0,2\pi}$. Then the equation:
+		\begin{equation}\label{eq:appa cot eq gen}
+			\sin\theta+\lambda(1-\cos\theta)=0,
+		\end{equation}
+		has a unique solution:
+		\begin{equation}\label{eq:appa cot eq sol gen}
+			\theta=2\arccot(-\lambda).
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		Observe that for $\lambda=0$ Eq.~\eqref{eq:appa cot eq gen} has a single solution, $\theta=\pi$, for $\theta\in\pn{0,2\pi}$, while for $\lambda\neq0$ the result follows from Lemmata~\ref{lem:appa cot eq negative} and \ref{lem:appa cot eq positive}.
 	\end{proof}
 	\end{appendices}
 \end{document}
