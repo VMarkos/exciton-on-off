@@ -1085,8 +1085,8 @@
 	\begin{subequations}\label{eq:mrc det shorthands}
 		\begin{align}
 			A_1&=\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}},\label{eq:mrc det shorthands a1}\\
-			A_2&=\hatm_y^2\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1},\\
-			A_3&=\hatm_y^2\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{1-\cos\pn{\omega_+\tau_1}},\\
+			A_2&=\hatm_y^2\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1},\label{eq:mrc det shorthands a2}\\
+			A_3&=\hatm_y^2\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{1-\cos\pn{\omega_+\tau_1}},\label{eq:mrc det shorthands a3}\\
 			A_4&=-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}.\label{eq:mrc det shorthands a4}
 		\end{align}
 	\end{subequations}
@@ -1096,16 +1096,50 @@
 		&=\sin\frac{\tau_2}{\hbar}\pn{A_1+A_2\sin\frac{\tau_2}{\hbar}+A_3\cos\frac{\tau_2}{\hbar}}-\pn{1-\cos\frac{\tau_2}{\hbar}}\pn{A_4+A_2\cos\frac{\tau_2}{\hbar}-A_3\sin\frac{\tau_2}{\hbar}}=\\\notag
 		&=A_1\sin\frac{\tau_2}{\hbar}+A_2\sin^2\frac{\tau_2}{\hbar}+\cancel{A_3\sin\frac{\tau_2}{\hbar}\cos\frac{\tau_2}{\hbar}}-A_4-A_2\cos\frac{\tau_2}{\hbar}+A_3\sin\frac{\tau_2}{\hbar}+A_4\cos\frac{\tau_2}{\hbar}+\\\notag
 		&\eqpad+A_2\cos^2\frac{\tau_2}{\hbar}-\cancel{A_3\sin\frac{\tau_2}{\hbar}\cos\frac{\tau_2}{\hbar}}=\\\notag
-		&=\pn{A_1+A_3}\sin\frac{\tau_2}{\hbar}+A_2\cancelto{1}{\pn{\sin^2\frac{\tau_2}{\hbar}+\cos^2\frac{\tau_2}{\hbar}}}+\pn{A_4-A_2}\cos\frac{\tau_2}{\hbar}=\\
-		&=(A_1+A_3)\sin\frac{\tau_2}{\hbar}-(A_2-A_4)\cos\frac{\tau_2}{\hbar}+A_2.
+		&=\pn{A_1+A_3}\sin\frac{\tau_2}{\hbar}+A_2\cancelto{1}{\pn{\sin^2\frac{\tau_2}{\hbar}+\cos^2\frac{\tau_2}{\hbar}}}+\pn{A_4-A_2}\cos\frac{\tau_2}{\hbar}-A_4=\\\notag
+		&=(A_1+A_3)\sin\frac{\tau_2}{\hbar}-(A_2-A_4)\cos\frac{\tau_2}{\hbar}+A_2-A_4=\\
+		&=(A_1+A_3)\sin\frac{\tau_2}{\hbar}+(A_2-A_4)\pn{1-\cos\frac{\tau_2}{\hbar}}.\label{eq:mrc det shorthand v1}
 	\end{align}
-	Observe now that, since $\hatm_y^2+\hatm_z^2=1$ we can re--write Eqs.\eqref{eq:mrc det shorthands a1} and \eqref{eq:mrc det shorthands a4} as follows:
+	Observe now that, since $\hatm_y^2+\hatm_z^2=1$ we can re--write Eqs.\eqref{eq:mrc det shorthands a1} and \eqref{eq:mrc det shorthands a4} as follows:\ednote{If we take care to denote $A_2$ as a function of $\tau_1$, $\tau_3$, i.e., $A_2(\tau_2,\tau_3)$, then $A_4(\tau_1,\tau_3)=-\hatm_z\sin(\omega_+\tau_3)+A_2(\tau_3,\tau_1)$, for this might be worth.}
 	\begin{subequations}\label{eq: mrc det shorthands revisited}
 		\begin{align}\notag
 			A_1&=\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
-			&=
+			&=\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{1-\hatm_y^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
+			&=\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{1-\hatm_y^2\pn{1-\cos\pn{\omega_+\tau_1}}}=\\\notag
+			&=\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}-\hatm_y^2\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}\pn{1-\cos\pn{\omega_+\tau_1}}\xlongequal{\eqref{eq:mrc det shorthands a3}}\\
+			&=\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}-A_3.\label{eq:mrc det a1 as a3}\\\notag
+			A_4&=-\hatm_z\sin\pn{\omega_+\tau_3}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
+			&=-\hatm_z\sin\pn{\omega_+\tau_3}\pn{1-\hatm_y^2+\hatm_y^2\cos\pn{\omega_+\tau_1}}=\\\notag
+			&=-\hatm_z\sin\pn{\omega_+\tau_3}\pn{1-\hatm_y^2\pn{1-\cos\pn{\omega_+\tau_1}}}=\\
+			&=-\hatm_z\sin\pn{\omega_+\tau_3}+\hatm_y^2\hatm_z\sin\pn{\omega_+\tau_3}\pn{1-\cos\pn{\omega_+\tau_1}}.\label{eq:mrc det a4 as a2}
 		\end{align}
 	\end{subequations}
+	Then, defining for notational simplicity:
+	\begin{subequations}
+		\begin{align}
+			A&=A(\tau_1,\tau_3)=A_1+A_3\xlongequal{\eqref{eq:mrc det a1 as a3}}\hatm_z^2\pn{1-\cos\pn{\omega_+\tau_3}}.\label{eq:mrc det a}\\\notag
+			B&=B(\tau_1,\tau_3)=A_2-A_4\xlongequal[\eqref{eq:mrc det a4 as a2}]{\eqref{eq:mrc det shorthands a2}}\\\notag
+			&=\hatm_y^2\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1}\\\notag
+			&\eqpad-\pn{-\hatm_z\sin\pn{\omega_+\tau_3}+\hatm_y^2\hatm_z\sin\pn{\omega_+\tau_3}\pn{1-\cos\pn{\omega_+\tau_1}}}=\\\notag
+			&=\hatm_y^2\hatm_z\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1}+\hatm_z\sin\pn{\omega_+\tau_3}\\\notag
+			&\eqpad-\hatm_y^2\hatm_z\sin\pn{\omega_+\tau_3}\pn{1-\cos\pn{\omega_+\tau_1}}=\\\notag
+			&=\hatm_y^2\hatm_z\pn{\pn{1-\cos\pn{\omega_+\tau_3}}\sin\pn{\omega_+\tau_1}-\sin\pn{\omega_+\tau_3}\pn{1-\cos\pn{\omega_+\tau_1}}}+\hatm_z\sin\pn{\omega_+\tau_3}.\label{eq:mrc det b}
+		\end{align}
+	\end{subequations}
+	Then, Eq.~\eqref{eq:mrc det shorthand v1} reads:
+	\begin{equation}
+		\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=A\sin\frac{\tau_2}{\hbar}+B\pn{1-\cos\frac{\tau_2}{\hbar}}.
+	\end{equation}
+	So, the optimality condition Eq.~\eqref{eq:mrc det coplanar} yields:
+	\begin{align}\notag
+		&\lrapad\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0\\
+		&\Leftrightarrow A\sin\frac{\tau_2}{\hbar}+B\pn{1-\cos\frac{\tau_2}{\hbar}}=0.\label{eq:mrc optimality condition for tau2}
+	\end{align}
+	Then, solving for $\tau_2$ we obtain:
+	\begin{align}\notag
+		&\lrapad A\sin\frac{\tau_2}{\hbar}+B\pn{1-\cos\frac{\tau_2}{\hbar}}=0\\
+		&\Leftrightarrow A\sin\frac{\tau_2}{\hbar}+B-B\cos\frac{\tau_2}{\hbar}=0
+	\end{align}
 	%
 	%
 	%
@@ -1591,6 +1625,81 @@
 				&=Be^AB^{-1}.
 			\end{align}
 		\end{enumerate}
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa cot eq}
+		Let $\lambda<0$ and $\theta\in\pn{0,\pi}$. Then the equation:
+		\begin{equation}\label{eq:appa cot eq}
+			\sin\theta+\lambda(1-\cos\theta)=0,
+		\end{equation}
+		has a unique solution:
+		\begin{equation}\label{eq:appa cot eq sol}
+			\theta=2\arccot(-\lambda).
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		To begin with, observe that since $\theta\in\pn{0,\pi}$:
+		\begin{subequations}\label{eq:appa cot eq restrictions}
+			\begin{align}
+				0<\sin\theta<1,\\
+				-1<\cos\theta<1.
+			\end{align}
+		\end{subequations}
+		Also, Eq.~\eqref{eq:appa cot eq} can be re--written as follows:
+		\begin{equation}
+			\sin\theta-\lambda\cos\theta=-\lambda.
+		\end{equation}
+		By squaring both sides we get:
+		\begin{align}\notag
+			&\lrapad\pn{\sin\theta-\lambda\cos\theta}^2=(-\lambda)^2\\\notag
+			&\Leftrightarrow\sin^2\theta-2\lambda\sin\theta\cos\theta+\lambda^2\cos^2\theta=\lambda^2\\\notag
+			&\Leftrightarrow\sin^2\theta-2\lambda\sin\theta\cos\theta+\lambda^2\pn{1-\sin^2\theta}=\lambda^2\\\notag
+			&\Leftrightarrow\sin^2\theta-2\lambda\sin\theta\cos\theta+\cancel{\lambda^2}-\lambda^2\sin^2\theta=\cancel{\lambda^2}\\\notag
+			&\Leftrightarrow\pn{1-\lambda^2}\sin^2\theta-2\lambda\sin\theta\cos\theta=0\\
+			&\xLeftrightarrow{\eqref{eq:appa cot eq restrictions}}\sin^2\theta\pn{\pn{1-\lambda^2}-2\lambda\cot\theta}=0.\label{eq:appa product eq}
+		\end{align}
+		Since, by Eq.~\eqref{eq:appa cot eq restrictions} $\sin\theta\neq0$, the above simplifies to:
+		\begin{align}\notag
+			&\lrapad \pn{1-\lambda^2}-2\lambda\cot\theta=0\\\notag
+			&\Leftrightarrow-2\lambda\cot\theta=-\pn{1-\lambda^2}\\
+			&\Leftrightarrow\cot\theta=\frac{1-\lambda^2}{2\lambda}.\label{eq:appa cot theta solution}
+		\end{align}
+		Since when deriving Eq.~\eqref{eq:appa product eq} from Eq~\eqref{eq:appa cot eq} we have squared both sides, we need to verify that Eq.~\eqref{eq:appa cot theta solution} actually satisfies Eq.~\eqref{eq:appa cot eq}. To that end, first observe that in this case\footnote{The sign choice in Eqs.~\eqref{eq:appa cot eq sin cos} can be justified algebraically or, more intuitively, by the plots in Figure~\ref{fig:appa cot eq}.}:
+		\begin{subequations}\label{eq:appa cot eq sin cos}
+			\begin{align}
+				\sin\theta&=\frac{-2\lambda}{\sqrt{(\lambda^2-1)^2+(2\lambda)^2}}=\frac{-2\lambda}{\lambda^2+1},\\
+				\cos\theta&=\frac{-\pn{1-\lambda^2}}{\sqrt{(\lambda^2-1)^2+(2\lambda)^2}}=\frac{\lambda^2-1}{\lambda^2+1}.
+			\end{align}
+		\end{subequations}
+		Then, substituting to Eq.~\eqref{eq:appa cot eq} we obtain:
+		\begin{align}\notag
+			&\eqpad\sin\theta+\lambda(1-\cos\theta)=\\\notag
+			&=-\frac{2\lambda}{\lambda^2+1}+\lambda\pn{1-\frac{\lambda^2-1}{\lambda^2+1}}=\\\notag
+			&=-\frac{2\lambda}{\lambda^2+1}+\lambda\frac{\cancel{\lambda^2}+1-\cancel{\lambda^2}+1}{\lambda^2+1}=\\\notag
+			&=-\cancel{\frac{2\lambda}{\lambda^2+1}}+\cancel{\frac{2\lambda}{\lambda^2+1}}=\\
+			&=0,
+		\end{align}
+		so, indeed, $\theta=\arccot\frac{1-\lambda^2}{2\lambda}$ is the unique solution of Eq.~\eqref{eq:appa cot eq} in $\theta\in(0,\pi)$. Finally, to express the solution in the desired form, first recall that:
+		\begin{equation}\label{eq:appa cot half angle}
+			\cot\theta=\frac{\cot^2\frac{\theta}{2}-1}{2\cot\frac{\theta}{2}}.
+		\end{equation}
+		Then, observe that, since $\lambda<0$, we can re--write \eqref{eq:appa cot theta solution} as follows:
+		\begin{equation}
+			\frac{\cot^2\frac{\theta}{2}-1}{2\cot\frac{\theta}{2}}=\frac{\lambda^2-1}{2(-\lambda)}.
+		\end{equation}
+		Then, since $f(x)=\frac{x^2-1}{2x}$ is strictly increasing\footnote{To verify this, observe that $f(x)=\frac{x}{2}-\frac{1}{2x}$ $f'(x)=\frac{1}{2}+\frac{1}{2x^2}>0$, so $f$ is actually strictly increasing for $x>0$ or $x<0$.} for $x>0$, we obtain:
+		\begin{equation}\label{eq:appa cot eq solution half angle}
+			\cot\frac{\theta}{2}=-\lambda\Leftrightarrow\theta=2\arccot(-\lambda),
+		\end{equation}
+		as expected.
+		
+		\begin{figure}[!tb]
+			\centering
+			\input{./assets/cot_eq_01.tex}
+			\caption{A graphical representation of solutions to Eq.~\eqref{eq:appa cot eq} for $\theta\in(0,\pi)$ and $\lambda<0$. Observe that for $\lambda<-1$ the solution $\theta\in\pn{0,\frac{\pi}{2}}$ and that for $-1<\lambda<0$ the solution $\theta\in\pn{\frac{\pi}{2},\pi}$. Also, for $\lambda=-1$ we obtain $\theta=\frac{\pi}{2}$.}
+			\label{fig:appa cot eq}
+		\end{figure}
 	\end{proof}
 	\end{appendices}
 \end{document}
