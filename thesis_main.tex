@@ -1180,7 +1180,7 @@
 	Using Eq.~\eqref{eq:rc pauli vector} we can re--write the time evolution operators as follows:
 	\begin{subequations}\label{eq:mrc time evolution trig}
 		\begin{align}
-			\hatu_1&=I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y},\\
+			\hatu_1&=I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y},\label{eq:mrc time evolution trig u1}\\
 			\hatu_2&=I_2\cos\frac{\tau_2}{2\hbar}-i\sin\frac{\tau_2}{2\hbar}\sigma_z,\\
 			\hatu_3&=I_2\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}.
 		\end{align}
@@ -1242,16 +1242,17 @@
 			\item For $k$ odd we have:
 			\begin{align}\notag
 				\tr(\sigma_x\hatu_T)&=\tr\pn{\sigma_x\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1}=\\
-				&=\tr\pn{\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_x\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2}.
+				&=\tr\pn{\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_x\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2}.\label{eq:mrc tr sx odd}
 			\end{align}
 			\item For $k$ even we have:
 			\begin{align}\notag
 				\tr(\sigma_x\hatu_T)&=\tr\pn{\sigma_x\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1}=\\
-				&=\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_x\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3}
+				&=\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_x\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3}.\label{eq:mrc tr sx even}
 			\end{align}
 		\end{itemize}
 	\end{subequations}
 	The product $\hatu_1\sigma_x\hatu_1$ appears in both Eqs.~\eqref{eq:mrc ut tr}, so we shall compute it:
+	\begin{subequations}\label{eq:mrc ui sigmax ui}
 	\begin{align}\notag
 		&\eqpad\hatu_1\sigma_x\hatu_1=\\\notag
 		&=\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\sigma_x\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}=\\\notag
@@ -1268,6 +1269,60 @@
 		&=\sigma_x\pn{\cos^2\frac{\omega\tau_2}{2}+\sin^2\frac{\omega\tau_2}{2}}=\\
 		&=\sigma_x.\label{eq:mrc u1 sigma x u1}
 	\end{align}
+	Observe that $\hatu_2$ can be derived by substituting $\omega\leftarrow\frac{1}{\hbar}$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$ and $\tau_1\leftarrow\tau_2$ in the expression for $\hatu_1$ (Eq.~\eqref{eq:mrc time evolution trig u1}), so, the same result holds:
+	\begin{equation}
+		\hatu_2\sigma_x\hatu_2=\sigma_x.
+	\end{equation}
+	Also, substituting $\tau_1\leftarrow\tau_3$ in the expression for $\hatu_1$ we obtain the expression for $\hatu_3$, so, in a similar fashion:
+	\begin{equation}
+		\hatu_3\sigma_x\hatu_3=\sigma_x.
+	\end{equation}
+	\end{subequations}
+	Using Eqs.~\ref{eq:mrc ui sigmax ui} we can compute:
+	\begin{itemize}
+		\item By repeatedly applying Eqs.~\eqref{eq:mrc ui sigmax ui} in Eq.~\eqref{eq:mrc tr sx odd} for odd $k$ we have:
+		\begin{equation}
+			\tr(\sigma_x\hatu_T)=\tr\pn{\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_x\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2}=\tr\pn{\sigma_x\hatu_2}.
+		\end{equation}
+		\item Again, by repeatedly applying Eqs.~\eqref{eq:mrc ui sigmax ui} in Eq.~\eqref{eq:mrc tr sx even} for even $k$ we have:
+		\begin{equation}
+			\tr(\sigma_x\hatu_T)=\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_x\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3}=\tr\pn{\sigma_x\hatu_3}.
+		\end{equation}
+	\end{itemize}
+	Then, observe that during the computation of Eq.~\eqref{eq:mrc u1 sigma x u1} we have also computed $\sigma_x\hatu_1$ (5th line of the derivation):
+	\begin{subequations}\label{eq:mrc sigma x ui pauli}
+	\begin{equation}\label{eq:mrc sx u1}
+		\sigma_x\hatu_1=\sigma_x\cos\frac{\omega\tau_1}{2}-\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_y-\hatm_y\sigma_z}.
+	\end{equation}
+	Since, as discussed above, $\hatu_2$ can be computed by $\hatu_1$ (Eq.~\eqref{eq:mrc time evolution trig u1}) $\omega\leftarrow\frac{1}{\hbar}$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$ and $\tau_1\leftarrow\tau_2$, making this substitution in Eq.~\eqref{eq:mrc sx u1}, we obtain:
+	\begin{equation}
+		\sigma_x\hatu_2=\sigma_x\cos\frac{\tau_2}{2\hbar}-\sin\frac{\tau_2}{2\hbar}\sigma_y.
+	\end{equation}
+	Also, $\hatu_3$ is identical to $\hatu_1$ modulo the substitution $\tau_1\leftarrow\tau_3$, so:
+	\begin{equation}
+		\sigma_x\hatu_3=\sigma_x\cos\frac{\omega\tau_3}{2}-\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_y-\hatm_y\sigma_z}.
+	\end{equation}
+	\end{subequations}
+	Given Eqs.~\eqref{eq:mrc sigma x ui pauli} we have:
+	\begin{subequations}\label{eq:mrc tr ax}
+		\begin{align}\notag
+			\tr\pn{\sigma_x\hatu_2}&=\tr\pn{\sigma_x\cos\frac{\tau_2}{2\hbar}-\sin\frac{\tau_2}{2\hbar}\sigma_y}\\\notag
+			&=\cancelto{0}{\tr(\sigma_x)}\cos\frac{\tau_2}{2\hbar}-\sin\frac{\tau_2}{2\hbar}\cancelto{0}{\tr(\sigma_y)}=\\
+			&=0\\\notag
+			\tr\pn{\sigma_x\hatu_3}&=\tr\pn{\sigma_x\cos\frac{\omega\tau_3}{2}-\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_y-\hatm_y\sigma_z}}=\\\notag
+			&=\cancelto{0}{\tr(\sigma_x)}\cos\frac{\omega\tau_3}{2}-\sin\frac{\omega\tau_3}{2}(\hatm_z\cancelto{0}{\tr(\sigma_y)}-\hatm_y\cancelto{0}{\tr(\sigma_z)})=\\
+			&=0.
+		\end{align}
+	\end{subequations}
+	So, in any case we have:
+	\begin{equation}
+		\tr(\sigma_x\hatu_T)=0\Rightarrow a_x=0.
+	\end{equation}
+	Then, $\hatu_T$ reads:
+	\begin{equation}\label{eq:mrc hatu without ax}
+		\hatu_T=a_II_2+a_y\sigma_y+a_z\sigma_z.
+	\end{equation}
+	Observe that in Eq.~\eqref{eq:mrc hatu without ax} only the term $a_y\sigma_y$ contributes to the off--diagonal elements of $\hatu_T$, so we demand that $a_y=0$, which, alongside Eqs.~\eqref{eq:mrc optimality solution} and \eqref{eq:mrc tau1 as tau3} provide the three equations required to compute the timing parameters $\tau_i$, $i=1,2,3$. We now proceed to evaluate $a_y$, as follows:
 	%
 	%
 	%
