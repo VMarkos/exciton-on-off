@@ -112,6 +112,8 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Zpos}{\Z_{>0}}
 
+\newcommand{\ci}{{\mathcal{I}}}
+
 \newcommand{\Bc}{{\mathcal{B}}}
 
 \newcommand{\ad}{{\rm ad}}
@@ -135,6 +137,8 @@
 \newcommand{\hatm}{{\hat{\vec{m}}}}
 
 \newcommand{\hatu}{{\hat{U}}}
+\newcommand{\hatuodd}{\hatu_{\rm odd}}
+\newcommand{\hatueven}{\hatu_{\rm even}}
 
 \newcommand{\vo}{{\hat{\vec{v}}_0}}
 \newcommand{\vpm}{{\hat{\vec{v}}_{\pm}}}
@@ -410,7 +414,7 @@
 		\begin{align}
 			\sigma_x&=\qmatr{0}{1}{1}{0},\\
 			\sigma_y&=\qmatr{0}{-i}{i}{0},\\
-			\sigma_z&=\qmatr{1}{0}{0}{-1},\\
+			\sigma_z&=\qmatr{1}{0}{0}{-1},
 		\end{align}
 	\end{subequations}
 	we can express $\hadt$ as follows:
@@ -492,7 +496,11 @@
 	\section{Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}\label{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}
 	%
 	In Section~\ref{sec:Roland--Cerf Protocol For A Two--Level System With Detuning Control} we have presented the application of the RC protocol in a two--level system with constant Rabi frequency $\Omega$ and time--dependent detuning $\Delta(t)$, using a constant control function $u$ in a rescaled time frame. We shall now generalize this approach and work with a bounded non--constant control $u=u(\tau)$ such that $u(\tau)\in[0,v]$ for a constant maximum value $v$. We shall demonstrate through optimal control theory that this approach results to a certain shape of pulse sequences achieving minimum inversion duration, $T$, and explore into further detail their properties, following the approach presented in \cite{Stefanatos2019SpeedingUA}.
-	
+	%
+	%
+	%
+	\subsection{Formalization As An Optimal Control Problem}\label{subsec:Formalization As An Optimal Control Problem}
+	%
 	To begin with, we will use the Bloch vector formalization for Eq.~\eqref{eq:rc two system had tau} in the rescaled time $\tau$, by defining the Bloch vector components as follows:
 	\begin{subequations}\label{eq:mrc bloch eqns}
 		\begin{align}
@@ -568,7 +576,11 @@
 		\int_0^Tu(\tau)d\tau=\theta_i-\theta_f,
 	\end{equation}
 	that is, the total rate of change on $[0,T]$ should be equal to the total variation in $\theta$ on the same time interval.
-	
+	%
+	%
+	%
+	\subsection{Shape Of The Optimal Control}\label{subsec:Shape Of The Optimal Control}
+	%
 	We now introduce the following Lagrange multiplies: \begin{itemize}
 		\item $\vec{\lambda}=\qn{\lambda_x,\lambda_y,\lambda_z}^T$, corresponding to the Bloch state vector, $\vec{s}$; \item $\lambda_0\leq0$, corresponding to the object function\footnote{As commented in \cite{Boscain2021IntroductionPMP}, $\lambda_0$ is set to some ``convenient'' constant value, typically $\lambda_0=-\frac{1}{2}$ in most cases. We shall keep $\lambda_0$ as is for the time being, as it barely affects our computations.}, $f_0\equiv 1$, and;
 		\item $\mu\in\R$, corresponding to the integral constraint, Eq.~\eqref{eq:mrc integral condition}.
@@ -735,7 +747,11 @@
 		\caption{The shape of the optimal control in the case of bang--bang solutions to our problem. Below the $\tau$ axis we also present the sign of $\hat{\phi}_y=\mu-\phi_y$ for juxtaposition with $u(\tau)$ --- see also Table~\ref{tab:mrc hat phi sign with u values}.}
 		\label{fig:mrc optimal u shape}
 	\end{figure}
-
+	%
+	%
+	%
+	\subsection{Computing $u$}\label{subsec:Computing u}
+	%
 	Given the above representation and considering $v$ as a constant parameter we can manipulate, computing $u$ has been reduced to computing the values of $\tau_i$, $i=1,2,3$ as functions of our system's constants. To begin with, observe that in the general case, the total duration of $T$ of the phenomenon comprises of:
 	\begin{itemize}
 		\item an initial ``on'' pulse of duration $\tau_1$, followed by;
@@ -1161,7 +1177,13 @@
 	\begin{equation}\label{eq:mrc tau1 as tau3}
 		\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.
 	\end{equation}
-	So, $\tau_2$ can be express too as a function of $\tau_3$. It remains to find another relation to fully determine the timing parameters $\tau_1$, $\tau_2$ and $\tau_3$. To that end, observe that at the final (rescaled) time, $T$, the system should return to eigenstate $\ket{\phi_+}$, i.e., $b_1(T)=0$, so $\vec{s}(T)=(0,0,1)$. We shall work with the Schr\"odinger Equation~\eqref{eq:rc two system had tau}:
+	So, $\tau_2$ can be expressed too as a function of $\tau_3$.
+	%
+	%
+	%
+	\subsection{Full Determination Of The Timing Parameters}\label{subsec:Full Determination Of Timing Parameters}
+	%
+	It remains to find another relation to fully determine the timing parameters $\tau_1$, $\tau_2$ and $\tau_3$. To that end, observe that at the final (rescaled) time, $T$, the system should return to eigenstate $\ket{\phi_+}$, i.e., $b_1(T)=0$, so $\vec{s}(T)=(0,0,1)$. We shall work with the Schr\"odinger Equation~\eqref{eq:rc two system had tau}:
 	\begin{equation}
 		i\hbar\vec{b}^\prime=\hadt\vec{b},
 	\end{equation}
@@ -1208,7 +1230,7 @@
 			0  & \text{otherwise}
 		\end{cases},
 	\end{equation}
-	we can express $U_T$ as a linear combination of the Pauli matrices $\sigma_x$, $\sigma_y$, $\sigma_z$, and the two--dimensional identity matrix $I_2$, i.e.:
+	we can express $U_T$ as a linear combination of the Pauli matrices $\sigma_x$, $\sigma_y$, $\sigma_z$, and the two--dimensional identity matrix $I_2$, i.e.\footnote{We silently assume that $x,y,z$ are ordered lexicographically, i.e., $x<y<z$, just for the purposes of computing the Levi--Civita symbol.}:
 	\begin{equation}\label{eq:mrc u linear}
 		\hatu_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z.
 	\end{equation}
@@ -1323,7 +1345,7 @@
 		\hatu_T=a_II_2+a_y\sigma_y+a_z\sigma_z.
 	\end{equation}
 	Observe that in Eq.~\eqref{eq:mrc hatu without ax} only the term $a_y\sigma_y$ contributes to the off--diagonal elements of $\hatu_T$, so we demand that $a_y=0$, which, alongside Eqs.~\eqref{eq:mrc optimality solution} and \eqref{eq:mrc tau1 as tau3}, completes the three equations required to compute the timing parameters $\tau_i$, $i=1,2,3$. We now proceed to evaluate $a_y$, by first computing $U_i\sigma_y U_i$ for $i=1,2,3$:\ednote{This can also be written as $\hatu_1\sigma_y\hatu_1=\sigma_y-f(\omega\tau_1/2)$, where $f(\theta)=2i\hatm_y\sin\theta e^{-i\theta\hatm\cdot\vec{\sigma}}$. So, for $\abs{\omega\tau_1}\ll1$ we have $U_1\sigma_yU_1\approx\sigma_y$, so, similarly $U_i\sigma_y\hatu_i\approx\sigma_y$ for $i=1,2,3$.}
-	\begin{subequations}
+	\begin{subequations}\label{eq:mrc ui sigmay ui}
 	\begin{align}\notag
 		&\eqpad \hatu_1\sigma_y\hatu_1=\\\notag
 		&=\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\sigma_y\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}=\\\notag
@@ -1342,7 +1364,7 @@
 		&=\hatm_z^2\sigma_y+\hatm_y^2\cos(\omega\tau_1)\sigma_y-i\hatm_y\sin(\omega\tau_1)I_2-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_1)}\sigma_z=\\
 		&=-i\hatm_y\sin(\omega\tau_1)I_2+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)}\sigma_y-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_1)}\sigma_z.\label{eq:mrc u1 sigmay u1}
 	\end{align}
-	Then, observe that sa before, for $\omega\leftarrow\frac{1}{\hbar}$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$ and $\tau_1\leftarrow\tau_2$ we can obtain the corresponding expression for $\hatu_2\sigma_y\hatu_2$, which reads:
+	Then, observe that as before, for $\omega\leftarrow\frac{1}{\hbar}$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$ and $\tau_1\leftarrow\tau_2$ we can obtain the corresponding expression for $\hatu_2\sigma_y\hatu_2$, which reads:
 	\begin{equation}\label{eq:mrc u2 sigmay u2}
 		\hatu_2\sigma_y\hatu_2=\sigma_y.
 	\end{equation}
@@ -1351,13 +1373,57 @@
 		\hatu_3\sigma_y\hatu_3=-i\hatm_y\sin(\omega\tau_3)I_2+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)}\sigma_y-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_3)}\sigma_z.
 	\end{equation}
 	\end{subequations}
-	As with $\tr\pn{\sigma_x\hatu_T}$, we have:
+	Given the above results, it will also be useful to compute $\hatu_3\sigma_z\hatu_3$ and $\hatu_2\sigma_z\hatu_3$:
+	\begin{subequations}\label{eq:mrc ui sigmaz ui}
+		\begin{align}\notag
+			&\eqpad\hatu_3\sigma_z\hatu_3=\\\notag
+			&=\pn{I_2\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\sigma_z\pn{I_2\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}=\\\notag
+			&=\pn{I_2\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\pn{\sigma_z\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z^2+\hatm_y\sigma_z\sigma_y}}=\\\notag
+			&=\pn{I_2\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\pn{\sigma_z\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_zI_2-i\hatm_y\sigma_x}}=\\\notag
+			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\cos\frac{\omega\tau_3}{2}\pn{\hatm_zI_2-i\hatm_y\sigma_x}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z^2+\hatm_y\sigma_y\sigma_z}\\\notag
+			&\eqpad-\sin^2\frac{\omega\tau_3}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}\pn{\hatm_zI_2-i\hatm_y\sigma_x}=\\\notag
+			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\cos\frac{\omega\tau_3}{2}\pn{\hatm_zI_2-\cancel{i\hatm_y\sigma_x}+\hatm_zI_2+\cancel{i\hatm_y\sigma_x}}\\\notag
+			&\eqpad-\sin^2\frac{\omega\tau_3}{2}\pn{\hatm_z^2\sigma_z-i\hatm_y\hatm_z\sigma_z\sigma_x+\hatm_y\hatm_z\sigma_y-i\hatm_y^2\sigma_y\sigma_x}=\\\notag
+			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-2i\hatm_z\sin\frac{\omega\tau_3}{2}\cos\frac{\omega\tau_3}{2}I_2-\sin^2\frac{\omega\tau_3}{2}\pn{\hatm_z^2\sigma_z+\hatm_y\hatm_z\sigma_y+\hatm_y\hatm_z\sigma_y-\hatm_y^2\sigma_z}=\\\notag
+			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_z^2\sigma_z\sin^2\frac{\omega\tau_3}{2}-2\hatm_y\hatm_z\sigma_y\sin^2\frac{\omega\tau_3}{2}\\\notag
+			&\eqpad+\hatm_y^2\sigma_z\sin^2\frac{\omega\tau_3}{2}\xlongequal{\hatm_y^2+\hatm_z^2=1}\\\notag
+			&=\hatm_z^2\sigma_z\cos^2\frac{\omega\tau_3}{2}+\hatm_y^2\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_z^2\sigma_z\sin^2\frac{\omega\tau_3}{2}-2\hatm_y\hatm_z\sigma_y\sin^2\frac{\omega\tau_3}{2}\\\notag
+			&\eqpad+\hatm_y^2\sigma_z\sin^2\frac{\omega\tau_3}{2}=\\\notag
+			&=\hatm_z^2\sigma_z\cancelto{1}{\pn{\cos^2\frac{\omega\tau_3}{2}+\sin^2\frac{\omega\tau_3}{2}}}+\hatm_y^2\sigma_z\pn{\cos^2\frac{\omega\tau_3}{2}-\sin^2\frac{\omega\tau_3}{2}}-i\hatm_z\sin(\omega\tau_3)I_2\\\notag
+			&\eqpad-\hatm_y\hatm_z\sigma_y\pn{1-\cos(\omega\tau_3)}=\\\notag
+			&=\hatm_z^2\sigma_z+\hatm_y^2\sigma_z\cos(\omega\tau_3)-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_y\hatm_z\sigma_y\pn{1-\cos(\omega\tau_3)}=\\
+			&=-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_3)}\sigma_y+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)}\sigma_z.\label{eq:mrc u3 sigmaz u3}
+		\end{align}
+		In the same spirit as before, we set $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$, $\omega\leftarrow\frac{1}{\hbar}$ and $\tau_3\leftarrow\tau_2$ in Eq.~\eqref{eq:mrc u3 sigmaz u3}, so we obtain:
+		\begin{equation}\label{eq:mrc u2 sigmaz u2}
+			\hatu_2\sigma_z\hatu_2=-i\sin\frac{\tau_2}{\hbar}I_2+\cos\frac{\tau_2}{\hbar}\sigma_z.
+		\end{equation}
+	\end{subequations}
+	Now, as with $\tr\pn{\sigma_x\hatu_T}$, we have:
 	\begin{equation}
 		\tr\pn{\sigma_y\hatu_T}=\begin{cases}
 			\tr\pn{\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2} & k\text{ odd}\\[1.4ex]
-			tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3} & k\text{ even}
+			\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3} & k\text{ even}
 		\end{cases}.
 	\end{equation}
+	So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and Eqs.~\eqref{eq:mrc ui sigmaz ui} to compute $\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}$ and $\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}$. To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:
+	\begin{equation}
+		U_i=u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha,\quad i=1,2,3,
+	\end{equation}
+	we have, given that the Pauli matrices are traceless:
+	\begin{align}\notag
+		&\eqpad\tr\pn{\pn{c_II_2+\sum_{\alpha\in\ci}c_\alpha\sigma_\alpha}U_i}=\\\notag
+		&=\tr\pn{\pn{c_II_2+\sum_{\alpha\in\ci}c_\alpha\sigma_\alpha}\pn{u_II_2+\sum_{\beta\in\ci}u_\beta\sigma_\beta}}=\\\notag
+		&=\tr\pn{c_Iu_II_2+\sum_{\beta\in\ci}c_Iu_\beta\sigma_\beta+\sum_{\alpha\in\ci}u_Ic_\alpha\sigma_\alpha+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\sigma_\alpha\sigma_\beta}=\\\notag
+		&=\tr\pn{c_Iu_II_2+\sum_{\beta\in\ci}c_Iu_\beta\sigma_\beta+\sum_{\alpha\in\ci}u_Ic_\alpha\sigma_\alpha+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}I_2+\epsilon_{\alpha\beta\gamma}\sigma_\gamma}}\xlongequal{\eqref{eq:mrc pauli products}}\\\notag
+		&=c_Iu_I\cancelto{2}{\tr(I_2)}+\sum_{\beta\in\ci}c_Iu_\beta\cancelto{0}{\tr(\sigma_\beta)}+\sum_{\alpha\in\ci}u_Ic_\alpha\cancelto{0}{\tr(\sigma_\alpha)}+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}\cancelto{2}{\tr(I_2)}+\epsilon_{\alpha\beta\gamma}\cancelto{0}{\tr(\sigma_\gamma)}}=\\
+		&=2c_Iu_I+2\sum_{\alpha\in\ci}c_\alpha u_\alpha.\label{eq:mrc tr pauli ui}
+	\end{align}
+	where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\Co^{2\times 2}\to\Co^{2\times 2}$ as:
+	\begin{equation}\label{eq:mrc fi def}
+		f_i(A)=U_iAU_i,
+	\end{equation}
+	for $i=1,2,3$. Then, 
 	%
 	%
 	%
