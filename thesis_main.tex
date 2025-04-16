@@ -1324,7 +1324,16 @@
 	\end{equation}
 	Observe that in Eq.~\eqref{eq:mrc hatu without ax} only the term $a_y\sigma_y$ contributes to the off--diagonal elements of $\hatu_T$, so we demand that $a_y=0$, which, alongside Eqs.~\eqref{eq:mrc optimality solution} and \eqref{eq:mrc tau1 as tau3}, completes the three equations required to compute the timing parameters $\tau_i$, $i=1,2,3$. We now proceed to evaluate $a_y$, by first computing $U_i\sigma_y U_i$ for $i=1,2,3$:
 	\begin{align}\notag
-		U_1\sigma_yU_1&=
+		&\eqpad U_1\sigma_yU_1=\\\notag
+		&=\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\sigma_y\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}=\\\notag
+		&=\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\pn{\sigma_y\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_y\sigma_z+\hatm_yI_2}}=\\\notag
+		&=\pn{I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}}\pn{\sigma_y\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{i\hatm_z\sigma_x+\hatm_yI_2}}=\\\notag
+		&=\sigma_y\cos^2\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}\pn{i\hatm_z\sigma_x+\hatm_yI_2}-i\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z\sigma_y+\hatm_yI_2}\\\notag
+		&\eqpad-\sin^2\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_z+\hatm_y\sigma_y}\pn{i\hatm_z\sigma_x+\hatm_yI_2}=\\\notag
+		&=\sigma_y\cos^2\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}\pn{i\hatm_z\sigma_x+\hatm_yI_2}-i\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}\pn{-i\hatm_z\sigma_x+\hatm_yI_2}\\\notag
+		&\eqpad-\sin^2\frac{\omega\tau_1}{2}\pn{i\hatm_z^2\sigma_z\sigma_x+\hatm_y\hatm_z\sigma_z+i\hatm_y\hatm_z\sigma_y\sigma_x+\hatm_y^2\sigma_y}=\\\notag
+		&=\sigma_y\cos^2\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}\pn{\cancel{i\hatm_z\sigma_x}+\hatm_yI_2-\cancel{i\hatm_z\sigma_x}+\hatm_yI_2}\\\notag
+		&\eqpad-\sin^2\frac{\omega\tau_1}{2}\pn{-\hatm_z^2\sigma_y+\hatm_y\hatm_z\sigma_z+\hatm_y\hatm_z\sigma_z+\hatm_y^2\sigma_y}=\\\notag
 	\end{align}
 	%
 	%
