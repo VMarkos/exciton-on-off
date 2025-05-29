@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  29 MAY 2025 16:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  29 MAY 2025 20:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1285,10 +1285,10 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 37096 strings out of 476091
- 723469 string characters out of 5794081
+ 37102 strings out of 476091
+ 723574 string characters out of 5794081
  1934330 words of memory out of 5000000
- 56444 multiletter control sequences out of 15000+600000
+ 56446 multiletter control sequences out of 15000+600000
  530440 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,26n,104p,1411b,1421s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1332,10 +1332,10 @@ fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></
 usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on thesis_main.pdf (52 pages, 706708 bytes).
+Output written on thesis_main.pdf (52 pages, 708568 bytes).
 PDF statistics:
- 1597 PDF objects out of 1728 (max. 8388607)
- 1126 compressed objects within 12 object streams
- 482 named destinations out of 1000 (max. 500000)
+ 1634 PDF objects out of 1728 (max. 8388607)
+ 1133 compressed objects within 12 object streams
+ 486 named destinations out of 1000 (max. 500000)
  141 words of extra memory for PDF output out of 10000 (max. 10000000)
 
