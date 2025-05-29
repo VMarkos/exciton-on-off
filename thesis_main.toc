@@ -10,7 +10,7 @@
 \contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{12}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {3.2.3}Computing $u$}{16}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{26}{subsection.3.2.4}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{32}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Conclusions}{33}{chapter.5}%
-\contentsline {chapter}{Appendix}{35}{section*.6}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{36}{appendix.a.A}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{33}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Conclusions}{34}{chapter.5}%
+\contentsline {chapter}{Appendix}{36}{section*.6}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{37}{appendix.a.A}%

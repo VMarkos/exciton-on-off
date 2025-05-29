@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  17 APR 2025 01:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  29 MAY 2025 16:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1071,24 +1071,24 @@ File: t1txtt.fd 2000/12/15 v3.1
  (./thesis_main.aux)
 \openout1 = `thesis_main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 227.
-LaTeX Font Info:    ... okay on input line 227.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 229.
+LaTeX Font Info:    ... okay on input line 229.
 \c@lstlisting=\count472
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
@@ -1149,7 +1149,7 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 227.
+Package hyperref Info: Link coloring ON on input line 229.
 (./thesis_main.out) (./thesis_main.out)
 \@outlinefile=\write5
 \openout5 = `thesis_main.out'.
@@ -1169,21 +1169,21 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'thesis_main.bbl' found.
 
 (./thesis_main.bbl)
-Package biblatex Info: Reference section=0 on input line 227.
-Package biblatex Info: Reference segment=0 on input line 227.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 229
+Package biblatex Info: Reference section=0 on input line 229.
+Package biblatex Info: Reference segment=0 on input line 229.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 231
 .
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 229
+LaTeX Font Info:    Trying to load font information for U+msb on input line 231
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+esvect on input line 
-229.
+231.
 
 (/usr/share/texlive/texmf-dist/tex/latex/esvect/uesvect.fd
 File: uesvect.fd 
@@ -1194,7 +1194,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.232 	\end{abstract}
+l.234 	\end{abstract}
                       [1] (./thesis_main.toc)
 \tf@toc=\write6
 \openout6 = `thesis_main.toc'.
@@ -1204,7 +1204,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.236 	\chapter
+l.238 	\chapter
                {Introduction}\label{chap:Introduction} [1
 
 ]
@@ -1215,7 +1215,7 @@ Chapter 1.
 Chapter 2.
 
 LaTeX Warning: Reference `sec:Optimal Control in the Absence of Decays' on page
- 3 undefined on input line 259.
+ 3 undefined on input line 261.
 
 [3
 
@@ -1228,53 +1228,53 @@ Chapter 3.
 LaTeX Warning: Marginpar on page 8 moved.
 
 [8] [9]
-Overfull \hbox (2.40735pt too wide) in paragraph at lines 496--496
+Overfull \hbox (2.40735pt too wide) in paragraph at lines 498--498
 []\OT1/cmr/bx/n/14.4 Modified Roland--Cerf Pro-to-col For A Two--Level Sys-
  []
 
 [10]
-Overfull \hbox (13.05069pt too wide) detected at line 550
+Overfull \hbox (13.05069pt too wide) detected at line 552
 []
  []
 
 [11] [12] [13] [14] [15] (./assets/u_shape.tex)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 753.
+(hyperref)                removing `math shift' on input line 755.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 753.
+(hyperref)                removing `math shift' on input line 755.
 
 [16] [17] [18] [19] [20] [21] [22] [23]
-Overfull \hbox (49.37825pt too wide) detected at line 1097
+Overfull \hbox (49.37825pt too wide) detected at line 1099
 []
  []
 
 [24] [25] [26] [27] [28] [29]
-Overfull \hbox (4.01677pt too wide) detected at line 1396
+Overfull \hbox (4.01677pt too wide) detected at line 1398
 []
  []
 
-[30] [31]
+[30] [31] [32]
 Chapter 4.
-[32
+[33
 
 ]
 Chapter 5.
-[33
-
-] [34
+[34
 
 ] [35
+
+] [36
 
 
 ]
 Appendix A.
-[36
+[37
 
-] [37] [38] [39] [40] [41] [42] [43] [44] [45] [46] (./assets/cot_eq_01.tex) [4
-7] (./assets/cot_eq_02.tex) [48] [49] (./thesis_main.aux)
+] [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] (./assets/cot_eq_01.tex) [4
+8] (./assets/cot_eq_02.tex) [49] [50] (./thesis_main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -1285,10 +1285,10 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 37085 strings out of 476091
- 723305 string characters out of 5794081
+ 37096 strings out of 476091
+ 723469 string characters out of 5794081
  1934330 words of memory out of 5000000
- 56439 multiletter control sequences out of 15000+600000
+ 56444 multiletter control sequences out of 15000+600000
  530440 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,26n,104p,1411b,1421s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1332,10 +1332,10 @@ fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></
 usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on thesis_main.pdf (51 pages, 700500 bytes).
+Output written on thesis_main.pdf (52 pages, 706708 bytes).
 PDF statistics:
- 1582 PDF objects out of 1728 (max. 8388607)
- 1112 compressed objects within 12 object streams
- 476 named destinations out of 1000 (max. 500000)
+ 1597 PDF objects out of 1728 (max. 8388607)
+ 1126 compressed objects within 12 object streams
+ 482 named destinations out of 1000 (max. 500000)
  141 words of extra memory for PDF output out of 10000 (max. 10000000)
 

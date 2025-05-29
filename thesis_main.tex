@@ -111,8 +111,10 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Zpos}{\Z_{>0}}
+\newcommand{\herm}{{\mathbb{H}_2}}
 
 \newcommand{\ci}{{\mathcal{I}}}
+\newcommand{\ca}{{\mathcal{A}}}
 
 \newcommand{\Bc}{{\mathcal{B}}}
 
@@ -1300,7 +1302,7 @@
 		\hatu_3\sigma_x\hatu_3=\sigma_x.
 	\end{equation}
 	\end{subequations}
-	Using Eqs.~\ref{eq:mrc ui sigmax ui} we can compute:
+	Using Eqs.~\eqref{eq:mrc ui sigmax ui} we can compute:
 	\begin{itemize}
 		\item By repeatedly applying Eqs.~\eqref{eq:mrc ui sigmax ui} in Eq.~\eqref{eq:mrc tr sx odd} for odd $k$ we have:
 		\begin{equation}
@@ -1311,7 +1313,7 @@
 			\tr(\sigma_x\hatu_T)=\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_x\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3}=\tr\pn{\sigma_x\hatu_3}.
 		\end{equation}
 	\end{itemize}
-	Then, observe that during the computation of Eq.~\eqref{eq:mrc u1 sigma x u1} we have also computed $\sigma_x\hatu_1$ (5th line of the derivation):
+	Then, observe that during the computation of Eq.~\eqref{eq:mrc u1 sigma x u1} we have also computed $\sigma_x\hatu_1$ (5\textsuperscript{th} line of the derivation):
 	\begin{subequations}\label{eq:mrc sigma x ui pauli}
 	\begin{equation}\label{eq:mrc sx u1}
 		\sigma_x\hatu_1=\sigma_x\cos\frac{\omega\tau_1}{2}-\sin\frac{\omega\tau_1}{2}\pn{\hatm_z\sigma_y-\hatm_y\sigma_z}.
@@ -1373,7 +1375,7 @@
 		\hatu_3\sigma_y\hatu_3=-i\hatm_y\sin(\omega\tau_3)I_2+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)}\sigma_y-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_3)}\sigma_z.
 	\end{equation}
 	\end{subequations}
-	Given the above results, it will also be useful to compute $\hatu_3\sigma_z\hatu_3$ and $\hatu_2\sigma_z\hatu_3$:
+	Given the above results, it will also be useful to compute $\hatu_3\sigma_z\hatu_3$ and $\hatu_2\sigma_z\hatu_2$:
 	\begin{subequations}\label{eq:mrc ui sigmaz ui}
 		\begin{align}\notag
 			&\eqpad\hatu_3\sigma_z\hatu_3=\\\notag
@@ -1400,13 +1402,13 @@
 		\end{equation}
 	\end{subequations}
 	Now, as with $\tr\pn{\sigma_x\hatu_T}$, we have:
-	\begin{equation}
+	\begin{equation}\label{eq:mrc trace sigmay ut}
 		\tr\pn{\sigma_y\hatu_T}=\begin{cases}
 			\tr\pn{\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2} & k\text{ odd}\\[1.4ex]
 			\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3} & k\text{ even}
 		\end{cases}.
 	\end{equation}
-	So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and Eqs.~\eqref{eq:mrc ui sigmaz ui} to compute $\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}$ and $\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}$. To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:
+	So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and Eqs.~\eqref{eq:mrc ui sigmaz ui} to compute $\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}$ and $\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}$. To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:\ednote{Maybe move here the definition of the index set $\ci$?}
 	\begin{equation}
 		U_i=u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha,\quad i=1,2,3,
 	\end{equation}
@@ -1419,17 +1421,38 @@
 		&=c_Iu_I\cancelto{2}{\tr(I_2)}+\sum_{\beta\in\ci}c_Iu_\beta\cancelto{0}{\tr(\sigma_\beta)}+\sum_{\alpha\in\ci}u_Ic_\alpha\cancelto{0}{\tr(\sigma_\alpha)}+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}\cancelto{2}{\tr(I_2)}+\epsilon_{\alpha\beta\gamma}\cancelto{0}{\tr(\sigma_\gamma)}}=\\
 		&=2c_Iu_I+2\sum_{\alpha\in\ci}c_\alpha u_\alpha.\label{eq:mrc tr pauli ui}
 	\end{align}
-	where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\Co^{2\times 2}\to\Co^{2\times 2}$ as:
+	where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\herm\to\herm$ as:\ednote{$\herm$ denotes the linear space of $2\times2$ Hermitian matrices (over the reals), which should be defined somewhere\ldots}
 	\begin{equation}\label{eq:mrc fi def}
 		f_i(A)=U_iAU_i,
 	\end{equation}
-	for $i=1,2,3$. Then, 
+	for $i=1,2,3$. Then, $f_i$ are purely determined by their values on $\sigma_\alpha$, $\alpha\in\ca:=\mn{I,x,y,z}$ which have been computed above. For computational simplicity, denote the coefficients of $\sigma_\alpha$ in the expansion of $f_i(\sigma_\beta)$, $\alpha,\beta\in\ca$, as they appear in Eqs.~\eqref{eq:mrc ui sigmax ui}, \eqref{eq:mrc ui sigmay ui}, and \eqref{eq:mrc ui sigmaz ui}, by $c_{\alpha}^{i,\beta}$, so $f_i(\sigma_\alpha)$ reads:
+	\begin{equation}\label{eq:mrc fi expansion}
+		f_i(\sigma_\beta):=\sum_{\alpha\in\ca}c_{\alpha}^{i,\beta}\sigma_\alpha,\quad\beta\in\ca.
+	\end{equation}
+	Then, observe that Eq.~\eqref{eq:mrc trace sigmay ut} can also be written as follows:
+	\begin{align}\notag
+		\tr\pn{\sigma_y\hatu_T}&=\begin{cases}
+			\tr\pn{\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2} & k\text{ odd}\\[1.4ex]
+			\tr\pn{U_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}U_2\hatu_3} & k\text{ even}
+		\end{cases}=\\
+		&=\begin{cases}
+			\tr\pn{\pn{(f_3\circ f_2)^{\frac{k-1}{2}}\circ f_1}(\sigma_y)\hatu_2} & k\text{ odd}\\[1.4ex]
+			\tr\pn{f_2\pn{\pn{(f_3\circ f_2)^{\frac{k-2}{2}}\circ f_1}(\sigma_y)}\hatu_3} & k\text{ even}
+		\end{cases}.\label{eq:mrc trace sigmay ut rewritten}
+	\end{align}
+	So, we shall compute the action of $F:=(f_3\circ f_2)^{\frac{k-1}{2}}\circ f_1$ on $\sigma_y$. Observe that, using the notation introduced in Eq.~\eqref{eq:mrc fi expansion}, we have:
+	\begin{subequations}
+		\begin{align}
+			f_1(\sigma_y)&=\sum_{\alpha\in\ca}c_\alpha^{1y}\sigma_\alpha,\\
+			f_2(f_1(\sigma_y))&=
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
 	\chapter{Application On The SQD--MNP System}\label{chap:Application On The SQD--MNP System}
 	%
-	\edcom{In this chapter we implement the approach presented in Chapter~\ref{chap:Modified Roland Cerf Protocol} to the SQD--MNP system.}
+	\edcom{In this chapter we apply the approach presented in Chapter~\ref{chap:Modified Roland Cerf Protocol} to the SQD--MNP system.}
 	%
 	%
 	%	
