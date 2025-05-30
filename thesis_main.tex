@@ -1179,7 +1179,7 @@
 	\begin{equation}\label{eq:mrc tau1 as tau3}
 		\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.
 	\end{equation}
-	So, $\tau_2$ can be expressed too as a function of $\tau_3$.
+	So, $\tau_2$ can be expressed as a function of $\tau_3$ too.
 	%
 	%
 	%
@@ -1465,7 +1465,7 @@
 	\end{equation}
 	Now, let:\ednote{Parentheses around the product seem a bit redundant, however they facilitate readability. Revisit this and make a decision\ldots}
 	\begin{equation}\label{eq:mrc F coefficient}
-		c_{\alpha,n}:=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}},\quad \alpha\in\ca,
+		c_{\alpha,n}:=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}},\quad \alpha\in\ca,
 	\end{equation}
 	so Eq.~\eqref{eq:mrc F perplexed form} reads:
 	\begin{equation}
@@ -1485,6 +1485,91 @@
 		&=2c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}.
 	\end{align}
 	For $k$ even we have first to compute $f_2\pn{F_n(\sigma_y)}$, as follows:
+	\begin{align}\notag
+		f_2\pn{F_n(\sigma_y)}&=f_2\pn{\sum_{\alpha\in\ca}c_{\alpha,n}\sigma_{\alpha}}=\\\notag
+		&=\sum_{\alpha\in\ca}c_{\alpha,n}f_2(\sigma_\alpha)=\\\notag
+		&=\sum_{\alpha\in\ca}c_{\alpha,n}f_2(\sigma_\alpha)=\\\notag
+		&=\sum_{\alpha\in\ca}c_{\alpha,n}\sum_{\beta\in\ca}c_{\beta}^{2,\alpha}\sigma_\beta=\\
+		&=\sum_{\beta\in\ca}\pn{\sum_{\alpha\in\ca}c_{\alpha,n}c_{\beta}^{2,\alpha}}\sigma_\beta.
+	\end{align}
+	So, using Eq.~\eqref{eq:mrc tr pauli ui}, we obtain for even $k$:
+	\begin{align}\notag
+		\tr\pn{\sigma_y\hatu_T}&=\tr\pn{f_2\pn{F_{\frac{k-2}{2}}(\sigma_y)}\hatu_3}=\\\notag
+		&=\tr\pn{\pn{\sum_{\beta\in\ca}\pn{\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_{\beta}^{2,\alpha}}\sigma_\beta}\hatu_3}\xlongequal{\eqref{eq:mrc tr pauli ui}}\\\notag
+		&=2\cos\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}-2i\hatm_{y}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}\\
+		&\hphantom{{}={}}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}.
+	\end{align}
+	Recapping, the three equations required to obtain the values for the timing parameters are:
+	\begin{itemize}
+		\item For odd $k$:
+		\begin{subequations}\label{eq:mrc timing equations odd k}
+			\begin{align}
+				&\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},\\
+				&\tau_2=2\hbar\arccot\pn{-\frac{\hatm_y^2\sin\pn{\omega\tau_1}+\hatm_z^2\sin\pn{\omega\tau_3}+\hatm_y^2\sin\pn{\omega(\tau_3-\tau_1)}}{\hatm_z\pn{1-\cos\pn{\omega\tau_3}}}},\label{eq:mrc timing equations odd k b}\\
+				&2c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}=0.\label{eq:mrc timing equations odd k c}
+			\end{align}
+		\end{subequations}
+		\item For even $k$:
+		\begin{subequations}\label{eq:mrc timing equations even k}
+			\begin{align}
+				&\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},\\
+				&\tau_2=2\hbar\arccot\pn{-\frac{\hatm_y^2\sin\pn{\omega\tau_1}+\hatm_z^2\sin\pn{\omega\tau_3}+\hatm_y^2\sin\pn{\omega(\tau_3-\tau_1)}}{\hatm_z\pn{1-\cos\pn{\omega\tau_3}}}},\\\notag
+				&2\cos\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}-2i\hatm_{y}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}\\
+				&=0.\label{eq:mrc timing equations even k c}
+			\end{align}
+		\end{subequations}
+	\end{itemize}
+	Observe that Eq.~\eqref{eq:mrc timing equations odd k c} can be re--written as follows (assuming $\tau_2\neq0$, i.e., all those $k$ for which there is at least one ``off'' pulse):\ednote{Verify that $i\frac{c_{z,\frac{k-1}{2}}}{c_{I,\frac{k-1}{2}}}\in\R$.}
+	\begin{align}\notag
+		&\lrapad 2c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}=0\\\notag
+		&\Leftrightarrow c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}=0\\\notag
+		&\Leftrightarrow c_{I,\frac{k-1}{2}}\cot\frac{\tau_2}{2\hbar}-ic_{z,\frac{k-1}{2}}=0\\
+		&\Leftrightarrow \cot\frac{\tau_2}{2\hbar}=i\frac{c_{z,\frac{k-1}{2}}}{c_{I,\frac{k-1}{2}}}.\label{eq:mrc odd tau2 expression}
+	\end{align}
+	Similarly, Eq.~\eqref{eq:mrc timing equations even k c} can be re--written as follows:
+	\begin{align}\notag
+		&\lrapad2\cos\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}-2i\hatm_{y}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}=0\\\notag
+		&\Leftrightarrow\cot\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}-i\hatm_{y}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}-i\hatm_{z}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}=0\\
+		&\Leftrightarrow\cot\frac{\omega\tau_3}{2}=i\frac{\hatm_{y}\sum\limits_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}-i\hatm_{z}\sum\limits_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}}{\sum\limits_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}}.
+		\label{eq:mrc even tau3 expression}
+	\end{align}
+	So, the systems for odd and even $k$ read:
+	\begin{itemize}
+		\item For odd $k$:
+		\begin{subequations}\label{eq:mrc final timing equations odd k}
+			\begin{align}
+				&\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},\\
+				&\tau_2=2\hbar\arccot\pn{-\frac{\hatm_y^2\sin\pn{\omega\tau_1}+\hatm_z^2\sin\pn{\omega\tau_3}+\hatm_y^2\sin\pn{\omega(\tau_3-\tau_1)}}{\hatm_z\pn{1-\cos\pn{\omega\tau_3}}}},\label{eq:mrc final timing equations odd k b}\\
+				&\cot\frac{\tau_2}{2\hbar}=i\frac{c_{z,\frac{k-1}{2}}}{c_{I,\frac{k-1}{2}}}.\label{eq:mrc final timing equations odd k c}
+			\end{align}
+		\end{subequations}
+		\item For even $k$:
+		\begin{subequations}\label{eq:mrc final timing equations even k}
+			\begin{align}
+				&\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},\\
+				&\tau_2=2\hbar\arccot\pn{-\frac{\hatm_y^2\sin\pn{\omega\tau_1}+\hatm_z^2\sin\pn{\omega\tau_3}+\hatm_y^2\sin\pn{\omega(\tau_3-\tau_1)}}{\hatm_z\pn{1-\cos\pn{\omega\tau_3}}}},\\
+				&\cot\frac{\omega\tau_3}{2}=i\frac{\hatm_{y}\sum\limits_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}-i\hatm_{z}\sum\limits_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}}{\sum\limits_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}}.\label{eq:mrc final timing equations even k c}
+			\end{align}
+		\end{subequations}
+	\end{itemize}
+	Given that $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, all depend on the timing parameters, $\tau_j$, $j=1,2,3$, systems described by Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k} cannot, in general, be solved with respect to $\tau_j$ explicitly, since, in most cases, the corresponding equations are transcendental with respect to $\tau_j$, $j=1,2,3$.
+	%
+	%
+	%
+	\subsection{Example Arithmetic Solutions Of The Timing Parameters}\label{subsec:Example Arithmetic Solutions Of The Timing Parameters}
+	%
+	We shall present, in the spirit of \cite{Stefanatos2019SpeedingUA}, some example solutions of systems of Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k}. In Table~\ref{tab:mrc fi coefficients values} we present the values of coefficients $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$ for \edcom{Fill this in!}.
+	
+	\begin{table}[!tb]
+		\centering
+		\begin{tabular}{llll}
+			\toprule
+			$n$		& $x$ 	& $y$ 	& $z$	\\\midrule
+			$1$		& 		&		&		\\\bottomrule
+		\end{tabular}
+		\caption{Values of coefficients $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, as defined by Eq.~\eqref{eq:mrc fi expansion}.}
+		\label{tab:mrc fi coefficients values}
+	\end{table}
 	%
 	%
 	%
