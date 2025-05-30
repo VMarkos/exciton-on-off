@@ -1410,11 +1410,11 @@
 	\end{equation}
 	So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and Eqs.~\eqref{eq:mrc ui sigmaz ui} to compute $\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}$ and $\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}$. To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:\ednote{Maybe move here the definition of the index set $\ci$?}
 	\begin{equation}
-		U_i=u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha,\quad i=1,2,3,
+		\hatu_i=u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha,\quad i=1,2,3,
 	\end{equation}
 	we have, given that the Pauli matrices are traceless:
 	\begin{align}\notag
-		&\eqpad\tr\pn{\pn{c_II_2+\sum_{\alpha\in\ci}c_\alpha\sigma_\alpha}U_i}=\\\notag
+		&\eqpad\tr\pn{\pn{c_II_2+\sum_{\alpha\in\ci}c_\alpha\sigma_\alpha}\hatu_i}=\\\notag
 		&=\tr\pn{\pn{c_II_2+\sum_{\alpha\in\ci}c_\alpha\sigma_\alpha}\pn{u_II_2+\sum_{\beta\in\ci}u_\beta\sigma_\beta}}=\\\notag
 		&=\tr\pn{c_Iu_II_2+\sum_{\beta\in\ci}c_Iu_\beta\sigma_\beta+\sum_{\alpha\in\ci}u_Ic_\alpha\sigma_\alpha+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\sigma_\alpha\sigma_\beta}=\\\notag
 		&=\tr\pn{c_Iu_II_2+\sum_{\beta\in\ci}c_Iu_\beta\sigma_\beta+\sum_{\alpha\in\ci}u_Ic_\alpha\sigma_\alpha+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}I_2+\epsilon_{\alpha\beta\gamma}\sigma_\gamma}}\xlongequal{\eqref{eq:mrc pauli products}}\\\notag
@@ -1423,7 +1423,7 @@
 	\end{align}
 	where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\herm\to\herm$ as:\ednote{$\herm$ denotes the linear space of $2\times2$ Hermitian matrices (over the reals), which should be defined somewhere\ldots}
 	\begin{equation}\label{eq:mrc fi def}
-		f_i(A)=U_iAU_i,
+		f_i(A)=\hatu_iA\hatu_i,
 	\end{equation}
 	for $i=1,2,3$. Then, $f_i$ are purely determined by their values on $\sigma_\alpha$, $\alpha\in\ca:=\mn{I,x,y,z}$ which have been computed above. For computational simplicity, denote the coefficients of $\sigma_\alpha$ in the expansion of $f_i(\sigma_\beta)$, $\alpha,\beta\in\ca$, as they appear in Eqs.~\eqref{eq:mrc ui sigmax ui}, \eqref{eq:mrc ui sigmay ui}, and \eqref{eq:mrc ui sigmaz ui}, by $c_{\alpha}^{i,\beta}$, so $f_i(\sigma_\alpha)$ reads:
 	\begin{equation}\label{eq:mrc fi expansion}
@@ -1440,7 +1440,7 @@
 			\tr\pn{f_2\pn{\pn{(f_3\circ f_2)^{\frac{k-2}{2}}\circ f_1}(\sigma_y)}\hatu_3} & k\text{ even}
 		\end{cases}.\label{eq:mrc trace sigmay ut rewritten}
 	\end{align}
-	So, we shall compute the action of $F_n:=(f_3\circ f_2)^{n}\circ f_1$ on $\sigma_y$. Observe that, using the notation introduced in Eq.~\eqref{eq:mrc fi expansion}, we have:
+	So, we shall compute the action of $F_n:=(f_3\circ f_2)^{n}\circ f_1$ on $\sigma_y$. Observe that, using the notation introduced in Eq.~\eqref{eq:mrc fi expansion}, we have\footnote{For a full inductive proof, see Lemma~\ref{lem:appa Fn expression}.}:
 	\begin{subequations}
 		\begin{align}
 			f_1(\sigma_y)&=\sum_{\alpha\in\ca}c_\alpha^{1,y}\sigma_\alpha,\\\notag
@@ -1453,19 +1453,38 @@
 			&=\sum_{\alpha_0,\alpha_1\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\sum_{\alpha_2\in\ca}c_{\alpha_2}^{3,\alpha_1}\sigma_{\alpha_2}=\\
 			&=\sum_{\alpha_0,\alpha_1,\alpha_3\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}c_{\alpha_2}^{3,\alpha_1}\sigma_{\alpha_2}=\\\notag
 			&\ \vdots\\\notag
-			F_n(\sigma_y)&=\pn{(f_3\circ f_2)^{n}\circ f_1}(\sigma_y)=\\
-			&=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n}\in\ca}c_{\alpha_0}^{1,y}\prod_{j=1}^{n}c_{\alpha_{2j-1}}^{2,\alpha_{2j-2}}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}\sigma_{\alpha_{2n}}.\label{eq:mrc F perplexed form}
+			F_n(\sigma_y)&=\pn{(f_3\circ f_2)^{n}\circ f_1}(\sigma_y)=\\\notag
+			&=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n}\in\ca}c_{\alpha_0}^{1,y}\prod_{j=1}^{n}c_{\alpha_{2j-1}}^{2,\alpha_{2j-2}}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}\sigma_{\alpha_{2n}}=\\\notag
+			&=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}\sigma_{\alpha_{2n}}=\\
+			&=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}},\label{eq:mrc F perplexed form}
 		\end{align}
 	\end{subequations}
-	Let:
+	where, for notational convenience, we have set:
+	\begin{equation}\label{eq:mrc a-1 def}
+		\alpha_{-1}=y.
+	\end{equation}
+	Now, let:\ednote{Parentheses around the product seem a bit redundant, however they facilitate readability. Revisit this and make a decision\ldots}
 	\begin{equation}\label{eq:mrc F coefficient}
-		c_{\alpha,n}:=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}\prod_{j=1}^{n}c_{\alpha_{2j-1}}^{2,\alpha_{2j-2}}c_{\alpha_{2j}}^{3,\alpha_{2j-1}},\quad \alpha\in\ca,
+		c_{\alpha,n}:=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}},\quad \alpha\in\ca,
 	\end{equation}
 	so Eq.~\eqref{eq:mrc F perplexed form} reads:
 	\begin{equation}
 		F_n(\sigma_y)=\sum_{\alpha\in\ca}c_{\alpha,n}\sigma_{\alpha}.
 	\end{equation}
-	% TODO Change enumeration to start from 0 and exclude the last one (which is more useful).
+	Then, using $F_n(\sigma_y)$ we have:
+	\begin{equation}\label{eq:mrc tr sigmay ut using Fn}
+		\tr\pn{\sigma_y\hatu_T}=\begin{cases}
+			\tr\pn{F_{\frac{k-1}{2}}(\sigma_y)\hatu_2} & k\text{ odd}\\[1.4ex]
+			\tr\pn{f_2\pn{F_{\frac{k-2}{2}}(\sigma_y)}\hatu_3} & k\text{ even}
+		\end{cases}.
+	\end{equation}
+	So, using Eq.~\eqref{eq:mrc tr pauli ui}, we can directly compute $\tr\pn{\sigma_y\hatu_T}$ for $k$ odd:
+	\begin{align}\notag
+		\tr\pn{\sigma_y\hatu_T}&=\tr\pn{\pn{F_{\frac{k-1}{2}}(\sigma_y)}\hatu_2}=\\\notag
+		&=\tr\pn{\pn{\sum_{\alpha\in\ca}c_{\alpha,\frac{k-1}{2}}\sigma_{\alpha}}\hatu_2}\xlongequal{\eqref{eq:mrc tr pauli ui}}\\
+		&=2c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}.
+	\end{align}
+	For $k$ even we have first to compute $f_2\pn{F_n(\sigma_y)}$, as follows:
 	%
 	%
 	%
@@ -2063,6 +2082,18 @@
 
 	\begin{proof}
 		Observe that for $\lambda=0$ Eq.~\eqref{eq:appa cot eq gen} has a single solution, $\theta=\pi$, for $\theta\in\pn{0,2\pi}$, while for $\lambda\neq0$ the result follows from Lemmata~\ref{lem:appa cot eq negative} and \ref{lem:appa cot eq positive}.
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa Fn expression}
+		Let $f_i:\herm\to\herm$, $i=1,2,3$ defined as $f_i(A)=U_iAU_i$, where $U_i$ are defined as in Eq.~\eqref{eq:mrc time evolution ops}. Then, defining $F_n:=\pn{f_3\circ f_2}^nf_1$, we have:
+		\begin{equation}\label{eq:appa Fn expression}
+			F_n(\sigma_y)=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}},
+		\end{equation}
+		where $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, are defined as in Eq.~\eqref{eq:mrc fi expansion}.
+	\end{lemma}
+
+	\begin{proof}
+		\tbc
 	\end{proof}
 	\end{appendices}
 \end{document}
