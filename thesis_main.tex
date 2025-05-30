@@ -1,6 +1,6 @@
 % !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
-\usepackage{amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, esvect, extarrows, listings, mathtools, subcaption, tikz, xcolor, xfrac}
+\usepackage{amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, mathtools, stackengine, subcaption, tabularx, tikz, xcolor, xfrac}
 \usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
 \usepackage{tcolorbox}
@@ -81,6 +81,17 @@
 \title{Efficient Generation of the Exciton State in a Semiconductor Suantum Dot --- Metal Nanoparticle Structure Using Specifically Designed ``on-off'' Pulses\\{\small Draft Version}}
 \author{Vassilis Markos\\Supervisor: Emmanuel Paspalakis}
 \date{\today}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Tabular min width column type %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\let\endminwd\relax
+\newcolumntype{L}[1]{>{\collectcell\xminwd l{#1}}l<{\endminwd\endcollectcell}}
+\newcolumntype{C}[1]{>{\collectcell\xminwd c{#1}}c<{\endminwd\endcollectcell}}
+\newcolumntype{R}[1]{>{\collectcell\xminwd r{#1}}r<{\endminwd\endcollectcell}}
+\def\minwd#1#2#3\endminwd{\stackengine{0pt}{#3}{\rule{#2}{0pt}}{O}{#1}{F}{F}{L}}
+\newcommand\xminwd[1]{\minwd#1}
 
 \let\Re\relax
 \let\Im\relax
@@ -1417,8 +1428,8 @@
 		&\eqpad\tr\pn{\pn{c_II_2+\sum_{\alpha\in\ci}c_\alpha\sigma_\alpha}\hatu_i}=\\\notag
 		&=\tr\pn{\pn{c_II_2+\sum_{\alpha\in\ci}c_\alpha\sigma_\alpha}\pn{u_II_2+\sum_{\beta\in\ci}u_\beta\sigma_\beta}}=\\\notag
 		&=\tr\pn{c_Iu_II_2+\sum_{\beta\in\ci}c_Iu_\beta\sigma_\beta+\sum_{\alpha\in\ci}u_Ic_\alpha\sigma_\alpha+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\sigma_\alpha\sigma_\beta}=\\\notag
-		&=\tr\pn{c_Iu_II_2+\sum_{\beta\in\ci}c_Iu_\beta\sigma_\beta+\sum_{\alpha\in\ci}u_Ic_\alpha\sigma_\alpha+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}I_2+\epsilon_{\alpha\beta\gamma}\sigma_\gamma}}\xlongequal{\eqref{eq:mrc pauli products}}\\\notag
-		&=c_Iu_I\cancelto{2}{\tr(I_2)}+\sum_{\beta\in\ci}c_Iu_\beta\cancelto{0}{\tr(\sigma_\beta)}+\sum_{\alpha\in\ci}u_Ic_\alpha\cancelto{0}{\tr(\sigma_\alpha)}+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}\cancelto{2}{\tr(I_2)}+\epsilon_{\alpha\beta\gamma}\cancelto{0}{\tr(\sigma_\gamma)}}=\\
+		&=\tr\pn{c_Iu_II_2+\sum_{\beta\in\ci}c_Iu_\beta\sigma_\beta+\sum_{\alpha\in\ci}u_Ic_\alpha\sigma_\alpha+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}I_2+i\epsilon_{\alpha\beta\gamma}\sigma_\gamma}}\xlongequal{\eqref{eq:mrc pauli products}}\\\notag
+		&=c_Iu_I\cancelto{2}{\tr(I_2)}+\sum_{\beta\in\ci}c_Iu_\beta\cancelto{0}{\tr(\sigma_\beta)}+\sum_{\alpha\in\ci}u_Ic_\alpha\cancelto{0}{\tr(\sigma_\alpha)}+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}\cancelto{2}{\tr(I_2)}+i\epsilon_{\alpha\beta\gamma}\cancelto{0}{\tr(\sigma_\gamma)}}=\\
 		&=2c_Iu_I+2\sum_{\alpha\in\ci}c_\alpha u_\alpha.\label{eq:mrc tr pauli ui}
 	\end{align}
 	where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\herm\to\herm$ as:\ednote{$\herm$ denotes the linear space of $2\times2$ Hermitian matrices (over the reals), which should be defined somewhere\ldots}
@@ -1429,6 +1440,57 @@
 	\begin{equation}\label{eq:mrc fi expansion}
 		f_i(\sigma_\beta):=\sum_{\alpha\in\ca}c_{\alpha}^{i,\beta}\sigma_\alpha,\quad\beta\in\ca.
 	\end{equation}
+	The values of $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$ can be seen in Tables~\ref{tab:fi coefficients}.
+	%
+	\begin{table}[!tb]
+		\centering
+		\begin{subtable}{\textwidth}
+			\centering
+			\begin{tabular}{*{5}{L{1.2cm}}}
+				\toprule
+				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
+				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
+				$I$ & $\cos(\omega\tau_1)$ & $0$ & $-i\hatm_y\sin(\omega\tau_1)$ & $-i\hatm_z\sin(\omega\tau_1)$ \\
+				$x$ & $0$ & $1$ & $0$ & $0$ \\
+				$y$ & $-i\hatm_y\sin(\omega\tau_1)$ & $0$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
+				$z$ & $-i\hatm_z\sin(\omega\tau_1)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)$ \\\bottomrule
+			\end{tabular}
+			\caption{Values of $c_{\alpha}^{1,\beta}$.}
+		\end{subtable}%
+		\vspace{2\topsep}
+		%
+		\begin{subtable}{\textwidth}
+			\centering
+			\begin{tabular}{*{5}{p{1.8cm}}}
+				\toprule
+				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
+				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
+				$I$ & $\cos\frac{\tau_2}{\hbar}$ & $0$ & $0$ & $-i\sin\frac{\tau_2}{\hbar}$ \\
+				$x$ & $0$ & $1$ & $0$ & $0$ \\
+				$y$ & $0$ & $0$ & $1$ & $0$ \\
+				$z$ & $-i\sin\frac{\tau_2}{\hbar}$ & $0$ & $0$ & $\cos\frac{\tau_2}{\hbar}$ \\\bottomrule
+			\end{tabular}
+			\caption{Values of $c_{\alpha}^{2,\beta}$.}
+		\end{subtable}%
+		\vspace{2\topsep}
+		%
+		\begin{subtable}{\textwidth}
+			\centering
+			\begin{tabular}{*{5}{L{1.2cm}}}
+				\toprule
+				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
+				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
+				$I$ & $\cos(\omega\tau_3)$ & $0$ & $-i\hatm_y\sin(\omega\tau_3)$ & $-i\hatm_z\sin(\omega\tau_3)$ \\
+				$x$ & $0$ & $1$ & $0$ & $0$ \\
+				$y$ & $-i\hatm_y\sin(\omega\tau_3)$ & $0$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ \\
+				$z$ & $-i\hatm_z\sin(\omega\tau_3)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)$ \\\bottomrule
+			\end{tabular}
+			\caption{Values of $c_{\alpha}^{3,\beta}$.}
+		\end{subtable}
+		\caption{Values of $c_{\alpha}^{i,\beta}$. For the computation of $c_{\alpha}^{i,I}$ see Lemma~\ref{lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as a basis of $\herm$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$.}
+		\label{tab:fi coefficients}
+	\end{table}
+	%
 	Then, observe that Eq.~\eqref{eq:mrc trace sigmay ut} can also be written as follows:
 	\begin{align}\notag
 		\tr\pn{\sigma_y\hatu_T}&=\begin{cases}
@@ -2175,6 +2237,14 @@
 			F_n(\sigma_y)=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}},
 		\end{equation}
 		where $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, are defined as in Eq.~\eqref{eq:mrc fi expansion}.
+	\end{lemma}
+
+	\begin{proof}
+		\tbc
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa fi I coefficients}
+		The values of $c_{\alpha}^{i,I}$, $\alpha\in\ca$, $i=1,2,3$ are as shown in Tables~\ref{tab:mrc fi coefficients values}.
 	\end{lemma}
 
 	\begin{proof}
