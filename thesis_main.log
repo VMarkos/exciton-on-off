@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  30 MAY 2025 19:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  31 MAY 2025 21:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1265,7 +1265,7 @@ Chapter 1.
 Chapter 2.
 
 LaTeX Warning: Reference `sec:Optimal Control in the Absence of Decays' on page
- 3 undefined on input line 272.
+ 3 undefined on input line 318.
 
 [3
 
@@ -1278,31 +1278,31 @@ Chapter 3.
 LaTeX Warning: Marginpar on page 8 moved.
 
 [8] [9]
-Overfull \hbox (2.40735pt too wide) in paragraph at lines 509--509
+Overfull \hbox (2.40735pt too wide) in paragraph at lines 555--555
 []\OT1/cmr/bx/n/14.4 Modified Roland--Cerf Pro-to-col For A Two--Level Sys-
  []
 
 [10]
-Overfull \hbox (13.05069pt too wide) detected at line 563
+Overfull \hbox (13.05069pt too wide) detected at line 609
 []
  []
 
 [11] [12] [13] [14] [15] (./assets/u_shape.tex)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 766.
+(hyperref)                removing `math shift' on input line 812.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 766.
+(hyperref)                removing `math shift' on input line 812.
 
 [16] [17] [18] [19] [20] [21] [22] [23]
-Overfull \hbox (49.37828pt too wide) detected at line 1110
+Overfull \hbox (49.37828pt too wide) detected at line 1156
 []
  []
 
 [24] [25] [26] [27] [28] [29]
-Overfull \hbox (4.01677pt too wide) detected at line 1409
+Overfull \hbox (4.01677pt too wide) detected at line 1455
 []
  []
 
@@ -1324,21 +1324,21 @@ Appendix A.
 [40
 
 ] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] (./assets/cot_eq_01.tex) [5
-1] (./assets/cot_eq_02.tex) [52] [53] (./thesis_main.aux)
+1] (./assets/cot_eq_02.tex) [52] [53] [54] [55] (./thesis_main.aux)
 
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `thesis_main.out' has not changed.
-(rerunfilecheck)             Checksum: 2AC22EC08801645E1CD70B2CC1A604C2;3913.
+(rerunfilecheck)             Checksum: A842DAA18E22956C49AAB31E06F0A48D;5238.
 Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 \openout1 = `thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 37667 strings out of 476091
- 733276 string characters out of 5794081
+ 37719 strings out of 476091
+ 734122 string characters out of 5794081
  1935330 words of memory out of 5000000
- 56958 multiletter control sequences out of 15000+600000
+ 56974 multiletter control sequences out of 15000+600000
  530746 words of font info for 102 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,26n,104p,1411b,1421s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1382,10 +1382,10 @@ fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></
 usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on thesis_main.pdf (55 pages, 728641 bytes).
+Output written on thesis_main.pdf (57 pages, 738343 bytes).
 PDF statistics:
- 1741 PDF objects out of 2073 (max. 8388607)
- 1204 compressed objects within 13 object streams
- 519 named destinations out of 1000 (max. 500000)
- 149 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1823 PDF objects out of 2073 (max. 8388607)
+ 1281 compressed objects within 13 object streams
+ 555 named destinations out of 1000 (max. 500000)
+ 197 words of extra memory for PDF output out of 10000 (max. 10000000)
 

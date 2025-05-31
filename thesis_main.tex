@@ -122,7 +122,7 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Zpos}{\Z_{>0}}
-\newcommand{\herm}{{\mathbb{H}_2}}
+\newcommand{\mtwoc}{{\mathcal{M}_{2,2}(\Co)}}
 
 \newcommand{\ci}{{\mathcal{I}}}
 \newcommand{\ca}{{\mathcal{A}}}
@@ -247,6 +247,52 @@
 	\tableofcontents
 	
 	\chapter{Introduction}\label{chap:Introduction}
+	%
+	\edcom{Some introductory comments about the importance of quantum control in quantum computing\ldots}
+	Quantum control acts as the ``nervous system'' of a quantum computer, translating classical instructions into precise quantum manipulations and actively protecting the delicate quantum information from degradation. Indeed, quantum control plays a central role in several parts in quantum computing, which could be split into six broad categories as follows:
+	\begin{enumerate*}[label=(\roman*)]
+		\item maximizing coherence or, equivalently, minimizing decoherence of a quantum system;
+		\item constructing high--fidelity quantum gates;
+		\item initializing qubits;
+		\item facilitating the scalability of quantum computers by allowing the simultaneous control and synchronization of multiple qubits;
+		\item implementing quantum error correction;
+		\item quantum algorithm optimization.
+	\end{enumerate*}
+	We shall delve into more details for each of those six categories in the sequel.
+	%
+	%
+	%
+	\section{Coherence Maximization / Decoherence Minimization}\label{sec:Coherence Maximization / Decoherence Minimization}
+	%
+	\tbc
+	%
+	%
+	%
+	\section{Constructing High--Fidelity Quantum Gates}\label{sec:Constructing High--Fidelity Quantum Gates}
+	%
+	\tbc
+	%
+	%
+	%
+	\section{Initializing Qubits}\label{sec:Initializing Qubits}
+	%
+	\tbc
+	%
+	%
+	%
+	\section{Quantum Computer Scalability}\label{sec:Quantum Computer Scalability}
+	%
+	\tbc
+	%
+	%
+	%
+	\section{Quantum Error Correction}\label{sec:Quantum Error Correction}
+	%
+	\tbc
+	%
+	%
+	%
+	\section{Quantum Algorithm Optimization}\label{sec:Quantum Algorithm Optimization}
 	%
 	\tbc
 	%
@@ -1432,7 +1478,7 @@
 		&=c_Iu_I\cancelto{2}{\tr(I_2)}+\sum_{\beta\in\ci}c_Iu_\beta\cancelto{0}{\tr(\sigma_\beta)}+\sum_{\alpha\in\ci}u_Ic_\alpha\cancelto{0}{\tr(\sigma_\alpha)}+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}\cancelto{2}{\tr(I_2)}+i\epsilon_{\alpha\beta\gamma}\cancelto{0}{\tr(\sigma_\gamma)}}=\\
 		&=2c_Iu_I+2\sum_{\alpha\in\ci}c_\alpha u_\alpha.\label{eq:mrc tr pauli ui}
 	\end{align}
-	where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\herm\to\herm$ as:\ednote{$\herm$ denotes the linear space of $2\times2$ Hermitian matrices (over the reals), which should be defined somewhere\ldots}
+	where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\mtwoc\to\mtwoc$ as:\ednote{$\mtwoc$ denotes the linear space of $2\times2$ complex matrices, which should be defined somewhere\ldots}
 	\begin{equation}\label{eq:mrc fi def}
 		f_i(A)=\hatu_iA\hatu_i,
 	\end{equation}
@@ -1482,12 +1528,12 @@
 				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
 				$I$ & $\cos(\omega\tau_3)$ & $0$ & $-i\hatm_y\sin(\omega\tau_3)$ & $-i\hatm_z\sin(\omega\tau_3)$ \\
 				$x$ & $0$ & $1$ & $0$ & $0$ \\
-				$y$ & $-i\hatm_y\sin(\omega\tau_3)$ & $0$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ \\
-				$z$ & $-i\hatm_z\sin(\omega\tau_3)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)$ \\\bottomrule
+				$y$ & $-i\hatm_y\sin(\omega\tau_3)$ & $0$ & $1-\hatm_y^2(1-\cos(\omega\tau_3))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ \\
+				$z$ & $-i\hatm_z\sin(\omega\tau_3)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ & $1-\hatm_y^2(1-\cos(\omega\tau_3))$ \\\bottomrule
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{3,\beta}$.}
 		\end{subtable}
-		\caption{Values of $c_{\alpha}^{i,\beta}$. For the computation of $c_{\alpha}^{i,I}$ see Lemma~\ref{lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as a basis of $\herm$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$.}
+		\caption{Values of $c_{\alpha}^{i,\beta}$. For the computation of $c_{\alpha}^{i,I}$ see Lemma~\ref{lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as an ordered basis of $\mtwoc$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$. Also, compared to Eqs.~\eqref{eq:mrc ui sigmax ui}, \eqref{eq:mrc ui sigmay ui} and \eqref{eq:mrc ui sigmaz ui}, we have used the relation $\hatm_y^2+\hatm_z^2=1\Rightarrow\hatm_z^2=1-\hatm_y^2$ to make notation more uniform.}
 		\label{tab:fi coefficients}
 	\end{table}
 	%
@@ -1518,16 +1564,12 @@
 			F_n(\sigma_y)&=\pn{(f_3\circ f_2)^{n}\circ f_1}(\sigma_y)=\\\notag
 			&=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n}\in\ca}c_{\alpha_0}^{1,y}\prod_{j=1}^{n}c_{\alpha_{2j-1}}^{2,\alpha_{2j-2}}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}\sigma_{\alpha_{2n}}=\\\notag
 			&=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}\sigma_{\alpha_{2n}}=\\
-			&=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}},\label{eq:mrc F perplexed form}
+			&=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}}.\label{eq:mrc F perplexed form}
 		\end{align}
 	\end{subequations}
-	where, for notational convenience, we have set:
-	\begin{equation}\label{eq:mrc a-1 def}
-		\alpha_{-1}=y.
-	\end{equation}
 	Now, let:\ednote{Parentheses around the product seem a bit redundant, however they facilitate readability. Revisit this and make a decision\ldots}
 	\begin{equation}\label{eq:mrc F coefficient}
-		c_{\alpha,n}:=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}},\quad \alpha\in\ca,
+		c_{\alpha,n}:=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}},\quad \alpha\in\ca,
 	\end{equation}
 	so Eq.~\eqref{eq:mrc F perplexed form} reads:
 	\begin{equation}
@@ -2232,7 +2274,7 @@
 	\end{proof}
 
 	\begin{lemma}\label{lem:appa Fn expression}
-		Let $f_i:\herm\to\herm$, $i=1,2,3$ defined as $f_i(A)=U_iAU_i$, where $U_i$ are defined as in Eq.~\eqref{eq:mrc time evolution ops}. Then, defining $F_n:=\pn{f_3\circ f_2}^nf_1$, we have:
+		Let $f_i:\mtwoc\to\mtwoc$, $i=1,2,3$ defined as $f_i(A)=U_iAU_i$, where $U_i$ are defined as in Eq.~\eqref{eq:mrc time evolution ops}. Then, defining $F_n:=\pn{f_3\circ f_2}^nf_1$, we have:
 		\begin{equation}\label{eq:appa Fn expression}
 			F_n(\sigma_y)=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}},
 		\end{equation}
@@ -2248,7 +2290,69 @@
 	\end{lemma}
 
 	\begin{proof}
-		\tbc
+		To compute the values of $c_\alpha^{i,I}$, $\alpha\in\ca$, $i=1,2,3$, we need to compute:
+		\begin{equation}
+			f_i(I)=U_iI_2U_i=U_iU_i=U_i^2.
+		\end{equation}
+		To that end, let:
+		\begin{equation}
+			U_i=\sum_{\alpha\in\ca}c_\alpha^i\sigma_\alpha,
+		\end{equation}
+		and observe that:
+		\begin{align}\notag
+			U_i^2&=\pn{\sum_{\alpha\in\ca}c_\alpha^i\sigma_\alpha}\pn{\sum_{\beta\in\ca}c_\beta^i\sigma_\alpha}=\\\notag
+			&=\sum_{\alpha,\beta\in\ca}c_{\alpha}^ic_\beta^i\sigma_\alpha\sigma_\beta=\\\notag
+			&=\pn{c_I^i}^2I_2+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^iI_2\sigma_\alpha+\sum_{\substack{\beta\in\ca\\\beta\neq I}}c_\beta^ic_I^i\sigma_\beta I_2+\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}c_\alpha^ic_\beta^i\sigma_\alpha\sigma_\beta\xlongequal{eq:mrc pauli products}\\\notag
+			&=\pn{c_I^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}c_\alpha^ic_\beta^i(\delta_{\alpha\beta}I_2+i\epsilon_{\alpha\beta\gamma}\sigma_\gamma)=\\\notag
+			&=\pn{c_I^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}\pn{c_\alpha^i}^2I_2+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma=\\\notag
+			&=\sum_{\alpha\in\ca}\pn{c_\alpha^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I\\\alpha<\beta}}\pn{\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma+\epsilon_{\beta\alpha\gamma}c_\beta^i c_\alpha^i\sigma_\gamma}=\\\notag
+			&=\sum_{\alpha\in\ca}\pn{c_\alpha^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I\\\alpha<\beta}}\cancelto{0}{\pn{\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma-\epsilon_{\alpha\beta\gamma}c_\beta^i c_\alpha^i\sigma_\gamma}}=\\
+			&=\sum_{\alpha\in\ca}\pn{c_\alpha^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha.
+		\end{align}
+		So, given the above, the coefficients $c_\alpha^{i,I}$ read:
+		\begin{subequations}
+			\begin{align}
+				c_I^{i,I}&=\pn{c_I^i}^2+\pn{c_x^i}^2+\pn{c_y^i}^2+\pn{c_z^i}^2,\\
+				c_x^{i,I}&=2c_I^ic_x^i,\\
+				c_y^{i,I}&=2c_I^ic_y^i,\\
+				c_z^{i,I}&=2c_I^ic_z^i.
+			\end{align}
+		\end{subequations}
+		So, using the expressions for $c_\alpha^i$ from Eqs.~\eqref{eq:mrc time evolution trig}, we obtain, for $i=1$:
+		\begin{subequations}\label{eq:appa c1I}
+			\begin{align}\notag
+				c_I^{1,I}&=\cos^2\frac{\omega\tau_1}{2}+i^2\hatm_y^2\sin^2\frac{\omega\tau_1}{2}+i^2\hatm_z^2\sin^2\frac{\omega\tau_1}{2}=\\\notag
+				&=\cos^2\frac{\omega\tau_1}{2}-\hatm_y^2\sin^2\frac{\omega\tau_1}{2}-\hatm_z^2\sin^2\frac{\omega\tau_1}{2}=\\\notag
+				&=\cos^2\frac{\omega\tau_1}{2}-\cancelto{1}{\pn{\hatm_y^2+\hatm_z^2}}\sin^2\frac{\omega\tau_1}{2}=\\\notag
+				&=\cos^2\frac{\omega\tau_1}{2}-\sin^2\frac{\omega\tau_1}{2}=\\
+				&=\cos(\omega\tau_1),\\
+				c_x^{1,I}&=2c_I^1\cdot0=0,\\\notag
+				c_y^{1,I}&=2\cos\frac{\omega\tau_1}{2}\pn{-i\hatm_y\sin\frac{\omega\tau_1}{2}}=\\\notag
+				&=-2i\hatm_y\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}=\\
+				&=-i\hatm_y\sin(\omega\tau_1),\\\notag
+				c_z^{1,I}&=2\cos\frac{\omega\tau_1}{2}\pn{-i\hatm_z\sin\frac{\omega\tau_1}{2}}=\\\notag
+				&=-2i\hatm_z\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}=\\
+				&=-i\hatm_z\sin(\omega\tau_1).
+			\end{align}
+		\end{subequations}
+		From Eqs.~\eqref{eq:appa c1I} we can obtain the expressions for $c_{\alpha}^{2,I}$, $\alpha\in\ca$, by substituting $\tau_1\leftarrow\tau_2$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$, and $\omega\leftarrow\frac{1}{\hbar}$, from where we get:
+		\begin{subequations}\label{eq:appa c2I}
+			\begin{align}
+				c_I^{2,I}&=\cos\frac{\tau_2}{\hbar},\\
+				c_x^{2,I}&=0,\\
+				c_y^{2,I}&=0,\\
+				c_z^{2,I}&=-i\sin\frac{\tau_1}{\hbar}.
+			\end{align}
+		\end{subequations}
+		Also, from Eqs.~\eqref{eq:appa c1I} we can obtain the expressions for $c_{\alpha}^{3,I}$, $\alpha\in\ca$, by substituting $\tau_1\leftarrow\tau_3$, from where we get:
+		\begin{subequations}\label{eq:appa c3I}
+			\begin{align}
+				c_I^{3,I}&=\cos(\omega\tau_3),\\
+				c_x^{3,I}&=0,\\
+				c_y^{3,I}&=-i\hatm_y\sin(\omega\tau_3),\\
+				c_z^{3,I}&=-i\hatm_z\sin(\omega\tau_1).
+			\end{align}
+		\end{subequations}
 	\end{proof}
 	\end{appendices}
 \end{document}
