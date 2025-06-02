@@ -279,7 +279,7 @@
 	
 	Another passive approach that helps reduce decoherence is the utilization of \emph{high vacuum chambers}, i.e., the construction of a sealed enclosure from which gases (e.g., air) are removed, resulting to a low--pressure environment (the ``vacuum''). Pressures in such chambers might range from just below atmospheric pressure (\SI{100}{\pascal}) down to below \SI{e-8}{\pascal} (Extreme High Vacuum (XHV)). Proper utilization of vacuum chambers reduces the probability of background gas molecules to interact with qubits, hence prolonging their coherence times. Vacuum chambers can also prove useful in the case of \emph{outgassing}, i.e., the spontaneous release of any gases already absorbed by used materials, by properly cleaning them (e.g., high temperature baking). Reducing such noise induced by gas related impurities also affects the quality of any quantum control methodology applied onto a system, since the presence of such gas molecules might result to scattering or absorption of controlling light beams, thus effectively reducing the efficiency of the control.
 	
-	In the same spirit as the above, other passive methods might include \emph{electromagnetic shielding} and \emph{materials engineering}.
+	In the same spirit as above, other passive methods might include \emph{electromagnetic shielding} and \emph{materials engineering}. \edcom{Add more details here}
 	%
 	%
 	%
@@ -1513,8 +1513,8 @@
 				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
 				$I$ & $\cos(\omega\tau_1)$ & $0$ & $-i\hatm_y\sin(\omega\tau_1)$ & $-i\hatm_z\sin(\omega\tau_1)$ \\
 				$x$ & $0$ & $1$ & $0$ & $0$ \\
-				$y$ & $-i\hatm_y\sin(\omega\tau_1)$ & $0$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
-				$z$ & $-i\hatm_z\sin(\omega\tau_1)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ & $\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)$ \\\bottomrule
+				$y$ & $-i\hatm_y\sin(\omega\tau_1)$ & $0$ & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
+				$z$ & $-i\hatm_z\sin(\omega\tau_1)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ \\\bottomrule
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{1,\beta}$.}
 		\end{subtable}%
@@ -1548,7 +1548,7 @@
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{3,\beta}$.}
 		\end{subtable}
-		\caption{Values of $c_{\alpha}^{i,\beta}$. For the computation of $c_{\alpha}^{i,I}$ see Lemma~\ref{lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as an ordered basis of $\mtwoc$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$. Also, compared to Eqs.~\eqref{eq:mrc ui sigmax ui}, \eqref{eq:mrc ui sigmay ui} and \eqref{eq:mrc ui sigmaz ui}, we have used the relation $\hatm_y^2+\hatm_z^2=1\Rightarrow\hatm_z^2=1-\hatm_y^2$ to make notation more uniform.}
+		\caption{Values of $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$. For the computation of $c_{\alpha}^{i,I}$ see Lemma~\ref{lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as an ordered basis of $\mtwoc$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$. Also, compared to Eqs.~\eqref{eq:mrc ui sigmax ui}, \eqref{eq:mrc ui sigmay ui} and \eqref{eq:mrc ui sigmaz ui}, we have used the relation $\hatm_y^2+\hatm_z^2=1\Rightarrow\hatm_z^2=1-\hatm_y^2$ to make notation more uniform.}
 		\label{tab:fi coefficients}
 	\end{table}
 	%
@@ -1584,10 +1584,12 @@
 	\end{subequations}
 	Now, let:\ednote{Parentheses around the product seem a bit redundant, however they facilitate readability. Revisit this and make a decision\ldots}
 	\begin{equation}\label{eq:mrc F coefficient}
-		c_{\alpha,n}:=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}},\quad \alpha\in\ca,
+		c_{\alpha,n}:=\begin{cases}
+			\displaystyle\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}} & n > 0\\[4ex]
+			c_\alpha^{1,y} & n=0
+		\end{cases},\quad \alpha\in\ca,
 	\end{equation}
 	so Eq.~\eqref{eq:mrc F perplexed form} reads:
-	\edcom{This formula does not work for $n=0$, at least not smoothly\ldots}
 	\begin{equation}
 		F_n(\sigma_y)=\sum_{\alpha\in\ca}c_{\alpha,n}\sigma_{\alpha}.
 	\end{equation}
@@ -1682,12 +1684,12 @@
 	
 	\begin{table}[!tb]
 		\centering
-		\begin{tabular}{llll}
+		\begin{tabular}{*{5}{l}}
 			\toprule
-			$n$		& $x$ 	& $y$ 	& $z$	\\\midrule
-			$1$		& 		&		&		\\\bottomrule
+			$n$		& $I$ 	& $x$ 	& $y$ 	& $z$	\\\midrule
+			$0$		& $-i\hatm_y\sin(\omega\tau_1)$ & 0 & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\\bottomrule
 		\end{tabular}
-		\caption{Values of coefficients $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, as defined by Eq.~\eqref{eq:mrc fi expansion}.}
+		\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$ \edcom{Add values of $n$ here.}, as defined by Eq.~\eqref{eq:mrc fi expansion}.}
 		\label{tab:mrc fi coefficients values}
 	\end{table}
 	%
