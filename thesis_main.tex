@@ -1552,15 +1552,15 @@
 		\label{tab:fi coefficients}
 	\end{table}
 	%
-	Then, observe that Eq.~\eqref{eq:mrc trace sigmay ut} can also be written as follows:
+	Then, observe that Eq.~\eqref{eq:mrc trace sigmay ut} can also be written as follows (for $k>0$):
 	\begin{align}\notag
 		\tr\pn{\sigma_y\hatu_T}&=\begin{cases}
 			\tr\pn{\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}\hatu_2} & k\text{ odd}\\[1.4ex]
 			\tr\pn{U_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}U_2\hatu_3} & k\text{ even}
 		\end{cases}=\\
 		&=\begin{cases}
-			\tr\pn{\pn{(f_3\circ f_2)^{\frac{k-1}{2}}\circ f_1}(\sigma_y)\hatu_2} & k\text{ odd}\\[1.4ex]
-			\tr\pn{f_2\pn{\pn{(f_3\circ f_2)^{\frac{k-2}{2}}\circ f_1}(\sigma_y)}\hatu_3} & k\text{ even}
+			\tr\pn{\pn{(f_3\circ f_2)^{\frac{k-1}{2}}\circ f_1}(\sigma_y)\hatu_2} & k=1,3,5\ldots\\[1.4ex]
+			\tr\pn{f_2\pn{\pn{(f_3\circ f_2)^{\frac{k-2}{2}}\circ f_1}(\sigma_y)}\hatu_3} & k=2,4,6,\ldots
 		\end{cases}.\label{eq:mrc trace sigmay ut rewritten}
 	\end{align}
 	So, we shall compute the action of $F_n:=(f_3\circ f_2)^{n}\circ f_1$ on $\sigma_y$. Observe that, using the notation introduced in Eq.~\eqref{eq:mrc fi expansion}, we have\footnote{For a full inductive proof, see Lemma~\ref{lem:appa Fn expression}.}:
@@ -1687,9 +1687,10 @@
 		\begin{tabular}{*{5}{l}}
 			\toprule
 			$n$		& $I$ 	& $x$ 	& $y$ 	& $z$	\\\midrule
-			$0$		& $-i\hatm_y\sin(\omega\tau_1)$ & 0 & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\\bottomrule
+			$0$		& $-i\hatm_y\sin(\omega\tau_1)$ & 0 & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
+			$1$		& 		& $0$	& 		& 		\\\bottomrule
 		\end{tabular}
-		\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$ \edcom{Add values of $n$ here.}, as defined by Eq.~\eqref{eq:mrc fi expansion}.}
+		\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$ \edcom{Add values of $n$ here.}, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
 		\label{tab:mrc fi coefficients values}
 	\end{table}
 	%
