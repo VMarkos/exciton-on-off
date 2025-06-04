@@ -127,6 +127,14 @@
 \newcommand{\ci}{{\mathcal{I}}}
 \newcommand{\ca}{{\mathcal{A}}}
 
+\newcommand{\uo}{{u_{\omega}}}
+\newcommand{\uoo}{{u_{\omega+1}}}
+\newcommand{\uot}{{u_{\omega+2}}}
+
+\newcommand{\so}{{\sigma_{\omega}}}
+\newcommand{\soo}{{\sigma_{\omega+1}}}
+\newcommand{\sot}{{\sigma_{\omega+2}}}
+
 \newcommand{\Bc}{{\mathcal{B}}}
 
 \newcommand{\ad}{{\rm ad}}
@@ -2297,12 +2305,48 @@
 		\begin{equation}\label{eq:appa Fn expression}
 			F_n(\sigma_y)=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}},
 		\end{equation}
-		where $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, are defined as in Eq.~\eqref{eq:mrc fi expansion}.
+		where $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, are defined as in Eq.~\eqref{eq:mrc fi expansion}.
 	\end{lemma}
 
 	\begin{proof}
 		\tbc
 	\end{proof}
+
+
+	\begin{lemma}\label{lem:appa fi xyz coefficients}
+		Let $U=\sum\limits_{\alpha\in\ca}u_\alpha\sigma_\alpha$, where $\ca=\{I,x,y,z\}$ is an index set, $\sigma_I=I_2$ and $\sigma_x$, $\sigma_y$, $\sigma_z$ are the Pauli matrices. Then:
+		\begin{equation}
+			U\so U=2u_I\uo I_2+\pn{u_I^2+\uo^2-\uoo^2-\uot^2}\so+2\uo\uoo\soo+2\uo\uot\sot,
+		\end{equation}
+		where $\omega\in\{x,y,z\}:=\ci$ and $\pn{\omega,\omega+1,\omega+2}$ is a cyclic permutation of $(x,y,z)$, starting from\footnote{Another way to think of this is to map $\{x,y,z\}$ to $\{0,1,2\}$ modulo 3 and perform any index arithmetic there.} $\omega$.
+	\end{lemma}
+	
+	\begin{proof}
+		Observe that:
+		\begin{align}\notag
+			U\so U&=U\so\pn{u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha}=\\\notag
+			&=U\pn{u_I\sigma_\omega I_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\omega\sigma_\alpha}=\\\notag
+			&=U\pn{u_I\sigma_\omega+\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha\omega} I_2+i\epsilon_{\omega\alpha\gamma}\sigma_\gamma}}=\\\notag
+			&=U\pn{u_I\sigma_\omega+\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha\omega} I_2+i\sum_{\alpha\in\ci}u_\alpha\epsilon_{\omega\alpha\gamma}\sigma_\gamma}=\\\notag
+			&=U\pn{u_I\sigma_\omega+\uo I_2+i\pn{\uoo\sot-\uot\soo}}=\\\notag
+			&=\pn{u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha}\pn{u_I\sigma_\omega+\uo I_2+i\pn{\uoo\sot-\uot\soo}}=\\\notag
+			&=u_I^2 I_2\so+u_I\uo I_2^2+iu_I\uoo\sot I_2-iu_I\uot\soo I_2+u_I\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha\so+\\\notag
+			&\eqpad{}+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha I_2-i\uot\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha\soo+i\uoo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha\sot=\\\notag
+			&=u_I^2\so+u_I\uo I_2+iu_I\uoo\sot-iu_I\uot\soo+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\\\notag
+			&\eqpad{}+u_I\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha\omega}I_2+i\epsilon_{\alpha\omega\gamma}\sigma_\gamma}-i\uot\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha,\omega+1}I_2+i\epsilon_{\alpha,\omega+1,\gamma}\sigma_\gamma}\\\notag
+			&\eqpad{}+i\uoo\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha,\omega+2}I_2+i\epsilon_{\alpha,\omega+2,\gamma}\sigma_\gamma}=\\\notag
+			&=u_I^2\so+u_I\uo I_2+iu_I\uoo\sot-iu_I\uot\soo+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\\\notag
+			&\eqpad{}+u_I\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha\omega}I_2+iu_I\sum_{\alpha\in\ci}u_\alpha\epsilon_{\alpha\omega\gamma}\sigma_\gamma-i\uot\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha,\omega+1}I_2+\\\notag
+			&\eqpad{}+\uot\sum_{\alpha\in\ci}u_\alpha\epsilon_{\alpha,\omega+1,\gamma}\sigma_\gamma+i\uoo\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha,\omega+2}I_2-\uoo\sum_{\alpha\in\ci}u_\alpha\epsilon_{\alpha,\omega+2,\gamma}\sigma_\gamma=\\\notag
+			&=u_I^2\so+u_I\uo I_2+\cancel{iu_I\uoo\sot-iu_I\uot\soo}+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\\\notag
+			&\eqpad{}+u_I\uo I_2+\cancel{iu_I\pn{\uot\soo-\uoo\sot}}-\cancel{i\uot\uoo I_2}+\\\notag
+			&\eqpad{}+\uot\pn{\uo\sot-\uot\so}+\cancel{i\uoo\uot I_2}-\uoo\pn{\uoo\so-\uo\soo}=\\\notag
+			&=u_I^2\so+2u_I\uo I_2+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\uo\uot\sot-\uot^2\so-\uoo^2\so+\\\notag
+			&\eqpad{}+\uo\uoo\soo=\\
+			&=2u_I\uo I_2+\pn{u_I^2+\uo^2-\uoo^2-\uot^2}\so+2\uo\uoo\soo+2\uo\uot\sot.
+		\end{align}
+	\end{proof}
+	
 
 	\begin{lemma}\label{lem:appa fi I coefficients}
 		The values of $c_{\alpha}^{i,I}$, $\alpha\in\ca$, $i=1,2,3$ are as shown in Tables~\ref{tab:mrc fi coefficients values}.
