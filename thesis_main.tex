@@ -1,6 +1,6 @@
 % !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
-\usepackage{amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, mathtools, siunitx, stackengine, subcaption, tabularx, tikz, xcolor, xfrac}
+\usepackage{amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, makecell, mathtools , pdflscape, siunitx, stackengine, subcaption, tabularx, tikz, xcolor, xfrac}
 \usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
 \usepackage{tcolorbox}
@@ -1355,7 +1355,7 @@
 			\end{align}
 		\end{itemize}
 	\end{subequations}
-	The product $\hatu_1\sigma_x\hatu_1$ appears in both Eqs.~\eqref{eq:mrc ut tr}, so we shall compute it:
+	The product $\hatu_1\sigma_x\hatu_1$ appears in both Eqs.~\eqref{eq:mrc ut tr}, so we shall compute it:\edcom{Recompute using Lemma~\ref{lem:appa fi xyz coefficients}.}
 	\begin{subequations}\label{eq:mrc ui sigmax ui}
 	\begin{align}\notag
 		&\eqpad\hatu_1\sigma_x\hatu_1=\\\notag
@@ -1690,17 +1690,19 @@
 	%
 	We shall present, in the spirit of \cite{Stefanatos2019SpeedingUA}, some example solutions of systems of Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k}. In Table~\ref{tab:mrc fi coefficients values} we present the values of coefficients $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$ for \edcom{Fill this in!}.
 	
-	\begin{table}[!tb]
-		\centering
-		\begin{tabular}{*{5}{l}}
-			\toprule
-			$n$		& $I$ 	& $x$ 	& $y$ 	& $z$	\\\midrule
-			$0$		& $-i\hatm_y\sin(\omega\tau_1)$ & 0 & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
-			$1$		& 		& $0$	& 		& 		\\\bottomrule
-		\end{tabular}
-		\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$ \edcom{Add values of $n$ here.}, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
-		\label{tab:mrc fi coefficients values}
-	\end{table}
+	\begin{landscape}
+		\begin{table}[!tb]
+			\centering\small
+			\begin{tabular}{*{5}{l}}
+				\toprule
+				$n$		& $I$ 	& $x$ 	& $y$ 	& $z$	\\\midrule
+				$0$		& $-i\hatm_y\sin(\omega\tau_1)$ & 0 & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
+				$1$		& \makecell[tl]{$-i\hatm_y\sin(\omega\tau_1)\pn{\cos\frac{\tau_2}{\hbar}\cos(\omega\tau_3)-\hatm_z\sin\frac{\tau_2}{\hbar}\sin(\omega\tau_3)}$\\$-i\hatm_y\sin(\omega\tau_3)(1-\hatm_y^2(1-\cos(\omega\tau_1)))$\\$-i\hatm_y\hatm_z(1-\cos(\omega\tau_1))\pn{-\sin\frac{\tau_2}{\hbar}\cos(\omega\tau_3)-\hatm_z\cos\frac{\tau_2}{\hbar}\sin(\omega\tau_3)}$}		& $0$	& \makecell[tl]{$-\hatm_y\sin(\omega\tau_1)\pn{\hatm_y\cos\frac{\tau_2}{\hbar}\sin(\omega\tau_3)-\hatm_y\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos(\omega\tau_3))}$\\$+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)}\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)}$\\$+\hatm_y^2\hatm_z(1-\cos(\omega\tau_1))\pn{\sin\frac{\tau_2}{\hbar}\sin(\omega\tau_3)+\hatm_z\cos\frac{\tau_2}{\hbar}(1-\cos(\omega\tau_3))}$}		& \makecell[tl]{$\hatm_y\sin(\omega\tau_1)\pn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin(\omega\tau_3)-\sin\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos(\omega\tau_3)}}$\\$+\hatm_y\hatm_z(1-\cos(\omega\tau_3))(\hatm_y^2(1-\cos(\omega\tau_1))-1)$\\$+\hatm_y\hatm_z(1-\cos(\omega\tau_1))\pn{\hatm_z\sin\frac{\tau_2}{\hbar}\sin(\omega\tau_3)-\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos(\omega\tau_3)}}$}		\\\bottomrule
+			\end{tabular}
+			\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$ \edcom{Add values of $n$ here.}, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
+			\label{tab:mrc fi coefficients values}
+		\end{table}
+	\end{landscape}
 	%
 	%
 	%
