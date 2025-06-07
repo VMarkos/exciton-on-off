@@ -1,5 +1,6 @@
 % !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
+
 \usepackage{amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, makecell, mathtools , pdflscape, siunitx, stackengine, subcaption, tabularx, tikz, xcolor, xfrac}
 \usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
@@ -1120,7 +1121,7 @@
 	\begin{subequations}\label{eq:mrc y2 y3 vectors}
 		\begin{align}
 			\vec{y}_2&=\qn{-\sin\frac{\tau_2}{\hbar},\cos\frac{\tau_2}{\hbar},0}^T,\\
-			\vec{y}_3&=\qn{\frac{1}{\hbar\omega}\sin(\omega\tau_3),\frac{1}{\omega^2}\pn{v^2+\frac{1}{\hbar^2}\cos(\omega\tau_3)},-\frac{v}{\hbar\omega^2}\pn{1-\cos(\omega\tau_3)}}^T.\label{eq:mrc y3}
+			\vec{y}_3&=\qn{\frac{1}{\hbar\omega}\sin{\omega\tau_3},\frac{1}{\omega^2}\pn{v^2+\frac{1}{\hbar^2}\cos{\omega\tau_3}},-\frac{v}{\hbar\omega^2}\pn{1-\cos{\omega\tau_3}}}^T.\label{eq:mrc y3}
 		\end{align}
 	\end{subequations}
 	Now, we compute $\vec{s}(\tau_1+\tau_2)$, assuming that we start from $\vec{b}(0)=\qn{1,0}^T$, i.e., $\vec{s}(0)=\qn{0,0,1}^T$ (see Eqs.~\eqref{eq:mrc bloch eqns}). Prior to that, observe that $U_1$ can be computed from the expression of $U_3$ by substituting $\tau_3$ with $\tau_1$, i.e.:
@@ -1200,7 +1201,7 @@
 		&=(A_1+A_3)\sin\frac{\tau_2}{\hbar}-(A_2-A_4)\cos\frac{\tau_2}{\hbar}+A_2-A_4=\\
 		&=(A_1+A_3)\sin\frac{\tau_2}{\hbar}+(A_2-A_4)\pn{1-\cos\frac{\tau_2}{\hbar}}.\label{eq:mrc det shorthand v1}
 	\end{align}
-	Observe now that, since $\hatm_y^2+\hatm_z^2=1$ we can re--write Eqs.\eqref{eq:mrc det shorthands a1} and \eqref{eq:mrc det shorthands a4} as follows:\ednote{If we take care to denote $A_2$ as a function of $\tau_1$, $\tau_3$, i.e., $A_2(\tau_2,\tau_3)$, then $A_4(\tau_1,\tau_3)=-\hatm_z\sin(\omega\tau_3)+A_2(\tau_3,\tau_1)$, for this might be worth.}
+	Observe now that, since $\hatm_y^2+\hatm_z^2=1$ we can re--write Eqs.\eqref{eq:mrc det shorthands a1} and \eqref{eq:mrc det shorthands a4} as follows:\ednote{If we take care to denote $A_2$ as a function of $\tau_1$, $\tau_3$, i.e., $A_2(\tau_2,\tau_3)$, then $A_4(\tau_1,\tau_3)=-\hatm_z\sin{\omega\tau_3}+A_2(\tau_3,\tau_1)$, for this might be worth.}
 	\begin{subequations}\label{eq: mrc det shorthands revisited}
 		\begin{align}\notag
 			A_1&=\hatm_z^2\pn{1-\cos\pn{\omega\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos\pn{\omega\tau_1}}=\\\notag
@@ -1316,21 +1317,13 @@
 	\begin{equation}\label{eq:mrc u linear}
 		\hatu_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z.
 	\end{equation}
-	Observe now that:\ednote{Maybe include some common facts bout Pauli matrices in the Appendix.}
+	By Lemma~\ref{lem:appa pauli trace}, we have the following relations for $a_\alpha$, $\alpha\in\ca:=\{I,x,y,z\}$:
 	\begin{subequations}
-		\begin{align}\notag
-			\tr(\sigma_x\hatu_T)&=\tr\pn{a_I\sigma_xI_2+a_x\sigma_x^2+a_y\sigma_x\sigma_y+a_z\sigma_x\sigma_z}=\\\notag
-			&=\tr\pn{a_I\sigma_x+a_xI_2+ia_y\epsilon_{xyz}\sigma_z+ia_z\epsilon_{xzy}\sigma_y}=\\\notag
-			&=\tr\pn{a_I\sigma_x+a_xI_2+ia_y\sigma_z-ia_z\sigma_y}=\\\notag
-			&=a_I\cancelto{0}{\tr(\sigma_x)}+a_x\cancelto{2}{\tr(I_2)}+ia_y\cancelto{0}{\tr(\sigma_z)}-ia_z\cancelto{0}{\tr(\sigma_y)}=\\\notag
-			&=2a_x\\
-			\Rightarrow a_x&=\frac{1}{2}\tr(\sigma_x\hatu_T),\label{eq:mrc ax tr}\\\notag
-			\tr(\sigma_y\hatu_T)&=\tr\pn{a_I\sigma_yI_2+a_x\sigma_y\sigma_x+a_y\sigma_y^2+a_z\sigma_y\sigma_z}=\\\notag
-			&=\tr\pn{a_I\sigma_y+ia_x\epsilon_{yxz}\sigma_z+a_yI_2+ia_z\epsilon_{yzx}\sigma_x}=\\\notag
-			&=\tr\pn{a_I\sigma_y-ia_x\sigma_z+a_yI_2+ia_z\sigma_x}=\\\notag
-			&=a_I\cancelto{0}{\tr(\sigma_y)}-ia_x\cancelto{0}{\tr(\sigma_z)}+a_y\cancelto{2}{\tr(I_2)}+ia_z\cancelto{0}{\tr(\sigma_x)}=\\\notag
-			&=2a_y\\
-			\Rightarrow a_y&=\frac{1}{2}\tr(\sigma_y\hatu_T).\label{eq:mrc ay tr}
+		\begin{align}
+			\tr(\sigma_I\hatu_T)=2a_I&\Rightarrow a_I=\frac{1}{2}\tr{\hatu_T},\\
+			\tr(\sigma_x\hatu_T)=2a_x&\Rightarrow a_x=\frac{1}{2}\tr{\sigma_x\hatu_T},\label{eq:mrc ax tr}\\
+			\tr(\sigma_y\hatu_T)=2a_y&\Rightarrow a_y=\frac{1}{2}\tr{\sigma_y\hatu_T},\label{eq:mrc ay tr}\\
+			\tr(\sigma_z\hatu_T)=2a_z&\Rightarrow a_z=\frac{1}{2}\tr{\sigma_z\hatu_T}.
 		\end{align}
 	\end{subequations}
 	To compute the above, observe that $U_T$ can be written as follows, with respect to the number $k$ of ``off'' pulses:
@@ -1441,10 +1434,10 @@
 		&\eqpad-\sin^2\frac{\omega\tau_1}{2}\pn{-\hatm_z^2\sigma_y+\hatm_y\hatm_z\sigma_z+\hatm_y\hatm_z\sigma_z+\hatm_y^2\sigma_y}\xlongequal{\hatm_y^2+\hatm_z^2=1}\\\notag
 		&=\hatm_y^2\cos^2\frac{\omega\tau_1}{2}\sigma_y+\hatm_z^2\cos^2\frac{\omega\tau_1}{2}\sigma_y-2i\hatm_y\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}I_2+\hatm_z^2\sin^2\frac{\omega\tau_1}{2}\sigma_y\\\notag
 		&\eqpad-2\hatm_y\hatm_z\sin^2\frac{\omega\tau_1}{2}\sigma_z-\hatm_y^2\sin^2\frac{\omega\tau_1}{2}\sigma_y=\\\notag
-		&=\hatm_y^2\pn{\cos^2\frac{\omega\tau_1}{2}-\sin^2\frac{\omega\tau_1}{2}}\sigma_y+\hatm_z^2\cancelto{1}{\pn{\cos^2\frac{\omega\tau_1}{2}+\sin^2\frac{\omega\tau_1}{2}}}\sigma_y-i\hatm_y\sin(\omega\tau_1)I_2\\\notag
-		&\eqpad-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_1)}\sigma_z=\\\notag
-		&=\hatm_z^2\sigma_y+\hatm_y^2\cos(\omega\tau_1)\sigma_y-i\hatm_y\sin(\omega\tau_1)I_2-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_1)}\sigma_z=\\
-		&=-i\hatm_y\sin(\omega\tau_1)I_2+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)}\sigma_y-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_1)}\sigma_z.\label{eq:mrc u1 sigmay u1}
+		&=\hatm_y^2\pn{\cos^2\frac{\omega\tau_1}{2}-\sin^2\frac{\omega\tau_1}{2}}\sigma_y+\hatm_z^2\cancelto{1}{\pn{\cos^2\frac{\omega\tau_1}{2}+\sin^2\frac{\omega\tau_1}{2}}}\sigma_y-i\hatm_y\sin{\omega\tau_1}I_2\\\notag
+		&\eqpad-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_1}}\sigma_z=\\\notag
+		&=\hatm_z^2\sigma_y+\hatm_y^2\cos{\omega\tau_1}\sigma_y-i\hatm_y\sin{\omega\tau_1}I_2-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_1}}\sigma_z=\\
+		&=-i\hatm_y\sin{\omega\tau_1}I_2+\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sigma_y-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_1}}\sigma_z.\label{eq:mrc u1 sigmay u1}
 	\end{align}
 	Then, observe that as before, for $\omega\leftarrow\frac{1}{\hbar}$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$ and $\tau_1\leftarrow\tau_2$ we can obtain the corresponding expression for $\hatu_2\sigma_y\hatu_2$, which reads:
 	\begin{equation}\label{eq:mrc u2 sigmay u2}
@@ -1452,7 +1445,7 @@
 	\end{equation}
 	Also, substituting $\tau_1\leftarrow\tau_3$ in Eq.~\eqref{eq:mrc u1 sigmay u1} we obtain:
 	\begin{equation}\label{eq:mrc u3 sigmay u3}
-		\hatu_3\sigma_y\hatu_3=-i\hatm_y\sin(\omega\tau_3)I_2+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)}\sigma_y-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_3)}\sigma_z.
+		\hatu_3\sigma_y\hatu_3=-i\hatm_y\sin{\omega\tau_3}I_2+\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}\sigma_y-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_3}}\sigma_z.
 	\end{equation}
 	\end{subequations}
 	Given the above results, it will also be useful to compute $\hatu_3\sigma_z\hatu_3$ and $\hatu_2\sigma_z\hatu_2$:
@@ -1467,14 +1460,14 @@
 			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\cos\frac{\omega\tau_3}{2}\pn{\hatm_zI_2-\cancel{i\hatm_y\sigma_x}+\hatm_zI_2+\cancel{i\hatm_y\sigma_x}}\\\notag
 			&\eqpad-\sin^2\frac{\omega\tau_3}{2}\pn{\hatm_z^2\sigma_z-i\hatm_y\hatm_z\sigma_z\sigma_x+\hatm_y\hatm_z\sigma_y-i\hatm_y^2\sigma_y\sigma_x}=\\\notag
 			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-2i\hatm_z\sin\frac{\omega\tau_3}{2}\cos\frac{\omega\tau_3}{2}I_2-\sin^2\frac{\omega\tau_3}{2}\pn{\hatm_z^2\sigma_z+\hatm_y\hatm_z\sigma_y+\hatm_y\hatm_z\sigma_y-\hatm_y^2\sigma_z}=\\\notag
-			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_z^2\sigma_z\sin^2\frac{\omega\tau_3}{2}-2\hatm_y\hatm_z\sigma_y\sin^2\frac{\omega\tau_3}{2}\\\notag
+			&=\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\hatm_z\sin{\omega\tau_3}I_2-\hatm_z^2\sigma_z\sin^2\frac{\omega\tau_3}{2}-2\hatm_y\hatm_z\sigma_y\sin^2\frac{\omega\tau_3}{2}\\\notag
 			&\eqpad+\hatm_y^2\sigma_z\sin^2\frac{\omega\tau_3}{2}\xlongequal{\hatm_y^2+\hatm_z^2=1}\\\notag
-			&=\hatm_z^2\sigma_z\cos^2\frac{\omega\tau_3}{2}+\hatm_y^2\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_z^2\sigma_z\sin^2\frac{\omega\tau_3}{2}-2\hatm_y\hatm_z\sigma_y\sin^2\frac{\omega\tau_3}{2}\\\notag
+			&=\hatm_z^2\sigma_z\cos^2\frac{\omega\tau_3}{2}+\hatm_y^2\sigma_z\cos^2\frac{\omega\tau_3}{2}-i\hatm_z\sin{\omega\tau_3}I_2-\hatm_z^2\sigma_z\sin^2\frac{\omega\tau_3}{2}-2\hatm_y\hatm_z\sigma_y\sin^2\frac{\omega\tau_3}{2}\\\notag
 			&\eqpad+\hatm_y^2\sigma_z\sin^2\frac{\omega\tau_3}{2}=\\\notag
-			&=\hatm_z^2\sigma_z\cancelto{1}{\pn{\cos^2\frac{\omega\tau_3}{2}+\sin^2\frac{\omega\tau_3}{2}}}+\hatm_y^2\sigma_z\pn{\cos^2\frac{\omega\tau_3}{2}-\sin^2\frac{\omega\tau_3}{2}}-i\hatm_z\sin(\omega\tau_3)I_2\\\notag
-			&\eqpad-\hatm_y\hatm_z\sigma_y\pn{1-\cos(\omega\tau_3)}=\\\notag
-			&=\hatm_z^2\sigma_z+\hatm_y^2\sigma_z\cos(\omega\tau_3)-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_y\hatm_z\sigma_y\pn{1-\cos(\omega\tau_3)}=\\
-			&=-i\hatm_z\sin(\omega\tau_3)I_2-\hatm_y\hatm_z\pn{1-\cos(\omega\tau_3)}\sigma_y+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)}\sigma_z.\label{eq:mrc u3 sigmaz u3}
+			&=\hatm_z^2\sigma_z\cancelto{1}{\pn{\cos^2\frac{\omega\tau_3}{2}+\sin^2\frac{\omega\tau_3}{2}}}+\hatm_y^2\sigma_z\pn{\cos^2\frac{\omega\tau_3}{2}-\sin^2\frac{\omega\tau_3}{2}}-i\hatm_z\sin{\omega\tau_3}I_2\\\notag
+			&\eqpad-\hatm_y\hatm_z\sigma_y\pn{1-\cos{\omega\tau_3}}=\\\notag
+			&=\hatm_z^2\sigma_z+\hatm_y^2\sigma_z\cos{\omega\tau_3}-i\hatm_z\sin{\omega\tau_3}I_2-\hatm_y\hatm_z\sigma_y\pn{1-\cos{\omega\tau_3}}=\\
+			&=-i\hatm_z\sin{\omega\tau_3}I_2-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_3}}\sigma_y+\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}\sigma_z.\label{eq:mrc u3 sigmaz u3}
 		\end{align}
 		In the same spirit as before, we set $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$, $\omega\leftarrow\frac{1}{\hbar}$ and $\tau_3\leftarrow\tau_2$ in Eq.~\eqref{eq:mrc u3 sigmaz u3}, so we obtain:
 		\begin{equation}\label{eq:mrc u2 sigmaz u2}
@@ -1519,10 +1512,10 @@
 				\toprule
 				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
 				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
-				$I$ & $\cos(\omega\tau_1)$ & $0$ & $-i\hatm_y\sin(\omega\tau_1)$ & $-i\hatm_z\sin(\omega\tau_1)$ \\
+				$I$ & $\cos{\omega\tau_1}$ & $0$ & $-i\hatm_y\sin{\omega\tau_1}$ & $-i\hatm_z\sin{\omega\tau_1}$ \\
 				$x$ & $0$ & $1$ & $0$ & $0$ \\
-				$y$ & $-i\hatm_y\sin(\omega\tau_1)$ & $0$ & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
-				$z$ & $-i\hatm_z\sin(\omega\tau_1)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ & $1-\hatm_z^2(1-\cos(\omega\tau_1))$ \\\bottomrule
+				$y$ & $-i\hatm_y\sin{\omega\tau_1}$ & $0$ & $1-\hatm_y^2(1-\cos{\omega\tau_1})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ \\
+				$z$ & $-i\hatm_z\sin{\omega\tau_1}$ & $0$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ & $1-\hatm_z^2(1-\cos{\omega\tau_1})$ \\\bottomrule
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{1,\beta}$.}
 		\end{subtable}%
@@ -1549,14 +1542,14 @@
 				\toprule
 				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
 				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
-				$I$ & $\cos(\omega\tau_3)$ & $0$ & $-i\hatm_y\sin(\omega\tau_3)$ & $-i\hatm_z\sin(\omega\tau_3)$ \\
+				$I$ & $\cos{\omega\tau_3}$ & $0$ & $-i\hatm_y\sin{\omega\tau_3}$ & $-i\hatm_z\sin{\omega\tau_3}$ \\
 				$x$ & $0$ & $1$ & $0$ & $0$ \\
-				$y$ & $-i\hatm_y\sin(\omega\tau_3)$ & $0$ & $1-\hatm_y^2(1-\cos(\omega\tau_3))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ \\
-				$z$ & $-i\hatm_z\sin(\omega\tau_3)$ & $0$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_3))$ & $1-\hatm_z^2(1-\cos(\omega\tau_3))$ \\\bottomrule
+				$y$ & $-i\hatm_y\sin{\omega\tau_3}$ & $0$ & $1-\hatm_y^2(1-\cos{\omega\tau_3})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_3})$ \\
+				$z$ & $-i\hatm_z\sin{\omega\tau_3}$ & $0$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_3})$ & $1-\hatm_z^2(1-\cos{\omega\tau_3})$ \\\bottomrule
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{3,\beta}$.}
 		\end{subtable}
-		\caption{Values of $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$. For the computation of $c_{\alpha}^{i,I}$ see Lemma~\ref{lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as an ordered basis of $\mtwoc$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$. Also, compared to Eqs.~\eqref{eq:mrc ui sigmax ui}, \eqref{eq:mrc ui sigmay ui} and \eqref{eq:mrc ui sigmaz ui}, we have used the relation $\hatm_y^2+\hatm_z^2=1\Rightarrow\hatm_z^2=1-\hatm_y^2$ to make notation more uniform.}
+		\caption{Values of $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$. For the computation of $c_{\alpha}^{i,I}$ see Lemma~\ref{lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as an ordered basis of $\mtwoc$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$. Also, compared to Eqs.~\eqref{eq:mrc ui sigmax ui}, \eqref{eq:mrc ui sigmay ui} and \eqref{eq:mrc ui sigmaz ui}, we have used the relation $\hatm_y^2+\hatm_z^2=1\Rightarrow\hatm_z^2=1-\hatm_y^2$ to make notation more uniform. Also, in several operations utilizing $c_{\alpha}^{i,\beta}$, e.g., in the derivation of the results of Table~\ref{tab:mrc fi coefficients values}, a useful alternative of the expression $1-\hatm_\alpha^2(1-\cos\omega\tau_i)$, $\alpha=y,z$, $i=1,3$ is $\hatm_\beta^2+\hatm_\alpha^2\cos\omega\tau_i$, where $\{\alpha,\beta\}=\{x,y\}$.}
 		\label{tab:fi coefficients}
 	\end{table}
 	%
@@ -1612,7 +1605,7 @@
 	\begin{align}\notag
 		\tr\pn{\sigma_y\hatu_T}&=\tr\pn{\pn{F_{\frac{k-1}{2}}(\sigma_y)}\hatu_2}=\\\notag
 		&=\tr\pn{\pn{\sum_{\alpha\in\ca}c_{\alpha,\frac{k-1}{2}}\sigma_{\alpha}}\hatu_2}\xlongequal{\eqref{eq:mrc tr pauli ui}}\\
-		&=2c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}.
+		&=2c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}.\label{eq:mrc tr sigmay ut odd}
 	\end{align}
 	For $k$ even we have first to compute $f_2\pn{F_n(\sigma_y)}$, as follows:
 	\begin{align}\notag
@@ -1627,7 +1620,7 @@
 		\tr\pn{\sigma_y\hatu_T}&=\tr\pn{f_2\pn{F_{\frac{k-2}{2}}(\sigma_y)}\hatu_3}=\\\notag
 		&=\tr\pn{\pn{\sum_{\beta\in\ca}\pn{\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_{\beta}^{2,\alpha}}\sigma_\beta}\hatu_3}\xlongequal{\eqref{eq:mrc tr pauli ui}}\\\notag
 		&=2\cos\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}-2i\hatm_{y}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}\\
-		&\hphantom{{}={}}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}.
+		&\hphantom{{}={}}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}.\label{eq:mrc tr sigmay ut even}
 	\end{align}
 	Recapping, the three equations required to obtain the values for the timing parameters are:
 	\begin{itemize}
@@ -1688,21 +1681,48 @@
 	%
 	\subsection{Example Arithmetic Solutions Of The Timing Parameters}\label{subsec:Example Arithmetic Solutions Of The Timing Parameters}
 	%
-	We shall present, in the spirit of \cite{Stefanatos2019SpeedingUA}, some example solutions of systems of Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k}. In Table~\ref{tab:mrc fi coefficients values} we present the values of coefficients $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$ for \edcom{Fill this in!}.
-	
+	We shall present, in the spirit of \cite{Stefanatos2019SpeedingUA}, some example solutions of systems of Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k}. In Table~\ref{tab:mrc fi coefficients values} we present the values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$. Also, in Table~\ref{tab:mrc final ay values} we present the values of $a_{y,k}=\frac{1}{2}\tr\pn{\sigma_y\hatu_T}$ for $k=1,2,3,4$, as they are computed by Eqs.~\eqref{eq:mrc tr sigmay ut odd} and \eqref{eq:mrc tr sigmay ut even}. Observe that, for $k=1$, which is the simplest case in which we have just one ``off'' pulse, the optimal pulse sequence has an ``on--off--on'' shape, so there is no intermediate ``on'' pulse, i.e., $\tau_3=0$. In this particular case, substituting $\tau_3=0$ in the system of Eqs.~\eqref{eq:mrc final timing equations odd k} we obtain the following system for $\tau_1$, $\tau_2$:\edcom{There is a $i$ missing in (just) one term for $n=2$ in Table~\ref{tab:mrc fi coefficients values}, which might either mean that for $n=2$ there is no solution to the system or that there is an error. Check this part again!}
+	%
 	\begin{landscape}
 		\begin{table}[!tb]
 			\centering\small
 			\begin{tabular}{*{5}{l}}
 				\toprule
 				$n$		& $I$ 	& $x$ 	& $y$ 	& $z$	\\\midrule
-				$0$		& $-i\hatm_y\sin(\omega\tau_1)$ & 0 & $1-\hatm_y^2(1-\cos(\omega\tau_1))$ & $-\hatm_y\hatm_z(1-\cos(\omega\tau_1))$ \\
-				$1$		& \makecell[tl]{$-i\hatm_y\sin(\omega\tau_1)\pn{\cos\frac{\tau_2}{\hbar}\cos(\omega\tau_3)-\hatm_z\sin\frac{\tau_2}{\hbar}\sin(\omega\tau_3)}$\\$-i\hatm_y\sin(\omega\tau_3)(1-\hatm_y^2(1-\cos(\omega\tau_1)))$\\$-i\hatm_y\hatm_z(1-\cos(\omega\tau_1))\pn{-\sin\frac{\tau_2}{\hbar}\cos(\omega\tau_3)-\hatm_z\cos\frac{\tau_2}{\hbar}\sin(\omega\tau_3)}$}		& $0$	& \makecell[tl]{$-\hatm_y\sin(\omega\tau_1)\pn{\hatm_y\cos\frac{\tau_2}{\hbar}\sin(\omega\tau_3)-\hatm_y\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos(\omega\tau_3))}$\\$+\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_1)}\pn{\hatm_z^2+\hatm_y^2\cos(\omega\tau_3)}$\\$+\hatm_y^2\hatm_z(1-\cos(\omega\tau_1))\pn{\sin\frac{\tau_2}{\hbar}\sin(\omega\tau_3)+\hatm_z\cos\frac{\tau_2}{\hbar}(1-\cos(\omega\tau_3))}$}		& \makecell[tl]{$\hatm_y\sin(\omega\tau_1)\pn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin(\omega\tau_3)-\sin\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos(\omega\tau_3)}}$\\$+\hatm_y\hatm_z(1-\cos(\omega\tau_3))(\hatm_y^2(1-\cos(\omega\tau_1))-1)$\\$+\hatm_y\hatm_z(1-\cos(\omega\tau_1))\pn{\hatm_z\sin\frac{\tau_2}{\hbar}\sin(\omega\tau_3)-\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos(\omega\tau_3)}}$}		\\\bottomrule
+				$0$		& $-i\hatm_y\sin{\omega\tau_1}$ & 0 & $1-\hatm_y^2(1-\cos{\omega\tau_1})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ \\\cmidrule(lr){1-5}
+				$1$		& \makecell[tl]{$-i\hatm_y\sin{\omega\tau_1}\pn{\cos\frac{\tau_2}{\hbar}\cos{\omega\tau_3}-\hatm_z\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$-i\hatm_y\sin{\omega\tau_3}(1-\hatm_y^2(1-\cos{\omega\tau_1}))$\\$-i\hatm_y\hatm_z(1-\cos{\omega\tau_1})\lpn{-\sin\frac{\tau_2}{\hbar}\cos{\omega\tau_3}}$\\$\rpn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$}		& $0$	& \makecell[tl]{$-\hatm_y\sin{\omega\tau_1}\lpn{\hatm_y\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})}$\\$+\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}$\\$+\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\lpn{\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}+}$\\$\rpn{+\hatm_z\cos\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})}$}		& \makecell[tl]{$\hatm_y\sin{\omega\tau_1}\lpn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\sin\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}}$\\$+\hatm_y\hatm_z(1-\cos{\omega\tau_3})(\hatm_y^2(1-\cos{\omega\tau_1})-1)$\\$+\hatm_y\hatm_z(1-\cos{\omega\tau_1})\lpn{\hatm_z\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}}$}\\\cmidrule(lr){1-5}%
+				$2$		&\makecell[tl]{$-i\hatm_y\cos{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$-i\hatm_y\sin{\omega\tau_3}\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$-i\hatm_y\hatm_z\sin{\omega\tau_3}\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}		%
+				& $0$   %
+				& \makecell[tl]{$-\hatm_y^2\sin{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_3})\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}		%
+				& \makecell[tl]{$-\hatm_y\hatm_z\sin{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$-\hatm_y\hatm_z(1-\cos{\omega\tau_3})\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$\hatm_y\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}%
+				\\\bottomrule
 			\end{tabular}
-			\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$ \edcom{Add values of $n$ here.}, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
+			\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
 			\label{tab:mrc fi coefficients values}
 		\end{table}
 	\end{landscape}
+	%
+	\begin{table}[!tb]
+		\centering
+		\begin{tabular}{*{2}{l}}
+			\toprule%
+			$k$	& $a_{y,k}$ \\\midrule
+			$1$	& \\
+			$2$	& \\
+			$3$	& \\
+			$4$	& \\
+			$5$	& \\
+			$6$	& \\\bottomrule
+		\end{tabular}
+		\caption{Coefficient $a_{y,k}$ for $k=1,2,3,4$, as computed using the values from Table~\ref{tab:mrc fi coefficients values}.}
+		\label{tab:mrc final ay values}
+	\end{table}
+	%
+	\begin{subequations}
+		\begin{align}
+			\tau_1&=
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
@@ -2302,10 +2322,47 @@
 		Observe that for $\lambda=0$ Eq.~\eqref{eq:appa cot eq gen} has a single solution, $\theta=\pi$, for $\theta\in\pn{0,2\pi}$, while for $\lambda\neq0$ the result follows from Lemmata~\ref{lem:appa cot eq negative} and \ref{lem:appa cot eq positive}.
 	\end{proof}
 
+	\begin{lemma}\label{lem:appa pauli trace}
+		Let $U=\sum\limits_{\alpha\in\ca}u_\alpha\sigma_\alpha$, where $\ca=\{I,x,y,z\}$ is an index set, $\sigma_I=I_2$ and $\sigma_x$, $\sigma_y$, $\sigma_z$ are the Pauli matrices. Then:
+		\begin{equation}\label{eq:appa pauli trace}
+			\tr\pn{\sigma_\omega U}=2u_\omega,\quad\omega\in\ca.
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		By the linearity of trace we get:
+		\begin{align}\notag
+			\tr\pn{\sigma_\omega U}&=\tr\pn{\sigma_\omega\sum_{\alpha\in\ca}u_\alpha\sigma_\alpha}=\\\notag
+			&=\tr\pn{\sum_{\alpha\in\ca}u_\alpha\sigma_\omega\sigma_\alpha}=\\
+			&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\omega\sigma_\alpha).\label{eq:appa trace partial derivation}
+		\end{align}
+		Then, consider the following cases:
+		\begin{itemize}
+			\item For $\omega=I$ we have $\sigma_\omega=\sigma_I=I_2$, so Eq.~\eqref{eq:appa trace partial derivation} reads:
+			\begin{align}\notag
+				\tr\pn{\sigma_\omega U}&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+				&=\sum_{\alpha\in\ca}u_\alpha\tr(I_2\sigma_\alpha)=\\\notag
+				&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\alpha)=\\
+				&=2u_I,
+			\end{align}
+			since $\tr I_2=2$ and the Pauli matrices are traceless.
+			\item For $\omega\neq I$, Eq.~\eqref{eq:appa trace partial derivation} reads:
+			\begin{align}\notag
+				\tr\pn{\sigma_\omega U}&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+				\tr\pn{\sigma_\omega U}&=u_I\cancelto{0}{\tr(\sigma_\omega I_2)}+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+				&=\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+				&=\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\tr{\delta_{\omega\alpha}\pn{I_2+i\epsilon_{\omega\alpha\beta}\sigma_\beta}}=\\\notag
+				&=\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\pn{\delta_{\omega\alpha}\cancelto{2}{\tr I_2}+i\epsilon_{\omega\alpha\beta}\cancelto{0}{\tr\sigma_\beta}}=\\
+				&=2u_\omega.
+				\end{align}
+		\end{itemize}
+		So, in any case, $\tr\pn{\sigma_\omega U}=2u_\omega$, $\omega\in\ca$, as desired.
+	\end{proof}
+
 	\begin{lemma}\label{lem:appa Fn expression}
 		Let $f_i:\mtwoc\to\mtwoc$, $i=1,2,3$ defined as $f_i(A)=U_iAU_i$, where $U_i$ are defined as in Eq.~\eqref{eq:mrc time evolution ops}. Then, defining $F_n:=\pn{f_3\circ f_2}^nf_1$, we have:
 		\begin{equation}\label{eq:appa Fn expression}
-			F_n(\sigma_y)=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}\pn{\prod_{j=0}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}},
+			F_n(\sigma_y)=\sum_{\alpha\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}}}\sigma_{\alpha},
 		\end{equation}
 		where $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, are defined as in Eq.~\eqref{eq:mrc fi expansion}.
 	\end{lemma}
@@ -2367,7 +2424,7 @@
 		\begin{align}\notag
 			U_i^2&=\pn{\sum_{\alpha\in\ca}c_\alpha^i\sigma_\alpha}\pn{\sum_{\beta\in\ca}c_\beta^i\sigma_\alpha}=\\\notag
 			&=\sum_{\alpha,\beta\in\ca}c_{\alpha}^ic_\beta^i\sigma_\alpha\sigma_\beta=\\\notag
-			&=\pn{c_I^i}^2I_2+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^iI_2\sigma_\alpha+\sum_{\substack{\beta\in\ca\\\beta\neq I}}c_\beta^ic_I^i\sigma_\beta I_2+\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}c_\alpha^ic_\beta^i\sigma_\alpha\sigma_\beta\xlongequal{eq:mrc pauli products}\\\notag
+			&=\pn{c_I^i}^2I_2+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^iI_2\sigma_\alpha+\sum_{\substack{\beta\in\ca\\\beta\neq I}}c_\beta^ic_I^i\sigma_\beta I_2+\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}c_\alpha^ic_\beta^i\sigma_\alpha\sigma_\beta\xlongequal{\eqref{eq:mrc pauli products}}\\\notag
 			&=\pn{c_I^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}c_\alpha^ic_\beta^i(\delta_{\alpha\beta}I_2+i\epsilon_{\alpha\beta\gamma}\sigma_\gamma)=\\\notag
 			&=\pn{c_I^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}\pn{c_\alpha^i}^2I_2+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma=\\\notag
 			&=\sum_{\alpha\in\ca}\pn{c_\alpha^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I\\\alpha<\beta}}\pn{\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma+\epsilon_{\beta\alpha\gamma}c_\beta^i c_\alpha^i\sigma_\gamma}=\\\notag
@@ -2390,14 +2447,14 @@
 				&=\cos^2\frac{\omega\tau_1}{2}-\hatm_y^2\sin^2\frac{\omega\tau_1}{2}-\hatm_z^2\sin^2\frac{\omega\tau_1}{2}=\\\notag
 				&=\cos^2\frac{\omega\tau_1}{2}-\cancelto{1}{\pn{\hatm_y^2+\hatm_z^2}}\sin^2\frac{\omega\tau_1}{2}=\\\notag
 				&=\cos^2\frac{\omega\tau_1}{2}-\sin^2\frac{\omega\tau_1}{2}=\\
-				&=\cos(\omega\tau_1),\\
+				&=\cos{\omega\tau_1},\\
 				c_x^{1,I}&=2c_I^1\cdot0=0,\\\notag
 				c_y^{1,I}&=2\cos\frac{\omega\tau_1}{2}\pn{-i\hatm_y\sin\frac{\omega\tau_1}{2}}=\\\notag
 				&=-2i\hatm_y\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}=\\
-				&=-i\hatm_y\sin(\omega\tau_1),\\\notag
+				&=-i\hatm_y\sin{\omega\tau_1},\\\notag
 				c_z^{1,I}&=2\cos\frac{\omega\tau_1}{2}\pn{-i\hatm_z\sin\frac{\omega\tau_1}{2}}=\\\notag
 				&=-2i\hatm_z\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}=\\
-				&=-i\hatm_z\sin(\omega\tau_1).
+				&=-i\hatm_z\sin{\omega\tau_1}.
 			\end{align}
 		\end{subequations}
 		From Eqs.~\eqref{eq:appa c1I} we can obtain the expressions for $c_{\alpha}^{2,I}$, $\alpha\in\ca$, by substituting $\tau_1\leftarrow\tau_2$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$, and $\omega\leftarrow\frac{1}{\hbar}$, from where we get:
@@ -2412,10 +2469,10 @@
 		Also, from Eqs.~\eqref{eq:appa c1I} we can obtain the expressions for $c_{\alpha}^{3,I}$, $\alpha\in\ca$, by substituting $\tau_1\leftarrow\tau_3$, from where we get:
 		\begin{subequations}\label{eq:appa c3I}
 			\begin{align}
-				c_I^{3,I}&=\cos(\omega\tau_3),\\
+				c_I^{3,I}&=\cos{\omega\tau_3},\\
 				c_x^{3,I}&=0,\\
-				c_y^{3,I}&=-i\hatm_y\sin(\omega\tau_3),\\
-				c_z^{3,I}&=-i\hatm_z\sin(\omega\tau_1).
+				c_y^{3,I}&=-i\hatm_y\sin{\omega\tau_3},\\
+				c_z^{3,I}&=-i\hatm_z\sin{\omega\tau_1}.
 			\end{align}
 		\end{subequations}
 	\end{proof}
