@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  8 JUN 2025 11:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  8 JUN 2025 18:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1368,22 +1368,13 @@ Overfull \hbox (49.37828pt too wide) detected at line 1180
 []
  []
 
-[26] [27] [28] [29]
-
-LaTeX Warning: Reference `eq:mrc u1 sigma x u1' on page 30 undefined on input l
-ine 1414.
-
-[30] [31]
-Overfull \hbox (4.01677pt too wide) detected at line 1496
-[]
- []
-
-[32] [33] [34] [35] [36] [37] [38] [39
-
-
-]
+[26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36] [37] [38] [39]
 Chapter 4.
 [40
+
+
+
+
 
 ]
 Chapter 5.
@@ -1410,8 +1401,8 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 41542 strings out of 476091
- 849658 string characters out of 5794081
+ 41543 strings out of 476091
+ 849688 string characters out of 5794081
  1937330 words of memory out of 5000000
  60741 multiletter control sequences out of 15000+600000
  533517 words of font info for 113 fonts, out of 8000000 for 9000
@@ -1463,10 +1454,10 @@ ist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/public/amsfonts/symbols/msbm5.pfb></usr/share/texlive/texmf-dist
 /fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/share/texmf/fonts/type1/pu
 blic/cm-super/sfrm1000.pfb>
-Output written on thesis_main.pdf (63 pages, 805830 bytes).
+Output written on thesis_main.pdf (63 pages, 804946 bytes).
 PDF statistics:
- 1935 PDF objects out of 2073 (max. 8388607)
- 1356 compressed objects within 14 object streams
- 577 named destinations out of 1000 (max. 500000)
+ 1946 PDF objects out of 2073 (max. 8388607)
+ 1360 compressed objects within 14 object streams
+ 578 named destinations out of 1000 (max. 500000)
  197 words of extra memory for PDF output out of 10000 (max. 10000000)
 
