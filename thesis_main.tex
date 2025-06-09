@@ -842,9 +842,9 @@
 		\item a sequence of $k-1$ ``on'' pulses of the same duration, $\tau_3$, followed by;
 		\item a final ``on'' pulse of duration $\tau_1$, same as the initial one.
 	\end{itemize}
-	Summing up the above, it must hold that:
+	Summing up the above, it must hold that:\edcom{Verify that all durations $T_k$ are explicitly written as $T_k$ and not just $T$.}
 	\begin{equation}\label{eq:mrc taui sum}
-		T=2\tau_1+k\tau_2+(k-1)\tau_3.
+		T_k=2\tau_1+k\tau_2+(k-1)\tau_3.
 	\end{equation}
 	Now, we shall study the time evolution of the Bloch vector $\vec{\phi}$ the Lagrange coefficients $\vec{\lambda}$ and their cross product, $\vec{\phi}$. Recall Eqs.~\eqref{eq:mrc s prime}, \eqref{eq:mrc lambda prime}, and \eqref{eq:mrc phi prime}, which all have the same form:
 	\begin{equation}\label{eq:mrc general exponential ode}
@@ -1180,7 +1180,7 @@
 	\end{align}
 	Evaluating the integral condition \eqref{eq:mrc integral condition} using the shape of the optimal control function $u(\tau)$ as in Eq.~\eqref{eq:mrc optimal u} we obtain:
 	\begin{equation}\label{eq:mrc tau1 to tau3}
-		\theta_i-\theta_f=\int_0^Tu(\tau)d\tau\Rightarrow\theta_i-\theta_f=v\pn{2\tau_1+(k-1)\tau_3},
+		\theta_i-\theta_f=\int_0^{T_k}u(\tau)d\tau\Rightarrow\theta_i-\theta_f=v\pn{2\tau_1+(k-1)\tau_3},
 	\end{equation}
 	so we can express $\tau_1$ as a function of $\tau_3$ (or vice--versa). Consequently, it should be more convenient to factor out any terms containing $\tau_2$ in Eq.~\eqref{eq:mrc det on col 1} and then solve for $\tau_2$. To that end, we set:
 	\begin{subequations}\label{eq:mrc det shorthands}
@@ -1714,10 +1714,23 @@
 	\end{equation}
 	Now, we can also substitute $\tau_1$ using Eq.~\eqref{eq:mrc k=1 tau1 perplexed} and $\hatm_z=\frac{1}{\hbar\omega}$, where $\omega=\norm{\hatm_+}=\sqrt{v^2+\frac{1}{\hbar^2}}$, we obtain $\tau_2$ as a function of the system's parameters $\theta_i$, $\theta_f$, and $v$:
 	\begin{equation}\label{eq:mrc k=1 tau2 full}
-		\tau_2=2\hbar\arccot\pn{}.
+		\tau_2=2\hbar\arccot\pn{\frac{1}{\sqrt{\hbar^2v^2+1}}\tan\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}}.
+	\end{equation}
+	So, for $k=1$ the total duration reads:
+	\begin{equation}\label{eq:mrc k=1 total duration}
+		T_1=2\tau_1+\tau_2=\frac{\theta_i-\theta_f}{v}+2\hbar\arccot\pn{\frac{1}{\sqrt{\hbar^2v^2+1}}\tan\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}}.
+	\end{equation}
+	Observe that as $v\to\infty$, $T_1\to\pi$. Indeed, observe at first that:
+	\begin{equation}
+		\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\cancel{v}\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar\cancel{v}}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}.
+	\end{equation}
+	So:
+	\begin{equation}
+		\lim_{v\to\infty}	\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}=\frac{\theta_i-\theta_f}{4}.
 	\end{equation}
 	%
 	\begin{landscape}
+		\clearpage\newpage
 		\begin{table}[!tb]
 			\centering\small
 			\begin{tabular}{*{5}{l}}
@@ -1737,6 +1750,7 @@
 	\end{landscape}
 	%
 	\begin{landscape}
+		\clearpage\newpage
 		\begin{table}[!tb]
 			\centering
 			\begin{tabular}{*{2}{l}}
