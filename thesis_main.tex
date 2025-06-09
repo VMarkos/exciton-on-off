@@ -1688,7 +1688,7 @@
 	
 	\begin{subequations}
 		\begin{align}
-			&\tau_1=\frac{\theta_i-\theta_f}{2v},\\
+			&\tau_1=\frac{\theta_i-\theta_f}{2v},\label{eq:mrc k=1 tau1 perplexed}\\
 			&-i\hatm_y\sin\omega\tau_1\cos\frac{\tau_2}{\hbar}+i\hatm_y\hatm_z(1-\cos\omega\tau_1)\sin\frac{\tau_2}{2\hbar}=0.\label{eq:mrc k=1 tau2 perplexed}
 		\end{align}
 	\end{subequations}
@@ -1705,6 +1705,17 @@
 		\tan\frac{\theta}{2}=\frac{1-\cos\theta}{\sin\theta},
 	\end{equation}
 	we can rewrite Eq.~\eqref{eq:mrc k=1 tau2 cot partial} as follows:
+	\begin{equation}\label{eq:mrc k=1 tau2 trigonometric}
+		\cot\frac{\tau_2}{2\hbar}=\hatm_z\tan\frac{\omega\tau_1}{2}.
+	\end{equation}
+	Assuming that the RHS of Eq.~\eqref{eq:mrc k=1 tau2 trigonometric} is not an integer multiple of $\pi$ and, further, that $\omega\tau_1$ is neither an integer multiple of $\pi$, in which case the equation has no solutions, we obtain:
+	\begin{equation}\label{eq:mrc k=1 tau2 arccot}
+		\tau_2=2\hbar\arccot\pn{\hatm_z\tan\frac{\omega\tau_1}{2}}.
+	\end{equation}
+	Now, we can also substitute $\tau_1$ using Eq.~\eqref{eq:mrc k=1 tau1 perplexed} and $\hatm_z=\frac{1}{\hbar\omega}$, where $\omega=\norm{\hatm_+}=\sqrt{v^2+\frac{1}{\hbar^2}}$, we obtain $\tau_2$ as a function of the system's parameters $\theta_i$, $\theta_f$, and $v$:
+	\begin{equation}\label{eq:mrc k=1 tau2 full}
+		\tau_2=2\hbar\arccot\pn{}.
+	\end{equation}
 	%
 	\begin{landscape}
 		\begin{table}[!tb]
