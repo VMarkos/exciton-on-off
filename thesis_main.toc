@@ -17,7 +17,8 @@
 \contentsline {subsection}{\numberline {3.2.3}Computing $u$}{18}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{28}{subsection.3.2.4}%
 \contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{36}{subsection.3.2.5}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{40}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Conclusions}{41}{chapter.5}%
-\contentsline {chapter}{Appendix}{43}{section*.10}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{44}{appendix.a.A}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{41}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Conclusions}{42}{chapter.5}%
+\contentsline {chapter}{Appendix}{44}{section*.10}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{45}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Mathematica Scripts}{63}{appendix.a.B}%

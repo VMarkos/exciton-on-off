@@ -1689,7 +1689,7 @@
 	\begin{subequations}
 		\begin{align}
 			&\tau_1=\frac{\theta_i-\theta_f}{2v},\label{eq:mrc k=1 tau1 perplexed}\\
-			&-i\hatm_y\sin\omega\tau_1\cos\frac{\tau_2}{\hbar}+i\hatm_y\hatm_z(1-\cos\omega\tau_1)\sin\frac{\tau_2}{2\hbar}=0.\label{eq:mrc k=1 tau2 perplexed}
+			&-i\hatm_y\sin\omega\tau_1\cos\frac{\tau_2}{2\hbar}+i\hatm_y\hatm_z(1-\cos\omega\tau_1)\sin\frac{\tau_2}{2\hbar}=0.\label{eq:mrc k=1 tau2 perplexed}
 		\end{align}
 	\end{subequations}
 	%
@@ -1720,13 +1720,9 @@
 	\begin{equation}\label{eq:mrc k=1 total duration}
 		T_1=2\tau_1+\tau_2=\frac{\theta_i-\theta_f}{v}+2\hbar\arccot\pn{\frac{1}{\sqrt{\hbar^2v^2+1}}\tan\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}}.
 	\end{equation}
-	Observe that as $v\to\infty$, $T_1\to\pi$. Indeed, observe at first that:
+	Observe that as $v\to\infty$, $T_1\to\hbar\pi$. Indeed, observe at first that:
 	\begin{equation}
 		\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\cancel{v}\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar\cancel{v}}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}.
-	\end{equation}
-	So:
-	\begin{equation}
-		\lim_{v\to\infty}	\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}=\frac{\theta_i-\theta_f}{4}.
 	\end{equation}
 	%
 	\begin{landscape}
@@ -1768,6 +1764,32 @@
 		\end{table}
 	\end{landscape}
 	%
+	So:
+	\begin{equation}
+		\lim_{v\to\infty}\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}=\frac{\theta_i-\theta_f}{4},
+	\end{equation}
+	which also results to:
+	\begin{equation}
+		\lim_{v\to\infty}\tan\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\tan\frac{\theta_i-\theta_f}{4}.
+	\end{equation}
+	Then, since also:
+	\begin{equation}
+		\lim_{v\to\infty}\frac{1}{\hbar^2v^2+1}=0,
+	\end{equation}
+	we obtain:
+	\begin{equation}
+		\lim_{v\to\infty}\pn{\frac{1}{\hbar^2v^2+1}\tan\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}}=0\cdot\frac{\theta_i-\theta_f}{4}=0.
+	\end{equation}
+	Consequently:
+	\begin{equation}
+		\lim_{v\to\infty}\arccot\pn{\frac{1}{\hbar^2v^2+1}\tan\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}}=\arccot0=\frac{\pi}{2}.
+	\end{equation}
+	Thus, we finally get:
+	\begin{align}\notag
+		\lim_{v\to\infty}T_1&=\lim_{v\to\infty}\pn{\frac{\theta_i-\theta_f}{v}+2\hbar\arccot\pn{\frac{1}{\sqrt{\hbar^2v^2+1}}\tan\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}}}=\\\notag
+		&=0+\cancel{2}\hbar\frac{\pi}{\cancel{2}}=\\
+		&=\hbar\pi.
+	\end{align}
 	%
 	%
 	%
@@ -2521,5 +2543,14 @@
 			\end{align}
 		\end{subequations}
 	\end{proof}
+	%
+	%
+	%
+	\chapter{Mathematica Scripts}\label{app:Mathematica Scripts}
+	%
+	In this Appendix we include any Mathematica scripts used throughout this work, e.g., to generate some plots based on numerical solutions of certain systems.
+	%
+	%
+	%
 	\end{appendices}
 \end{document}
