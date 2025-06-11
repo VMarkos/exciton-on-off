@@ -1,8 +1,9 @@
-from sympy import Symbol, simplify, cos, sin, cot, tan, lambdify, nsolve
-from scipy.optimize import root_scalar
+import sympy as sp
+from scipy.optimize import root_scalar, fsolve
 import numpy as np
 from typing import Iterable
 from matplotlib import pyplot as plt
+import itertools as it
 
 plt.rcParams["text.usetex"] = True
 
@@ -37,6 +38,83 @@ def compute_timings(v: float) -> float:
     total_durations = sol.root + t1_val
     return total_durations
 
+def compute_arb_timings(k: int, v: float) -> tuple[float, float, float]:
+    t1 = sp.Symbol("t1")
+    t2 = sp.Symbol("t2")
+    t3 = sp.Symbol("t3")
+    t = sp.Symbol("t")
+    hbar = sp.Symbol("hbar")
+    omega = sp.Symbol("omega")
+    m_y = sp.Symbol("m_y")
+    m_z = sp.Symbol("m_z")
+    f1 = sp.cos(omega * t)
+    f2 = -sp.I * m_y * sp.sin(omega * t)
+    f3 = -sp.I * m_z * sp.sin(omega * t)
+    f4 = 1 - m_y ** 2 * (1 - sp.cos(omega * t))
+    f5 = -m_y * m_z * (1 - sp.cos(omega * t))
+    f6 = 1 - m_z ** 2 * (1 - sp.cos(omega * t))
+    c = (
+        (f1, 0, f2, f3),
+        (0, 1, 0, 0),
+        (f2, 0, f4, f5),
+        (f3, 0, f5, f6),
+    )
+    c1 = [ [ e.subs({ t: t1 }) if not isinstance(e, int) else e for e in row ] for row in c ]
+    c2 = [ [ e.subs({ t: t2, m_y: 0, m_z: 1 }) if not isinstance(e, int) else e for e in row ] for row in c ]
+    c3 = [ [ e.subs({ t: t3 }) if not isinstance(e, int) else e for e in row ] for row in c ]
+    print(c2)
+    cs = (c1, c2, c3)
+    A = [0, 1, 2, 3]
+    ay = 0
+    can_2_sum = lambda beta: sum([ compute_can(a, (k - 2) // 2, *cs) * c2[beta][a] for a in A ])
+    if k & 1 == 0:
+        ay = sp.simplify(sp.cos(omega * t3 / 2) * can_2_sum(0) - sp.I * m_y * sp.sin(omega * t3 / 2) * can_2_sum(2) - sp.I * m_z * sp.sin(omega * t3 / 2) * can_2_sum(3))
+    else:
+        ay = sp.simplify(compute_can(0, (k - 1) // 2, *cs) * sp.cos(t2 / (2 * hbar)) - sp.I * compute_can(3, (k-1) // 2, *cs) * sp.sin(t2 / (2 * hbar)))
+    theta_i = np.pi - np.atan(0.1)
+    theta_f = np.atan(0.1)
+    hbar_val = 1
+    omega_val = np.sqrt(v ** 2 + 1 / hbar_val ** 2)
+    values = {
+        hbar: hbar_val,
+        omega: omega_val,
+        t1: 0.5 * ((theta_i - theta_f) / v - (k - 1) * t3),
+        m_y: -v / omega_val,
+        m_z: 1 / (hbar_val * omega_val),
+    }
+    a_coeff = m_z ** 2 * (1 - sp.cos(omega * t3))
+    b_coeff = m_y ** 2 * m_z * ((1 - sp.cos(omega * t3)) * sp.sin(omega * t1) - sp.sin(omega * t3) * (1 - sp.cos(omega * t1))) + m_z * sp.sin(omega * t3)
+    f1 = a_coeff * sp.sin(t2 / hbar) + b_coeff * (1 - sp.cos(t2 / hbar))
+    print(ay.subs(values))
+    lf1 = sp.lambdify((t2, t3), f1.subs(values))
+    lf2 = sp.lambdify((t2, t3), ay.subs(values) / sp.I)
+    print(lf2(0.2, 0.3))
+    f = lambda x: [ lf1(*x), lf2(*x) ]
+    sols = fsolve(f, [0.01] * 2)
+    return np.append(sols, values[t1].subs({ t3: sols[1] })) # t1 is last here!
+
+def compute_can(alpha: int, n: int, c1, c2, c3):
+    """alpha: 0: I, 1: x, 2: y, 3: z, n = 0,1,2,..."""
+    if n == 0:
+        return c1[alpha][2]
+    A = [0, 1, 2, 3]
+    alpha_combinations = it.product(A, repeat= 2 * n - 1)
+    can = sp.simplify(sum(map(compute_can_term, alpha_combinations)))
+    return can
+    
+def compute_can_term(alphas: Iterable[int], n: int, alpha: int, c1, c2, c3):
+    c01y = c1[alphas[0]][2]
+    c120 = c2[alphas[1]][alphas[0]]
+    ca32n_1 = c3[alpha][alphas[-1]]
+    product_terms = []
+    for j in range(1, n):
+        c2j32j_1 = c3[alphas[2 * j]][alphas[2 * j - 1]]
+        c2j_122j = c2[alphas[2 * j + 1]][alphas[2 * j]]
+        product_terms.append(c2j32j_1 * c2j_122j)
+    product_term = np.prod(product_terms)
+    term = sp.simplify(c01y * c120 * product_term * ca32n_1)
+    return term
+
 def compute_timings_in_range(vs: Iterable[float]) -> list[float]:
     t2_vals = []
     for v in vs:
@@ -44,7 +122,7 @@ def compute_timings_in_range(vs: Iterable[float]) -> list[float]:
         t2_vals.append(v)
     return t2_vals
 
-def main():
+def main_old():
     vs = np.arange(0.1, 1, 0.005)
     sols = compute_timings_in_range(vs)
     pos_sols = [ x / np.pi if x >=0 else None for x in sols ]
@@ -53,6 +131,12 @@ def main():
     plt.ylabel("T/$\pi$", fontsize=16)
     plt.xlabel("$v$", fontsize=16)
     plt.show()
+
+def main():
+    v = 0.4
+    k = 2
+    timings = compute_arb_timings(k, v)
+    print(timings)
 
 if __name__ == "__main__":
     main()
