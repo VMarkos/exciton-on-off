@@ -21,4 +21,4 @@
 \contentsline {chapter}{\numberline {5}Conclusions}{42}{chapter.5}%
 \contentsline {chapter}{Appendix}{44}{section*.10}%
 \contentsline {chapter}{\numberline {A}Mathematical Results}{45}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Mathematica Scripts}{63}{appendix.a.B}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{63}{appendix.a.B}%

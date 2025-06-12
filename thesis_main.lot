@@ -1,0 +1,12 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces The sign of $\hat {\phi }_y$ and the corresponding values of the control function $u(\tau )$. As discussed above, $u(\tau )=v$ whenever $\hat {\phi }_y(\tau )>0$ and $u(\tau )=0$ whenever $\hat {\phi }_y(\tau )<0$. For times such that $\hat {\phi }_y(\tau )=0$, the value of $u$ is undetermined, which is denoted here by ``??''.\relax }}{17}{table.caption.2}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Values of $u_{i,\alpha }$ coefficients, $\alpha \in {\mathcal {A}}$, $i=1,2,3$, as derived by Eqs.\nobreakspace {}\eqref {eq:mrc time evolution trig}.\relax }}{29}{table.caption.5}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Values of $c_{\alpha }^{i,\beta }$, $\alpha ,\beta \in {\mathcal {A}}$, $i=1,2,3$. For the computation of $c_{\alpha }^{i,I}$ see Lemma\nobreakspace {}\ref {lem:appa fi I coefficients}. Observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as an ordered basis of ${\mathcal {M}_{2,2}(\mathbb {C})}$ the matrix vector $\left [{I_2,\sigma _x,\sigma _y,\sigma _z}\right ]$. Also, compared to Eqs.\nobreakspace {}\eqref {eq:mrc ui sigmax ui}, \eqref {eq:mrc ui sigmay ui} and \eqref {eq:mrc ui sigmaz ui}, we have used the relation ${\hat {{\bm {m}}}}_y^2+{\hat {{\bm {m}}}}_z^2=1\Rightarrow {\hat {{\bm {m}}}}_z^2=1-{\hat {{\bm {m}}}}_y^2$ to make notation more uniform. Also, in several operations utilizing $c_{\alpha }^{i,\beta }$, e.g., in the derivation of the results of Table\nobreakspace {}\ref {tab:mrc fi coefficients values}, a useful alternative of the expression $1-{\hat {{\bm {m}}}}_\alpha ^2(1-\cos \omega \tau _i)$, $\alpha =y,z$, $i=1,3$ is ${\hat {{\bm {m}}}}_\beta ^2+{\hat {{\bm {m}}}}_\alpha ^2\cos \omega \tau _i$, where $\{\alpha ,\beta \}=\{x,y\}$.\relax }}{33}{table.caption.6}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Values of coefficients $c_{\alpha ,n}$, $\alpha \in {\mathcal {A}}$, $n=0,1,2$, as defined by Eq.\nobreakspace {}\eqref {eq:mrc F coefficient}.\relax }}{38}{table.caption.7}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Coefficients $a_{y,k}$ for $k=1,2,3,4$, as computed using the values from Table\nobreakspace {}\ref {tab:mrc fi coefficients values}.\relax }}{39}{table.caption.8}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

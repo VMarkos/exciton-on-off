@@ -1,9 +1,10 @@
 import sympy as sp
 from scipy.optimize import root_scalar, fsolve
 import numpy as np
-from typing import Iterable
+from typing import Iterable, Callable
 from matplotlib import pyplot as plt
 import itertools as it
+from mpl_toolkits.mplot3d import Axes3D
 
 plt.rcParams["text.usetex"] = True
 
@@ -62,36 +63,61 @@ def compute_arb_timings(k: int, v: float) -> tuple[float, float, float]:
     c1 = [ [ e.subs({ t: t1 }) if not isinstance(e, int) else e for e in row ] for row in c ]
     c2 = [ [ e.subs({ t: t2, m_y: 0, m_z: 1 }) if not isinstance(e, int) else e for e in row ] for row in c ]
     c3 = [ [ e.subs({ t: t3 }) if not isinstance(e, int) else e for e in row ] for row in c ]
-    print(c2)
     cs = (c1, c2, c3)
     A = [0, 1, 2, 3]
     ay = 0
+    theta_i = np.pi - np.atan(0.1)
+    theta_f = np.atan(0.1)
+    hbar_val = 1
+    t1_val = 0.5 * ((theta_i - theta_f) / v - (k - 1) * t3)
+    omega_val = np.sqrt(v ** 2 + 1 / hbar_val ** 2)
+    a_coeff = m_z * (1 - sp.cos(omega * t3)) # A / m_z
+    b_coeff = m_y ** 2 * ((1 - sp.cos(omega * t3)) * sp.sin(omega * t1) - sp.sin(omega * t3) * (1 - sp.cos(omega * t1))) + sp.sin(omega * t3) # B / m_z
+    t2_val = 2 * hbar * sp.acot(-b_coeff / a_coeff)
     can_2_sum = lambda beta: sum([ compute_can(a, (k - 2) // 2, *cs) * c2[beta][a] for a in A ])
     if k & 1 == 0:
         ay = sp.simplify(sp.cos(omega * t3 / 2) * can_2_sum(0) - sp.I * m_y * sp.sin(omega * t3 / 2) * can_2_sum(2) - sp.I * m_z * sp.sin(omega * t3 / 2) * can_2_sum(3))
     else:
         ay = sp.simplify(compute_can(0, (k - 1) // 2, *cs) * sp.cos(t2 / (2 * hbar)) - sp.I * compute_can(3, (k-1) // 2, *cs) * sp.sin(t2 / (2 * hbar)))
-    theta_i = np.pi - np.atan(0.1)
-    theta_f = np.atan(0.1)
-    hbar_val = 1
-    omega_val = np.sqrt(v ** 2 + 1 / hbar_val ** 2)
+    ay = ay.subs({ t2: t2_val })
     values = {
         hbar: hbar_val,
         omega: omega_val,
-        t1: 0.5 * ((theta_i - theta_f) / v - (k - 1) * t3),
+        t1: t1_val,
         m_y: -v / omega_val,
         m_z: 1 / (hbar_val * omega_val),
     }
-    a_coeff = m_z ** 2 * (1 - sp.cos(omega * t3))
-    b_coeff = m_y ** 2 * m_z * ((1 - sp.cos(omega * t3)) * sp.sin(omega * t1) - sp.sin(omega * t3) * (1 - sp.cos(omega * t1))) + m_z * sp.sin(omega * t3)
-    f1 = a_coeff * sp.sin(t2 / hbar) + b_coeff * (1 - sp.cos(t2 / hbar))
-    print(ay.subs(values))
-    lf1 = sp.lambdify((t2, t3), f1.subs(values))
-    lf2 = sp.lambdify((t2, t3), ay.subs(values) / sp.I)
-    print(lf2(0.2, 0.3))
-    f = lambda x: [ lf1(*x), lf2(*x) ]
-    sols = fsolve(f, [0.01] * 2)
-    return np.append(sols, values[t1].subs({ t3: sols[1] })) # t1 is last here!
+    # f1 = a_coeff * sp.sin(t2 / hbar) + b_coeff * (1 - sp.cos(t2 / hbar))
+    # lf1 = sp.lambdify((t2, t3), f1.subs(values))
+    # lf2 = sp.lambdify((t2, t3), ay.subs(values) / sp.I)
+    # f = lambda x: [ lf1(*x), lf2(*x) ]
+    f = sp.lambdify(t3, sp.simplify(ay.subs(values)) / sp.I)
+    
+    t3_sol = fsolve(f, 0.5)
+    t1_sol = sp.N(t1_val.subs({ t3: t3_sol[0] }))
+    t2_sol = sp.N(t2_val.subs(values).subs({ t1: t1_sol, t3: t3_sol[0] }))
+    timings = (t1_sol, t2_sol, t3_sol[0])
+    return timings
+
+def plot_2d(*fs: list[Callable]) -> None:
+    xs = np.linspace(0, 2)
+    fig, ax = plt.subplots()
+    for f in fs:
+        ax.plot(xs, f(xs))
+    plt.show()
+
+def plot_3d(*fs: list[Callable]) -> None:
+    t2 = np.arange(0.0, 5.0, 0.1)
+    t3 = np.arange(0.0, 5.0, 0.1)
+
+    T2, T3 = np.meshgrid(t2, t3)
+    fig = plt.figure()
+    ax = fig.add_subplot(111, projection='3d')
+    for f in fs:
+        ax.plot_surface(T2, T3, f(T2, T3))
+    plt.xlabel("$\\tau_2$", fontsize=16)
+    plt.ylabel("$\\tau_3$", fontsize=16)
+    plt.show()
 
 def compute_can(alpha: int, n: int, c1, c2, c3):
     """alpha: 0: I, 1: x, 2: y, 3: z, n = 0,1,2,..."""
