@@ -16,7 +16,7 @@
 \contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{14}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {3.2.3}Computing $u$}{18}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{28}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{36}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{37}{subsection.3.2.5}%
 \contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{41}{chapter.4}%
 \contentsline {chapter}{\numberline {5}Conclusions}{42}{chapter.5}%
 \contentsline {chapter}{Appendix}{44}{section*.10}%

@@ -5,6 +5,8 @@ from typing import Iterable, Callable
 from matplotlib import pyplot as plt
 import itertools as it
 from mpl_toolkits.mplot3d import Axes3D
+import json
+import os
 
 plt.rcParams["text.usetex"] = True
 
@@ -38,6 +40,11 @@ def compute_timings(v: float) -> float:
     sol = root_scalar(lam_ft2, x0=0.01)
     total_durations = sol.root + t1_val
     return total_durations
+
+def compute_timings_in_range(k: int, vmin: float, vmax: float, vstep: float = 0.05) -> dict[float, tuple[float, float, float]]:
+    vs = np.arange(vmin, vmax, vstep)
+    timings = { float(v): compute_arb_timings(k, v) for v in vs }
+    return timings
 
 def compute_arb_timings(k: int, v: float) -> tuple[float, float, float]:
     t1 = sp.Symbol("t1")
@@ -87,17 +94,23 @@ def compute_arb_timings(k: int, v: float) -> tuple[float, float, float]:
         m_y: -v / omega_val,
         m_z: 1 / (hbar_val * omega_val),
     }
-    # f1 = a_coeff * sp.sin(t2 / hbar) + b_coeff * (1 - sp.cos(t2 / hbar))
-    # lf1 = sp.lambdify((t2, t3), f1.subs(values))
-    # lf2 = sp.lambdify((t2, t3), ay.subs(values) / sp.I)
-    # f = lambda x: [ lf1(*x), lf2(*x) ]
-    f = sp.lambdify(t3, sp.simplify(ay.subs(values)) / sp.I)
+    f = sp.lambdify(t3, ay.subs(values) / sp.I)
     
     t3_sol = fsolve(f, 0.5)
     t1_sol = sp.N(t1_val.subs({ t3: t3_sol[0] }))
     t2_sol = sp.N(t2_val.subs(values).subs({ t1: t1_sol, t3: t3_sol[0] }))
-    timings = (t1_sol, t2_sol, t3_sol[0])
+    t2_sol = find_min_pos_root(t2_sol, step=2 * np.pi * hbar_val)
+    timings = [float(t) for t in (t1_sol, t2_sol, t3_sol[0])]
     return timings
+
+def find_min_pos_root(r: float, step: float) -> float:
+    while r <= 0:
+        r += step
+    return r
+
+def write_timings(timings, target_path: str) -> None:
+    with open(target_path, "w") as file:
+        json.dump(timings, file)
 
 def plot_2d(*fs: list[Callable]) -> None:
     xs = np.linspace(0, 2)
@@ -124,11 +137,12 @@ def compute_can(alpha: int, n: int, c1, c2, c3):
     if n == 0:
         return c1[alpha][2]
     A = [0, 1, 2, 3]
-    alpha_combinations = it.product(A, repeat= 2 * n - 1)
-    can = sp.simplify(sum(map(compute_can_term, alpha_combinations)))
+    alpha_combinations = it.product(A, repeat= 2 * n)
+    can = sp.simplify(sum(map(lambda a: compute_can_term(a, n, alpha, c1, c2, c3), alpha_combinations)))
     return can
     
 def compute_can_term(alphas: Iterable[int], n: int, alpha: int, c1, c2, c3):
+    # print(alphas)
     c01y = c1[alphas[0]][2]
     c120 = c2[alphas[1]][alphas[0]]
     ca32n_1 = c3[alpha][alphas[-1]]
@@ -141,7 +155,7 @@ def compute_can_term(alphas: Iterable[int], n: int, alpha: int, c1, c2, c3):
     term = sp.simplify(c01y * c120 * product_term * ca32n_1)
     return term
 
-def compute_timings_in_range(vs: Iterable[float]) -> list[float]:
+def compute_timings_in_range_old(vs: Iterable[float]) -> list[float]:
     t2_vals = []
     for v in vs:
         v = compute_timings(v)
@@ -159,10 +173,16 @@ def main_old():
     plt.show()
 
 def main():
-    v = 0.4
-    k = 2
-    timings = compute_arb_timings(k, v)
-    print(timings)
+    vmin = float(input("vmin: "))
+    vmax = float(input("vmax: "))
+    k = int(input("k: "))
+    timings = compute_timings_in_range(k, vmin, vmax)
+    CWD = os.path.abspath(os.path.dirname(__file__))
+    RESULTS_PATH = os.path.join(CWD, "results")
+    if not os.path.isdir(RESULTS_PATH):
+        os.mkdir(RESULTS_PATH)
+    PATH = os.path.join(RESULTS_PATH, f"timings_k{k}_vmin{vmin}_vmax{vmax}.json")
+    write_timings(timings, PATH)
 
 if __name__ == "__main__":
     main()

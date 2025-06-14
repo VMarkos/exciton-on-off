@@ -1,7 +1,7 @@
 % !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
 
-\usepackage{amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, makecell, mathtools , pdflscape, siunitx, stackengine, subcaption, tabularx, tikz, xcolor, xfrac}
+\usepackage{afterpage, amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, makecell, mathtools , pdflscape, siunitx, stackengine, subcaption, tabularx, tikz, xcolor, xfrac}
 \usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
 \usepackage{tcolorbox}
@@ -1240,7 +1240,7 @@
 	\begin{equation}\label{eq:mrc optimality condition with lambda}
 		\sin\frac{\tau_2}{\hbar}+\frac{B}{A}\pn{1-\cos\frac{\tau_2}{\hbar}}=0.
 	\end{equation}
-	So, for $\lambda=\frac{B}{A}$ in the context of Lemma~\ref{lem:appa cot eq}, the solution of Eq.~\eqref{eq:mrc optimality condition with lambda} reads:
+	So, for $\lambda=\frac{B}{A}$ in the context of Lemma~\ref{lem:appa cot eq}, the solution of Eq.~\eqref{eq:mrc optimality condition with lambda} reads:\ednote{You do not need that Lemma, just a trigonometric identity, so fix this, to save up some space\ldots}
 	\begin{equation}\label{eq:mrc optimality solution}
 		\frac{\tau_2}{\hbar}=2\arccot\pn{-\frac{B}{A}}\Leftrightarrow\tau_2=2\hbar\arccot\pn{-\frac{B}{A}}.
 	\end{equation}
@@ -1256,6 +1256,12 @@
 		&=\frac{\hatm_y^2\sin{\omega\tau_1}+\hatm_y^2\sin\pn{\omega(\tau_3-\tau_1)}+\pn{1-\hatm_y^2}\sin{\omega\tau_3}}{\hatm_z\pn{1-\cos{\omega\tau_3}}}\\
 		&=\frac{\hatm_y^2\sin{\omega\tau_1}+\hatm_z^2\sin{\omega\tau_3}+\hatm_y^2\sin\pn{\omega(\tau_3-\tau_1)}}{\hatm_z\pn{1-\cos{\omega\tau_3}}}.\label{eq:mrc b over a simplified}
 	\end{align}
+	Also, for Eq.~\eqref{eq:mrc optimality solution} observe that $-\frac{B}{A}$ might be negative for certain values of $\tau_1$, $\tau_3$, in which case we keep the first positive solution of the form:
+	\begin{equation}\label{eq:mrc tau2 periodic form}
+		\tau_2=2\hbar n\pi+2\hbar\arccot\pn{-\frac{B}{A}},\quad n\in\Zpos.
+	\end{equation}
+	Evidently, the choice of $\tau_2$ modulo $2\hbar \pi$ does not affect $\tau_1$, which is independent of $\tau_2$ as shown by Eq.~\eqref{eq:mrc tau1 as tau3}, and it also does not affect the value of $\tau_3$ as we shall show next.
+
 	Using Eq.~\eqref{eq:mrc optimality solution} we can express $\tau_2$ as a function of $\tau_1$ and $\tau_3$. Then, using Eq.~\eqref{eq:mrc tau1 to tau3} we can express $\tau_1$ as a function of $\tau_3$, as follows:
 	\begin{equation}\label{eq:mrc tau1 as tau3}
 		\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.
@@ -1678,7 +1684,19 @@
 			\end{align}
 		\end{subequations}
 	\end{itemize}
-	Given that $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, all depend on the timing parameters, $\tau_j$, $j=1,2,3$, systems described by Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k} cannot, in general, be solved with respect to $\tau_j$ explicitly, since, in most cases, the corresponding equations are transcendental with respect to $\tau_j$, $j=1,2,3$.
+	Given that $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, all depend on the timing parameters, $\tau_j$, $j=1,2,3$, systems described by Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k} cannot, in general, be solved with respect to $\tau_j$ explicitly, since, in most cases, the corresponding equations are transcendental with respect to $\tau_j$, $j=1,2,3$. Also, observe that in both Eqs.~\eqref{eq:mrc final timing equations odd k c} and \eqref{eq:mrc final timing equations even k c} any terms depending on $\tau_2$ are of the form $\sin\frac{\tau_2}{\hbar}$, $\cos\frac{\tau_2}{\hbar}$, which are not affected at all by substitutions of the form $\tau_2\leftarrow\tau_2+2\hbar n\pi$, $n\in\Zpos$, and terms of the form $\sin\frac{\tau_2}{2\hbar}$, $\cos\frac{\tau_2}{2\hbar}$, which are affected by such substitutions only in terms of their sign. Thus, in any case, the solutions of Eqs.~\eqref{eq:mrc final timing equations odd k c} and \eqref{eq:mrc final timing equations even k c} are not affected by such substitutions. Similarly, any dependence on $\tau_3$ in both Eqs.~\eqref{eq:mrc final timing equations odd k c} and \eqref{eq:mrc final timing equations even k c} appears through $c_\alpha^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$ and $\cot\frac{\omega\tau_3}{2}$, consequently, any substitutions of the form $\tau_3\leftarrow\tau_3+n\frac{2\pi}{\omega}$, $n\in\Zpos$ will still correspond to valid solutions of Systems~\eqref{eq:mrc final timing equations even k} and \eqref{eq:mrc final timing equations odd k}.
+	
+	Recall, however, that given the dependence of $\tau_1$ on $\tau_3$ as described by Eq.~\eqref{eq:mrc tau1 as tau3}:
+	\begin{equation}
+		\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},
+	\end{equation}
+	for fixed $v$, as $\tau_3$ grows larger, $\tau_1$ might get negative values, which corresponds to physically inadmissible solutions, hence rejected. So, denoting by $\tau_1^{0}$, $\tau_2^0$, $\tau_3^0$ a ``primal'' set of solutions of Systems~\eqref{eq:mrc final timing equations odd k c} and \eqref{eq:mrc final timing equations even k c}, the candidate optimal solution for fixed $k$ and $v$ corresponds to the triplet $(\tau_1,\tau_2,\tau_3)$ such that:
+	\begin{itemize}
+		\item $\tau_1,\tau_2,\tau_3>0$;
+		\item $\tau_2=\min_{n\in\Z}\mn{\tau_2^0+2\hbar n>0}$;
+		\item $\tau_3=\min_{n\in\Z}\mn{\tau_3^0+\frac{2\pi}{\omega}n>0}$.
+	\end{itemize}
+	Intuitively, observe that for $v\to\infty$ $\tau_1\approx-\frac{1}{2}(k-1)\tau_3$ so, practically, for $\tau_3>0$, $\tau_1$ eventually becomes negative, hence the system has no physically admissible solution.
 	%
 	%
 	%
@@ -1725,6 +1743,7 @@
 		\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\cancel{v}\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar\cancel{v}}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}.
 	\end{equation}
 	%
+	\afterpage{%
 	\begin{landscape}
 		\clearpage\newpage
 		\begin{table}[!tb]
@@ -1743,8 +1762,9 @@
 			\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
 			\label{tab:mrc fi coefficients values}
 		\end{table}
-	\end{landscape}
+	\end{landscape}}
 	%
+	\afterpage{%
 	\begin{landscape}
 		\clearpage\newpage
 		\begin{table}[!tb]
@@ -1762,7 +1782,7 @@
 			\caption{Coefficients $a_{y,k}$ for $k=1,2,3,4$, as computed using the values from Table~\ref{tab:mrc fi coefficients values}.}
 			\label{tab:mrc final ay values}
 		\end{table}
-	\end{landscape}
+	\end{landscape}}
 	%
 	So:
 	\begin{equation}
