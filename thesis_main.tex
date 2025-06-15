@@ -1,7 +1,7 @@
 % !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
 
-\usepackage{afterpage, amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, makecell, mathtools , pdflscape, siunitx, stackengine, subcaption, tabularx, tikz, xcolor, xfrac}
+\usepackage{afterpage, amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, esvect, extarrows, listings, makecell, mathtools, pdflscape, siunitx, stackengine, subcaption, tabularx, tcolorbox, tikz, xcolor, xfrac}
 \usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
 \usepackage{tcolorbox}
@@ -32,6 +32,14 @@
 \newcommand{\legendrule}[1]{{\color{#1}\rule[0.1ex]{1em}{1ex}}}
 
 %\AtBeginShipout{\ifnum\value{page}=14\pagecolor{gray!20}\fi}
+
+% Code inline blocks
+
+\newcommand\mystrut{\rule[-1pt]{0pt}{.8em}}
+
+\newtcbox{\code}{on line, boxrule=0pt, boxsep=0pt, top=2pt,
+	left=2pt, bottom=2pt, right=2pt, colback=gray!25, colframe=white,
+	fontupper={\ttfamily\mystrut}}
 
 \DeclareCaptionFormat{custom}
 {%
@@ -2572,7 +2580,7 @@
 	%
 	In this Appendix we include any Python scripts used throughout this work, e.g., to generate some plots based on numerical solutions of certain systems.
 	
-	\lstinputlisting[language=Python, caption=Python script used to numerically solve systems described by Eqs.~\eqref{eq:mrc timing equations odd k} and \eqref{eq:mrc timing equations even k}]{./scripts/python/timings_k1_solve.py}
+	\lstinputlisting[language=Python, caption={Python script used to numerically solve systems described by Eqs.~\eqref{eq:mrc timing equations odd k} and \eqref{eq:mrc timing equations even k}. The script offers a \code{TimingsTestCase} class which,   given the parameters, \code{k}, \code{vmin}, \code{vmax} and \code{vstep}, corresponding to the number of ``off'' pulses, the minimum and maximum values of $v$, and the step to use to generate a range of $v$ values to be tested.}]{./scripts/python/api/TimingsTestCase.py}
 	%
 	%
 	%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  14 JUN 2025 21:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  15 JUN 2025 18:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -387,7 +387,9 @@ Package: tabularx 2020/01/15 v2.11c `tabularx' package (DPC)
 \TX@cols=\count312
 \TX@ftn=\toks32
 )
-(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2022/06/24 version 5.1.1 text color boxes
+
 (/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
 (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
@@ -626,7 +628,32 @@ Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
 (/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
 .sty
 Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
-)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2022-07-02 v1.5u LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks43
+\verbatim@line=\toks44
+\verbatim@in@stream=\read3
+)
+(/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box81
+\tcb@upperbox=\box82
+\tcb@lowerbox=\box83
+\tcb@phantombox=\box84
+\c@tcbbreakpart=\count325
+\c@tcblayer=\count326
+\c@tcolorbox@number=\count327
+\tcb@temp=\box85
+\tcb@temp=\box86
+\tcb@temp=\box87
+\tcb@temp=\box88
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
 (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
 (/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
@@ -635,8 +662,8 @@ Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 \pgffor@iter=\dimen295
 \pgffor@skip=\dimen296
-\pgffor@stack=\toks43
-\pgffor@toks=\toks44
+\pgffor@stack=\toks45
+\pgffor@toks=\toks46
 ))
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
@@ -644,7 +671,7 @@ Package: tikz 2023-01-15 v3.1.10 (3.1.10)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
 .code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count325
+\pgf@plot@mark@count=\count328
 \pgfplotmarksize=\dimen297
 )
 \tikz@lastx=\dimen298
@@ -655,22 +682,22 @@ File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \tikz@lastmovetoy=\dimen303
 \tikzleveldistance=\dimen304
 \tikzsiblingdistance=\dimen305
-\tikz@figbox=\box81
-\tikz@figbox@bg=\box82
-\tikz@tempbox=\box83
-\tikz@tempbox@bg=\box84
-\tikztreelevel=\count326
-\tikznumberofchildren=\count327
-\tikznumberofcurrentchild=\count328
-\tikz@fig@count=\count329
+\tikz@figbox=\box89
+\tikz@figbox@bg=\box90
+\tikz@tempbox=\box91
+\tikz@tempbox@bg=\box92
+\tikztreelevel=\count329
+\tikznumberofchildren=\count330
+\tikznumberofcurrentchild=\count331
+\tikz@fig@count=\count332
 
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count330
-\pgfmatrixcurrentcolumn=\count331
-\pgf@matrix@numberofcolumns=\count332
+\pgfmatrixcurrentrow=\count333
+\pgfmatrixcurrentcolumn=\count334
+\pgf@matrix@numberofcolumns=\count335
 )
-\tikz@expandcount=\count333
+\tikz@expandcount=\count336
 
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
 zlibrarytopaths.code.tex
@@ -682,8 +709,8 @@ Package: expl3 2023-01-16 L3 programming layer (loader)
 
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count334
-\l__pdf_internal_box=\box85
+\l__color_backend_stack_int=\count337
+\l__pdf_internal_box=\box93
 ))
 (/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
 Package: l3keys2e 2023-01-16 LaTeX2e option processing using LaTeX3 keys
@@ -697,13 +724,13 @@ Package: xparse 2023-01-16 L3 Experimental document command parser
 (/usr/share/texlive/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty
 Package: xtemplate 2023-01-16 L3 Experimental prototype document functions
 \l__xtemplate_tmp_dim=\dimen306
-\l__xtemplate_tmp_int=\count335
+\l__xtemplate_tmp_int=\count338
 \l__xtemplate_tmp_muskip=\muskip17
 \l__xtemplate_tmp_skip=\skip66
 )
 Package: xfrac 2023-01-16 L3 Experimental split-level fractions
-\l__xfrac_slash_box=\box86
-\l__xfrac_tmp_box=\box87
+\l__xfrac_slash_box=\box94
+\l__xfrac_tmp_box=\box95
 \l__xfrac_denominator_bot_sep_dim=\dimen307
 \l__xfrac_numerator_bot_sep_dim=\dimen308
 \l__xfrac_numerator_top_sep_dim=\dimen309
@@ -718,45 +745,18 @@ Package xtemplate Info: Declaring object type 'xfrac' taking 3 argument(s) on
 )
 (/usr/share/texlive/texmf-dist/tex/latex/appendix/appendix.sty
 Package: appendix 2020/02/08 v1.2c extra appendix facilities
-\c@@pps=\count336
-\c@@ppsavesec=\count337
-\c@@ppsaveapp=\count338
+\c@@pps=\count339
+\c@@ppsavesec=\count340
+\c@@ppsaveapp=\count341
 )
 (/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
 Package: enumitem 2019/06/20 v3.9 Customized lists
 \labelindent=\skip67
 \enit@outerparindent=\dimen312
-\enit@toks=\toks45
-\enit@inbox=\box88
-\enit@count@id=\count339
-\enitdp@description=\count340
-)
-(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
-Package: tcolorbox 2022/06/24 version 5.1.1 text color boxes
-
-(/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
-Package: verbatim 2022-07-02 v1.5u LaTeX2e package for verbatim enhancements
-\every@verbatim=\toks46
-\verbatim@line=\toks47
-\verbatim@in@stream=\read3
-)
-(/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
-Package: environ 2014/05/04 v0.3 A new way to define environments
-
-(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
-Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
-))
-\tcb@titlebox=\box89
-\tcb@upperbox=\box90
-\tcb@lowerbox=\box91
-\tcb@phantombox=\box92
-\c@tcbbreakpart=\count341
-\c@tcblayer=\count342
-\c@tcolorbox@number=\count343
-\tcb@temp=\box93
-\tcb@temp=\box94
-\tcb@temp=\box95
-\tcb@temp=\box96
+\enit@toks=\toks47
+\enit@inbox=\box96
+\enit@count@id=\count342
+\enitdp@description=\count343
 )
 (/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
@@ -1163,8 +1163,8 @@ e.tex
 )
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
 decorations.pathreplacing.code.tex))
-LaTeX Font Info:    Trying to load font information for T1+txtt on input line 4
-9.
+LaTeX Font Info:    Trying to load font information for T1+txtt on input line 5
+7.
 
 (/usr/share/texlive/texmf-dist/tex/latex/txfonts/t1txtt.fd
 File: t1txtt.fd 2000/12/15 v3.1
@@ -1174,30 +1174,30 @@ File: t1txtt.fd 2000/12/15 v3.1
 \c@lemma=\count488
 \c@cor=\count489
 Package translations Info: No language package found. I am going to use `englis
-h' as default language. on input line 249.
+h' as default language. on input line 257.
 \@quotelevel=\count490
 \@quotereset=\count491
  (./thesis_main.aux)
 \openout1 = `thesis_main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 249.
-LaTeX Font Info:    ... okay on input line 249.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 257.
+LaTeX Font Info:    ... okay on input line 257.
 \c@lstlisting=\count492
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -1227,7 +1227,7 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 249.
+or `english'. on input line 257.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
@@ -1266,7 +1266,7 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 249.
+Package hyperref Info: Link coloring ON on input line 257.
 (./thesis_main.out) (./thesis_main.out)
 \@outlinefile=\write5
 \openout5 = `thesis_main.out'.
@@ -1286,21 +1286,21 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'thesis_main.bbl' found.
 
 (./thesis_main.bbl)
-Package biblatex Info: Reference section=0 on input line 249.
-Package biblatex Info: Reference segment=0 on input line 249.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 251
+Package biblatex Info: Reference section=0 on input line 257.
+Package biblatex Info: Reference segment=0 on input line 257.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 259
 .
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 251
+LaTeX Font Info:    Trying to load font information for U+msb on input line 259
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+esvect on input line 
-251.
+259.
 
 (/usr/share/texlive/texmf-dist/tex/latex/esvect/uesvect.fd
 File: uesvect.fd 
@@ -1311,7 +1311,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.254 	\end{abstract}
+l.262 	\end{abstract}
                       [1] (./thesis_main.toc)
 \tf@toc=\write6
 \openout6 = `thesis_main.toc'.
@@ -1321,13 +1321,13 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.258 	\chapter
+l.266 	\chapter
                {Introduction}\label{chap:Introduction} [1
 
 ]
 Chapter 1.
 LaTeX Font Info:    Font shape `OT1/cmss/m/it' in size <5> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 276.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 284.
 
 
 LaTeX Warning: Marginpar on page 2 moved.
@@ -1338,7 +1338,7 @@ LaTeX Warning: Marginpar on page 2 moved.
 Chapter 2.
 
 LaTeX Warning: Reference `sec:Optimal Control in the Absence of Decays' on page
- 5 undefined on input line 342.
+ 5 undefined on input line 350.
 
 [5
 
@@ -1351,26 +1351,26 @@ Chapter 3.
 LaTeX Warning: Marginpar on page 10 moved.
 
 [10] [11]
-Overfull \hbox (2.40735pt too wide) in paragraph at lines 579--579
+Overfull \hbox (2.40735pt too wide) in paragraph at lines 587--587
 []\OT1/cmr/bx/n/14.4 Modified Roland--Cerf Pro-to-col For A Two--Level Sys-
  []
 
 [12]
-Overfull \hbox (13.05069pt too wide) detected at line 633
+Overfull \hbox (13.05069pt too wide) detected at line 641
 []
  []
 
 [13] [14] [15] [16] [17] (./assets/u_shape.tex)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 836.
+(hyperref)                removing `math shift' on input line 844.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 836.
+(hyperref)                removing `math shift' on input line 844.
 
 [18] [19] [20] [21] [22] [23] [24] [25]
-Overfull \hbox (26.04488pt too wide) detected at line 1180
+Overfull \hbox (26.04488pt too wide) detected at line 1188
 []
  []
 
@@ -1404,40 +1404,33 @@ Appendix B.
 File: lstlang1.sty 2020/03/24 1.8d listings language file
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 2575.
+nput line 2583.
 
-(./scripts/python/timings_k1_solve.py [63
+(./scripts/python/api/TimingsTestCase.py [63
 
-] [64]
-LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
-131.
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
-File: ts1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
-) [65]) [66]
-(./thesis_main.lof)
+] [64]) [65] (./thesis_main.lof)
 \tf@lof=\write7
 \openout7 = `thesis_main.lof'.
 
- [67
+
+[66
 
 
 ] (./thesis_main.lot)
 \tf@lot=\write8
 \openout8 = `thesis_main.lot'.
 
- [68
+ [67
 
 
 ] (./thesis_main.lol)
 \tf@lol=\write9
 \openout9 = `thesis_main.lol'.
 
- [69
+ [68
 
 
-]
-(./thesis_main.aux)
+] (./thesis_main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -1448,11 +1441,11 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 42420 strings out of 476091
- 860919 string characters out of 5794081
- 2589330 words of memory out of 5000000
- 61379 multiletter control sequences out of 15000+600000
- 533982 words of font info for 115 fonts, out of 8000000 for 9000
+ 42343 strings out of 476091
+ 859432 string characters out of 5794081
+ 2682330 words of memory out of 5000000
+ 61356 multiletter control sequences out of 15000+600000
+ 533685 words of font info for 114 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  89i,26n,92p,1987b,2734s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
@@ -1500,12 +1493,11 @@ ist/fonts/type1/public/amsfonts/latxfont/line10.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/public/amsfonts/symbols/msbm5.pfb></usr/share/texlive/texmf-dist
 /fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/share/texmf/fonts/type1/pu
-blic/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt08
-00.pfb>
-Output written on thesis_main.pdf (71 pages, 854951 bytes).
+blic/cm-super/sfrm1000.pfb>
+Output written on thesis_main.pdf (70 pages, 850702 bytes).
 PDF statistics:
- 2306 PDF objects out of 2487 (max. 8388607)
- 1704 compressed objects within 18 object streams
- 792 named destinations out of 1000 (max. 500000)
+ 2238 PDF objects out of 2487 (max. 8388607)
+ 1640 compressed objects within 17 object streams
+ 742 named destinations out of 1000 (max. 500000)
  205 words of extra memory for PDF output out of 10000 (max. 10000000)
 

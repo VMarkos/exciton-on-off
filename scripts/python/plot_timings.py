@@ -13,6 +13,7 @@ def main():
     timings_path = os.path.join(CWD, args['directory'], filename)
     p = TimingsPlotter(timings_path, args['off_pulses'])
     p.generate_plot()
+    p.save(filename[:-4] + "pdf")
 
 if __name__ == "__main__":
     main()
