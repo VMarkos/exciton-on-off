@@ -1,0 +1,32 @@
+usage: compute_timings.py [-h] [-k OFF_PULSES] [-vmin V_MINIMUM]
+                          [-vmax V_MAXIMUM] [-vstep V_STEP] [-d DIRECTORY]
+                          [-f FILENAME]
+
+options:
+  -h, --help            show this help message and exit
+  -k OFF_PULSES, --off-pulses OFF_PULSES
+                        Number of 'off' pulses for the control function u.
+                        Default value: 2
+  -vmin V_MINIMUM, --v-minimum V_MINIMUM
+                        Minimum value of v (max control pulse magnitude).
+                        Default value: 0.1
+  -vmax V_MAXIMUM, --v-maximum V_MAXIMUM
+                        Maximum value of v (max control pulse magnitude).
+                        Default value: 1.2.
+  -vstep V_STEP, --v-step V_STEP
+                        v step between vmin and vmax. The range generated is
+                        equivalent to the output of numpy's np.arange(vmin,
+                        vmax, vstep). Default value: 0.05
+  -d DIRECTORY, --directory DIRECTORY
+                        Directory where timings reside. Default value:
+                        'results'.
+  -f FILENAME, --filename FILENAME
+                        Filename for reading / writing timings. Default value:
+                        '' (empty string). If not provided, the target script
+                        filename is generate by using the values of all other
+                        arguments in the following way:'DIRECTORY/timings_vmin
+                        V_MIN_vmaxV_MAX_vstepV_STEP.json'. **REMARK**: The
+                        name generation process is identical between timings
+                        computing and plotting scripts thus, there is no need
+                        to use this attribute other than using entirely custom
+                        naming conventions.

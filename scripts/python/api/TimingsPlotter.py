@@ -19,7 +19,7 @@ class TimingsPlotter:
         vs, t1, t2, t3, tk = zip(*[ [k, *v] for k, v in map(lambda t: (float(t[0]), [float(x) for x in t[1]]), self.timings.items()) ])
         # Normalize time values by dividing by pi
         t1, t2, t3, tk = tuple([x / np.pi for x in t] for t in (t1, t2, t3, tk))
-        vs = np.fromiter([ round(v, 3) for v in vs ], float)
+        # vs = np.fromiter([ round(v, 3) for v in vs ], float)
         pos, n_pos = self._split_pos((vs, t1, t2, t3, tk), 1)
         vs, t1, t2, t3, tk = pos
         nvs, nt1, nt2, nt3, ntk = n_pos
