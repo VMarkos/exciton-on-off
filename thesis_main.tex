@@ -1868,13 +1868,13 @@
 	\begin{equation}\label{eq:sys emnp under dipole}
 		\emnp=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3},
 	\end{equation}
-	where $\psqd$ is the polarization of the SQD. Following \cite{Yariv1989QuantumE}, it is convenient to express $\pmnp$ in terms of the density operator elements as follows:
-	\begin{equation}\label{eq:sys pmnp as density matrix}
-		\pmnp=\mu(\rho_{01}+\rho_{10}).
+	where $\psqd$ is the polarization of the SQD. Following \cite{Yariv1989QuantumE}, it is convenient to express $\psqd$ in terms of the density operator elements as follows:
+	\begin{equation}\label{eq:sys psqd as density matrix}
+		\psqd=\mu(\rho_{01}+\rho_{10}).
 	\end{equation}
-	So, substituting Eq.~\eqref{eq:sys pmnp as density matrix} into Eq.~\eqref{eq:sys emnp under dipole} we obtain the following expression for $\emnp$:
+	So, substituting Eq.~\eqref{eq:sys psqd as density matrix} into Eq.~\eqref{eq:sys emnp under dipole} we obtain the following expression for $\emnp$:
 	\begin{align}\notag
-		\emnp&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3}\xlongequal{\eqref{eq:sys pmnp as density matrix}}\\
+		\emnp&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3}\xlongequal{\eqref{eq:sys psqd as density matrix}}\\
 		&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}(\rho_{01}+\rho_{10}).\label{eq:sys emnp as rho}
 	\end{align}
 	Then, we would like to substitute Eq.~\eqref{eq:sys emnp as rho} to Eq.~\eqref{eq:sys pmnp pos neg} to obtain a similar expression of $\pmnp$ in terms of $\rho_{01}$ and $\rho_{10}$. To that end, we first split $\eext$ into positive and negative frequency parts as follows:
@@ -1936,7 +1936,7 @@
 	\begin{equation}\label{eq:sys esqd n=1 compact}
 		\esqd(t)=\frac{\hbar}{\mu}\pn{\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega_0^*}{2}+G_1^*\sigma_{01}(t)}e^{i(\omega t+\phi(t))}},
 	\end{equation}
-	which coincides with the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions emerging by the polarization of the SQD by the external field, $\vec{eext}$, which, in turn, results to the polarization of the MNP and an induced interacting field \cite{Artuso2010StronglyCQ}. As commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}.
+	which coincides with the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, 
 	
 	given by \cite{Paspalakis2013ControlgEP,Artuso2010StronglyCQ}:
 	\begin{equation}\label{eq:203}
