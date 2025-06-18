@@ -162,12 +162,14 @@
 
 \newcommand{\bigO}{\mathcal{O}}
 
-\newcommand{\esqd}{\ensuremath{E_{\rm SQD}}}
+\newcommand{\esqd}{E_{\rm SQD}}
+\newcommand{\psqd}{P_{\rm SQD}}
 \newcommand{\epseffs}{\ensuremath{\varepsilon_{{\rm eff}S}}}
 \newcommand{\epsenv}{\ensuremath{\varepsilon_{\rm env}}}
 \newcommand{\eext}{{E_{\rm ext}}}
-\newcommand{\emnpsqd}{{E_{\rm MNP,SQD}}}
-\newcommand{\pmnp}{{P_{\rm MNP}}}
+\newcommand{\emnpsqd}{E_{\rm MNP,SQD}}
+\newcommand{\pmnp}{P_{\rm MNP}}
+\newcommand{\emnp}{E_{\rm MNP}}
 
 \newcommand{\rcal}{\mathcal{R}}
 \newcommand{\isat}{{I_{\rm sat}}}
@@ -1840,29 +1842,109 @@
 	%
 	\chapter{Application On The SQD--MNP System}\label{chap:Application On The SQD--MNP System}
 	%
+	In this Chapter we apply the optimal pulses computed in Chapter~\ref{chap:Modified Roland Cerf Protocol} onto a specific structure comprising of a Semiconductor Quantum Dot (SQD) and a spherical Metal Nanoparticle (MNP). This is a structure that has been studied in previous works \cite{Paspalakis2013ControlgEP, Paspalakis2013ControlgEP} using various pulses and has proven to poses interesting properties. Our aim is to explore the effects of the optimal control pulses derived above on this hybrid structure.
+	%
+	%
+	%
+	\section{Derivation Of System Dynamics}\label{sec:Derivation-Of-System-Dynamics}
+	%
 	Consider a hybrid structure as the one described in \cite{Paspalakis2013ControlgEP}, where a spherical Metal Nanoparticle (MNP) of radius $a>0$ interacts with a small Semiconductor Quantum Dot (SQD) of significantly smaller radius $0<b\ll a$. Let $\epsenv$ be the (real) dielectric constant of the environment the two parts reside in and denote by $R>0$ the center--to--center distance between the two. We model the SQD as a two--level system, denoting by $\ket{0}$ its ground state and by $\ket{1}$ its first excited state. The system interacts with a linearly polarised oscillating electromagnetic field given by:
 	\begin{equation}\label{eq:201}
-		\vec{E}(t)=\hat{z}E_0f(t)\cos\pn{\omega t+\phi(t)},
+		\vec{\eext}(t)=\hat{z}E_0f(t)\cos\pn{\omega t+\phi(t)},
 	\end{equation}
-	where $E_0$ is the electric field's amplitude, $f(t)$ the (dimensionless) field's envelope and $\phi(t)$ a time--dependent phase (``chirp''). For this hybrid system we assume that any dynamics emerge from the two levels, $\ket{0}$, and $\ket{1}$, and the induced oscillating dipole moment. Further, let $\varepsilon_m(\omega)$ be the dielectric function of the MNP and $\varepsilon_S$ be the dielectric constant of the SQD.
-	
-	In this context, the corresponding Hamiltonian reads \cite{Stefanatos2022EfficientEG,Paspalakis2013ControlgEP}:
+	where $E_0$ is the electric field's amplitude, $f(t)$ the (dimensionless) field's envelope and $\phi(t)$ a time--dependent phase (``chirp''). For this hybrid system we assume that any dynamics emerge from the two levels, $\ket{0}$, and $\ket{1}$, and the induced oscillating dipole moment. Further, let $\varepsilon_m(\omega)$ be the dielectric function of the MNP and $\varepsilon_S$ be the dielectric constant of the SQD. In this context, the corresponding Hamiltonian reads \cite{Stefanatos2022EfficientEG,Paspalakis2013ControlgEP}:
 	\begin{equation}\label{eq:202}
-		H=\hbar\omega_0\ket{2}\bra{2}-\mu\esqd(t)\pn{\ket{1}\bra{2}+\ket{2}\bra{1}},
+		H=\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}},
 	\end{equation}
 	where $\mu$ is the dipole moment of the SQD corresponding to the single exciton transition, $\esqd$ is the electric field induced by the SQD. This electric field consists of the applied external field, $\eext$, and the field induced by the polarization of the MNP due to the SQD, $\emnpsqd$. Under the dipole approximation, this can be expressed as follows:
 	\begin{equation}\label{eq:sys esqd under dipole}
-		\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}}.
+		\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}},
 	\end{equation}
+	where $\pmnp$ is the polarization of the MNP. Following \cite{Artuso2010StronglyCQ}, we separate frequency contributions with respect to their sign making the sign convention $\Im(\epsenv(\omega))>0$ for $\omega>0$, hence we obtain, as in \cite{Landau1984ElectrodynamicsCM}:
+	\begin{equation}\label{eq:sys pmnp pos neg}
+		\pmnp=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^-e^{i(\omega t+\phi(t))}},
+	\end{equation}
+	where $\emnp$ is the total field felt by the MNP and $\emnp^+$ and $\emnp^-$ are the positive and negative frequency contributions of this field, respectively. As with $\esqd$ in Eq.~\eqref{eq:sys esqd under dipole}, $\emnp$ can be expressed as follows:
+	\begin{equation}\label{eq:sys emnp under dipole}
+		\emnp=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3},
+	\end{equation}
+	where $\psqd$ is the polarization of the SQD. Following \cite{Yariv1989QuantumE}, it is convenient to express $\pmnp$ in terms of the density operator elements as follows:
+	\begin{equation}\label{eq:sys pmnp as density matrix}
+		\pmnp=\mu(\rho_{01}+\rho_{10}).
+	\end{equation}
+	So, substituting Eq.~\eqref{eq:sys pmnp as density matrix} into Eq.~\eqref{eq:sys emnp under dipole} we obtain the following expression for $\emnp$:
+	\begin{align}\notag
+		\emnp&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3}\xlongequal{\eqref{eq:sys pmnp as density matrix}}\\
+		&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}(\rho_{01}+\rho_{10}).\label{eq:sys emnp as rho}
+	\end{align}
+	Then, we would like to substitute Eq.~\eqref{eq:sys emnp as rho} to Eq.~\eqref{eq:sys pmnp pos neg} to obtain a similar expression of $\pmnp$ in terms of $\rho_{01}$ and $\rho_{10}$. To that end, we first split $\eext$ into positive and negative frequency parts as follows:
+	\begin{align}\notag
+		\eext(t)&=\hat{z}E_0\cos\pn{\omega t+\phi(t)}=\\\notag
+		&=\hat{z}E_0\frac{e^{i\pn{\omega t+\phi(t)}}+e^{-i\pn{\omega t+\phi(t)}}}{2}=\\
+		&=\hat{z}\pn{\frac{E_0}{2}e^{i\pn{\omega t+\phi(t)}}+\frac{E_0}{2}e^{-i\pn{\omega t+\phi(t)}}}.\label{eq:sys eext pos neg}
+	\end{align}
+	Then, we substitute Eq.~\eqref{eq:sys eext pos neg} to Eq.~\eqref{eq:sys emnp as rho} to obtain:
+	\begin{align}\notag
+		\emnp&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}(\rho_{01}+\rho_{10})=\\\notag
+		&=\frac{E_0}{2}e^{i\pn{\omega t+\phi(t)}}+\frac{E_0}{2}e^{-i\pn{\omega t+\phi(t)}}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}(\rho_{01}+\rho_{10})=\\\notag
+		&=\frac{E_0}{2}e^{i\pn{\omega t+\phi(t)}}+\frac{E_0}{2}e^{-i\pn{\omega t+\phi(t)}}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{01}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{10}=\\\notag
+		&=\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{01}e^{-i\pn{\omega t+\phi(t)}}}e^{i\pn{\omega t+\phi(t)}}+\\
+		&\eqpad+\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{10}e^{i\pn{\omega t+\phi(t)}}}e^{-i\pn{\omega t+\phi(t)}}.\label{eq:sys emnp pos neg}
+	\end{align}
+	Observe that, in Eq.~\eqref{eq:sys emnp pos neg} there appear the two slowly varying off--diagonal elements of the density matrix. So, denoting by $\sigma=\pn{\sigma_{ij}}_{i,j}$ this slowly varying density matrix variant, we can write Eq.~\eqref{eq:sys emnp pos neg} as follows:
+	\begin{equation}\label{eq:sys emnp pos neg sigma}
+		\emnp=\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{i\pn{\omega t+\phi(t)}}+\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{-i\pn{\omega t+\phi(t)}}.
+	\end{equation}
+	So, having expressed $\emnp$ as above, we first obtain:
+	\begin{subequations}\label{eq:sys emnp pos neg parts}
+		\begin{align}
+			\emnp^+&=\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01},\label{eq:sys emnp pos}\\
+			\emnp^-&=\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}.\label{eq:sys emnp neg}
+		\end{align}
+	\end{subequations}
+	Then, substituting Eqs.~\eqref{eq:sys emnp pos neg parts} into Eq.~\eqref{eq:sys pmnp pos neg} we obtain:
+	\begin{align}\notag
+		\pmnp&=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^- e^{i(\omega t+\phi(t))}}\\\notag
+		&=4\pi\epsenv a^3\lpn{\gamma\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}}+\\
+		&\eqpad\rpn{\gamma^*\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}.\label{eq:sys pmnp pos neg sigma}
+	\end{align}
+	Then, substituting Eq.~\eqref{eq:sys pmnp pos neg sigma} into Eq.~\eqref{eq:sys esqd under dipole} we obtain:
+	\begin{align}\notag
+		&\eqpad\esqd=\\\notag
+		&=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}}\xlongequal{\eqref{eq:sys pmnp pos neg sigma}}\\\notag
+		&=\frac{1}{\epseffs}\lpn{\eext+\frac{s_aa^3}{R^3}\lpn{\gamma\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}}\\\notag
+		&\eqpad+\rpn{\rpn{\gamma^*\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}}\xlongequal{\eqref{eq:sys eext pos neg}}\\\notag
+		&=\frac{1}{\epseffs}\lpn{\frac{E_0}{2}e^{i(\omega t+\phi(t))}+\frac{E_0}{2}e^{-i(\omega t+\phi(t))}+\frac{s_aa^3}{R^3}\lpn{\gamma\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}}\\\notag
+		&\eqpad+\rpn{\rpn{\gamma^*\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}}=\\\notag
+		&=\frac{1}{\epseffs}\lpn{\frac{E_0}{2}e^{i(\omega t+\phi(t))}+\frac{E_0}{2}e^{-i(\omega t+\phi(t))}+\frac{s_a\gamma a^3}{R^3}\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}\\\notag
+		&\eqpad+\rpn{\frac{s_a\gamma^*a^3}{R^3}\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}=\\\notag
+		&=\frac{1}{\epseffs}\lpn{\pn{\pn{1+\frac{s_a\gamma a^3}{R^3}}\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu}{\epseffs R^6}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}\\\notag
+		&\eqpad+\rpn{\pn{\pn{1+\frac{s_a\gamma^*a^3}{R^3}}\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma^*a^3\mu}{\epseffs R^6}\sigma_{10}}e^{i(\omega t+\phi(t))}}=\\\notag
+		&=\pn{\pn{1+\frac{s_a\gamma a^3}{R^3}}\frac{E_0}{2\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu}{\epseffs^2 R^6}\sigma_{01}}e^{-i(\omega t+\phi(t))}+\\\notag
+		&\eqpad+\pn{\pn{1+\frac{s_a\gamma^*a^3}{R^3}}\frac{E_0}{2\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma^*a^3\mu}{\epseffs^2 R^6}\sigma_{10}}e^{i(\omega t+\phi(t))}=\\\notag
+		&=\frac{\hbar}{\mu}\pn{\pn{1+\frac{s_a\gamma a^3}{R^3}}\frac{\mu E_0}{2\hbar\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu^2}{\hbar\epseffs^2 R^6}\sigma_{01}}e^{-i(\omega t+\phi(t))}+\\
+		&\eqpad+\pn{\pn{1+\frac{s_a\gamma^*a^3}{R^3}}\frac{\mu E_0}{2\hbar\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma^*a^3\mu^2}{\hbar\epseffs^2 R^6}\sigma_{10}}e^{i(\omega t+\phi(t))}.\label{eq:sys esqd n=1 final}
+	\end{align}
+	Setting:
+	\begin{subequations}\label{eq:sys omega0 g1}
+		\begin{align}
+			\Omega_0&=\frac{\mu E_0}{\hbar\epseffs}\pn{1+\frac{s_a\gamma a^3}{R^3}},\label{eq:sys omega0}\\
+			G_1&=\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu^2}{\hbar\epseffs^2 R^6},\label{eq:sys g1}
+		\end{align}
+	\end{subequations}
+	we can re--write Eq.~\eqref{eq:sys esqd n=1 final}
+	\begin{equation}\label{eq:sys esqd n=1 compact}
+		\esqd(t)=\frac{\hbar}{\mu}\pn{\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega_0^*}{2}+G_1^*\sigma_{01}(t)}e^{i(\omega t+\phi(t))}},
+	\end{equation}
+	which coincides with the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions emerging by the polarization of the SQD by the external field, $\vec{eext}$, which, in turn, results to the polarization of the MNP and an induced interacting field \cite{Artuso2010StronglyCQ}. As commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}.
 	
 	given by \cite{Paspalakis2013ControlgEP,Artuso2010StronglyCQ}:
 	\begin{equation}\label{eq:203}
 		\esqd(t)=\frac{\hbar}{\mu}\qn{\pn{\frac{\Omega(t)}{2}+G\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}.
 	\end{equation}
 	In the above, $\sigma(t)=\rho_{21}(t)e^{i(\omega t+\phi(t))}$ is the slowly varying off--diagonal element of the system's density matrix, where $\rho_{ij}$ are the elements of the corresponding density matrix. Moreover, $\Omega(t)$ denotes the time--dependent complex Rabi frequency:
-	\begin{equation}
-		\Omega(t)=\Omega_0f(t),\quad \Omega_0=\frac{\mu E_0}{\hbar\epseffs}\pn{1+\frac{s_a\gamma_1 a^3}{R^3}},
-	\end{equation}
+	
+	
 	and $G$ is a complex parameter corresponding to the interaction between the SQD and the MNP given by:
 	\begin{equation}\label{eq:205}
 		G=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
