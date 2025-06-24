@@ -22,14 +22,17 @@ class TimingsPlotter:
         # vs = np.fromiter([ round(v, 3) for v in vs ], float)
         pos, n_pos = self._split_pos((vs, t1, t2, t3, tk), 1)
         vs, t1, t2, t3, tk = pos
-        nvs, nt1, nt2, nt3, ntk = n_pos
+        neg_times = bool(tuple(n_pos))
+        if neg_times:
+            nvs, nt1, nt2, nt3, ntk = n_pos
         ax.plot(vs, t1, label="$\\tau_1$")
         ax.plot(vs, t2, label="$\\tau_2$")
         ax.plot(vs, t3, label="$\\tau_3$")
         ax.plot(vs, tk, label="$T_k$")
         y_bot, y_top = ax.get_ylim()
-        ax.set_xlim(0, max(nvs[-1], vs[-1]) + 0.01)
-        ax.add_patch(plt.Rectangle((nvs[0], y_bot), nvs[-1] - nvs[0], y_top - y_bot, fc=(1,0,0,0.1), lw=0))
+        if neg_times:
+            ax.set_xlim(0, max(nvs[-1], vs[-1]) + 0.01)
+            ax.add_patch(plt.Rectangle((nvs[0], y_bot), nvs[-1] - nvs[0], y_top - y_bot, fc=(1,0,0,0.1), lw=0))
         ax.grid()
         ax.set_xlabel("$v$", fontsize=16)
         ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)

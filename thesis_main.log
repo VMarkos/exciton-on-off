@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  24 JUN 2025 14:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  24 JUN 2025 19:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1464,62 +1464,68 @@ nput line 2749.
 (./scripts/python/utils.py) [67
 
 ] (./scripts/python/api/TimingsTestCase.py
-[68] [69]) (./scripts/python/api/TimingsPlotter.py
+[68] [69]) (./scripts/python/api/TimingsPlotter.py [70]
 LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
-26.
+28.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
 File: ts1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
-) [70])
-(./scripts/python/compute_timings.py) (./scripts/python/plot_timings.py
-[71]) (./scripts/python/compute_timings.help)
-(./scripts/python/plot_timings.help [72]) [73]
+))
+(./scripts/python/compute_timings.py [71]) (./scripts/python/plot_timings.py)
+(./scripts/python/compute_timings.help [72])
+(./scripts/python/plot_timings.help) [73]
 Appendix C.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 2785.
 See the caption package documentation for explanation.
 
-
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2785--2785
- [] [] [] [] [] 
- []
-
-
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2785--2785
- [] [] [] [] [] 
- []
-
-
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2785--2785
- [] [] [] [] [] 
- []
-
-
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2785--2785
- [] [] [] [] [] 
- []
-
 [74
 
-] [75] [76]
+] [75] [76] [77] [78] [79] [80]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 2791.
 See the caption package documentation for explanation.
 
-[77] [78] [79] [80] (./thesis_main.lof)
+
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2791--2791
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2791--2791
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2791--2791
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2791--2791
+ [] [] [] [] [] 
+ []
+
+[81] [82] [83]
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 2797.
+See the caption package documentation for explanation.
+
+[84] [85] [86] [87] (./thesis_main.lof)
 \tf@lof=\write7
 \openout7 = `thesis_main.lof'.
 
- [81
+ [88
 
 
 ] (./thesis_main.lot)
 \tf@lot=\write8
 \openout8 = `thesis_main.lot'.
 
- [82
+ [89
 
 
 ]
@@ -1538,7 +1544,7 @@ Overfull \hbox (110.61032pt too wide) in paragraph at lines 5--5
 \tf@lol=\write9
 \openout9 = `thesis_main.lol'.
 
- [83
+ [90
 
 
 ] (./thesis_main.aux)
@@ -1552,13 +1558,13 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 43611 strings out of 476091
- 887387 string characters out of 5794081
- 2661330 words of memory out of 5000000
- 62316 multiletter control sequences out of 15000+600000
+ 43653 strings out of 476091
+ 888160 string characters out of 5794081
+ 2697330 words of memory out of 5000000
+ 62330 multiletter control sequences out of 15000+600000
  534331 words of font info for 116 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,28n,92p,1987b,2667s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,28n,92p,1987b,2663s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></usr/share/texlive/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-di
@@ -1607,10 +1613,10 @@ s/type1/public/amsfonts/symbols/msbm5.pfb></usr/share/texlive/texmf-dist/fonts/
 type1/public/amsfonts/symbols/msbm7.pfb></usr/share/texmf/fonts/type1/public/cm
 -super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0800.pfb>
 
-Output written on thesis_main.pdf (85 pages, 966739 bytes).
+Output written on thesis_main.pdf (92 pages, 999468 bytes).
 PDF statistics:
- 2799 PDF objects out of 2984 (max. 8388607)
- 2121 compressed objects within 22 object streams
- 1003 named destinations out of 1200 (max. 500000)
+ 2860 PDF objects out of 2984 (max. 8388607)
+ 2174 compressed objects within 22 object streams
+ 1030 named destinations out of 1200 (max. 500000)
  237 words of extra memory for PDF output out of 10000 (max. 10000000)
 
