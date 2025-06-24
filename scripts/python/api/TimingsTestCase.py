@@ -83,6 +83,16 @@ class TimingsTestCase:
         tk = 2 * t1_sol + self.k * t2_sol + (self.k - 1) * t3_sol
         self.timings[v] = [float(t) for t in (t1_sol, t2_sol, t3_sol, tk)]
 
+    def _trivial_run(self, v: float) -> None:
+        """ Special case for k=1, when t3 == 0 and the system can be solved faster """
+        ft2 = sp.sin(self.omega * self.t1) * sp.cos(self.t2 / (2 * self.hbar)) - self.m_z * (1 - sp.cos(self.omega * self.t1)) * sp.sin(self.t2 / (2 * self.hbar))
+        values = self._get_values(v)
+        ft2 = ft2.subs(values).subs(self.t3, 0) # In this case, t3 == 0
+        lam_ft2 = lambdify(self.t2, ft2)
+        sol = root_scalar(lam_ft2, x0=0.01)
+        total_durations = (values[self.t1], sol.root, 0, 2 * values[t1_val] + sol.root)
+        return total_durations
+
     def _get_values(self, v: float) -> dict:    
         hbar_val = 1
         t1_val = 0.5 * ((self.theta_i - self.theta_f) / v - (self.k - 1) * self.t3)

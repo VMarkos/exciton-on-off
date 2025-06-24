@@ -1936,30 +1936,37 @@
 	\begin{equation}\label{eq:sys esqd n=1 compact}
 		\esqd(t)=\frac{\hbar}{\mu}\pn{\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega_0^*}{2}+G_1^*\sigma_{01}(t)}e^{i(\omega t+\phi(t))}},
 	\end{equation}
-	which coincides with the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, 
-	
-	given by \cite{Paspalakis2013ControlgEP,Artuso2010StronglyCQ}:
-	\begin{equation}\label{eq:203}
-		\esqd(t)=\frac{\hbar}{\mu}\qn{\pn{\frac{\Omega(t)}{2}+G\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}.
+	which coincides with the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, we can consider a more general expression instead of $G_1$, capturing higher level interactions other than the dipole interaction, such as quadrupole, octapole and so on \cite{Mie1908BeitrageOM, Yan2008OpticalPC}:\ednote{Maybe include a derivation starting from the expression for the $\emnp$, as the one omitted by \cite{Yan2008OpticalPC}.}
+	\begin{equation}\label{eq:sys gn definition}
+		G_N=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
 	\end{equation}
-	In the above, $\sigma(t)=\rho_{21}(t)e^{i(\omega t+\phi(t))}$ is the slowly varying off--diagonal element of the system's density matrix, where $\rho_{ij}$ are the elements of the corresponding density matrix. Moreover, $\Omega(t)$ denotes the time--dependent complex Rabi frequency:
-	
-	
-	and $G$ is a complex parameter corresponding to the interaction between the SQD and the MNP given by:
-	\begin{equation}\label{eq:205}
-		G=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
+	Furthermore, we can also substitute the constant complex Rabi frequency, $\Omega_0$, by a more general time dependent Rabi frequency:
+	\begin{equation}\label{eq:sys time dependend rabi def}
+		\Omega(t)=\Omega_0 f(t),
 	\end{equation}
-	For more detailed definitions of Equations~\eqref{eq:202}--\eqref{eq:205} and physical interpretations of any quantities appearing therein, see, e.g., \cite{Stefanatos2022EfficientEG,Paspalakis2013ControlgEP}.
-	
-	Given the above Hamiltonian, the Liouville -- von Neumann equation describing the system takes the form:
-	\begin{equation}\label{eq:206}
+	where $f(t)$ is the pulse's dimensionless envelope. Then, Eq.~\eqref{eq:sys esqd n=1 compact} reads:
+	\begin{equation}\label{eq:sys esqd gn compact}
+		\esqd(t)=\frac{\hbar}{\mu}\qn{\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}.
+	\end{equation}
+	In the above, $\sigma(t)=\sigma_{10}=\rho_{10}(t)e^{i(\omega t+\phi(t))}$ is the slowly varying off--diagonal element of the system's density matrix. Given that we have used the density matrix to express $\esqd$, we shall also express the dynamics of our system using $\sigma=(\sigma_{ij})_{i,j}$. We start by expressing the SQD--MNP system dynamics in terms of the regular density matrix, $\rho=(\rho_{ij})_{i,j}$ using the Liouville -- von Neumann equation:
+	\begin{equation}\label{eq:sys liouville von neumann eqn}
 		i\hbar\dot{\rho}=\qn{H,\rho}+i\hbar\lcal(\rho),
 	\end{equation}
-	where $[A,B]=AB-BA$ is the commutator of two operators and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to decays introduced by spontaneous emission and (pure) dephasing\footnote{In our case $\lcal(\rho)$ can be expressed in the typical ``normal'' form:\[\lcal(\rho)=\sum_k\gamma_k\pn{L_k\rho L_k^*-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}},\]where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$. Indeed, for $L_1=\ket{1}{2}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate.}:
+	where $[A,B]=AB-BA$ is the commutator of two operators and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. In our case, we will consider decays introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form:
+	\begin{equation}\label{eq:sys lindblad as sum}
+		\lcal(\rho)=\sum_k\gamma_k\pn{L_k\rho L_k^*-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}},
+	\end{equation}
+	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$, $L_1=\ket{1}\bra{2}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate. We can expand the above sum and compute the matrix for of $\lcal(\rho)$ as follows:
+	\begin{subequations}\label{eq:sys lindblad computation}
+		\begin{align}
+			L_1^\dagger L_1&=\pn{\ket{0}\bra{1}}^\dagger\ket{0}\bra{1}=\ket{1}\cancelto{0}{\ip{0}{0}}\bra{1}=\ket{1}\bra{1}.\\
+			L_2^\dagger L_2&=\sigma_z^\dagger\sigma_z=\sigma_z\sigma_z=\sigma_z^2=I_2.
+		\end{align}
+	\end{subequations}
+	Denoting by $T_1,T_2$ the spontaneous emission and dephasing relaxation times, respectively, we can express $\lcal(\rho)$ as follows:
 	\begin{equation}\label{eq:207}
 		\lcal(\rho)=\qmatr{\frac{1}{T_1}\rho_{22}}{-\frac{1}{T_2}\rho_{12}}{-\frac{1}{T_1}\rho_{21}}{-\frac{1}{T_1}\rho_{22}},
 	\end{equation}
-	where $T_1,T_2$ are the spontaneous emission and dephasing relaxation times, respectively.
 	
 	In the sequel, we adopt the Rotating Wave Approximation (RWA), so, under this assumption, system dynamics are simplified by omitting rapidly oscillating terms. This leads to the following approximations:
 	\begin{subequations}\label{eq:208}
