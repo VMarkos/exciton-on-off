@@ -1,6 +1,6 @@
 usage: plot_timings.py [-h] [-k OFF_PULSES] [-vmin V_MINIMUM]
                        [-vmax V_MAXIMUM] [-vstep V_STEP] [-d DIRECTORY]
-                       [-f FILENAME]
+                       [-f FILENAME] [-ks [KS ...]] [-fs [FILENAMES ...]]
 
 options:
   -h, --help            show this help message and exit
@@ -30,3 +30,9 @@ options:
                         computing and plotting scripts thus, there is no need
                         to use this attribute other than using entirely custom
                         naming conventions.
+  -ks [KS ...], --ks [KS ...]
+                        Values of 'k' to be used to compute minimum timings.
+                        Default value: [].
+  -fs [FILENAMES ...], --filenames [FILENAMES ...]
+                        Filenames corresponding to timing results to be used
+                        as data sources. Default: [].

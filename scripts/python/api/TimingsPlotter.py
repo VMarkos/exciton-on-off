@@ -81,5 +81,5 @@ class MinTimingsPlotter(TimingsPlotter):
         ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
         lbrace = "\\{"
         rbrace = "\\}"
-        ax.set_title(f"Candidate Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$")
+        ax.set_title(f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$")
         ax.legend()

@@ -17,12 +17,12 @@
 \contentsline {subsection}{\numberline {3.2.3}Computing $u$}{18}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{28}{subsection.3.2.4}%
 \contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{37}{subsection.3.2.5}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{41}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{41}{section.4.1}%
-\contentsline {chapter}{\numberline {5}Conclusions}{46}{chapter.5}%
-\contentsline {chapter}{Appendix}{48}{section*.10}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{49}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Python Scripts}{67}{appendix.a.B}%
-\contentsline {section}{\numberline {B.1}Utility Scripts}{67}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{71}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{74}{appendix.a.C}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{43}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{43}{section.4.1}%
+\contentsline {chapter}{\numberline {5}Conclusions}{48}{chapter.5}%
+\contentsline {chapter}{Appendix}{50}{section*.12}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{51}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{69}{appendix.a.B}%
+\contentsline {section}{\numberline {B.1}Utility Scripts}{69}{section.a.B.1}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{74}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{77}{appendix.a.C}%
