@@ -2,16 +2,32 @@
 
 import os
 from argparse import ArgumentParser
-from api.TimingsPlotter import TimingsPlotter
+from api.TimingsPlotter import TimingsPlotter, MinTimingsPlotter
 from utils import prepare_timings_parser
+
+def init_parser() -> ArgumentParser:
+    parser = prepare_timings_parser()
+    parser.add_argument("-ks", "--ks", type=int, nargs="*", default=[], help="Values of 'k' to be used to compute minimum timings. Default value: [].")
+    parser.add_argument("-fs", "--filenames", type=str, nargs="*", default=[], help="Filenames corresponding to timing results to be used as data sources. Default: [].")
+    return parser
 
 def main():
     CWD = os.path.abspath(os.path.dirname(__file__))
-    parser = prepare_timings_parser()
+    parser = init_parser()
     args = vars(parser.parse_args())
-    filename = args['filename'] if args['filename'] != "" else f"timings_k{args['off_pulses']}_vmin{args['v_minimum']}_vmax{args['v_maximum']}_vstep{args['v_step']}.json"
-    timings_path = os.path.join(CWD, args['directory'], filename)
-    p = TimingsPlotter(timings_path, args['off_pulses'])
+    tp = None
+    filename = ""
+    timings_path = ""
+    if args['ks']:
+        tp = MinTimingsPlotter
+        filename = args['filename'] if args['filename'] != "" else f"min_timings_k{'-'.join(map(str, args['ks']))}.json"
+        timings_path = map(lambda f: os.path.join(CWD, args['directory'], f), args['filenames'])
+        p = tp(timings_path, args['ks'])
+    else:
+        tp = TimingsPlotter
+        filename = args['filename'] if args['filename'] != "" else f"timings_k{args['off_pulses']}_vmin{args['v_minimum']}_vmax{args['v_maximum']}_vstep{args['v_step']}.json"
+        timings_path = os.path.join(CWD, args['directory'], filename)
+        p = tp(timings_path, args['off_pulses'])
     p.generate_plot()
     p.save(filename[:-4] + "pdf")
 

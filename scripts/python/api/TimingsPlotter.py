@@ -42,7 +42,7 @@ class TimingsPlotter:
     def _split_pos(self, data: tuple, i: int) -> tuple:
         pos, n_pos = [], []
         for d in zip(*data):
-            (pos if d[i] > 0 else n_pos).append(d)
+            (pos if d > 0 else n_pos).append(d)
         return (zip(*pos), zip(*n_pos))
 
     def save(self, filename: str) -> None:
@@ -52,3 +52,34 @@ class TimingsPlotter:
             os.mkdir(PLOTS_PATH)
         SAVE_PATH = os.path.join(PLOTS_PATH, filename)
         self.fig.savefig(SAVE_PATH)
+
+
+class MinTimingsPlotter(TimingsPlotter):
+    def __init__(self, timings_paths, ks: list[int]) -> None:
+        self.ks = ks
+        all_timings = []
+        for path in timings_paths:
+            with open(path, 'r') as file:
+                all_timings.append([ tuple([float(k)] + v) for k, v in json.load(file).items() ])
+        self.timings = map(self._get_min_timing, *all_timings)
+
+    def _get_min_timing(self, *ts) -> tuple[float, float]:
+        arg_min = (np.inf, np.inf)
+        for t in ts:
+            if t[-1] is not None and t[-1] >= 0 and t[-1] < arg_min[1]:
+                arg_min = (t[0], t[-1])
+        return arg_min
+
+    def generate_plot(self) -> None:
+        self.fig, ax = plt.subplots()
+        # Normalize time values by dividing by pi
+        vs, tk = zip(*self.timings)
+        tk = [x / np.pi for x in tk]
+        ax.plot(vs, tk, label="$\min T_k$")
+        ax.grid()
+        ax.set_xlabel("$v$", fontsize=16)
+        ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
+        lbrace = "\\{"
+        rbrace = "\\}"
+        ax.set_title(f"Candidate Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$")
+        ax.legend()
