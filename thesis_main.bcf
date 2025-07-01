@@ -2387,9 +2387,11 @@
     <bcf:citekey order="30" intorder="2">Yan2008OpticalPC</bcf:citekey>
     <bcf:citekey order="31" intorder="1">Yan2008OpticalPC</bcf:citekey>
     <bcf:citekey order="32" intorder="1">Stefanatos2022EfficientEG</bcf:citekey>
-    <bcf:citekey order="32" intorder="2">Zhang2006SemiconductorMN</bcf:citekey>
-    <bcf:citekey order="32" intorder="3">Artuso2010StronglyCQ</bcf:citekey>
-    <bcf:citekey order="32" intorder="4">Paspalakis2013ControlgEP</bcf:citekey>
+    <bcf:citekey order="32" intorder="2">Artuso2010StronglyCQ</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">Stefanatos2022EfficientEG</bcf:citekey>
+    <bcf:citekey order="33" intorder="2">Zhang2006SemiconductorMN</bcf:citekey>
+    <bcf:citekey order="33" intorder="3">Artuso2010StronglyCQ</bcf:citekey>
+    <bcf:citekey order="33" intorder="4">Paspalakis2013ControlgEP</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

@@ -1964,14 +1964,20 @@
 			G_1&=\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu^2}{\hbar\epseffs^2 R^6},\label{eq:sys g1}
 		\end{align}
 	\end{subequations}
-	we can re--write Eq.~\eqref{eq:sys esqd n=1 final}
+	we can re--write Eq.~\eqref{eq:sys esqd n=1 final}:
 	\begin{equation}\label{eq:sys esqd n=1 compact}
 		\esqd(t)=\frac{\hbar}{\mu}\pn{\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega_0^*}{2}+G_1^*\sigma_{01}(t)}e^{i(\omega t+\phi(t))}},
 	\end{equation}
-	which coincides with the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, we can consider a more general expression instead of $G_1$, capturing higher level interactions other than the dipole interaction, such as quadrupole, octapole and so on \cite{Mie1908BeitrageOM, Yan2008OpticalPC}:\ednote{Maybe include a derivation starting from the expression for the $\emnp$, as the one omitted by \cite{Yan2008OpticalPC}.}
+	which matches the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, we can consider a more general expression instead of $G_1$, capturing higher level interactions other than the dipole interaction, such as quadrupole, octapole and so on \cite{Mie1908BeitrageOM, Yan2008OpticalPC}:\ednote{Maybe include a derivation starting from the expression for the $\emnp$, as the one omitted by \cite{Yan2008OpticalPC}.}
+	\begin{equation}\label{eq:sys ginfty definition}
+		G=\sum_{k=1}^\infty\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
+	\end{equation}
+	As discussed in previous works, \cite{Stefanatos2022EfficientEG, Artuso2010StronglyCQ}, extreme high--order interactions appear to not affect system evolution in practice, so we shall use the following truncated version in our computations:
 	\begin{equation}\label{eq:sys gn definition}
 		G_N=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
 	\end{equation}
+	The exact value of $N$ is subject to investigation and fine tuning, depending on the numerical stability of the obtained solutions.
+	
 	Furthermore, we can also substitute the constant complex Rabi frequency, $\Omega_0$, by a more general time dependent Rabi frequency:
 	\begin{equation}\label{eq:sys time dependend rabi def}
 		\Omega(t)=\Omega_0 f(t),
@@ -1984,17 +1990,33 @@
 	\begin{equation}\label{eq:sys liouville von neumann eqn}
 		i\hbar\dot{\rho}=\qn{H,\rho}+i\hbar\lcal(\rho),
 	\end{equation}
-	where $[A,B]=AB-BA$ is the commutator of two operators and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. In our case, we will consider decays introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form:
+	where $[A,B]=AB-BA$ is the commutator of two operators\ednote{Move the commutator definition somewhere in the beginning of the thesis.} and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. In our case, we will consider decays introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form:
 	\begin{equation}\label{eq:sys lindblad as sum}
-		\lcal(\rho)=\sum_k\gamma_k\pn{L_k\rho L_k^*-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}},
+		\lcal(\rho)=\sum_{k=1}^n\gamma_k\pn{L_k\rho L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}},
 	\end{equation}
-	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$, $L_1=\ket{1}\bra{2}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate. We can expand the above sum and compute the matrix for of $\lcal(\rho)$ as follows:
+	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$. In our case, we consider $n=2$, $L_1=\ket{0}\bra{1}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate. We can expand the above sum and compute the matrix form of $\lcal(\rho)$ as follows:
 	\begin{subequations}\label{eq:sys lindblad computation}
 		\begin{align}
-			L_1^\dagger L_1&=\pn{\ket{0}\bra{1}}^\dagger\ket{0}\bra{1}=\ket{1}\cancelto{0}{\ip{0}{0}}\bra{1}=\ket{1}\bra{1}.\\
+			L_1^\dagger&=\pn{\ket{0}\bra{1}}^\dagger=\ket{1}\bra{0},\\
+			L_2^\dagger&=\sigma_z^\dagger=\sigma_z,\\
+			L_1^\dagger L_1&=\pn{\ket{0}\bra{1}}^\dagger\ket{0}\bra{1}=\ket{1}\cancelto{0}{\ip{0}{0}}\bra{1}=\ket{1}\bra{1},\\
 			L_2^\dagger L_2&=\sigma_z^\dagger\sigma_z=\sigma_z\sigma_z=\sigma_z^2=I_2.
 		\end{align}
 	\end{subequations}
+	Then, using Eqs~\eqref{eq:sys lindblad computation}, we can compute the terms of the sum of Eq.~\eqref{eq:sys lindblad as sum}, as follows:
+	\begin{subequations}\label{eq:sys lindblad computation 2}
+		\begin{align}
+			L_1\rho L_1^\dagger&=\ket{0}\bra{1}\rho\ket{1}\bra{0}=\ket{0}\rho_{11}\bra{0}=\rho_{11}\ket{0}\bra{0},\\\notag
+			L_2\rho L_2^\dagger&=\sigma_z\rho\sigma_z=\\\notag
+			&=\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}\rho\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}=\\\notag
+			&=\ket{0}\bra{0}\rho\ket{0}\bra{0}-\ket{0}\bra{0}\rho\ket{1}\bra{1}-\ket{1}\bra{1}\rho\ket{0}\bra{0}+\ket{1}\bra{1}\rho\ket{1}\bra{1}=\\
+			&=\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1},\\
+			\mn{L_1^\dagger L_1,\rho}&=L_1^\dagger L_1\rho+\rho L_1^\dagger L_1=\\\notag
+			&=\ket{1}\bra{1}\rho+\rho\ket{1}\bra{1}=\\\notag
+			&=
+		\end{align}
+	\end{subequations}
+
 	Denoting by $T_1,T_2$ the spontaneous emission and dephasing relaxation times, respectively, we can express $\lcal(\rho)$ as follows:
 	\begin{equation}\label{eq:207}
 		\lcal(\rho)=\qmatr{\frac{1}{T_1}\rho_{22}}{-\frac{1}{T_2}\rho_{12}}{-\frac{1}{T_1}\rho_{21}}{-\frac{1}{T_1}\rho_{22}},
