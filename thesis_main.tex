@@ -1902,7 +1902,7 @@
 	\end{equation}
 	where $\psqd$ is the polarization of the SQD. Following \cite{Yariv1989QuantumE}, it is convenient to express $\psqd$ in terms of the density operator elements as follows:
 	\begin{equation}\label{eq:sys psqd as density matrix}
-		\psqd=\mu(\rho_{01}+\rho_{10}).
+		\psqd=\mu(\sigma_{01}+\rho_{10}).
 	\end{equation}
 	So, substituting Eq.~\eqref{eq:sys psqd as density matrix} into Eq.~\eqref{eq:sys emnp under dipole} we obtain the following expression for $\emnp$:
 	\begin{align}\notag
@@ -2000,31 +2000,90 @@
 			H\rho&\xlongequal{\eqref{eq:202}}\pn{\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}}\rho=\\\notag
 			&=\hbar\omega_0\ket{1}\bra{1}\rho-\mu\esqd(t)\pn{\ket{0}\bra{1}\rho+\ket{1}\bra{0}\rho}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
 			&=\hbar\omega_0\sum_{j=0}^1\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\sum_{j=0}^1\pn{\rho_{1j}\ket{0}\bra{j}+\rho_{0j}\ket{1}\bra{j}}=\\\notag
-			&=\sum_{j=0}^1\hbar\omega_0\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{j}+\rho_{1j}\ket{1}\bra{j}}=\\\notag
-			&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{01}\ket{0}\bra{0}+\rho_{10}\ket{1}\bra{0}}+\\
-			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{1}+\rho_{11}\ket{1}\bra{1}},\\\notag
+			&=\sum_{j=0}^1\hbar\omega_0\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\pn{\rho_{1j}\ket{0}\bra{j}+\rho_{0j}\ket{1}\bra{j}}=\\\notag
+			&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{10}\ket{0}\bra{0}+\rho_{00}\ket{1}\bra{0}}+\\
+			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho_{11}\ket{0}\bra{1}+\rho_{01}\ket{1}\bra{1}},\\\notag
 			\rho H&=\rho\pn{\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}}=\\\notag
 			&=\hbar\omega_0\rho\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho\ket{0}\bra{1}+\rho\ket{1}\bra{0}}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
-			&=\hbar\omega_0\sum_{i=0}^1\rho_{i1}\ket{i}\bra{1}-\mu\esqd\sum_{i=0}^1\pn{\rho_{i1}\ket{i}\bra{1}+\rho_{i0}\ket{i}\bra{0}}=\\\notag
-			&=\sum_{i=0}^1\hbar\omega_0\rho_{i1}\ket{i}\bra{1}-\mu\esqd\pn{\rho_{i1}\ket{i}\bra{1}+\rho_{i0}\ket{i}\bra{0}}=\\\notag
-			&=\hbar\omega_0\rho_{01}\ket{0}\bra{1}-\mu\esqd\pn{\rho_{01}\ket{0}\bra{1}+\rho_{00}\ket{0}\bra{0}}+\\
-			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd\pn{\rho_{11}\ket{1}\bra{1}+\rho_{10}\ket{1}\bra{0}}.
+			&=\hbar\omega_0\sum_{i=0}^1\rho_{i1}\ket{i}\bra{1}-\mu\esqd\sum_{i=0}^1\pn{\rho_{i0}\ket{i}\bra{1}+\rho_{i1}\ket{i}\bra{0}}=\\\notag
+			&=\sum_{i=0}^1\hbar\omega_0\rho_{i1}\ket{i}\bra{1}-\mu\esqd\pn{\rho_{i0}\ket{i}\bra{1}+\rho_{i1}\ket{i}\bra{0}}=\\\notag
+			&=\hbar\omega_0\rho_{01}\ket{0}\bra{1}-\mu\esqd\pn{\rho_{00}\ket{0}\bra{1}+\rho_{01}\ket{0}\bra{0}}+\\
+			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd\pn{\rho_{10}\ket{1}\bra{1}+\rho_{11}\ket{1}\bra{0}}.
 		\end{align}
 	\end{subequations}
 	Given Eqs.~\eqref{eq:sys h rho commutator}, we can compute the commutator, $[H,\rho]$ as follows:
 	\begin{align}\notag
 		[H,\rho]&=H\rho-\rho H=\\\notag
-		&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{01}\ket{0}\bra{0}+\rho_{10}\ket{1}\bra{0}}+\\
-		&\eqpad+\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{1}+\rho_{11}\ket{1}\bra{1}}\\\notag
-		&\eqpad-\hbar\omega_0\rho_{01}\ket{0}\bra{1}+\mu\esqd\pn{\rho_{01}\ket{0}\bra{1}+\rho_{00}\ket{0}\bra{0}}\\
-		&\eqpad-\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}+\mu\esqd\pn{\rho_{11}\ket{1}\bra{1}+\rho_{10}\ket{1}\bra{0}}
+		&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{10}\ket{0}\bra{0}+\rho_{00}\ket{1}\bra{0}}+\\\notag
+		&\eqpad+\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}-\mu\esqd(t)\pn{\rho_{11}\ket{0}\bra{1}+\rho_{01}\ket{1}\bra{1}}\\\notag
+		&\eqpad-\hbar\omega_0\rho_{01}\ket{0}\bra{1}+\mu\esqd\pn{\rho_{00}\ket{0}\bra{1}+\rho_{01}\ket{0}\bra{0}}\\\notag
+		&\eqpad-\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}+\mu\esqd\pn{\rho_{10}\ket{1}\bra{1}+\rho_{11}\ket{1}\bra{0}}=\\\notag
+		&=-\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{0}\bra{0}+\pn{-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11})}\ket{0}\bra{1}+\\
+		&\eqpad+\pn{\hbar\omega_0\rho_{10}-\mu\esqd\pn{\rho_{00}-\rho_{11}}}\ket{1}\bra{0}+\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{1}\bra{1}.
 	\end{align}
+	Then, the Liouville von--Neumann equation ignoring any decays reads:
+	\begin{align}\notag
+		i\hbar\dot{\rho}&=-\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{0}\bra{0}+\pn{-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11})}\ket{0}\bra{1}+\\
+		&\eqpad+\pn{\hbar\omega_0\rho_{10}-\mu\esqd\pn{\rho_{00}-\rho_{11}}}\ket{1}\bra{0}+\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{1}\bra{1}.\label{eq:sys liouville von-neumann no decay full}
+	\end{align}
+	Now, we introduce the slowly varying elements defined by:
+	\begin{subequations}\label{eq:sys slowly varying elements}
+		\begin{align}
+			\sigma_{00}&=\rho_{00},\\
+			\sigma_{01}&=e^{-i(\omega t+\phi(t))}\rho_{01},\\
+			\sigma_{10}&=e^{i(\omega t+\phi(t))}\rho_{10},\\
+			\sigma_{11}&=\rho_{11}.
+		\end{align}
+	\end{subequations}
+	Then, their time derivatives read:
+	\begin{subequations}\label{eq:sys slowly varying elements derivatives}
+		\begin{align}
+			\dot{\sigma}_{00}&=\dot{\rho}_{00},\\\notag
+			\dot{\sigma}_{01}&=-i\pn{\omega+\dot{\phi}(t)}e^{-i(\omega t+\phi(t))}\rho_{01}+e^{-i(\omega t+\phi(t))}\dot{\rho}_{01}=\\
+			&=-i\pn{\omega+\dot{\phi}(t)}\sigma_{01}+e^{-i(\omega t+\phi(t))}\dot{\rho}_{01},\\\notag
+			\dot{\sigma}_{10}&=i\pn{\omega+\dot{\phi}(t)}e^{i(\omega t+\phi(t))}\rho_{10}+e^{i(\omega t+\phi(t))}\dot{\rho}_{10}=\\
+			&=i\pn{\omega+\dot{\phi}(t)}\sigma_{10}+e^{i(\omega t+\phi(t))}\dot{\rho}_{10},\\
+			\dot{\sigma}_{11}&=\dot{\rho}_{11}.
+		\end{align}
+	\end{subequations}
+	In order to express system dynamics in terms of the slowly varying density matrix $\sigma$ we first express Eq.~\eqref{eq:sys liouville von-neumann no decay full}, as four distinct differential equations:
+	\begin{subequations}\label{eq:sys lvn rho}
+		\begin{align}
+			i\hbar\dot{\rho}_{00}&=-\mu\esqd(\rho_{10}-\rho_{01}),\label{eq:sys lvn rho 00}\\
+			i\hbar\dot{\rho}_{01}&=-\hbar\omega_0\rho_{01}+\mu\esqd\pn{\rho_{00}-\rho_{11}},\label{eq:sys lvn rho 01}\\
+			i\hbar\dot{\rho}_{10}&=\hbar\omega_0\rho_{10}-\mu\esqd\pn{\rho_{00}-\rho_{11}},\label{eq:sys lvn rho 10}\\
+			i\hbar\dot{\rho}_{11}&=\mu\esqd(\rho_{10}-\rho_{01}).\label{eq:sys lvn rho 11}
+		\end{align}
+	\end{subequations}
+	Then, we can compute system dynamics in terms of the slowly varying density matrix, $\sigma$, as follows, taking into account that $\rho_{10}=\rho_{01}^\dagger$ and, hence, that $\sigma_{10}=\sigma_{01}^\dagger$:
+	\begin{subequations}\label{eq:sys lvn sigma}
+		\begin{align}\notag
+			i\hbar\dot{\sigma}_{00}&=i\hbar\dot{\rho}_{00}\xlongequal{\eqref{eq:sys lvn rho 00}}\\\notag
+			&=-\mu\esqd(\rho_{10}-\rho_{01})=\\
+			&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\label{eq:sys lvn sigma 00}\\\notag
+			%%%
+			i\hbar\dot{\sigma}_{01}&=i\hbar\pn{-i\pn{\omega+\dot{\phi}(t)}\sigma_{01}+e^{-i(\omega t+\phi(t))}\dot{\rho}_{01}}=\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}+e^{-i(\omega t+\phi(t))}i\hbar\dot{\rho}_{01}\xlongequal{\eqref{eq:sys lvn rho 01}}\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}+e^{-i(\omega t+\phi(t))}\pn{-\hbar\omega_0\rho_{01}+\mu\esqd\pn{\rho_{00}-\rho_{11}}}=\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0e^{-i(\omega t+\phi(t))}\rho_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\rho_{00}-\rho_{11}}\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0\sigma_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}\\
+			&=\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 01}\\\notag
+			%%%
+			i\hbar\dot{\sigma}_{10}&=i\hbar\pn{\dot{\sigma}_{01}}^*=\\\notag
+			&=\pn{-i\hbar\sigma_{01}}^*=\\
+			&=-\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{10}+\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 10}\\\notag
+			%%%
+			i\hbar\dot{\sigma}_{11}&=i\hbar\dot{\rho}_{11}\xlongequal{\eqref{eq:sys lvn rho 11}}\\\notag
+			&=\mu\esqd(\rho_{10}-\rho_{01})=\\
+			&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\label{eq:sys lvn sigma 11}
+		\end{align}
+	\end{subequations}
 	
-	Regarding decays, n our case, we will consider ones introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form:
+	Regarding decays, in our case, we will consider ones introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form (we use the slowly varying density matrix, as above):
 	\begin{equation}\label{eq:sys lindblad as sum}
-		\lcal(\rho)=\sum_{k=1}^n\gamma_k\pn{L_k\rho L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}},
+		\lcal(\sigma)=\sum_{k=1}^n\gamma_k\pn{L_k\sigma L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\sigma}},
 	\end{equation}
-	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$. In our case, we consider $n=2$, $L_1=\ket{0}\bra{1}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate\footnote{As a piece of intuition behind the choices for $L_1$, $L_2$, $L_1$ corresponds to interaction between $\ket{0}$ and $\ket{1}$ while $L_2$ captures mostly population transfer between $\ket{0}$ and $\ket{1}$ due to pure dephasing, hence the corresponding $\gamma_i$ coefficients.}. We can expand the above sum and compute the matrix form of $\lcal(\rho)$ as follows:
+	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$. In our case, we consider $n=2$, $L_1=\ket{0}\bra{1}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate\footnote{As a piece of intuition behind the choices for $L_1$, $L_2$, $L_1$ corresponds to interaction between $\ket{0}$ and $\ket{1}$ while $L_2$ captures mostly population transfer between $\ket{0}$ and $\ket{1}$ due to pure dephasing, hence the corresponding $\gamma_i$ coefficients.}. We can expand the above sum and compute the matrix form of $\lcal(\sigma)$ as follows:
 	\begin{subequations}\label{eq:sys lindblad computation}
 		\begin{align}
 			L_1^\dagger&=\pn{\ket{0}\bra{1}}^\dagger=\ket{1}\bra{0},\\
@@ -2036,36 +2095,36 @@
 	Then, using Eqs~\eqref{eq:sys lindblad computation}, we can compute the terms of the sum of Eq.~\eqref{eq:sys lindblad as sum}, as follows:
 	\begin{subequations}\label{eq:sys lindblad computation 2}
 		\begin{align}
-			L_1\rho L_1^\dagger&=\ket{0}\bra{1}\rho\ket{1}\bra{0}=\ket{0}\rho_{11}\bra{0}=\rho_{11}\ket{0}\bra{0},\\\notag
-			L_2\rho L_2^\dagger&=\sigma_z\rho\sigma_z=\\\notag
-			&=\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}\rho\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}=\\\notag
-			&=\ket{0}\bra{0}\rho\ket{0}\bra{0}-\ket{0}\bra{0}\rho\ket{1}\bra{1}-\ket{1}\bra{1}\rho\ket{0}\bra{0}+\ket{1}\bra{1}\rho\ket{1}\bra{1}=\\
-			&=\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1},\\\notag
-			\mn{L_1^\dagger L_1,\rho}&=L_1^\dagger L_1\rho+\rho L_1^\dagger L_1=\\\notag
-			&=\ket{1}\bra{1}\rho+\rho\ket{1}\bra{1}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
-			&=\sum_{j=0}^1\rho_{1j}\ket{1}\bra{j}+\sum_{i=0}^1\rho_{i1}\ket{i}\bra{1}=\\\notag
-			&=\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1}+\rho_{01}\ket{0}\bra{1}+\rho_{11}\ket{1}\bra{1}=\\
-			&=\rho_{10}\ket{1}\bra{0}+\rho_{01}\ket{0}\bra{1}+2\rho_{11}\ket{1}\bra{1}.\\\notag
-			\mn{L_2^\dagger L_2,\rho}&=L_2^\dagger L_2\rho+\rho L_2^\dagger L_2=\\\notag
-			&=I_2\rho+\rho I_2=\\
-			&=2\rho.
+			L_1\sigma L_1^\dagger&=\ket{0}\bra{1}\sigma\ket{1}\bra{0}=\ket{0}\sigma_{11}\bra{0}=\sigma_{11}\ket{0}\bra{0},\\\notag
+			L_2\sigma L_2^\dagger&=\sigma_z\sigma\sigma_z=\\\notag
+			&=\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}\sigma\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}=\\\notag
+			&=\ket{0}\bra{0}\sigma\ket{0}\bra{0}-\ket{0}\bra{0}\sigma\ket{1}\bra{1}-\ket{1}\bra{1}\sigma\ket{0}\bra{0}+\ket{1}\bra{1}\sigma\ket{1}\bra{1}=\\
+			&=\sigma_{00}\ket{0}\bra{0}-\sigma_{01}\ket{0}\bra{1}-\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1},\\\notag
+			\mn{L_1^\dagger L_1,\sigma}&=L_1^\dagger L_1\sigma+\sigma L_1^\dagger L_1=\\\notag
+			&=\ket{1}\bra{1}\sigma+\sigma\ket{1}\bra{1}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
+			&=\sum_{j=0}^1\sigma_{1j}\ket{1}\bra{j}+\sum_{i=0}^1\sigma_{i1}\ket{i}\bra{1}=\\\notag
+			&=\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1}+\sigma_{01}\ket{0}\bra{1}+\sigma_{11}\ket{1}\bra{1}=\\
+			&=\sigma_{10}\ket{1}\bra{0}+\sigma_{01}\ket{0}\bra{1}+2\sigma_{11}\ket{1}\bra{1}.\\\notag
+			\mn{L_2^\dagger L_2,\sigma}&=L_2^\dagger L_2\sigma+\sigma L_2^\dagger L_2=\\\notag
+			&=I_2\sigma+\sigma I_2=\\
+			&=2\sigma.
 		\end{align}
 	\end{subequations}
 	So, we substitute Eqs.~\eqref{eq:sys lindblad computation 2} into Eq.~\eqref{eq:sys lindblad as sum} to obtain:
 	\begin{align}\notag
-		\lcal(\rho)&=\sum_{k=1}^n\gamma_k\pn{L_k\rho L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}}=\\\notag
-		&=\gamma_1\pn{L_1\rho L_1^\dagger-\frac{1}{2}\mn{L_1^\dagger L_1,\rho}}+\gamma_2\pn{L_2\rho L_2^\dagger-\frac{1}{2}\mn{L_2^\dagger L_2,\rho}}=\\\notag
-		&=\gamma_1\pn{\rho_{11}\ket{0}\bra{0}-\frac{1}{2}\pn{\rho_{10}\ket{1}\bra{0}+\rho_{01}\ket{0}\bra{1}+2\rho_{11}\ket{1}\bra{1}}}+\\\notag
-		&\eqpad+\gamma_2\pn{\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1}-\frac{1}{2}2\rho}=\\\notag
-		&=\gamma_1\pn{\rho_{11}\ket{0}\bra{0}-\frac{1}{2}\rho_{10}\ket{1}\bra{0}-\frac{1}{2}\rho_{01}\ket{0}\bra{1}-\rho_{11}\ket{1}\bra{1}}+\\\notag
-		&\eqpad+\gamma_2\pn{\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1}-\rho}\xlongequal{\rho=\sum_{i,j=0}^1\rho_{ij}\ket{i}\bra{j}}\\\notag
-		&=\gamma_1\pn{\rho_{11}\ket{0}\bra{0}-\frac{1}{2}\rho_{01}\ket{0}\bra{1}-\frac{1}{2}\rho_{10}\ket{1}\bra{0}-\rho_{11}\ket{1}\bra{1}}+\\\notag
-		&\eqpad-2\gamma_2\pn{\rho_{01}\ket{0}\bra{1}+\rho_{10}\ket{1}\bra{0}}=\\
-		&=\gamma_1\rho_{11}\ket{0}\bra{0}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{01}\ket{0}\bra{1}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{10}\ket{1}\bra{0}-\gamma_1\rho_{11}\ket{1}\bra{1}.\label{eq:sys lindblad as braket}
+		\lcal(\sigma)&=\sum_{k=1}^n\gamma_k\pn{L_k\sigma L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\sigma}}=\\\notag
+		&=\gamma_1\pn{L_1\sigma L_1^\dagger-\frac{1}{2}\mn{L_1^\dagger L_1,\sigma}}+\gamma_2\pn{L_2\sigma L_2^\dagger-\frac{1}{2}\mn{L_2^\dagger L_2,\sigma}}=\\\notag
+		&=\gamma_1\pn{\sigma_{11}\ket{0}\bra{0}-\frac{1}{2}\pn{\sigma_{10}\ket{1}\bra{0}+\sigma_{01}\ket{0}\bra{1}+2\sigma_{11}\ket{1}\bra{1}}}+\\\notag
+		&\eqpad+\gamma_2\pn{\sigma_{00}\ket{0}\bra{0}-\sigma_{01}\ket{0}\bra{1}-\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1}-\frac{1}{2}2\sigma}=\\\notag
+		&=\gamma_1\pn{\sigma_{11}\ket{0}\bra{0}-\frac{1}{2}\sigma_{10}\ket{1}\bra{0}-\frac{1}{2}\sigma_{01}\ket{0}\bra{1}-\sigma_{11}\ket{1}\bra{1}}+\\\notag
+		&\eqpad+\gamma_2\pn{\sigma_{00}\ket{0}\bra{0}-\sigma_{01}\ket{0}\bra{1}-\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1}-\sigma}\xlongequal{\sigma=\sum_{i,j=0}^1\sigma_{ij}\ket{i}\bra{j}}\\\notag
+		&=\gamma_1\pn{\sigma_{11}\ket{0}\bra{0}-\frac{1}{2}\sigma_{01}\ket{0}\bra{1}-\frac{1}{2}\sigma_{10}\ket{1}\bra{0}-\sigma_{11}\ket{1}\bra{1}}+\\\notag
+		&\eqpad-2\gamma_2\pn{\sigma_{01}\ket{0}\bra{1}+\sigma_{10}\ket{1}\bra{0}}=\\
+		&=\gamma_1\sigma_{11}\ket{0}\bra{0}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{01}\ket{0}\bra{1}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{10}\ket{1}\bra{0}-\gamma_1\sigma_{11}\ket{1}\bra{1}.\label{eq:sys lindblad as braket}
 	\end{align}
 	Eq.~\eqref{eq:sys lindblad as braket} can also be written in matrix notation as:
 	\begin{equation}
-		\lcal(\rho)=\qmatr{\gamma_1\rho_{11}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{01}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{10}}{-\gamma_1\rho_{11}}.
+		\lcal(\sigma)=\qmatr{\gamma_1\sigma_{11}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{01}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{10}}{-\gamma_1\sigma_{11}}.
 	\end{equation}
 
 	Denoting by $T_1,T_2$ the spontaneous emission and dephasing relaxation times, respectively, i.e.:
@@ -2075,27 +2134,92 @@
 			\frac{1}{T_2}&=\frac{\gamma_1}{2}+2\gamma_2,
 		\end{align}
 	\end{subequations}
-	we can express $\lcal(\rho)$ as follows:
+	we can express $\lcal(\sigma)$ as follows:
 	\begin{equation}\label{eq:207}
-		\lcal(\rho)=\qmatr{\frac{1}{T_1}\rho_{11}}{-\frac{1}{T_2}\rho_{01}}{-\frac{1}{T_2}\rho_{10}}{-\frac{1}{T_1}\rho_{11}},
+		\lcal(\sigma)=\qmatr{\frac{1}{T_1}\sigma_{11}}{-\frac{1}{T_2}\sigma_{01}}{-\frac{1}{T_2}\sigma_{10}}{-\frac{1}{T_1}\sigma_{11}},
 	\end{equation}
-	
-	In the sequel, we adopt the Rotating Wave Approximation (RWA), so, under this assumption, system dynamics are simplified by omitting rapidly oscillating terms. This leads to the following approximations:
-	\begin{subequations}\label{eq:208}
+	So, adding the corresponding elements of $i\hbar\lcal(\sigma)$ to the RHS of Eqs.~\eqref{eq:sys lvn sigma}, we obtain the full system dynamics, including any decays of interest:
+	\begin{subequations}\label{eq:sys system dynamics full}
 		\begin{align}
-			\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}&\approx\frac{\Omega(t)}{2}+G\sigma_{21},\label{eq:208a}\\
-			\frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}&\approx\frac{\Omega^*(t)}{2}+G^*\sigma_{12}.\label{eq:208b}
+			i\hbar\dot{\sigma}_{00}&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{i\hbar}{T_1}\sigma_{11},\label{eq:sys system dynamics full a}\\
+			%%%
+			i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{01}.\label{eq:sys system dynamics full b}\\
+			%%%
+			i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}+\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{10}.\label{eq:sys system dynamics full c}\\
+			%%%
+			i\hbar\dot{\sigma}_{11}&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}-\frac{i\hbar}{T_1}\sigma_{11},\label{eq:sys system dynamics full d}
 		\end{align}
 	\end{subequations}
-	
-	Letting $\sigma=\sigma_{21}$ and $\Delta=\sigma_{11}-\sigma_{22}(=\rho_{11}-\rho_{22})$, system dynamics are described by the following equations in the RWA \cite{Stefanatos2022EfficientEG,Zhang2006SemiconductorMN,Artuso2010StronglyCQ,Paspalakis2013ControlgEP}:
-	\begin{subequations}\label{eq:209}
+	where, by $\delta=\omega-\omega_0$, we denote the (constant) detuning between the external electric field and the SQD. Dividing both sides in all equations by $i\hbar$ yields:
+	\begin{subequations}\label{eq:sys system dynamics no hbar}
 		\begin{align}
-			\dot{\Delta}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4G_I\sigma(t)\sigma^*(t)+\frac{1-\Delta(t)}{T_1},\label{eq:209a}\\
-			\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\frac{\Omega(t)}{2}\Delta(t)+iG\Delta(t)\sigma(t)+i\delta\sigma(t)+i\dot{\phi}(t)\sigma(t).\label{eq:209b}
+			\dot{\sigma}_{00}&=i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{1}{T_1}\sigma_{11},\label{eq:sys system dynamics no hbar a}\\
+			%%%
+			\dot{\sigma}_{01}&=-i(\delta+\dot{\phi}(t))\sigma_{01}+i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{01}.\label{eq:sys system dynamics no hbar b}\\
+			%%%
+			\dot{\sigma}_{10}&=i(\delta+\dot{\phi}(t))\sigma_{10}-\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{10}.\label{eq:sys system dynamics no hbar c}\\
+			%%%
+			\dot{\sigma}_{11}&=-i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}-\frac{1}{T_1}\sigma_{11},\label{eq:sys system dynamics no hbar d}
 		\end{align}
 	\end{subequations}
-	In the above, $\delta=\omega-\omega_0$ is the (time--independent) detuning while $G_I$ denotes the imaginary part of the parameter $G(=G_R+iG_I)$. We want to optimally drive the system from the initial state $\ket{\psi_1}=(1,0)^T$, where all population is in $\ket{1}$ to the final state $\ket{\psi_2}=(0,e^{i\theta})^T$, for some arbitrary phase $\theta\in[0,2\pi)$, where all population is in $\ket{2}$.
+
+	Now, observe that Eq.~\eqref{eq:sys system dynamics no hbar c} is the complex conjugate of Eq.~\eqref{eq:sys system dynamics no hbar b}, so we can drop either of the two, say the latter, and maintain the other three. Furthermore, the repeated occurrences of:
+	\begin{equation}\label{eq:sys population difference def}
+		\Delta:=\sigma_{00}-\sigma_{11}=\rho_{00}-\rho_{11},
+	\end{equation}
+	inspire us to subtract Eq.~\eqref{eq:sys system dynamics no hbar d} from Eq.~\eqref{eq:sys system dynamics no hbar a} to obtain:
+	\begin{equation}\label{eq:sys population difference as sigma}
+		\dot{\sigma}_{00}-\dot{\sigma}_{11}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{2}{T_1}\sigma_{11}.
+	\end{equation}
+	Abusing notation for a moment by setting\footnote{We have already denoted the slowly varying density matrix by $\sigma$ and now we are also denoting, for notational simplicity, one of its off--diagonal elements by $\sigma$, as well. In the sequel, if not mentioned otherwise, $\sigma$ has the latter meaning, i.e., $\sigma:=\sigma_{10}$.} $\sigma=\sigma_{10}$, so $\sigma^*=\sigma_{01}$, we can re--write Eq.~\eqref{eq:sys population difference as sigma} as follows:
+	\begin{equation}\label{eq:sys population difference pre pre final}
+		\dot{\Delta}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{2}{T_1}\sigma_{11}.
+	\end{equation}
+	Recall also that:
+	\begin{equation}\label{eq:sys sigma delta 1}
+		\sigma_{00}+\sigma_{11}=\rho_{00}+\rho_{11}=1,
+	\end{equation}
+	so, since:
+	\begin{equation}\label{eq:sys sigma delta 2}
+		\sigma_{00}-\sigma_{11}=\Delta,
+	\end{equation}
+	by subtracting Eq.~\eqref{eq:sys sigma delta 2} from Eq.~\eqref{eq:sys sigma delta 1} we obtain:
+	\begin{equation}
+		2\sigma_{11}=1-\Delta.
+	\end{equation}
+	Thus, Eq.~\eqref{eq:sys population difference pre pre final} reads:
+	\begin{equation}\label{eq:sys population difference pre final}
+		\dot{\Delta}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-\Delta}{T_1}.
+	\end{equation}
+	Also, Eq.~\eqref{eq:sys system dynamics no hbar c} reads, in terms of $\sigma$ and $\Delta$:
+	\begin{equation}\label{eq:sys sigma pre final}
+		\dot{\sigma}=i(\omega-\omega_0+\dot{\phi}(t))\sigma^*-\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\Delta-\frac{1}{T_2}\sigma.
+	\end{equation}
+	Now, it will be convenient in the sequel to work under the Rotating Wave Approximation (RWA), in which we omit any higher frequency contributions. Under RWA, we can make the following approximations:
+	\begin{subequations}\label{eq:sys rwa esqd}
+		\begin{align}\notag
+			&\eqpad\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}\xlongequal{\eqref{eq:sys esqd gn compact}}\\\notag
+			&=\qn{\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}e^{i(\omega t+\phi(t))}=\\\notag
+			&=\frac{\Omega(t)}{2}+G_N\sigma(t)+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{2i(\omega t+\phi(t))}\approx\\
+			&\approx \frac{\Omega(t)}{2}+G_N\sigma(t),\label{eq:sys rwa esqd a}\\\notag
+			&\eqpad \frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}\xlongequal{\eqref{eq:sys esqd gn compact}}\\\notag
+			&=\qn{\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}e^{-i(\omega t+\phi(t))}=\\\notag
+			&=\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-2i(\omega t+\phi(t))}+\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)\approx\\
+			&\approx \frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t).\label{eq:sys rwa esqd b}
+		\end{align}
+	\end{subequations}
+	So, given the above, Eq.~\eqref{eq:sys population difference pre final} reads:
+	\begin{align}\notag
+		\dot{\Delta}&=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-\Delta}{T_1}=\\\notag
+		&=2i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\sigma-2i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\sigma^*+\frac{1-\Delta}{T_1}\xlongequal{\eqref{eq:sys rwa esqd}}\\\notag
+		&=2i\pn{\frac{\Omega^*}{2}+G^*_N\sigma^*}\sigma-2i\pn{\frac{\Omega}{2}+G_N\sigma}\sigma^*+\frac{1-\Delta}{T_1}=\\\notag
+		&=i\Omega^*\sigma-2iG_N^*\sigma^*\sigma-i\Omega\sigma^*+2iG_N\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\\notag
+		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(G_N-G_N^*)\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\\notag
+		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(2\Im G_N)\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\
+		&=i\Omega^*\sigma-i\Omega\sigma^*+4iG_{N,I}\sigma^*\sigma+\frac{1-\Delta}{T_1},\label{eq:sys population difference final}
+	\end{align}
+	where, for convenience, we have set $\Im G_N=G_{N,I}$ and $\Re G_N=G_{N,R}$.
+	
 	%
 	%
 	%	
