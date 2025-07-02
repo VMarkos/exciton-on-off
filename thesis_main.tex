@@ -1990,11 +1990,38 @@
 	\begin{equation}\label{eq:sys liouville von neumann eqn}
 		i\hbar\dot{\rho}=\qn{H,\rho}+i\hbar\lcal(\rho),
 	\end{equation}
-	where $[A,B]=AB-BA$ is the commutator of two operators\ednote{Move the commutator definition somewhere in the beginning of the thesis.} and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. In our case, we will consider decays introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form:
+	where $[A,B]=AB-BA$ is the commutator of two operators\ednote{Move the commutator definition somewhere in the beginning of the thesis.} and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. We shall start by expressing the system dynamics ignoring any decays, i.e., through:
+	\begin{equation}\label{eq:sys von neumann eqn}
+		i\hbar\dot{\rho}=\qn{H,\rho}.
+	\end{equation}
+	To that end, we first compute:
+	\begin{subequations}\label{eq:sys h rho commutator}
+		\begin{align}
+			H\rho&\xlongequal{\eqref{eq:202}}\pn{\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}}\rho=\\\notag
+			&=\hbar\omega_0\ket{1}\bra{1}\rho-\mu\esqd(t)\pn{\ket{0}\bra{1}\rho+\ket{1}\bra{0}\rho}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
+			&=\hbar\omega_0\sum_{j=0}^1\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\sum_{j=0}^1\pn{\rho_{0j}\ket{0}\bra{j}+\rho_{1j}\ket{1}\bra{j}}=\\\notag
+			&=\sum_{j=0}^1\hbar\omega_0\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{j}+\rho_{1j}\ket{1}\bra{j}}=\\\notag
+			&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{01}\ket{0}\bra{0}+\rho_{10}\ket{1}\bra{0}}+\\
+			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{1}+\rho_{11}\ket{1}\bra{1}},\\\notag
+			\rho H&=\rho\pn{\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}}=\\\notag
+			&=\hbar\omega_0\rho\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho\ket{0}\bra{1}+\rho\ket{1}\bra{0}}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
+			&=\hbar\omega_0\sum_{i=0}^1\rho_{i1}\ket{i}\bra{1}-\mu\esqd\sum_{i=0}^1\pn{\rho_{i1}\ket{i}\bra{1}+\rho_{i0}\ket{i}\bra{0}}=\\\notag
+			&=\sum_{i=0}^1\hbar\omega_0\rho_{i1}\ket{i}\bra{1}-\mu\esqd\pn{\rho_{i1}\ket{i}\bra{1}+\rho_{i0}\ket{i}\bra{0}}=\\\notag
+			&=\hbar\omega_0\rho_{01}\ket{0}\bra{1}-\mu\esqd\pn{\rho_{01}\ket{0}\bra{1}+\rho_{00}\ket{0}\bra{0}}+\\
+			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd\pn{\rho_{11}\ket{1}\bra{1}+\rho_{10}\ket{1}\bra{0}}.
+		\end{align}
+	\end{subequations}
+	Given Eqs.~\eqref{eq:sys h rho commutator}, we can compute the commutator, $[H,\rho]$ as follows:
+	\begin{align}\notag
+		[H,\rho]&=H\rho-\rho H=\\\notag
+		&=
+	\end{align}
+	
+	Regarding decays, n our case, we will consider ones introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form:
 	\begin{equation}\label{eq:sys lindblad as sum}
 		\lcal(\rho)=\sum_{k=1}^n\gamma_k\pn{L_k\rho L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}},
 	\end{equation}
-	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$. In our case, we consider $n=2$, $L_1=\ket{0}\bra{1}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate. We can expand the above sum and compute the matrix form of $\lcal(\rho)$ as follows:
+	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$. In our case, we consider $n=2$, $L_1=\ket{0}\bra{1}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate\footnote{As a piece of intuition behind the choices for $L_1$, $L_2$, $L_1$ corresponds to interaction between $\ket{0}$ and $\ket{1}$ while $L_2$ captures mostly population transfer between $\ket{0}$ and $\ket{1}$ due to pure dephasing, hence the corresponding $\gamma_i$ coefficients.}. We can expand the above sum and compute the matrix form of $\lcal(\rho)$ as follows:
 	\begin{subequations}\label{eq:sys lindblad computation}
 		\begin{align}
 			L_1^\dagger&=\pn{\ket{0}\bra{1}}^\dagger=\ket{1}\bra{0},\\
@@ -2010,16 +2037,44 @@
 			L_2\rho L_2^\dagger&=\sigma_z\rho\sigma_z=\\\notag
 			&=\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}\rho\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}=\\\notag
 			&=\ket{0}\bra{0}\rho\ket{0}\bra{0}-\ket{0}\bra{0}\rho\ket{1}\bra{1}-\ket{1}\bra{1}\rho\ket{0}\bra{0}+\ket{1}\bra{1}\rho\ket{1}\bra{1}=\\
-			&=\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1},\\
+			&=\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1},\\\notag
 			\mn{L_1^\dagger L_1,\rho}&=L_1^\dagger L_1\rho+\rho L_1^\dagger L_1=\\\notag
-			&=\ket{1}\bra{1}\rho+\rho\ket{1}\bra{1}=\\\notag
-			&=
+			&=\ket{1}\bra{1}\rho+\rho\ket{1}\bra{1}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
+			&=\sum_{j=0}^1\rho_{1j}\ket{1}\bra{j}+\sum_{i=0}^1\rho_{i1}\ket{i}\bra{1}=\\\notag
+			&=\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1}+\rho_{01}\ket{0}\bra{1}+\rho_{11}\ket{1}\bra{1}=\\
+			&=\rho_{10}\ket{1}\bra{0}+\rho_{01}\ket{0}\bra{1}+2\rho_{11}\ket{1}\bra{1}.\\\notag
+			\mn{L_2^\dagger L_2,\rho}&=L_2^\dagger L_2\rho+\rho L_2^\dagger L_2=\\\notag
+			&=I_2\rho+\rho I_2=\\
+			&=2\rho.
 		\end{align}
 	\end{subequations}
+	So, we substitute Eqs.~\eqref{eq:sys lindblad computation 2} into Eq.~\eqref{eq:sys lindblad as sum} to obtain:
+	\begin{align}\notag
+		\lcal(\rho)&=\sum_{k=1}^n\gamma_k\pn{L_k\rho L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\rho}}=\\\notag
+		&=\gamma_1\pn{L_1\rho L_1^\dagger-\frac{1}{2}\mn{L_1^\dagger L_1,\rho}}+\gamma_2\pn{L_2\rho L_2^\dagger-\frac{1}{2}\mn{L_2^\dagger L_2,\rho}}=\\\notag
+		&=\gamma_1\pn{\rho_{11}\ket{0}\bra{0}-\frac{1}{2}\pn{\rho_{10}\ket{1}\bra{0}+\rho_{01}\ket{0}\bra{1}+2\rho_{11}\ket{1}\bra{1}}}+\\\notag
+		&\eqpad+\gamma_2\pn{\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1}-\frac{1}{2}2\rho}=\\\notag
+		&=\gamma_1\pn{\rho_{11}\ket{0}\bra{0}-\frac{1}{2}\rho_{10}\ket{1}\bra{0}-\frac{1}{2}\rho_{01}\ket{0}\bra{1}-\rho_{11}\ket{1}\bra{1}}+\\\notag
+		&\eqpad+\gamma_2\pn{\rho_{00}\ket{0}\bra{0}-\rho_{01}\ket{0}\bra{1}-\rho_{10}\ket{1}\bra{0}+\rho_{11}\ket{1}\bra{1}-\rho}\xlongequal{\rho=\sum_{i,j=0}^1\rho_{ij}\ket{i}\bra{j}}\\\notag
+		&=\gamma_1\pn{\rho_{11}\ket{0}\bra{0}-\frac{1}{2}\rho_{01}\ket{0}\bra{1}-\frac{1}{2}\rho_{10}\ket{1}\bra{0}-\rho_{11}\ket{1}\bra{1}}+\\\notag
+		&\eqpad-2\gamma_2\pn{\rho_{01}\ket{0}\bra{1}+\rho_{10}\ket{1}\bra{0}}=\\
+		&=\gamma_1\rho_{11}\ket{0}\bra{0}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{01}\ket{0}\bra{1}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{10}\ket{1}\bra{0}-\gamma_1\rho_{11}\ket{1}\bra{1}.\label{eq:sys lindblad as braket}
+	\end{align}
+	Eq.~\eqref{eq:sys lindblad as braket} can also be written in matrix notation as:
+	\begin{equation}
+		\lcal(\rho)=\qmatr{\gamma_1\rho_{11}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{01}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\rho_{10}}{-\gamma_1\rho_{11}}.
+	\end{equation}
 
-	Denoting by $T_1,T_2$ the spontaneous emission and dephasing relaxation times, respectively, we can express $\lcal(\rho)$ as follows:
+	Denoting by $T_1,T_2$ the spontaneous emission and dephasing relaxation times, respectively, i.e.:
+	\begin{subequations}\label{eq:sys decay times}
+		\begin{align}
+			\frac{1}{T_1}&=\frac{1}{\gamma_1},\\
+			\frac{1}{T_2}&=\frac{\gamma_1}{2}+2\gamma_2,
+		\end{align}
+	\end{subequations}
+	we can express $\lcal(\rho)$ as follows:
 	\begin{equation}\label{eq:207}
-		\lcal(\rho)=\qmatr{\frac{1}{T_1}\rho_{22}}{-\frac{1}{T_2}\rho_{12}}{-\frac{1}{T_1}\rho_{21}}{-\frac{1}{T_1}\rho_{22}},
+		\lcal(\rho)=\qmatr{\frac{1}{T_1}\rho_{11}}{-\frac{1}{T_2}\rho_{01}}{-\frac{1}{T_2}\rho_{10}}{-\frac{1}{T_1}\rho_{11}},
 	\end{equation}
 	
 	In the sequel, we adopt the Rotating Wave Approximation (RWA), so, under this assumption, system dynamics are simplified by omitting rapidly oscillating terms. This leads to the following approximations:
@@ -2790,11 +2845,44 @@
 	%
 	%
 	%
+	\begin{lemma}\label{appa:matrix braket elements}
+		Let $A=(a_{ij})_{i,j}$ be an operator such that:
+		\begin{equation}
+			A=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\bra{j}.
+		\end{equation}
+		Then, for any $\alpha,\beta\in\N$ we have:
+		\begin{subequations}\label{eq:appa matrix braket elements}
+			\begin{align}
+				A\ket{\alpha}\bra{\beta}&=\sum_{i=0}^\infty a_{i\alpha}\ket{i}\bra{\beta},\\
+				\ket{\alpha}\bra{\beta}A&=\sum_{j=0}^\infty a_{\beta j}\ket{\alpha}\bra{j}.
+			\end{align}
+		\end{subequations}
+	\end{lemma}
+	%
+	\begin{proof}
+		By the definition of $A$ we get:
+		\begin{align}\notag
+			A\ket{\alpha}\bra{\beta}&=\pn{\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\bra{j}}\ket{\alpha}\bra{\beta}=\\\notag
+			&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\ip{j}{\alpha}\bra{\beta}=\\\notag
+			&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\delta_{j\alpha}\bra{\beta}=\\
+			&=\sum_{i=0}^\infty a_{i\alpha}\ket{i}\bra{\beta}.
+		\end{align}
+		Similarly, we obtain:
+		\begin{align}\notag
+			\ket{\alpha}\bra{\beta}A&=\ket{\alpha}\bra{\beta}\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\bra{j}=\\\notag
+			&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{\alpha}\ip{\beta}{i}\bra{j}=\\\notag
+			&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{\alpha}\delta_{\beta i}\bra{j}=\\
+			&=\sum_{j=0}^\infty a_{\beta j}\ket{\alpha}\bra{j}.
+		\end{align}
+	\end{proof}
+	%
+	%
+	%
 	\chapter{Python Scripts}\label{app:Python Scripts}
 	%
 	In this Appendix we include any Python scripts used throughout this work, e.g., to generate some plots based on numerical solutions of certain systems. All relevant requirements, typically installable via the Package Installer for Python (\code{pip}), are shown in Listing~\ref{appa:lst requirements.txt}.
 	%
-	\lstinputlisting[caption={Requirements for all scripts in this Appendix. They can all be installed by using \code{pip[3] install -r requirements.txt} from a terminal on the directory containing this file, named as \code{requirements.txt}.}, label={appa:lst requirements.txt}]{./scripts/python/requirements.txt}
+	\lstinputlisting[caption={Python requirements for all scripts in this Appendix. They can all be installed either separately or all at once by using \code{pip[3] install -r requirements.txt} from a terminal on the directory containing this file, named as \code{requirements.txt}.}, label={appa:lst requirements.txt}]{./scripts/python/requirements.txt}
 	%
 	%
 	%
