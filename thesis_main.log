@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  2 JUL 2025 11:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  2 JUL 2025 14:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1591,7 +1591,7 @@ Chapter 5.
 [50
 
 ]
-Overfull \hbox (2.40193pt too wide) in paragraph at lines 2109--2109
+Overfull \hbox (2.40193pt too wide) in paragraph at lines 2112--2112
 []\OT1/cmr/m/n/10 Jie-Yun Yan et al. ``Op-ti-cal prop-er-ties of cou-pled metal
 -semiconductor and metal-molecule
  []
@@ -1648,7 +1648,7 @@ Appendix A.
 [70]
 Appendix B.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 2885.
+nput line 2888.
 (./scripts/python/requirements.txt)
 (/usr/local/texlive/2024/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/05/25 1.10b listings language file
@@ -1680,7 +1680,7 @@ File: ts1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 Appendix C.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 2929.
+(caption)                particular \caption on input line 2932.
 See the caption package documentation for explanation.
 
 [79
@@ -1688,7 +1688,7 @@ See the caption package documentation for explanation.
 ] [80] [81] [82] [83] [84] [85]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 2936.
+(caption)                particular \caption on input line 2939.
 See the caption package documentation for explanation.
 
 
@@ -1696,31 +1696,31 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.a.C.2})
  has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.2936 ...ings_k2_vmin0.1_vmax0.6_vstep0.0025.csv}
+l.2939 ...ings_k2_vmin0.1_vmax0.6_vstep0.0025.csv}
                                                   
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2936--2936
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2939--2939
  [] [] [] [] [] 
  []
 
 
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2936--2936
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2939--2939
  [] [] [] [] [] 
  []
 
 
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2936--2936
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2939--2939
  [] [] [] [] [] 
  []
 
 
-Overfull \hbox (9.76083pt too wide) in alignment at lines 2936--2936
+Overfull \hbox (9.76083pt too wide) in alignment at lines 2939--2939
  [] [] [] [] [] 
  []
 
 [86] [87] [88]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 2943.
+(caption)                particular \caption on input line 2946.
 See the caption package documentation for explanation.
 
 
@@ -1728,7 +1728,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.a.C.3})
  has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.2943 ...ings_k3_vmin0.1_vmax0.6_vstep0.0025.csv}
+l.2946 ...ings_k3_vmin0.1_vmax0.6_vstep0.0025.csv}
                                                    [89] [90] [91]
 
 [92] (./thesis_main.lof)
@@ -1785,8 +1785,8 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 43942 strings out of 473579
- 895260 string characters out of 5728234
+ 43944 strings out of 473579
+ 895286 string characters out of 5728234
  2412114 words of memory out of 5000000
  65061 multiletter control sequences out of 15000+600000
  580113 words of font info for 120 fonts, out of 8000000 for 9000
@@ -1844,10 +1844,10 @@ texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2
 e/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/tex
 live/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texli
 ve/2024/texmf-dist/fonts/type1/public/cm-super/sftt0800.pfb>
-Output written on thesis_main.pdf (97 pages, 1181234 bytes).
+Output written on thesis_main.pdf (97 pages, 1181672 bytes).
 PDF statistics:
- 3200 PDF objects out of 3580 (max. 8388607)
- 2433 compressed objects within 25 object streams
- 1119 named destinations out of 1200 (max. 500000)
+ 3202 PDF objects out of 3580 (max. 8388607)
+ 2435 compressed objects within 25 object streams
+ 1121 named destinations out of 1200 (max. 500000)
  257 words of extra memory for PDF output out of 10000 (max. 10000000)
 

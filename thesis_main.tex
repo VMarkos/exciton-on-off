@@ -1999,7 +1999,7 @@
 		\begin{align}
 			H\rho&\xlongequal{\eqref{eq:202}}\pn{\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}}\rho=\\\notag
 			&=\hbar\omega_0\ket{1}\bra{1}\rho-\mu\esqd(t)\pn{\ket{0}\bra{1}\rho+\ket{1}\bra{0}\rho}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
-			&=\hbar\omega_0\sum_{j=0}^1\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\sum_{j=0}^1\pn{\rho_{0j}\ket{0}\bra{j}+\rho_{1j}\ket{1}\bra{j}}=\\\notag
+			&=\hbar\omega_0\sum_{j=0}^1\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\sum_{j=0}^1\pn{\rho_{1j}\ket{0}\bra{j}+\rho_{0j}\ket{1}\bra{j}}=\\\notag
 			&=\sum_{j=0}^1\hbar\omega_0\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{j}+\rho_{1j}\ket{1}\bra{j}}=\\\notag
 			&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{01}\ket{0}\bra{0}+\rho_{10}\ket{1}\bra{0}}+\\
 			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{1}+\rho_{11}\ket{1}\bra{1}},\\\notag
@@ -2014,7 +2014,10 @@
 	Given Eqs.~\eqref{eq:sys h rho commutator}, we can compute the commutator, $[H,\rho]$ as follows:
 	\begin{align}\notag
 		[H,\rho]&=H\rho-\rho H=\\\notag
-		&=
+		&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{01}\ket{0}\bra{0}+\rho_{10}\ket{1}\bra{0}}+\\
+		&\eqpad+\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}-\mu\esqd(t)\pn{\rho_{0j}\ket{0}\bra{1}+\rho_{11}\ket{1}\bra{1}}\\\notag
+		&\eqpad-\hbar\omega_0\rho_{01}\ket{0}\bra{1}+\mu\esqd\pn{\rho_{01}\ket{0}\bra{1}+\rho_{00}\ket{0}\bra{0}}\\
+		&\eqpad-\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}+\mu\esqd\pn{\rho_{11}\ket{1}\bra{1}+\rho_{10}\ket{1}\bra{0}}
 	\end{align}
 	
 	Regarding decays, n our case, we will consider ones introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form:
