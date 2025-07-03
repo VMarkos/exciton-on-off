@@ -2065,13 +2065,13 @@
 			i\hbar\dot{\sigma}_{01}&=i\hbar\pn{-i\pn{\omega+\dot{\phi}(t)}\sigma_{01}+e^{-i(\omega t+\phi(t))}\dot{\rho}_{01}}=\\\notag
 			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}+e^{-i(\omega t+\phi(t))}i\hbar\dot{\rho}_{01}\xlongequal{\eqref{eq:sys lvn rho 01}}\\\notag
 			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}+e^{-i(\omega t+\phi(t))}\pn{-\hbar\omega_0\rho_{01}+\mu\esqd\pn{\rho_{00}-\rho_{11}}}=\\\notag
-			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0e^{-i(\omega t+\phi(t))}\rho_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\rho_{00}-\rho_{11}}\\\notag
-			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0\sigma_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}\\
-			&=\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 01}\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0e^{-i(\omega t+\phi(t))}\rho_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\rho_{00}-\rho_{11}}\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}\\
+			&=\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 01}\\\notag
 			%%%
 			i\hbar\dot{\sigma}_{10}&=i\hbar\pn{\dot{\sigma}_{01}}^*=\\\notag
 			&=\pn{-i\hbar\sigma_{01}}^*=\\
-			&=-\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{10}+\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 10}\\\notag
+			&=-\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 10}\\\notag
 			%%%
 			i\hbar\dot{\sigma}_{11}&=i\hbar\dot{\rho}_{11}\xlongequal{\eqref{eq:sys lvn rho 11}}\\\notag
 			&=\mu\esqd(\rho_{10}-\rho_{01})=\\
@@ -2143,9 +2143,9 @@
 		\begin{align}
 			i\hbar\dot{\sigma}_{00}&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{i\hbar}{T_1}\sigma_{11},\label{eq:sys system dynamics full a}\\
 			%%%
-			i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}-\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{01}.\label{eq:sys system dynamics full b}\\
+			i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{01}.\label{eq:sys system dynamics full b}\\
 			%%%
-			i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}+\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{10}.\label{eq:sys system dynamics full c}\\
+			i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{10}.\label{eq:sys system dynamics full c}\\
 			%%%
 			i\hbar\dot{\sigma}_{11}&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}-\frac{i\hbar}{T_1}\sigma_{11},\label{eq:sys system dynamics full d}
 		\end{align}
@@ -2155,9 +2155,9 @@
 		\begin{align}
 			\dot{\sigma}_{00}&=i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{1}{T_1}\sigma_{11},\label{eq:sys system dynamics no hbar a}\\
 			%%%
-			\dot{\sigma}_{01}&=-i(\delta+\dot{\phi}(t))\sigma_{01}+i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{01}.\label{eq:sys system dynamics no hbar b}\\
+			\dot{\sigma}_{01}&=-i(\delta+\dot{\phi}(t))\sigma_{01}-i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{01}.\label{eq:sys system dynamics no hbar b}\\
 			%%%
-			\dot{\sigma}_{10}&=i(\delta+\dot{\phi}(t))\sigma_{10}-\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{10}.\label{eq:sys system dynamics no hbar c}\\
+			\dot{\sigma}_{10}&=i(\delta+\dot{\phi}(t))\sigma_{10}+i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{10}.\label{eq:sys system dynamics no hbar c}\\
 			%%%
 			\dot{\sigma}_{11}&=-i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}-\frac{1}{T_1}\sigma_{11},\label{eq:sys system dynamics no hbar d}
 		\end{align}
@@ -2193,7 +2193,7 @@
 	\end{equation}
 	Also, Eq.~\eqref{eq:sys system dynamics no hbar c} reads, in terms of $\sigma$ and $\Delta$:
 	\begin{equation}\label{eq:sys sigma pre final}
-		\dot{\sigma}=i(\omega-\omega_0+\dot{\phi}(t))\sigma^*-\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\Delta-\frac{1}{T_2}\sigma.
+		\dot{\sigma}=i(\delta+\dot{\phi}(t))\sigma^*+i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\Delta-\frac{1}{T_2}\sigma.
 	\end{equation}
 	Now, it will be convenient in the sequel to work under the Rotating Wave Approximation (RWA), in which we omit any higher frequency contributions. Under RWA, we can make the following approximations:
 	\begin{subequations}\label{eq:sys rwa esqd}
@@ -2218,8 +2218,31 @@
 		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(2\Im G_N)\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\
 		&=i\Omega^*\sigma-i\Omega\sigma^*+4iG_{N,I}\sigma^*\sigma+\frac{1-\Delta}{T_1},\label{eq:sys population difference final}
 	\end{align}
-	where, for convenience, we have set $\Im G_N=G_{N,I}$ and $\Re G_N=G_{N,R}$.
-	
+	where, for convenience, we have set $\Im G_N=G_{N,I}$ and $\Re G_N=G_{N,R}$. Similarly, we can simplify Eq.~\eqref{eq:sys sigma pre final} using the RWA approximation expressions from Eqs.~\eqref{eq:sys rwa esqd}:
+	\begin{align}\notag
+		\dot{\sigma}&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\pn{\frac{\Omega}{2}+G_N\sigma}\Delta-\frac{1}{T_2}\sigma=\\
+		&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\frac{\Omega}{2}\Delta+iG_N\sigma\Delta-\frac{1}{T_2}\sigma.\label{eq:sys sigma final}
+	\end{align}
+	So, summarizing the above, system dynamics can be fully captured by the following two dimensional non--linear system with the population difference, $\Delta(t)$, and one of the two off--diagonal slowly varying density matrix elements, $\sigma(t):=\sigma_{10}(t)$:
+	\begin{subequations}\label{eq:sys system dynamics final}
+		\begin{align}
+			\dot{\Delta}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4iG_{N,I}\sigma^*(t)\sigma(t)+\frac{1-\Delta(t)}{T_1},\\
+			\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t)+iG_N\sigma(t)\Delta(t).
+		\end{align}
+	\end{subequations}
+	%
+	%
+	%
+	\subsection{Modified RC Protocol Application On The SQD--MNP System}\label{subsec:Modified-RC-Protocol-Application-On-The-SQD--MNP-System}
+	%
+	Having fully described the dynamics of the SQD--MNP system, as in Eqs.~\eqref{eq:sys system dynamics final}, we will now proceed to apply the optimal pulse sequences computed in Chapter~\ref{chap:Modified Roland Cerf Protocol} on it. To that end, recall that the optimal pulse sequences computed are of a bang--bang shape, in the sense that the optimal pulse sequence has the form of Eq.~\eqref{eq:mrc optimal u}, also depicted in Figure~\ref{fig:mrc optimal u shape}:
+	\begin{equation}
+		u(\tau)=\begin{cases}
+			v & \tau\in[0,T]\setminus\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}\\
+			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
+		\end{cases}.
+	\end{equation}
+	Values for the optimal timings are presented in Appendix~\ref{app:Numerical Results}.
 	%
 	%
 	%	

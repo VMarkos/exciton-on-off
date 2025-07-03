@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  3 JUL 2025 00:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  3 JUL 2025 12:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1424,7 +1424,7 @@ Overfull \hbox (26.04485pt too wide) detected at line 1207
  []
 
 [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36] [37]
-<scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf, id=1177, 462.
+<scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf, id=1182, 462.
 52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf Graphic f
 ile (type pdf)
@@ -1432,7 +1432,7 @@ ile (type pdf)
 Package pdftex.def Info: scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0
 .0025.pdf  used on input line 1846.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1178, 462.
+<scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1183, 462.
 52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf Graphic f
 ile (type pdf)
@@ -1440,7 +1440,7 @@ ile (type pdf)
 Package pdftex.def Info: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0
 .0025.pdf  used on input line 1852.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1179, 462.
+<scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1184, 462.
 52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf Graphic f
 ile (type pdf)
@@ -1448,7 +1448,7 @@ ile (type pdf)
 Package pdftex.def Info: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0
 .0025.pdf  used on input line 1858.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/min_timings_k1-2-3.pdf, id=1186, 462.52798pt x 346.89601p
+<scripts/python/plots/min_timings_k1-2-3.pdf, id=1191, 462.52798pt x 346.89601p
 t>
 File: scripts/python/plots/min_timings_k1-2-3.pdf Graphic file (type pdf)
 <use scripts/python/plots/min_timings_k1-2-3.pdf>
@@ -1468,59 +1468,59 @@ Chapter 4.
 
 
 
-] [44] [45] [46] [47] [48] [49] [50] [51]
+] [44] [45] [46] [47] [48] [49] [50] [51] [52]
 Chapter 5.
-[52
+[53
 
 ]
-Overfull \hbox (2.40193pt too wide) in paragraph at lines 2236--2236
+Overfull \hbox (2.40193pt too wide) in paragraph at lines 2259--2259
 []\OT1/cmr/m/n/10 Jie-Yun Yan et al. ``Op-ti-cal prop-er-ties of cou-pled metal
 -semiconductor and metal-molecule
  []
 
-[53
+[54
 
-] [54
+] [55
 
 
 ]
 Appendix A.
-[55
+[56
 
-] [56] [57] [58] [59] [60] [61] [62] [63] [64] [65] (./assets/cot_eq_01.tex) [6
-6] (./assets/cot_eq_02.tex) [67] [68] [69] [70] [71] [72]
+] [57] [58] [59] [60] [61] [62] [63] [64] [65] [66] (./assets/cot_eq_01.tex) [6
+7] (./assets/cot_eq_02.tex) [68] [69] [70] [71] [72] [73]
 Appendix B.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 3012.
+nput line 3035.
 (./scripts/python/requirements.txt)
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
 )
-(./scripts/python/utils.py [73
+(./scripts/python/utils.py [74
 
 ]) (./scripts/python/api/TimingsTestCase.py
-[74] [75]) (./scripts/python/api/TimingsPlotter.py [76]
+[75] [76]) (./scripts/python/api/TimingsPlotter.py [77]
 LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
 28.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
 File: ts1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
-) [77])
+) [78])
 (./scripts/python/compute_timings.py) (./scripts/python/plot_timings.py
-[78]) (./scripts/python/compute_timings.help [79])
-(./scripts/python/plot_timings.help) [80]
+[79]) (./scripts/python/compute_timings.help [80])
+(./scripts/python/plot_timings.help) [81]
 Appendix C.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 3056.
+(caption)                particular \caption on input line 3079.
 See the caption package documentation for explanation.
 
-[81
+[82
 
-] [82] [83] [84] [85] [86] [87]
+] [83] [84] [85] [86] [87] [88]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 3063.
+(caption)                particular \caption on input line 3086.
 See the caption package documentation for explanation.
 
 
@@ -1528,31 +1528,31 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.a.C.2})
  has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.3063 ...ings_k2_vmin0.1_vmax0.6_vstep0.0025.csv}
+l.3086 ...ings_k2_vmin0.1_vmax0.6_vstep0.0025.csv}
                                                   
-Overfull \hbox (9.76083pt too wide) in alignment at lines 3063--3063
+Overfull \hbox (9.76083pt too wide) in alignment at lines 3086--3086
  [] [] [] [] [] 
  []
 
 
-Overfull \hbox (9.76083pt too wide) in alignment at lines 3063--3063
+Overfull \hbox (9.76083pt too wide) in alignment at lines 3086--3086
  [] [] [] [] [] 
  []
 
 
-Overfull \hbox (9.76083pt too wide) in alignment at lines 3063--3063
+Overfull \hbox (9.76083pt too wide) in alignment at lines 3086--3086
  [] [] [] [] [] 
  []
 
 
-Overfull \hbox (9.76083pt too wide) in alignment at lines 3063--3063
+Overfull \hbox (9.76083pt too wide) in alignment at lines 3086--3086
  [] [] [] [] [] 
  []
 
-[88] [89] [90]
+[89] [90] [91]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 3070.
+(caption)                particular \caption on input line 3093.
 See the caption package documentation for explanation.
 
 
@@ -1560,20 +1560,20 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.a.C.3})
  has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.3070 ...ings_k3_vmin0.1_vmax0.6_vstep0.0025.csv}
-                                                   [91] [92] [93] [94]
+l.3093 ...ings_k3_vmin0.1_vmax0.6_vstep0.0025.csv}
+                                                   [92] [93] [94] [95]
 (./thesis_main.lof)
 \tf@lof=\write7
 \openout7 = `thesis_main.lof'.
 
- [95
+ [96
 
 
 ] (./thesis_main.lot)
 \tf@lot=\write8
 \openout8 = `thesis_main.lot'.
 
- [96
+ [97
 
 
 ] (./thesis_main.lol
@@ -1591,7 +1591,7 @@ Overfull \hbox (110.61032pt too wide) in paragraph at lines 6--6
 \tf@lol=\write9
 \openout9 = `thesis_main.lol'.
 
- [97
+ [98
 
 
 ] (./thesis_main.aux)
@@ -1599,7 +1599,7 @@ Overfull \hbox (110.61032pt too wide) in paragraph at lines 6--6
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `thesis_main.out' has not changed.
-(rerunfilecheck)             Checksum: 89A0934A8C5012B747A2F682699C67C9;5843.
+(rerunfilecheck)             Checksum: F84DD0173B4BB1D5E878DFAA43E3D0D0;6199.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                thesis_main
@@ -1610,10 +1610,10 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 43893 strings out of 476091
- 893840 string characters out of 5794081
+ 43904 strings out of 476091
+ 894062 string characters out of 5794081
  2649330 words of memory out of 5000000
- 62435 multiletter control sequences out of 15000+600000
+ 62439 multiletter control sequences out of 15000+600000
  534331 words of font info for 116 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  89i,28n,92p,1987b,2787s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1666,10 +1666,10 @@ s/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1
 public/amsfonts/symbols/msbm5.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
 blic/amsfonts/symbols/msbm7.pfb></usr/share/texmf/fonts/type1/public/cm-super/s
 frm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0800.pfb>
-Output written on thesis_main.pdf (99 pages, 1190730 bytes).
+Output written on thesis_main.pdf (100 pages, 1193676 bytes).
 PDF statistics:
- 3361 PDF objects out of 3580 (max. 8388607)
- 2501 compressed objects within 26 object streams
- 1160 named destinations out of 1200 (max. 500000)
- 257 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 3383 PDF objects out of 3580 (max. 8388607)
+ 2522 compressed objects within 26 object streams
+ 1167 named destinations out of 1200 (max. 500000)
+ 265 words of extra memory for PDF output out of 10000 (max. 10000000)
 
