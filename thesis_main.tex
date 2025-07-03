@@ -2242,7 +2242,23 @@
 			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
 		\end{cases}.
 	\end{equation}
-	Values for the optimal timings are presented in Appendix~\ref{app:Numerical Results}.
+	Values for the optimal timings are presented in Appendix~\ref{app:Numerical Results}. The rescaled time, $\tau$, in which the above are expressed, is related to the original time--frame, $t$, by Eq.~\eqref{eq:rc tau def}:
+	\begin{equation}
+		d\tau=\frac{\Omega}{\sin\theta}dt.
+	\end{equation}
+	Related to the system's parameters, $u(\tau)$ is expressed in terms of the polar angle, $\theta$, as follows:
+	\begin{equation}
+		u(\tau)=-\theta(\tau)^\prime=\dd{}{\tau}\theta(\tau).
+	\end{equation}
+	Then, in the original time frame, the time derivative of the polar angle $\theta$ reads, as per Eq.~\eqref{eq:rc theta tau}:
+	\begin{equation}\label{eq:sys theta dot}
+		\dot{\theta}=\frac{\Omega}{\sin\theta}\theta^\prime\Rightarrow\theta^\prime=\frac{\sin\theta}{\Omega}\dot{\theta}.
+	\end{equation}
+	So, combining the above, we obtain an expression for the control function $u$ in the original time frame:
+	\begin{equation}\label{eq:sys u original t}
+		u(t)=-\frac{\sin\theta(t)}{\abs{\Omega(t)}}\dot{\theta}(t).
+	\end{equation}
+	Observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $\Delta$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, where $\Omega_0$ is 
 	%
 	%
 	%	
@@ -2308,23 +2324,24 @@
 		\end{equation}
 		Normalizing both solutions we obtain, as required:
 		\begin{equation}
-			v_{\pm}=\frac{1}{\sqrt{a_{12}^2+(a_{11}-\lambda_{\pm})^2}}\dCol{a_{12}}{a_{11}-\lambda_{\pm}}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{\pm})^2}}\dCol{a_{22}-\lambda_{\pm}}{a_{21}}.
+			v_{\pm}=\frac{1}{\sqrt{\abs{a_{12}}^2+\abs{a_{11}-\lambda_{\pm}}^2}}\dCol{a_{12}}{a_{11}-\lambda_{\pm}}=\frac{1}{\sqrt{\abs{a_{21}}^2+\abs{a_{22}-\lambda_{\pm}}^2}}\dCol{a_{22}-\lambda_{\pm}}{a_{21}}.
 		\end{equation}
 	\end{proof}
 
-	\begin{cor}[of Lemma~\ref{lem:eigenstuff}]\label{cor:trig eigenvectors}
-		For a symmetric and traceless ($\tr A=0$) two--dimensional square matrix $A=(a_{ij})\in\R^{2\times 2}$ the normalized eigenvectors can be written in the form:
+	\begin{cor}[of Lemma~\ref{lem:eigenstuff}]\label{cor:trig eigenvectors complex}
+		For a Hermitian and traceless ($\tr A=0$) two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ the normalized eigenvectors can be written in the form:
 		\begin{equation}\label{eq:appa trigonometric eigenvectors}
-			v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\quad v_-=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
+			v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}e^{i\varphi}},\quad v_-=\dCol{\sin\frac{\theta}{2}e^{-i\varphi}}{-\cos\frac{\theta}{2}},
 		\end{equation}
 		where:
 		\begin{equation}
-			\theta=\arccot\frac{a_{11}}{a_{21}}.
+			\theta=\arccot\frac{a_{11}}{\abs{a_{21}}},
 		\end{equation}
+		and $a_{21}=\abs{a_{21}}e^{i\varphi}$.
 	\end{cor}
 
 	\begin{proof}
-		Since $A$ is symmetric, $a_{12}=a_{21}$. Also, observe that, using Vieta's formulas, $\lambda_++\lambda_-=\tr A=0$, so:
+		Since $A$ is Hermitian, $a_{12}=a_{21}^*=\abs{a_{21}}e^{-i\varphi}$. Also, observe that, using Vieta's formulas, $\lambda_++\lambda_-=\tr A=0$, so:
 		\begin{equation}
 			\pn{a_{11}-\lambda_{\pm}}+\pn{a_{22}-\lambda_{\mp}}=a_{11}+a_{22}-(\lambda_{\pm}+\lambda_{\mp})=\tr A-\tr A=0.
 		\end{equation}
@@ -2335,36 +2352,36 @@
 		So, given Eq.~\eqref{eq:appa root symmetry}, Eq.~\eqref{eq:appa eigenvectors generic} reads:
 		\begin{subequations}\label{eq:appa initial eigenvectors}
 			\begin{equation}
-				v_{+}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{+})^2}}\dCol{a_{22}-\lambda_{+}}{a_{21}}.
+				v_{+}=\frac{1}{\sqrt{\abs{a_{21}}^2+\abs{a_{22}-\lambda_{+}}^2}}\dCol{a_{22}-\lambda_{+}}{\abs{a_{21}}e^{i\varphi}}.
 			\end{equation}
 			\begin{equation}
-				v_{-}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_+)^2}}\dCol{a_{21}}{-(a_{22}-\lambda_+)}.
+				v_{-}=\frac{1}{\sqrt{\abs{a_{21}}^2+\abs{a_{22}-\lambda_+}^2}}\dCol{\abs{a_{21}}e^{-i\varphi}}{-(a_{22}-\lambda_+)}.
 			\end{equation}
 		\end{subequations}
 		Also, since $\tr A=0\Leftrightarrow a_{22}=-a_{11}$:
 		\begin{equation}
-			\lambda_{\pm}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2}=\pm\sqrt{-\det A}=\pm\sqrt{a_{11}^2+a_{21}^2}=\pm\sqrt{a_{22}^2+a_{21}^2}.
+			\lambda_{\pm}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2}=\pm\sqrt{-\det A}=\pm\sqrt{a_{11}^2+\abs{a_{21}}^2}=\pm\sqrt{a_{22}^2+\abs{a_{21}}^2}.
 		\end{equation}
 		Furthermore:
 		\begin{align}\notag
-			a_{21}^2+\pn{a_{22}-\lambda_{+}}^2&=a_{21}+a_{22}^2-2a_{22}\lambda_{+}+\lambda_{+}^2=\\\notag
+			\abs{a_{21}}^2+\pn{a_{22}-\lambda_{+}}^2&=\abs{a_{21}}^2+a_{22}^2-2a_{22}\lambda_{+}+\lambda_{+}^2=\\\notag
 			&=2\lambda_{+}^2-2a_{22}\lambda_{+}=\\
 			&=2\lambda_{+}\pn{\lambda_{+}-a_{22}}.\label{eq:appa eigenlength}
 		\end{align}
 		Under the light of Eq.~\eqref{eq:appa eigenlength}, Eqs.~\eqref{eq:appa initial eigenvectors} read:
 		\begin{subequations}\label{eq:appa eigenvectors v2}
 			\begin{equation}
-				v_{+}=\frac{1}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}\dCol{a_{22}-\lambda_{+}}{a_{21}}.
+				v_{+}=\frac{1}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}\dCol{a_{22}-\lambda_{+}}{\abs{a_{21}}e^{i\varphi}}.
 			\end{equation}
 			\begin{equation}
-				v_{-}=\frac{1}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}\dCol{a_{21}}{-(a_{22}-\lambda_+)}.
+				v_{-}=\frac{1}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}\dCol{\abs{a_{21}}e^{-i\varphi}}{-(a_{22}-\lambda_+)}.
 			\end{equation}
 		\end{subequations}
-		Now, setting $\theta=\arccot\frac{a_{11}}{a_{21}}$ we get:
+		Now, setting $\theta=\arccot\frac{a_{11}}{\abs{a_{21}}}$ we get:
 		\begin{subequations}
 			\begin{align}
-				\cos\theta&=\cos\arccot\frac{a_{11}}{a_{21}}=\frac{a_{11}}{\sqrt{a_{11}^2+a_{21}^2}}=-\frac{a_{22}}{\lambda_{+}}.\label{eq:appa costheta}\\
-				\sin\theta&=\sin\arccot\frac{a_{11}}{a_{21}}=\frac{a_{21}}{\sqrt{a_{11}^2+a_{21}^2}}=\frac{a_{21}}{\lambda_{+}}.\label{eq:appa sintheta}
+				\cos\theta&=\cos\arccot\frac{a_{11}}{\abs{a_{21}}}=\frac{a_{11}}{\sqrt{a_{11}^2+\abs{a_{21}}^2}}=-\frac{a_{22}}{\lambda_{+}}.\label{eq:appa costheta}\\
+				\sin\theta&=\sin\arccot\frac{a_{11}}{\abs{a_{21}}}=\frac{\abs{a_{21}}}{\sqrt{a_{11}^2+\abs{a_{21}}^2}}=\frac{a_{21}}{\lambda_{+}}.\label{eq:appa sintheta}
 			\end{align}
 		\end{subequations}
 		For the corresponding half angle values, we have:
@@ -2379,20 +2396,35 @@
 				&=\frac{\lambda_{+}+a_{22}}{2\lambda_{+}}=\\\notag
 				&=\frac{\pn{\lambda_{+}-a_{22}}\pn{\lambda_{+}+a_{22}}}{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}=\\\notag
 				&=\frac{\lambda_{+}^2-a_{22}^2}{2\lambda_{+}^2-2a_{22}\lambda_{+}}=\\
-				&=\frac{a_{21}^2}{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}.
+				&=\frac{\abs{a_{21}}^2}{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}.
 			\end{align}
 		\end{subequations}
 		With the appropriate sign choice on Eqs.~\eqref{eq:appa half angles} we finally obtain:
 		\begin{subequations}\label{eq:appa final half angles}
 			\begin{align}
 				\cos\frac{\theta}{2}&=\frac{a_{22}-\lambda_{+}}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}.\\
-				\sin\frac{\theta}{2}&=\frac{a_{21}}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}.
+				\sin\frac{\theta}{2}&=\frac{\abs{a_{21}}}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}.
 			\end{align}
 		\end{subequations}
 		So, using Eqs.~\eqref{eq:appa final half angles}, Eqs.~\eqref{eq:appa eigenvectors v2} read:
 		\begin{equation}
-			v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\quad v_-=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.
+			v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}e^{i\varphi}},\quad v_-=\dCol{\sin\frac{\theta}{2}e^{-i\varphi}}{-\cos\frac{\theta}{2}}.
 		\end{equation}
+	\end{proof}
+
+	\begin{cor}[of Lemma~\ref{lem:eigenstuff}]\label{cor:trig eigenvectors}
+		For a symmetric and traceless ($\tr A=0$) two--dimensional square matrix $A=(a_{ij})\in\R^{2\times 2}$ the normalized eigenvectors can be written in the form:
+		\begin{equation}\label{eq:appa trigonometric eigenvectors real}
+			v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\quad v_-=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
+		\end{equation}
+		where:
+		\begin{equation}
+			\theta=\arccot\frac{a_{11}}{a_{21}}.
+		\end{equation}
+	\end{cor}
+
+	\begin{proof}
+		Follows directly from Corollary~\ref{cor:trig eigenvectors complex} for $\varphi=0$.
 	\end{proof}
 
 	\begin{lemma}\label{lem:appa skew-symmetric to cross-product}
