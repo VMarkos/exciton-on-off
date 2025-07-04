@@ -15,14 +15,14 @@
 \contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{12}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{14}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {3.2.3}Computing $u$}{18}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{28}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{37}{subsection.3.2.5}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{43}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{43}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Modified RC Protocol Application On The SQD--MNP System}{52}{section.4.2}%
-\contentsline {chapter}{\numberline {5}Conclusions}{53}{chapter.5}%
-\contentsline {chapter}{Appendix}{55}{section*.12}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{56}{appendix.a.A}%
+\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{27}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{36}{subsection.3.2.5}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{42}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{42}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Modified RC Protocol Application On The SQD--MNP System}{51}{section.4.2}%
+\contentsline {chapter}{\numberline {5}Conclusions}{52}{chapter.5}%
+\contentsline {chapter}{Appendix}{54}{section*.12}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{55}{appendix.a.A}%
 \contentsline {chapter}{\numberline {B}Python Scripts}{74}{appendix.a.B}%
 \contentsline {section}{\numberline {B.1}Utility Scripts}{74}{section.a.B.1}%
 \contentsline {section}{\numberline {B.2}End--User Scripts}{79}{section.a.B.2}%

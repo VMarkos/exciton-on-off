@@ -1,0 +1,95 @@
+%%%% Computation of PHP:
+
+&=\frac{\Omega}{2}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cot\theta}{1}{1}{-\cot\theta}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cot\theta\cos\frac{\theta}{2}+\sin\frac{\theta}{2}}{\cot\theta\sin\frac{\theta}{2}-\cos\frac{\theta}{2}}{\cos\frac{\theta}{2}-\cot\theta\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}+\cot\theta\cos\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\ldCol{\cot\theta\cos^2\frac{\theta}{2}+\cos\frac{\theta}{2}\sin\frac{\theta}{2}+\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cot\theta\sin^2\frac{\theta}{2}}{\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}+\sin^2\frac{\theta}{2}-\cos^2\frac{\theta}{2}+\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}}\\\notag
+			&\hphantom{=\frac{\Omega}{2}}\quad\quad\quad\rdCol{\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}+\cot\theta\cos\frac{\theta}{2}\sin\frac{\theta}{2}}{\cot\theta\sin^2\frac{\theta}{2}-\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cot\theta\cos^2\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\ldCol{\cot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}+2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}}\\\notag
+			&\hphantom{\frac{\Omega}{2}}\hspace{4cm}\rdCol{2\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}}{-\cot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}-2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\cot\theta\cos\theta+\sin\theta}{\cot\theta\sin\theta-\cos\theta}{\cot\theta\sin\theta-\cos\theta}{-\cot\theta\cos\theta-\sin\theta}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\frac{\cos^2\theta}{\sin\theta}+\sin\theta}{\cos\theta-\cos\theta}{\cos\theta-\cos\theta}{-\frac{\cos^2\theta}{\sin\theta}-\sin\theta}=\\\notag
+			&=\frac{\Omega}{2}\qmatr{\frac{\cos^2\theta+\sin^2\theta}{\sin\theta}}{0}{0}{-\frac{\cos^2\theta+\sin^2\theta}{\sin\theta}}=\\
+			
+%%% Diagonalisation of U_i
+
+we first compute the diagonalisation of $M_{\pm}$, by computing the characteristic polynomial of:
+	\begin{equation}
+		M_0=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},
+	\end{equation}
+	where $u$ is constant. According to Lemma~\ref{lem:appa m0 diagonalisation}, its eigenvalues are:
+	\begin{subequations}\label{eq:mrc m0 eigenvalues text}
+		\begin{align}
+			\lambda_0&=0,\\
+			\lambda_\pm&=\pm i\norm{\vec{m}_0},
+		\end{align}
+	\end{subequations}
+	where $\vec{m}_0=\qn{0,-u,\frac{1}{\hbar}}^T$, while the corresponding eigenvectors are:
+	\begin{subequations}\label{eq:mrc normalized eigenvecs text}
+		\begin{align}
+			\vo&=\frac{1}{\norm{\vec{m}_0}}\vec{m}_0=\qn{0,-\frac{u}{\norm{\vec{m}_0}},\frac{1}{\hbar\norm{\vec{m}_0}}}^T,\\
+			\vpm&=\qn{\pm\frac{i}{\sqrt{2}},\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}},\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}^T.
+		\end{align}
+	\end{subequations}
+	Moreover, the orthonormal diagonalisation matrix, $P_0$, such that:
+	\begin{equation}
+		M_0=P_0\Delta_0P_0^\dagger,
+	\end{equation}
+	reads:
+	\begin{equation}\label{eq:mrc p0 text}
+		P_0=\qn{\vo;\vp;\vm}=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\hbar\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}.
+	\end{equation}
+	Also, the diagonal matrix $\Delta_0$ is:
+	\begin{equation}\label{eq:mrc delta 0 text}
+		\Delta_0=\diag\pn{0,i\norm{\vec{m}_0},-i\norm{\vec{m}_0}}.
+	\end{equation}
+	In particular, for the two matrices $M_+$, $M_-$, from Eq.~\eqref{eq:mrc mpm}, where $u=-v$ and $u=0$, respectively, we have:
+	\begin{subequations}\label{eq:mrc diagonalisations}
+		\begin{align}
+			M_+&=P_+\Delta_+P_+^\dagger,\\
+			M_-&=P_-\Delta_-P_-^\dagger,
+		\end{align}
+	\end{subequations}
+	where:
+	\begin{subequations}\label{eq:mrc diagonilsation p delta}
+		\begin{align}
+			\vec{m}_+&=\qn{0,-v,\frac{1}{\hbar}}^T,\\
+			\vec{m}_-&=\qn{0,0,\frac{1}{\hbar}}^T,\\
+			P_+&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}},\\
+			P_-&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0},\\
+			\Delta_+&=\diag\pn{0,i\norm{\vec{m}_+},-i\norm{\vec{m}_+}},\\
+			\Delta_-&=\diag\pn{0,\frac{i}{\hbar},-\frac{i}{\hbar}}.
+		\end{align}
+	\end{subequations}
+	Using Lemma~\ref{lem:matrix exponential diagonal} we can re--write the time evolution operators from Eq.~\eqref{eq:mrc time evolution} as follows:
+	\begin{subequations}\label{eq:mrc time evol exp}
+		\begin{align}
+			U_1&=e^{M_+\tau_1}=e^{P_+\Delta_+P_+^{-1}\tau_1}=e^{P_+\Delta_+\tau_1P_+^{-1}}=P_+e^{\Delta_+\tau_1}P_+^{-1}=P_+e^{\Delta_+\tau_1}P_+^\dagger,\\
+			U_2&=e^{M_-\tau_2}=e^{P_-\Delta_-P_-^{-1}\tau_2}=e^{P_-\Delta_-\tau_2P_-^{-1}}=P_-e^{\Delta_-\tau_2}P_-^{-1}=P_-e^{\Delta_-\tau_2}P_-^\dagger,\\
+			U_3&=e^{M_+\tau_3}=e^{P_+\Delta_+P_+^{-1}\tau_3}=e^{P_+\Delta_+\tau_3P_+^{-1}}=P_+e^{\Delta_+\tau_3}P_+^{-1}=P_+e^{\Delta_+\tau_3}P_+^\dagger.		
+		\end{align}
+	\end{subequations}
+	
+%%% U2 computation via diagonalisation
+
+U_2&=P_-e^{\Delta_-\tau_2}P_-^\dagger=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0}\tmatr{1}{0}{0}{0}{e^{i\tau_2/\hbar}}{0}{0}{0}{e^{-i\tau_2/\hbar}}\tmatr{0}{0}{1}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{0}{\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{0}=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0}\tmatr{0}{0}{1}{-\frac{i}{\sqrt{2}}e^{i\tau_2/\hbar}}{\frac{1}{\sqrt{2}}e^{i\tau_2/\hbar}}{0}{\frac{i}{\sqrt{2}}e^{-i\tau_2/\hbar}}{\frac{1}{\sqrt{2}}e^{-i\tau_2/\hbar}}{0}=\\\notag
+			&=\tmatr{\frac{1}{2}\pn{e^{i\tau_2/\hbar}+e^{-i\tau_2/\hbar}}}{\frac{i}{2}\pn{e^{i\tau_2/\hbar}-e^{-i\tau_2/\hbar}}}{0}{-\frac{i}{2}\pn{e^{i\tau_2/\hbar}-e^{-i\tau_2/\hbar}}}{\frac{1}{2}\pn{e^{i\tau_2/\hbar}+e^{-i\tau_2/\hbar}}}{0}{0}{0}{1}=\\
+			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}.\\\notag
+			
+%%% U3 computation via diagonalisation
+
+U_3&=P_+e^{\Delta_+\tau_3}P_+^\dagger=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\hbar\omega}}{\frac{v}{\sqrt{2}\omega}}{\frac{v}{\sqrt{2}\omega}}%
+			\tmatr{1}{0}{0}{0}{e^{i\theta_+}}{0}{0}{0}{e^{-i\theta_+}}%
+			\tmatr{0}{-\frac{v}{\omega}}{\frac{1}{\hbar\omega}}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{v}{\sqrt{2}\omega}} {\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{v}{\sqrt{2}\omega}}=\\\notag
+			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\hbar\omega}}{\frac{v}{\sqrt{2}\omega}}{\frac{v}{\sqrt{2}\omega}}%
+			\tmatr{0}{-\frac{v}{\omega}}{\frac{1}{\hbar\omega}}%
+			{-\frac{i}{\sqrt{2}}e^{i\theta_+}}{\frac{1}{\sqrt{2}\hbar\omega}e^{i\theta_+}}{\frac{v}{\sqrt{2}\omega}e^{i\theta_+}}%
+			{\frac{i}{\sqrt{2}}e^{-i\theta_+}}{\frac{1}{\sqrt{2}\hbar\omega}e^{-i\theta_+}}{\frac{v}{\sqrt{2}\omega}e^{-i\theta_+}}=\\\notag
+			&=\tmatr{\frac{1}{2}\pn{e^{i\theta_+}+e^{-i\theta_+}}}{\frac{i\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\hbar\omega}}{\frac{iv\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\omega}}%
+			{-\frac{i\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\hbar\omega}}{\frac{v^2}{\omega^2}+\frac{e^{i\theta_+}+e^{-i\theta_+}}{2\hbar^2\omega^2}}{-\frac{v}{\hbar\omega^2}+\frac{v\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\hbar\omega^2}}%
+			{-\frac{iv\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\omega}}{-\frac{v}{\hbar\omega^2}+\frac{v\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\hbar\omega^2}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\omega^2}}=\\
+			&=\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega}\sin\theta_+}{-\frac{v}{\omega}\sin\theta_+}%
+			{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
+			{\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}\\\notag

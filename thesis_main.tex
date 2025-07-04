@@ -450,15 +450,7 @@
 			&=\frac{\dot{\theta}}{2}\qmatr{\cancel{-\cos\frac{\theta}{2}\sin\frac{\theta}{2}}+\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}}{\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}}{-\sin^2\frac{\theta}{2}-\cos^2\frac{\theta}{2}}{\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}-\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}}=\\\notag
 			&=\frac{\dot{\theta}}{2}\qmatr{0}{1}{-1}{0}=\\
 			&=\frac{1}{2}\qmatr{0}{\dot{\theta}}{-\dot{\theta}}{0}.\\\notag
-			PHP&=\frac{\Omega}{2}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cot\theta}{1}{1}{-\cot\theta}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
-			&=\frac{\Omega}{2}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cot\theta\cos\frac{\theta}{2}+\sin\frac{\theta}{2}}{\cot\theta\sin\frac{\theta}{2}-\cos\frac{\theta}{2}}{\cos\frac{\theta}{2}-\cot\theta\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}+\cot\theta\cos\frac{\theta}{2}}=\\\notag
-			&=\frac{\Omega}{2}\ldCol{\cot\theta\cos^2\frac{\theta}{2}+\cos\frac{\theta}{2}\sin\frac{\theta}{2}+\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cot\theta\sin^2\frac{\theta}{2}}{\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}+\sin^2\frac{\theta}{2}-\cos^2\frac{\theta}{2}+\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}}\\\notag
-			&\hphantom{=\frac{\Omega}{2}}\quad\quad\quad\rdCol{\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}+\cot\theta\cos\frac{\theta}{2}\sin\frac{\theta}{2}}{\cot\theta\sin^2\frac{\theta}{2}-\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cos\frac{\theta}{2}\sin\frac{\theta}{2}-\cot\theta\cos^2\frac{\theta}{2}}=\\\notag
-			&=\frac{\Omega}{2}\ldCol{\cot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}+2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}}\\\notag
-			&\hphantom{\frac{\Omega}{2}}\hspace{4cm}\rdCol{2\cot\theta\sin\frac{\theta}{2}\cos\frac{\theta}{2}-\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}}{-\cot\theta\pn{\cos^2\frac{\theta}{2}-\sin^2\frac{\theta}{2}}-2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}=\\\notag
-			&=\frac{\Omega}{2}\qmatr{\cot\theta\cos\theta+\sin\theta}{\cot\theta\sin\theta-\cos\theta}{\cot\theta\sin\theta-\cos\theta}{-\cot\theta\cos\theta-\sin\theta}=\\\notag
-			&=\frac{\Omega}{2}\qmatr{\frac{\cos^2\theta}{\sin\theta}+\sin\theta}{\cos\theta-\cos\theta}{\cos\theta-\cos\theta}{-\frac{\cos^2\theta}{\sin\theta}-\sin\theta}=\\\notag
-			&=\frac{\Omega}{2}\qmatr{\frac{\cos^2\theta+\sin^2\theta}{\sin\theta}}{0}{0}{-\frac{\cos^2\theta+\sin^2\theta}{\sin\theta}}=\\
+			PHP&=\qmatr{E_+}{0}{0}{E_{-}}=\\
 			&=\frac{1}{2}\qmatr{\frac{\Omega}{\sin\theta}}{0}{0}{-\frac{\Omega}{\sin\theta}}.
 		\end{align}
 	\end{subequations}
@@ -889,9 +881,9 @@
 	\begin{equation}\label{eq:mrc matrix exponential}
 		e^{Mt}=\sum_{k=0}^\infty\frac{t^k}{k!}M^k.
 	\end{equation}
-	In particular, observe that for skew--symmetric matrices, i.e., $A^\dagger=-A$, we have\ednote{Again, maybe move this into the Appendix.}:
+	In particular, observe that for skew--symmetric matrices, i.e., $A^T=-A$, we have\ednote{Again, maybe move this into the Appendix.}:
 	\begin{equation}\label{eq:mrc skew-symmetry}
-		e^{At}\pn{e^{At}}^\dagger=e^{At}e^{A^\dagger t}=e^{At}e^{-At}=e^{(A-A)t}=I_n\Rightarrow \pn{e^{At}}^{-1}=\pn{e^{At}}^\dagger.
+		e^{At}\pn{e^{At}}^T=e^{At}e^{A^T t}=e^{At}e^{-At}=e^{(A-A)t}=I_n\Rightarrow \pn{e^{At}}^{-1}=\pn{e^{At}}^T.
 	\end{equation}
 	Now, recall that in every switching point, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $\hat{\phi}_y(\tau)=0$, or, equivalently, $\phi_y(\tau)=\mu$. In particular, for the first three switching points, $\tau=\tau_1$, $\tau=\tau_1+\tau_2$ and $\tau=\tau_1+\tau_2+\tau_3$, we have:
 	\begin{equation}\label{eq:mrc switching point phiy}
@@ -942,62 +934,46 @@
 			U_3&=e^{M_+\tau_3}.
 		\end{align}
 	\end{subequations}
-	Now, in order to compute the above matrix exponentials, we first compute the diagonalisation of $M_{\pm}$, by computing the characteristic polynomial of:
+	Now, in order to compute the above matrix exponentials, we utilize Lemma~\ref{lem:appa skew-symmetric exponenetial} and obtain, for $U_1$:
+	\begin{equation}\label{eq:mrc tau1 mplus exponential}
+		e^{\tau_1M_{+}}=I_3+\frac{\sin\omega\tau_1}{\omega}M_{+}+\frac{1-\cos\omega\tau_1}{\omega^2}M_{+}^2,
+	\end{equation}
+	where $\omega=\sqrt{v^2+\frac{1}{\hbar^2}}$. Next, we compute $\hat{M}_{+}^2$:
+	\begin{align}\notag
+		M_{+}^2&=\tmatr{0}{-\frac{1}{\hbar}}{-v}{\frac{1}{\hbar}}{0}{0}{v}{0}{0}^2=\\\notag
+		&=\tmatr{0}{-\frac{1}{\hbar}}{-v}{\frac{1}{\hbar}}{0}{0}{v}{0}{0}\tmatr{0}{-\frac{1}{\hbar}}{-v}{\frac{1}{\hbar}}{0}{0}{v}{0}{0}=\\\notag
+		&=\tmatr{-\frac{1}{\hbar^2}-v^2}{0}{0}{0}{-\frac{1}{\hbar^2}}{-\frac{v}{\hbar}}{0}{-\frac{v}{\hbar}}{-v^2}=\\
+		&=\tmatr{-\omega^2}{0}{0}{0}{-\frac{1}{\hbar^2}}{-\frac{v}{\hbar}}{0}{-\frac{v}{\hbar}}{-v^2}.\label{eq:mrc mplus square}
+	\end{align}
+	Let also:
 	\begin{equation}
-		M_0=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},
+		\hatm:=(\hatm_x,\hatm_y,\hatm_z)=\frac{1}{\omega}\pn{0,-v,\frac{1}{\hbar}},
 	\end{equation}
-	where $u$ is constant. According to Lemma~\ref{lem:appa m0 diagonalisation}, its eigenvalues are:
-	\begin{subequations}\label{eq:mrc m0 eigenvalues text}
-		\begin{align}
-			\lambda_0&=0,\\
-			\lambda_\pm&=\pm i\norm{\vec{m}_0},
-		\end{align}
-	\end{subequations}
-	where $\vec{m}_0=\qn{0,-u,\frac{1}{\hbar}}^T$, while the corresponding eigenvectors are:
-	\begin{subequations}\label{eq:mrc normalized eigenvecs text}
-		\begin{align}
-			\vo&=\frac{1}{\norm{\vec{m}_0}}\vec{m}_0=\qn{0,-\frac{u}{\norm{\vec{m}_0}},\frac{1}{\hbar\norm{\vec{m}_0}}}^T,\\
-			\vpm&=\qn{\pm\frac{i}{\sqrt{2}},\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}},\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}^T.
-		\end{align}
-	\end{subequations}
-	Moreover, the orthonormal diagonalisation matrix, $P_0$, such that:
-	\begin{equation}
-		M_0=P_0\Delta_0P_0^\dagger,
+	be the normalized vector corresponding to $M_{+}$. Then, by substituting Eq.~\eqref{eq:mrc mplus square} into Eq.~\eqref{eq:mrc tau1 mplus exponential} we obtain:
+	\begin{align}\notag
+		U_1&=e^{\tau_1M_{+}}=\\\notag
+		&=I_3+\frac{\sin\omega t}{\omega}M_{+}+\frac{1-\cos\omega t}{\omega^2}M_{+}^2=\\\notag
+		&=I_3+\frac{\sin\omega\tau_1}{\omega}\tmatr{0}{-\frac{1}{\hbar}}{-v}{\frac{1}{\hbar}}{0}{0}{v}{0}{0}+\frac{1-\cos\omega\tau_1}{\omega^2}\tmatr{-\omega^2}{0}{0}{0}{-\frac{1}{\hbar^2}}{-\frac{v}{\hbar}}{0}{-\frac{v}{\hbar}}{-v^2}=\\\notag
+		&=I_3+\tmatr{0}{-\hatm_z\sin\omega\tau_1}{\hatm_y\sin\omega\tau_1}{\hatm_z\sin\omega\tau_1}{0}{0}{-\hatm_y\sin\omega\tau_1}{0}{0}+\\\notag
+		&\eqpad+\tmatr{-1+\cos\omega\tau_1}{0}{0}{0}{-\hatm_z^2(1-\cos\omega\tau_1)}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{0}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{-\hatm_y^2(1-\cos\omega\tau_1)}=\\\notag
+		&=\tmatr{\cos\omega\tau_1}{-\hatm_z\sin\omega\tau_1}{\hatm_y\sin\omega\tau_1}{\hatm_z\sin\omega\tau_1}{1-\hatm_z^2(1-\cos\omega\tau_1)}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{-\hatm_y\sin\omega\tau_1}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{1-\hatm_y^2(1-\cos\omega\tau_1)}=\\
+		&=\tmatr{\cos\omega\tau_1}{-\hatm_z\sin\omega\tau_1}{\hatm_y\sin\omega\tau_1}{\hatm_z\sin\omega\tau_1}{\hatm_y^2+\hatm_z^2\cos\omega\tau_1}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{-\hatm_y\sin\omega\tau_1}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{\hatm_z^2+\hatm_y^2\cos\omega\tau_1)}.\label{eq:mrc exp tau1 m matrix}
+	\end{align}
+	Given the expression for $U_1$, we can compute $U_3$ just by substituting $\tau_1\leftarrow\tau_3$, as follows:
+	\begin{equation}\label{eq:mrc exp tau3 m matrix}
+		U_3=\tmatr{\cos\omega\tau_3}{-\hatm_z\sin\omega\tau_3}{\hatm_y\sin\omega\tau_3}{\hatm_z\sin\omega\tau_3}{\hatm_y^2+\hatm_z^2\cos\omega\tau_3}{\hatm_y\hatm_z(1-\cos\omega\tau_3)}{-\hatm_y\sin\omega\tau_3}{\hatm_y\hatm_z(1-\cos\omega\tau_3)}{\hatm_z^2+\hatm_y^2\cos\omega\tau_3)}.
 	\end{equation}
-	reads:
-	\begin{equation}\label{eq:mrc p0 text}
-		P_0=\qn{\vo;\vp;\vm}=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\hbar\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}.
+	Also, we can compute $U_2$ by making the following substitutions:
+	\begin{itemize}
+		\item $\tau_1\leftarrow\tau_2$;
+		\item $\hatm_y\leftarrow0$, since $v=0$ in this case (``off'' pulse);
+		\item $\omega\leftarrow\frac{1}{\hbar}$, since the corresponding vector of $M_{-}$ is just $\vec{m}_{-}=\pn{0,0,\frac{1}{\hbar}}$;
+		\item $\hatm_z\leftarrow1$.
+	\end{itemize}
+	With the above substitutions, Eq.~\eqref{eq:mrc exp tau1 m matrix} reads:
+	\begin{equation}\label{eq:mrc exp tau2 m matrix}
+		U_2=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}.
 	\end{equation}
-	Also, the diagonal matrix $\Delta_0$ is:
-	\begin{equation}\label{eq:mrc delta 0 text}
-		\Delta_0=\diag\pn{0,i\norm{\vec{m}_0},-i\norm{\vec{m}_0}}.
-	\end{equation}
-	In particular, for the two matrices $M_+$, $M_-$, from Eq.~\eqref{eq:mrc mpm}, where $u=-v$ and $u=0$, respectively, we have:
-	\begin{subequations}\label{eq:mrc diagonalisations}
-		\begin{align}
-			M_+&=P_+\Delta_+P_+^\dagger,\\
-			M_-&=P_-\Delta_-P_-^\dagger,
-		\end{align}
-	\end{subequations}
-	where:
-	\begin{subequations}\label{eq:mrc diagonilsation p delta}
-		\begin{align}
-			\vec{m}_+&=\qn{0,-v,\frac{1}{\hbar}}^T,\\
-			\vec{m}_-&=\qn{0,0,\frac{1}{\hbar}}^T,\\
-			P_+&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_+}}}{\frac{1}{\hbar\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}}{\frac{v}{\sqrt{2}\norm{\vec{m}_+}}},\\
-			P_-&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0},\\
-			\Delta_+&=\diag\pn{0,i\norm{\vec{m}_+},-i\norm{\vec{m}_+}},\\
-			\Delta_-&=\diag\pn{0,\frac{i}{\hbar},-\frac{i}{\hbar}}.
-		\end{align}
-	\end{subequations}
-	Using Lemma~\ref{lem:matrix exponential diagonal} we can re--write the time evolution operators from Eq.~\eqref{eq:mrc time evolution} as follows:
-	\begin{subequations}\label{eq:mrc time evol exp}
-		\begin{align}
-			U_1&=e^{M_+\tau_1}=e^{P_+\Delta_+P_+^{-1}\tau_1}=e^{P_+\Delta_+\tau_1P_+^{-1}}=P_+e^{\Delta_+\tau_1}P_+^{-1}=P_+e^{\Delta_+\tau_1}P_+^\dagger,\\
-			U_2&=e^{M_-\tau_2}=e^{P_-\Delta_-P_-^{-1}\tau_2}=e^{P_-\Delta_-\tau_2P_-^{-1}}=P_-e^{\Delta_-\tau_2}P_-^{-1}=P_-e^{\Delta_-\tau_2}P_-^\dagger,\\
-			U_3&=e^{M_+\tau_3}=e^{P_+\Delta_+P_+^{-1}\tau_3}=e^{P_+\Delta_+\tau_3P_+^{-1}}=P_+e^{\Delta_+\tau_3}P_+^{-1}=P_+e^{\Delta_+\tau_3}P_+^\dagger.		
-		\end{align}
-	\end{subequations}
 	Now, given the above expressions for the time evolution operators, observe that:
 	\begin{subequations}\label{eq:mrc lambda t1 t2}
 		\begin{align}
@@ -1015,7 +991,7 @@
 	Similarly, for $\vec{s}$ we have:
 	\begin{subequations}\label{eq:mrc s rev}
 		\begin{align}
-			\ket{\vec{s}(\tau_1+\tau_2)}=U_2\ket{\vec{s}(\tau_1)}\Rightarrow\ket{\vec{s}(\tau_1)}&=U_2^\dagger\ket{\vec{s(\tau_1+\tau_2)}},\\
+			\ket{\vec{s}(\tau_1+\tau_2)}=U_2\ket{\vec{s}(\tau_1)}\Rightarrow\ket{\vec{s}(\tau_1)}&=U_2^\dagger\ket{\vec{s}(\tau_1+\tau_2)},\\
 			\ket{\vec{s}(\tau_1+\tau_2+\tau_3)}&=U_3\ket{\vec{s}(\tau_1+\tau_2)}.
 		\end{align}
 	\end{subequations}
@@ -1060,17 +1036,9 @@
 	\end{subequations}
 	Also, observe that since $Y$ is skew--symmetric, $Y_2$ and $Y_3$ are too, since\ednote{$Y_i$ are also real matrices, which is necessary to talk about cross products, maybe this should also be proven here or in an appendix (it is generally true for products of this form).}:
 	\begin{subequations}\label{eq:mrc convenient matrices as cross products}
-		\begin{align}\notag
-			Y_2^\dagger&=\pn{U_2YU_2^\dagger}^\dagger=\\\notag
-			&=\pn{U_2^\dagger}^\dagger Y^\dagger U_2^\dagger=\\\notag
-			&=U_2(-Y)U_2^\dagger=\\\notag
-			&=-U_2YU_2^\dagger=\\
-			&=-Y_2.\\\notag
-			Y_3^\dagger&=\pn{U_3^\dagger YU_3}^\dagger=\\\notag
-			&=U_3^\dagger Y^\dagger\pn{U_3^\dagger}^\dagger=\\\notag
-			&=U_3^\dagger(-Y)U_3=\\\notag
-			&=-U_3^\dagger YU_3=\\
-			&=-Y_3.
+		\begin{align}
+			Y_2^T&=\pn{U_2YU_2^T}^T=\pn{U_2^T}^T Y^T U_2^T=U_2(-Y)U_2^T=-U_2YU_2^T=-Y_2,\\
+			Y_3^T&=\pn{U_3^T YU_3}^T=U_3^T Y^T\pn{U_3^T}^T=U_3^T(-Y)U_3=-U_3^T YU_3=-Y_3.
 		\end{align}
 	\end{subequations}
 	So, $Y_2$ and $Y_3$ acting by left multiplication can also be represented as vectors $\vec{y}_2$ and $\vec{y}_3$, respectively, acting by cross product from the left, as per Lemma~\ref{lem:appa skew-symmetric to cross-product}. Therefore Eqs.~\eqref{eq:mrc convenient as matrices} can be re--written as:
@@ -1084,14 +1052,9 @@
 	\begin{equation}\label{eq:mrc det coplanar}
 		\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0.
 	\end{equation}
-	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$. We denote $\norm{\vec{m}_+}$ by $\omega$ and $\omega\tau_3$ by $\theta_+$ to simplify notation in the following computations:
+	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$:
 	\begin{subequations}
 		\begin{align}\notag
-			U_2&=P_-e^{\Delta_-\tau_2}P_-^\dagger=\\\notag
-			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0}\tmatr{1}{0}{0}{0}{e^{i\tau_2/\hbar}}{0}{0}{0}{e^{-i\tau_2/\hbar}}\tmatr{0}{0}{1}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{0}{\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{0}=\\\notag
-			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{0}{\frac{1}{\sqrt{2}}}{\frac{1}{\sqrt{2}}}{1}{0}{0}\tmatr{0}{0}{1}{-\frac{i}{\sqrt{2}}e^{i\tau_2/\hbar}}{\frac{1}{\sqrt{2}}e^{i\tau_2/\hbar}}{0}{\frac{i}{\sqrt{2}}e^{-i\tau_2/\hbar}}{\frac{1}{\sqrt{2}}e^{-i\tau_2/\hbar}}{0}=\\\notag
-			&=\tmatr{\frac{1}{2}\pn{e^{i\tau_2/\hbar}+e^{-i\tau_2/\hbar}}}{\frac{i}{2}\pn{e^{i\tau_2/\hbar}-e^{-i\tau_2/\hbar}}}{0}{-\frac{i}{2}\pn{e^{i\tau_2/\hbar}-e^{-i\tau_2/\hbar}}}{\frac{1}{2}\pn{e^{i\tau_2/\hbar}+e^{-i\tau_2/\hbar}}}{0}{0}{0}{1}=\\
-			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}.\\\notag
 			Y_2&=U_2YU_2^\dagger=\\\notag
 			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
 			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}%
@@ -1099,20 +1062,7 @@
 			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
 			\tmatr{0}{0}{1}{0}{0}{0}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}=\\
 			&=\tmatr{0}{0}{\cos\frac{\tau_2}{\hbar}}{0}{0}{\sin\frac{\tau_2}{\hbar}}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}.\label{eq:mrc Y2 matrix}\\\notag
-			U_3&=P_+e^{\Delta_+\tau_3}P_+^\dagger=\\\notag
-			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\hbar\omega}}{\frac{v}{\sqrt{2}\omega}}{\frac{v}{\sqrt{2}\omega}}%
-			\tmatr{1}{0}{0}{0}{e^{i\theta_+}}{0}{0}{0}{e^{-i\theta_+}}%
-			\tmatr{0}{-\frac{v}{\omega}}{\frac{1}{\hbar\omega}}{-\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{v}{\sqrt{2}\omega}} {\frac{i}{\sqrt{2}}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{v}{\sqrt{2}\omega}}=\\\notag
-			&=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{v}{\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\sqrt{2}\hbar\omega}}{\frac{1}{\hbar\omega}}{\frac{v}{\sqrt{2}\omega}}{\frac{v}{\sqrt{2}\omega}}%
-			\tmatr{0}{-\frac{v}{\omega}}{\frac{1}{\hbar\omega}}%
-			{-\frac{i}{\sqrt{2}}e^{i\theta_+}}{\frac{1}{\sqrt{2}\hbar\omega}e^{i\theta_+}}{\frac{v}{\sqrt{2}\omega}e^{i\theta_+}}%
-			{\frac{i}{\sqrt{2}}e^{-i\theta_+}}{\frac{1}{\sqrt{2}\hbar\omega}e^{-i\theta_+}}{\frac{v}{\sqrt{2}\omega}e^{-i\theta_+}}=\\\notag
-			&=\tmatr{\frac{1}{2}\pn{e^{i\theta_+}+e^{-i\theta_+}}}{\frac{i\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\hbar\omega}}{\frac{iv\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\omega}}%
-			{-\frac{i\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\hbar\omega}}{\frac{v^2}{\omega^2}+\frac{e^{i\theta_+}+e^{-i\theta_+}}{2\hbar^2\omega^2}}{-\frac{v}{\hbar\omega^2}+\frac{v\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\hbar\omega^2}}%
-			{-\frac{iv\pn{e^{i\theta_+}-e^{-i\theta_+}}}{2\omega}}{-\frac{v}{\hbar\omega^2}+\frac{v\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\hbar\omega^2}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2\pn{e^{i\theta_+}+e^{-i\theta_+}}}{2\omega^2}}=\\
-			&=\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega}\sin\theta_+}{-\frac{v}{\omega}\sin\theta_+}%
-			{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
-			{\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}\\\notag
+			%%%
 			Y_3&=U_3^\dagger YU_3=\\\notag
 			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v}{\omega}\sin\theta_+}
 			%
@@ -2588,6 +2538,57 @@
 		\end{enumerate}
 	\end{proof}
 
+	\begin{lemma}\label{lem:appa skew-symmetric exponenetial}
+		Let $M\in\mathcal{M}_{3,3}(\R)$ be a skew--symmetric matrix, i.e.:
+		\begin{equation}
+			M=\tmatr{0}{-\gamma}{\beta}{\gamma}{0}{-\alpha}{-\beta}{\alpha}{0},\quad\alpha,\beta,\gamma\in\R.
+		\end{equation}
+		Then, letting $\omega=\sqrt{\alpha^2+\beta^2+\gamma^2}$, the matrix exponential $e^{tM}$, $t\in\R$, reads:
+		\begin{equation}\label{eq:appa skew-symmetric exponential}
+			e^{tM}=I_3+\frac{\sin\omega t}{\omega}M+\frac{1-\cos\omega t}{\omega^2}M^2.
+		\end{equation}
+	\end{lemma}
+
+	\begin{proof}
+		At first, let $\hat{M}:=\frac{1}{\omega}M$ and consider its characteristic polynomial:
+		\begin{align}\notag
+			\chi_{\hat{M}}(x)&=\det\tmatr{-x}{-\gamma/\omega}{\beta/\omega}{\gamma/\omega}{-x}{-\alpha/\omega}{-\beta/\omega}{\alpha/\omega}{-x}=\\\notag
+			&=-x\pn{x^2+\frac{\alpha^2}{\omega^2}}+\frac{\gamma}{\omega}\pn{-\frac{\gamma}{\omega}x-\frac{\alpha\beta}{\omega^2}}+\frac{\beta}{\omega}\pn{\frac{\alpha\gamma}{\omega^2}-\frac{\beta}{\omega}x}=\\\notag
+			&=-x^3-\frac{\alpha^2}{\omega^2}x-\frac{\gamma^2}{\omega^2}x-\frac{\alpha\beta\gamma}{\omega^3}+\frac{\alpha\beta\gamma}{\omega^3}-\frac{\beta^2}{\omega^2}x=\\\notag
+			&=-x^3-\frac{\alpha^2+\beta^2+\gamma^2}{\omega^2}x=\\\notag
+			&=-x^3-\frac{\omega^2}{\omega^2}x=\\
+			&=-x^3-x.
+		\end{align}
+		Then, by Cayley--Hamilton Theorem, we have:
+		\begin{equation}\label{eq:appa m^3 = -m}
+			\chi_{\hat{M}}(\hat{M})=0\Leftrightarrow-\hat{M}^3-\hat{M}=0\Leftrightarrow\hat{M}^3=-\hat{M}.
+		\end{equation}
+		Then, observe that:
+		\begin{subequations}
+			\begin{align}
+				\hat{M}^4&=\hat{M}^3\hat{M}=-\hat{M}\hat{M}=-\hat{M}^2,\\
+				\hat{M}^5&=\hat{M}^3\hat{M}^2=-\hat{M}\hat{M}^2=-\hat{M}^3=\hat{M}.
+			\end{align}
+		\end{subequations}
+		Inductively, it follows that:
+		\begin{subequations}\label{eq:appa skew-symmetric powers}
+			\begin{align}
+				\hat{M}^{2n}&=-(-1)^{n}\hat{M}^2,\\
+				\hat{M}^{2n+1}&=(-1)^n\hat{M}.
+			\end{align}
+		\end{subequations}
+		Given the above, we can compute the matrix exponential $e^{tM}$ by its power--series expansion, as follows:
+		\begin{align}\notag
+			e^{tM}&=e^{\omega t\hat{M}}=\\\notag
+			&=\sum_{n=0}^\infty\frac{(\omega t)^n}{n!}\hat{M}^n=\\\notag
+			&=I_3+\sum_{n=0}^\infty\frac{(\omega t)^{2n+1}}{(2n+1)!}\hat{M}^{2n+1}+\sum_{n=1}^\infty\frac{(\omega t)^{2n}}{(2n)!}\hat{M}^{2n}=\\\notag
+			&=I_3+\sum_{n=0}^\infty\frac{(\omega t)^{2n+1}}{(2n+1)!}(-1)^{n}\hat{M}-\sum_{n=1}^\infty\frac{(\omega t)^{2n}}{(2n)!}(-1)^{n}\hat{M}^{2}=\\\notag
+			&=I_3+\sum_{n=0}^\infty\frac{(\omega t)^{2n+1}}{(2n+1)!}(-1)^{n}\frac{1}{\omega}M+\pn{1-\sum_{n=0}^\infty\frac{(\omega t)^{2n}}{(2n)!}(-1)^{n}}\frac{1}{\omega^2}{M}^{2}=\\
+			&=I_3+\frac{\sin\omega t}{\omega}M+\frac{1-\cos\omega t}{\omega^2}{M}^{2},
+		\end{align}
+		as expected.
+	\end{proof}
+
 	\begin{lemma}\label{lem:appa m0 diagonalisation}
 		Given a matrix $M_0$ as follows:
 		\begin{equation}
@@ -2777,54 +2778,28 @@
 				-1<\cos\theta<1.
 			\end{align}
 		\end{subequations}
-		Also, Eq.~\eqref{eq:appa cot eq} can be re--written as follows:
+		Thus, we can divide by $\sin\theta$ and transform the equation as follows:
+		\begin{equation}\label{eq:appa cot eq divided}
+			1+\lambda\frac{1-\cos\theta}{\sin\theta}=0.
+		\end{equation}
+		Then, recall that:
 		\begin{equation}
-			\sin\theta-\lambda\cos\theta=-\lambda.
+			\frac{1-\cos\theta}{\sin\theta}=\tan\frac{\theta}{2},
 		\end{equation}
-		By squaring both sides we get:
-		\begin{align}\notag
-			&\lrapad\pn{\sin\theta-\lambda\cos\theta}^2=(-\lambda)^2\\\notag
-			&\Leftrightarrow\sin^2\theta-2\lambda\sin\theta\cos\theta+\lambda^2\cos^2\theta=\lambda^2\\\notag
-			&\Leftrightarrow\sin^2\theta-2\lambda\sin\theta\cos\theta+\lambda^2\pn{1-\sin^2\theta}=\lambda^2\\\notag
-			&\Leftrightarrow\sin^2\theta-2\lambda\sin\theta\cos\theta+\cancel{\lambda^2}-\lambda^2\sin^2\theta=\cancel{\lambda^2}\\\notag
-			&\Leftrightarrow\pn{1-\lambda^2}\sin^2\theta-2\lambda\sin\theta\cos\theta=0\\
-			&\xLeftrightarrow{\eqref{eq:appa cot eq restrictions}}\sin^2\theta\pn{\pn{1-\lambda^2}-2\lambda\cot\theta}=0.\label{eq:appa product eq}
-		\end{align}
-		Since, by Eq.~\eqref{eq:appa cot eq restrictions} $\sin\theta\neq0$, the above simplifies to:
-		\begin{align}\notag
-			&\lrapad \pn{1-\lambda^2}-2\lambda\cot\theta=0\\\notag
-			&\Leftrightarrow-2\lambda\cot\theta=-\pn{1-\lambda^2}\\
-			&\Leftrightarrow\cot\theta=\frac{1-\lambda^2}{2\lambda}.\label{eq:appa cot theta solution}
-		\end{align}
-		Since when deriving Eq.~\eqref{eq:appa product eq} from Eq~\eqref{eq:appa cot eq} we have squared both sides, we need to verify that Eq.~\eqref{eq:appa cot theta solution} actually satisfies Eq.~\eqref{eq:appa cot eq}. To that end, first observe that in this case\footnote{The sign choice in Eqs.~\eqref{eq:appa cot eq sin cos} can be justified algebraically or, more intuitively, by the plots in Figure~\ref{fig:appa cot eq}.}:
-		\begin{subequations}\label{eq:appa cot eq sin cos}
-			\begin{align}
-				\sin\theta&=\frac{-2\lambda}{\sqrt{(\lambda^2-1)^2+(2\lambda)^2}}=\frac{-2\lambda}{\lambda^2+1},\\
-				\cos\theta&=\frac{-\pn{1-\lambda^2}}{\sqrt{(\lambda^2-1)^2+(2\lambda)^2}}=\frac{\lambda^2-1}{\lambda^2+1}.
-			\end{align}
-		\end{subequations}
-		Then, substituting to Eq.~\eqref{eq:appa cot eq} we obtain:
-		\begin{align}\notag
-			&\eqpad\sin\theta+\lambda(1-\cos\theta)=\\\notag
-			&=-\frac{2\lambda}{\lambda^2+1}+\lambda\pn{1-\frac{\lambda^2-1}{\lambda^2+1}}=\\\notag
-			&=-\frac{2\lambda}{\lambda^2+1}+\lambda\frac{\cancel{\lambda^2}+1-\cancel{\lambda^2}+1}{\lambda^2+1}=\\\notag
-			&=-\cancel{\frac{2\lambda}{\lambda^2+1}}+\cancel{\frac{2\lambda}{\lambda^2+1}}=\\
-			&=0,
-		\end{align}
-		so, indeed, $\theta=\arccot\frac{1-\lambda^2}{2\lambda}$ is the unique solution of Eq.~\eqref{eq:appa cot eq} in $\theta\in(0,\pi)$. Finally, to express the solution in the desired form, first recall that:
-		\begin{equation}\label{eq:appa cot half angle}
-			\cot\theta=\frac{\cot^2\frac{\theta}{2}-1}{2\cot\frac{\theta}{2}}.
-		\end{equation}
-		Then, observe that, since $\lambda<0$, we can re--write \eqref{eq:appa cot theta solution} as follows:
+		so Eq.~\eqref{eq:appa cot eq divided} reads:
 		\begin{equation}
-			\frac{\cot^2\frac{\theta}{2}-1}{2\cot\frac{\theta}{2}}=\frac{\lambda^2-1}{2(-\lambda)}.
+			1+\lambda\tan\frac{\theta}{2}=0\Leftrightarrow\tan\frac{\theta}{2}=-\frac{1}{\lambda}.
 		\end{equation}
-		Then, since $f(x)=\frac{x^2-1}{2x}$ is strictly increasing\footnote{To verify this, observe that $f(x)=\frac{x}{2}-\frac{1}{2x}$ $f'(x)=\frac{1}{2}+\frac{1}{2x^2}>0$, so $f$ is actually strictly increasing for $x>0$ or $x<0$.} for $x>0$, we obtain:
-		\begin{equation}\label{eq:appa cot eq solution half angle}
-			\cot\frac{\theta}{2}=-\lambda\Leftrightarrow\theta=2\arccot(-\lambda),
+		Since $\theta\neq0$ we can re--write the above as follows:
+		\begin{equation}
+			\frac{1}{\tan\frac{\theta}{2}}=-\lambda\Leftrightarrow\cot\frac{\theta}{2}=-\lambda.
 		\end{equation}
-		as expected.
-		
+		From the above, it follows that for $\theta\in(0,\pi)$ the solution of the equation is:
+		\begin{equation}
+			\frac{\theta}{2}=\arccot(-\lambda)\Leftrightarrow\theta=2\arccot(-\lambda).
+		\end{equation}
+		For a visual argument for the existence of a unique solution, see also Fig.~\ref{fig:appa cot eq}.
+		%		
 		\begin{figure}[!tb]
 			\centering
 			\input{./assets/cot_eq_01.tex}
