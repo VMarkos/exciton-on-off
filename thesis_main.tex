@@ -1052,48 +1052,76 @@
 	\begin{equation}\label{eq:mrc det coplanar}
 		\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0.
 	\end{equation}
-	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$:
-	\begin{subequations}
-		\begin{align}\notag
-			Y_2&=U_2YU_2^\dagger=\\\notag
-			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
-			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}%
-			\tmatr{\cos\frac{\tau_2}{\hbar}}{\sin\frac{\tau_2}{\hbar}}{0}{-\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}=\\\notag
-			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
-			\tmatr{0}{0}{1}{0}{0}{0}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}=\\
-			&=\tmatr{0}{0}{\cos\frac{\tau_2}{\hbar}}{0}{0}{\sin\frac{\tau_2}{\hbar}}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}.\label{eq:mrc Y2 matrix}\\\notag
-			%%%
-			Y_3&=U_3^\dagger YU_3=\\\notag
-			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v}{\omega}\sin\theta_+}
-			%
-			{-\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
-			{-\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}%
-			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}\\\notag
-			&\eqpad\times\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega}\sin\theta_+}{-\frac{v}{\omega}\sin\theta_+}%
-			{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
-			{\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}=\\\notag
-			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v}{\omega}\sin\theta_+}
-			%
-			{-\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
-			{-\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}\\\notag
-			&\eqpad\times\tmatr{\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}%
-			{0}{0}{0}%
-			{-\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v}{\omega}\sin\theta_+}
-			=\\\notag
-			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
-			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{\frac{v^2}{\hbar}+\frac{1}{\hbar^3}}{\omega^3}\sin\theta_+}%
-			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{\frac{v^2}{\hbar}+\frac{1}{\hbar^3}}{\omega^3}\sin\theta_+}{0}=\\\notag
-			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
-			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{v^2+\frac{1}{\hbar^2}}{\hbar\omega^3}\sin\theta_+}%
-			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{v^2+\frac{1}{\hbar^2}}{\hbar\omega^3}\sin\theta_+}{0}=\\\notag
-			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
-			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{\omega^2}{\hbar\omega^3}\sin\theta_+}%
-			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{\omega^2}{\hbar\omega^3}\sin\theta_+}{0}=\\
-			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
-			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{1}{\hbar\omega}\sin\theta_+}%
-			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{0}.\label{eq:mrc Y3 matrix}
+	We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$, starting by $Y_3$. To begin with, recall that by \cite{Hall2015}, it holds that:
+	\begin{equation}\label{eq:hall proposition 3.35}
+		e^{A}Be^{-A}=\sum_{k=0}^\infty\frac{_k\qn{A,B}}{k!},
+	\end{equation}
+	where:
+	\begin{equation}
+		_k\qn{A,B}=[\underbrace{A,\cdots[A}_{k},B]\cdots],\quad _0[A,B]=B.
+	\end{equation}
+	Observe that for $A\leftarrow -A$ one has:
+	\begin{equation}
+		_k\qn{-A,B}=[\underbrace{-A,\cdots[-A}_{k},B]\cdots]=[\cdots[B,\underbrace{A],\cdots,A}_{k}]:=[A,B]_k,\quad _0[-A,B]=B:=[A,B]_0.
+	\end{equation}
+	So, we can re--write Eq.~\eqref{eq:hall proposition 3.35} as follows, for $A\leftarrow -B$:
+	\begin{equation}\label{eq:mrc hall reversed}
+		e^{-A}Be^{A}=\sum_{k=0}^\infty\frac{[-A,B]_k}{k!}=\sum_{k=0}^\infty\frac{[B,A]_k}{k!}.
+	\end{equation}
+	By Lemma~\ref{lem:appa [X,Y]_k} we have, for $A\leftarrow\tau_3 M$ and $B\leftarrow Y$:
+	\begin{subequations}\label{eq:mrc [Y,X]_k}
+		\begin{align}
+			[Y,\tau_3 M]_{2n+1}&=\frac{(-1)^n(\omega\tau)^{2n}}{\hbar}X,\\
+			[Y,\tau_3 M]_{2n}&=\frac{(-1)^n(\omega\tau)^{2n-2}}{\hbar}\pn{\frac{1}{\hbar}Z+uY}.
 		\end{align}
 	\end{subequations}
+	Then, substituting into Eq.~\eqref{eq:mrc hall reversed}, we obtain:
+	\begin{align}\notag
+		U_3^\dagger YU_3&=e^{-\tau_3M}Ye^{\tau_3 M}=\\\notag
+		&=\sum_{k=0}^\infty\frac{[Y,\tau_3 M]_k}{k!}
+	\end{align}
+
+%	\begin{subequations}
+%		\begin{align}\notag
+%			Y_2&=U_2YU_2^\dagger=\\\notag
+%			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
+%			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}%
+%			\tmatr{\cos\frac{\tau_2}{\hbar}}{\sin\frac{\tau_2}{\hbar}}{0}{-\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}=\\\notag
+%			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}%
+%			\tmatr{0}{0}{1}{0}{0}{0}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}=\\
+%			&=\tmatr{0}{0}{\cos\frac{\tau_2}{\hbar}}{0}{0}{\sin\frac{\tau_2}{\hbar}}{-\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}.\label{eq:mrc Y2 matrix}\\\notag
+%			%%%
+%			Y_3&=U_3^\dagger YU_3=\\\notag
+%			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v}{\omega}\sin\theta_+}
+%			%
+%			{-\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
+%			{-\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}%
+%			\tmatr{0}{0}{1}{0}{0}{0}{-1}{0}{0}\\\notag
+%			&\eqpad\times\tmatr{\cos\theta_+}{-\frac{1}{\hbar\omega}\sin\theta_+}{-\frac{v}{\omega}\sin\theta_+}%
+%			{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
+%			{\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}=\\\notag
+%			&=\tmatr{\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v}{\omega}\sin\theta_+}
+%			%
+%			{-\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}%
+%			{-\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}\\\notag
+%			&\eqpad\times\tmatr{\frac{v}{\omega}\sin\theta_+}{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos\theta_+}%
+%			{0}{0}{0}%
+%			{-\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{\frac{v}{\omega}\sin\theta_+}
+%			=\\\notag
+%			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
+%			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{\frac{v^2}{\hbar}+\frac{1}{\hbar^3}}{\omega^3}\sin\theta_+}%
+%			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{\frac{v^2}{\hbar}+\frac{1}{\hbar^3}}{\omega^3}\sin\theta_+}{0}=\\\notag
+%			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
+%			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{v^2+\frac{1}{\hbar^2}}{\hbar\omega^3}\sin\theta_+}%
+%			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{v^2+\frac{1}{\hbar^2}}{\hbar\omega^3}\sin\theta_+}{0}=\\\notag
+%			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
+%			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{\omega^2}{\hbar\omega^3}\sin\theta_+}%
+%			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{\omega^2}{\hbar\omega^3}\sin\theta_+}{0}=\\
+%			&=\tmatr{0}{\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{\frac{v^2}{\omega^2}+\frac{1}{\hbar^2\omega^2}\cos\theta_+}%
+%			{-\frac{v}{\hbar\omega^2}\pn{1-\cos\theta_+}}{0}{-\frac{1}{\hbar\omega}\sin\theta_+}%
+%			{-\frac{v^2}{\omega^2}-\frac{1}{\hbar^2\omega^2}\cos\theta_+}{\frac{1}{\hbar\omega}\sin\theta_+}{0}.\label{eq:mrc Y3 matrix}
+%		\end{align}
+%	\end{subequations}
 	Given Eqs.~\eqref{eq:mrc Y2 matrix} and \eqref{eq:mrc Y3 matrix}, $\vec{y}_2$ and $\vec{y}_3$ read, substituting $\theta_+$ by $\omega\tau_3$:
 	\begin{subequations}\label{eq:mrc y2 y3 vectors}
 		\begin{align}
@@ -2757,6 +2785,20 @@
 				&=Be^AB^{-1}.
 			\end{align}
 		\end{enumerate}
+	\end{proof}
+
+	\begin{lemma}\label{lem:appa [X,Y]_k}
+		For $M=\frac{1}{\hbar}Z-uY$, where $X$, $Y$, $Z$ are the skew--symmetric matrices corresponding to the usual orthonormal basis of $\R^3$, $\vecx$, $\vecy$, $\vecz$, it holds that:
+		\begin{subequations}\label{eq:appa [Y,X]_k}
+			\begin{align}
+				[Y,X]_{2n+1}&=\frac{(-1)^n\omega^{2n}}{\hbar}X,\\
+				[Y,X]_{2n}&=\frac{(-1)^n\omega^{2n-2}}{\hbar}\pn{\frac{1}{\hbar}Z+uY}.
+			\end{align}
+		\end{subequations}
+	\end{lemma}
+
+	\begin{proof}
+		\tbc
 	\end{proof}
 
 	\begin{lemma}\label{lem:appa cot eq negative}
