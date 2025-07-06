@@ -1,0 +1,271 @@
+\usepackage{afterpage, amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, colortbl, csvsimple-l3, esvect, extarrows, listings, longtable, makecell, mathtools, pdflscape, siunitx, stackengine, subcaption, tabularx, tcolorbox, tikz, xcolor, xfrac}
+\usepackage[toc, page]{appendix}
+\usepackage[inline]{enumitem}
+\usepackage{tcolorbox}
+\usepackage[margin=1.3in, marginparwidth=1.1in, marginparsep=0.15in]{geometry}
+\usepackage[colorlinks=true, allcolors=black, urlcolor=cyan!60!black, citecolor=cyan!60!black]{hyperref}
+
+\usepackage[backend=biber, sorting=none]{biblatex}
+\addbibresource{references.bib}
+
+\usetikzlibrary{calc}
+\usetikzlibrary{positioning}
+\usetikzlibrary{intersections}
+\usetikzlibrary{decorations.pathreplacing}
+
+\newcommand{\plotsetup}[6]{
+	\pgfmathsetmacro{\xleft}{#1}
+	\pgfmathsetmacro{\xright}{#2}
+	\pgfmathsetmacro{\ybot}{#3}
+	\pgfmathsetmacro{\ytop}{#4}
+	\draw[gray!25, thin] ({\xleft + 0.01}, {\ybot + 0.01}) grid ({\xright - 0.01}, {\ytop - 0.01});
+	\draw[gray!25, dashed, very thin, step = 0.5cm] ({\xleft + 0.01}, {\ybot + 0.01}) grid ({\xright - 0.01}, {\ytop - 0.01});
+	\draw[thick, ->] (\xleft,0) -- (\xright,0) node[pos=1, below]{#5};
+	\draw[thick, ->] (0,\ybot) -- (0,\ytop) node[pos=1, left]{#6};
+}
+
+\newcommand{\dueq}[2][]{\underset{#1}{\overset{#2}{=}}}
+
+\newcommand{\legendrule}[1]{{\color{#1}\rule[0.1ex]{1em}{1ex}}}
+
+\newcommand{\csvltbrtimings}[3]{%
+	\captionof{table}{#1}\label{#2}%
+	\csvreader[%
+	longtable=*{5}{l},%
+	table head=\toprule $v$ & $\tau_1$ & $\tau_2$ & $\tau_3$ & $T_k$ \\\midrule\endhead\multicolumn{5}{r}{{{\scriptsize \textit{ Continued on next page\ldots}}}} \\ \endfoot\bottomrule \endlastfoot,%
+	late after line=\csvifoddrow{\\}{\\\rowcolor{gray!15}},%
+	before reading={\catcode`\#=12},after reading={\catcode`\#=6},%
+	]%
+	{#3}{1=\ColOne, 2=\ColTwo, 3=\ColThree, 4=\ColFour, 5=\ColFive}%
+	{\ColOne & \ColTwo & \ColThree & \ColFour & \ColFive}%
+}%
+
+% Code inline blocks
+
+\newcommand\mystrut{\rule[-1pt]{0pt}{.8em}}
+
+\newtcbox{\code}{on line, boxrule=0pt, boxsep=0pt, top=2pt,
+	left=2pt, bottom=2pt, right=2pt, colback=gray!25, colframe=white,
+	fontupper={\ttfamily\mystrut}}
+
+
+\DeclareCaptionFormat{custom}
+{%
+	{\sf\footnotesize\textbf{#1#2}{#3}}
+}
+\captionsetup{format=custom}
+
+\definecolor{c1}{HTML}{ac0000}
+\definecolor{c2}{HTML}{0000ac}
+\definecolor{c3}{HTML}{00ac00}
+
+\definecolor{main}{HTML}{5a189a}
+\definecolor{secondary}{HTML}{ff8500}
+
+\DeclareFixedFont{\ttb}{T1}{txtt}{bx}{n}{8} % for bold
+\DeclareFixedFont{\ttm}{T1}{txtt}{m}{n}{8}  % for normal
+
+% Code listings
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{backcolour},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{magenta},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,         
+	breaklines=true,                 
+	captionpos=b,                    
+	keepspaces=true,                 
+	numbers=left,                    
+	numbersep=5pt,                  
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                  
+	tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\allowdisplaybreaks
+
+\title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot --- Metal Nanoparticle Structure Using Specifically Designed ``on-off'' Pulses\\{\small Draft Version}}
+\author{Vassilis Markos\\Supervisor: Emmanuel Paspalakis}
+\date{\today}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Tabular min width column type %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\let\endminwd\relax
+\newcolumntype{L}[1]{>{\collectcell\xminwd l{#1}}l<{\endminwd\endcollectcell}}
+\newcolumntype{C}[1]{>{\collectcell\xminwd c{#1}}c<{\endminwd\endcollectcell}}
+\newcolumntype{R}[1]{>{\collectcell\xminwd r{#1}}r<{\endminwd\endcollectcell}}
+\def\minwd#1#2#3\endminwd{\stackengine{0pt}{#3}{\rule{#2}{0pt}}{O}{#1}{F}{F}{L}}
+\newcommand\xminwd[1]{\minwd#1}
+
+\let\Re\relax
+\let\Im\relax
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Re}{Re}
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\Ei}{Ei}
+\DeclareMathOperator{\Cyc}{Cyc}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\proj}{proj}
+
+\renewcommand{\vec}[1]{{\boldsymbol{#1}}}
+
+\renewcommand{\appendixname}{Appendix}
+\renewcommand{\appendixtocname}{Appendix}
+\renewcommand{\appendixpagename}{Appendix}
+
+\newcommand{\lrapad}{\hphantom{{}\Leftrightarrow{}}}
+\newcommand{\eqpad}{\hphantom{{}\Leftrightarrow{}}}
+
+\newcommand{\Co}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Zpos}{\Z_{>0}}
+\newcommand{\mtwoc}{{\mathcal{M}_{2,2}(\Co)}}
+
+\newcommand{\ci}{{\mathcal{I}}}
+\newcommand{\ca}{{\mathcal{A}}}
+\newcommand{\lcal}{\mathcal{L}}
+
+\newcommand{\uo}{{u_{\omega}}}
+\newcommand{\uoo}{{u_{\omega+1}}}
+\newcommand{\uot}{{u_{\omega+2}}}
+
+\newcommand{\so}{{\sigma_{\omega}}}
+\newcommand{\soo}{{\sigma_{\omega+1}}}
+\newcommand{\sot}{{\sigma_{\omega+2}}}
+
+\newcommand{\Bc}{{\mathcal{B}}}
+
+\newcommand{\ad}{{\rm ad}}
+
+\newcommand{\bigO}{\mathcal{O}}
+
+\newcommand{\esqd}{E_{\rm SQD}}
+\newcommand{\psqd}{P_{\rm SQD}}
+\newcommand{\epseffs}{\ensuremath{\varepsilon_{{\rm eff}S}}}
+\newcommand{\epsenv}{\ensuremath{\varepsilon_{\rm env}}}
+\newcommand{\eext}{{E_{\rm ext}}}
+\newcommand{\emnpsqd}{E_{\rm MNP,SQD}}
+\newcommand{\pmnp}{P_{\rm MNP}}
+\newcommand{\emnp}{E_{\rm MNP}}
+
+\newcommand{\rcal}{\mathcal{R}}
+\newcommand{\isat}{{I_{\rm sat}}}
+
+\newcommand{\had}{H_{\rm ad}}
+\newcommand{\hadt}{H_{\rm ad}^{\tau}}
+\newcommand{\thad}{H_{\rm ad}^{(\tau)}}
+\newcommand{\hd}{H_{\rm D}}
+\newcommand{\hmax}{H_{\rm max}}
+
+\newcommand{\vecx}{{\hat{\vec{x}}}}
+\newcommand{\vecy}{{\hat{\vec{y}}}}
+\newcommand{\vecz}{{\hat{\vec{z}}}}
+\newcommand{\hatm}{{\hat{\vec{m}}}}
+
+\newcommand{\hatu}{{\hat{U}}}
+\newcommand{\hatuodd}{\hatu_{\rm odd}}
+\newcommand{\hatueven}{\hatu_{\rm even}}
+
+\newcommand{\vo}{{\hat{\vec{v}}_0}}
+\newcommand{\vpm}{{\hat{\vec{v}}_{\pm}}}
+\newcommand{\vp}{{\hat{\vec{v}}_{+}}}
+\newcommand{\vm}{{\hat{\vec{v}}_{-}}}
+
+\newcommand{\kon}{{E}}
+
+\newcommand{\bw}{\mathbf{W}}
+\newcommand{\bv}{\mathbf{v}}
+
+\newcommand{\uu}{{\uparrow\uparrow}}
+\newcommand{\ud}{{\uparrow\downarrow}}
+\newcommand{\du}{{\downarrow\uparrow}}
+\newcommand{\down}{{\downarrow\downarrow}}
+
+\newcommand{\avg}[1]{{\left\langle{#1}\right\rangle}}
+
+\newcommand{\bra}[1]{{\left\langle{#1}\right|}} 
+\newcommand{\ket}[1]{{\left|{#1}\right\rangle}} 
+\newcommand{\abs}[1]{{\left|{#1}\right|}}
+\newcommand{\ip}[2]{{\left\langle{#1}\left|\vphantom{{#1}#2}\right.{#2}\right\rangle}}
+\newcommand{\oip}[2]{\left\langle{#1},{#2}\right\rangle}
+\newcommand{\ep}[2]{{\left|\,{#1}\left\rangle\vphantom{#1}\vphantom{#2}\right\langle{#2}\,\right|}}
+\newcommand{\dCol}[2]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right]}}
+\newcommand{\ldCol}[2]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right.}}
+\newcommand{\rdCol}[2]{{\left.\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right]}}
+\newcommand{\dRow}[2]{{\left[{#1},{#2}\right]}}
+\newcommand{\tCol}[3]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2} \\[1.4ex]
+			{#3}
+		\end{array}\right]}}
+
+\newcommand{\qmatr}[4]{{\left[\begin{array}{cc}
+			{#1} & {#2}\\[1.4ex]
+			{#3} & {#4}
+		\end{array}\right]}}
+\newcommand{\tmatr}[9]{{\left[\begin{array}{*{9}{c}}
+			#1 & #2 & #3\\[1.4ex]
+			#4 & #5 & #6\\[1.4ex]
+			#7 & #8 & #9
+		\end{array}\right]}}
+
+\newcommand{\pn}[1]{\left({#1}\right)}
+\newcommand{\lpn}[1]{\left({#1}\right.}
+\newcommand{\rpn}[1]{\left.{#1}\right)}
+\newcommand{\qn}[1]{\left[{#1}\right]}
+\newcommand{\mn}[1]{\left\{{#1}\right\}}
+\newcommand{\norm}[1]{\left\lVert{#1}\right\rVert}
+\newcommand{\pd}[2]{\frac{\partial{#1}}{\partial{#2}}}
+\newcommand{\dd}[2]{\frac{d{#1}}{d{#2}}}
+
+\newcommand{\ibox}[3]{{\left[{#1}\right]_{#2}^{#3}}}
+
+\theoremstyle{definition}
+
+\newtheorem{problem}{Problem}
+\newtheorem{question}{Question}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{cor}{Corollary}[chapter]
+
+\theoremstyle{remark}
+\newtheorem*{hint}{Hint}
+\newtheorem*{comm}{Comment}
+
+\numberwithin{equation}{chapter}
+
+\tikzstyle{every picture}+=[remember picture,inner xsep=0,inner ysep=0.25ex]%
+
+%%%% Editor's commands %%%%
+\newcommand{\edcom}[1]{{\sf \par{\color{red}$>>>$ #1}}}
+\newcommand{\tbc}{\edcom{To be completed\ldots}}
+\newcommand{\ednote}[1]{\marginpar{\flushleft\tiny\sf\color{red}{#1}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%

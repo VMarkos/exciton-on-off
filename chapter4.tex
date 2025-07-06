@@ -1,0 +1,391 @@
+\documentclass[a4paper, 10pt]{report}
+
+\input{local_definitions.tex}
+
+\begin{document}
+	In this Chapter we apply the optimal pulses computed in Chapter~\ref{chap:Modified Roland Cerf Protocol} onto a specific structure comprising of a Semiconductor Quantum Dot (SQD) and a spherical Metal Nanoparticle (MNP). This is a structure that has been studied in previous works \cite{Paspalakis2013ControlgEP, Paspalakis2013ControlgEP} using various pulses and has proven to poses interesting properties. Our aim is to explore the effects of the optimal control pulses derived above on this hybrid structure.
+	%
+	%
+	%
+	\section{Derivation Of System Dynamics}\label{sec:Derivation-Of-System-Dynamics}
+	%
+	Consider a hybrid structure as the one described in \cite{Paspalakis2013ControlgEP}, where a spherical Metal Nanoparticle (MNP) of radius $a>0$ interacts with a small Semiconductor Quantum Dot (SQD) of significantly smaller radius $0<b\ll a$. Let $\epsenv$ be the (real) dielectric constant of the environment the two parts reside in and denote by $R>0$ the center--to--center distance between the two. We model the SQD as a two--level system, denoting by $\ket{0}$ its ground state and by $\ket{1}$ its first excited state. The system interacts with a linearly polarised oscillating electromagnetic field given by:
+	\begin{equation}\label{eq:201}
+		\vec{\eext}(t)=\hat{z}E_0f(t)\cos\pn{\omega t+\phi(t)},
+	\end{equation}
+	where $E_0$ is the electric field's amplitude, $f(t)$ the (dimensionless) field's envelope and $\phi(t)$ a time--dependent phase (``chirp''). For this hybrid system we assume that any dynamics emerge from the two levels, $\ket{0}$, and $\ket{1}$, and the induced oscillating dipole moment. Further, let $\varepsilon_m(\omega)$ be the dielectric function of the MNP and $\varepsilon_S$ be the dielectric constant of the SQD. In this context, the corresponding Hamiltonian reads \cite{Stefanatos2022EfficientEG,Paspalakis2013ControlgEP}:
+	\begin{equation}\label{eq:202}
+		H=\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}},
+	\end{equation}
+	where $\mu$ is the dipole moment of the SQD corresponding to the single exciton transition, $\esqd$ is the electric field induced by the SQD. This electric field consists of the applied external field, $\eext$, and the field induced by the polarization of the MNP due to the SQD, $\emnpsqd$. Under the dipole approximation, this can be expressed as follows:
+	\begin{equation}\label{eq:sys esqd under dipole}
+		\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}},
+	\end{equation}
+	where $\pmnp$ is the polarization of the MNP. Following \cite{Artuso2010StronglyCQ}, we separate frequency contributions with respect to their sign making the sign convention $\Im(\epsenv(\omega))>0$ for $\omega>0$, hence we obtain, as in \cite{Landau1984ElectrodynamicsCM}:
+	\begin{equation}\label{eq:sys pmnp pos neg}
+		\pmnp=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^-e^{i(\omega t+\phi(t))}},
+	\end{equation}
+	where $\emnp$ is the total field felt by the MNP and $\emnp^+$ and $\emnp^-$ are the positive and negative frequency contributions of this field, respectively. As with $\esqd$ in Eq.~\eqref{eq:sys esqd under dipole}, $\emnp$ can be expressed as follows:
+	\begin{equation}\label{eq:sys emnp under dipole}
+		\emnp=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3},
+	\end{equation}
+	where $\psqd$ is the polarization of the SQD. Following \cite{Yariv1989QuantumE}, it is convenient to express $\psqd$ in terms of the density operator elements as follows:
+	\begin{equation}\label{eq:sys psqd as density matrix}
+		\psqd=\mu(\sigma_{01}+\rho_{10}).
+	\end{equation}
+	So, substituting Eq.~\eqref{eq:sys psqd as density matrix} into Eq.~\eqref{eq:sys emnp under dipole} we obtain the following expression for $\emnp$:
+	\begin{align}\notag
+		\emnp&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3}\xlongequal{\eqref{eq:sys psqd as density matrix}}\\
+		&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}(\rho_{01}+\rho_{10}).\label{eq:sys emnp as rho}
+	\end{align}
+	Then, we would like to substitute Eq.~\eqref{eq:sys emnp as rho} to Eq.~\eqref{eq:sys pmnp pos neg} to obtain a similar expression of $\pmnp$ in terms of $\rho_{01}$ and $\rho_{10}$. To that end, we first split $\eext$ into positive and negative frequency parts as follows:
+	\begin{align}\notag
+		\eext(t)&=\hat{z}E_0\cos\pn{\omega t+\phi(t)}=\\\notag
+		&=\hat{z}E_0\frac{e^{i\pn{\omega t+\phi(t)}}+e^{-i\pn{\omega t+\phi(t)}}}{2}=\\
+		&=\hat{z}\pn{\frac{E_0}{2}e^{i\pn{\omega t+\phi(t)}}+\frac{E_0}{2}e^{-i\pn{\omega t+\phi(t)}}}.\label{eq:sys eext pos neg}
+	\end{align}
+	Then, we substitute Eq.~\eqref{eq:sys eext pos neg} to Eq.~\eqref{eq:sys emnp as rho} to obtain:
+	\begin{align}\notag
+		\emnp&=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}(\rho_{01}+\rho_{10})=\\\notag
+		&=\frac{E_0}{2}e^{i\pn{\omega t+\phi(t)}}+\frac{E_0}{2}e^{-i\pn{\omega t+\phi(t)}}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}(\rho_{01}+\rho_{10})=\\\notag
+		&=\frac{E_0}{2}e^{i\pn{\omega t+\phi(t)}}+\frac{E_0}{2}e^{-i\pn{\omega t+\phi(t)}}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{01}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{10}=\\\notag
+		&=\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{01}e^{-i\pn{\omega t+\phi(t)}}}e^{i\pn{\omega t+\phi(t)}}+\\
+		&\eqpad+\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\rho_{10}e^{i\pn{\omega t+\phi(t)}}}e^{-i\pn{\omega t+\phi(t)}}.\label{eq:sys emnp pos neg}
+	\end{align}
+	Observe that, in Eq.~\eqref{eq:sys emnp pos neg} there appear the two slowly varying off--diagonal elements of the density matrix. So, denoting by $\sigma=\pn{\sigma_{ij}}_{i,j}$ this slowly varying density matrix variant, we can write Eq.~\eqref{eq:sys emnp pos neg} as follows:
+	\begin{equation}\label{eq:sys emnp pos neg sigma}
+		\emnp=\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{i\pn{\omega t+\phi(t)}}+\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{-i\pn{\omega t+\phi(t)}}.
+	\end{equation}
+	So, having expressed $\emnp$ as above, we first obtain:
+	\begin{subequations}\label{eq:sys emnp pos neg parts}
+		\begin{align}
+			\emnp^+&=\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01},\label{eq:sys emnp pos}\\
+			\emnp^-&=\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}.\label{eq:sys emnp neg}
+		\end{align}
+	\end{subequations}
+	Then, substituting Eqs.~\eqref{eq:sys emnp pos neg parts} into Eq.~\eqref{eq:sys pmnp pos neg} we obtain:
+	\begin{align}\notag
+		\pmnp&=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^- e^{i(\omega t+\phi(t))}}\\\notag
+		&=4\pi\epsenv a^3\lpn{\gamma\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}}+\\
+		&\eqpad\rpn{\gamma^*\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}.\label{eq:sys pmnp pos neg sigma}
+	\end{align}
+	Then, substituting Eq.~\eqref{eq:sys pmnp pos neg sigma} into Eq.~\eqref{eq:sys esqd under dipole} we obtain:
+	\begin{align}\notag
+		&\eqpad\esqd=\\\notag
+		&=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}}\xlongequal{\eqref{eq:sys pmnp pos neg sigma}}\\\notag
+		&=\frac{1}{\epseffs}\lpn{\eext+\frac{s_aa^3}{R^3}\lpn{\gamma\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}}\\\notag
+		&\eqpad+\rpn{\rpn{\gamma^*\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}}\xlongequal{\eqref{eq:sys eext pos neg}}\\\notag
+		&=\frac{1}{\epseffs}\lpn{\frac{E_0}{2}e^{i(\omega t+\phi(t))}+\frac{E_0}{2}e^{-i(\omega t+\phi(t))}+\frac{s_aa^3}{R^3}\lpn{\gamma\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}}\\\notag
+		&\eqpad+\rpn{\rpn{\gamma^*\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}}=\\\notag
+		&=\frac{1}{\epseffs}\lpn{\frac{E_0}{2}e^{i(\omega t+\phi(t))}+\frac{E_0}{2}e^{-i(\omega t+\phi(t))}+\frac{s_a\gamma a^3}{R^3}\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}\\\notag
+		&\eqpad+\rpn{\frac{s_a\gamma^*a^3}{R^3}\pn{\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a\mu}{\epseffs R^3}\sigma_{10}}e^{i(\omega t+\phi(t))}}=\\\notag
+		&=\frac{1}{\epseffs}\lpn{\pn{\pn{1+\frac{s_a\gamma a^3}{R^3}}\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu}{\epseffs R^6}\sigma_{01}}e^{-i(\omega t+\phi(t))}+}\\\notag
+		&\eqpad+\rpn{\pn{\pn{1+\frac{s_a\gamma^*a^3}{R^3}}\frac{E_0}{2}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma^*a^3\mu}{\epseffs R^6}\sigma_{10}}e^{i(\omega t+\phi(t))}}=\\\notag
+		&=\pn{\pn{1+\frac{s_a\gamma a^3}{R^3}}\frac{E_0}{2\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu}{\epseffs^2 R^6}\sigma_{01}}e^{-i(\omega t+\phi(t))}+\\\notag
+		&\eqpad+\pn{\pn{1+\frac{s_a\gamma^*a^3}{R^3}}\frac{E_0}{2\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma^*a^3\mu}{\epseffs^2 R^6}\sigma_{10}}e^{i(\omega t+\phi(t))}=\\\notag
+		&=\frac{\hbar}{\mu}\pn{\pn{1+\frac{s_a\gamma a^3}{R^3}}\frac{\mu E_0}{2\hbar\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu^2}{\hbar\epseffs^2 R^6}\sigma_{01}}e^{-i(\omega t+\phi(t))}+\\
+		&\eqpad+\pn{\pn{1+\frac{s_a\gamma^*a^3}{R^3}}\frac{\mu E_0}{2\hbar\epseffs}+\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma^*a^3\mu^2}{\hbar\epseffs^2 R^6}\sigma_{10}}e^{i(\omega t+\phi(t))}.\label{eq:sys esqd n=1 final}
+	\end{align}
+	Setting:
+	\begin{subequations}\label{eq:sys omega0 g1}
+		\begin{align}
+			\Omega_0&=\frac{\mu E_0}{\hbar\epseffs}\pn{1+\frac{s_a\gamma a^3}{R^3}},\label{eq:sys omega0}\\
+			G_1&=\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma a^3\mu^2}{\hbar\epseffs^2 R^6},\label{eq:sys g1}
+		\end{align}
+	\end{subequations}
+	we can re--write Eq.~\eqref{eq:sys esqd n=1 final}:
+	\begin{equation}\label{eq:sys esqd n=1 compact}
+		\esqd(t)=\frac{\hbar}{\mu}\pn{\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega_0^*}{2}+G_1^*\sigma_{01}(t)}e^{i(\omega t+\phi(t))}},
+	\end{equation}
+	which matches the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, we can consider a more general expression instead of $G_1$, capturing higher level interactions other than the dipole interaction, such as quadrupole, octapole and so on \cite{Mie1908BeitrageOM, Yan2008OpticalPC}:\ednote{Maybe include a derivation starting from the expression for the $\emnp$, as the one omitted by \cite{Yan2008OpticalPC}.}
+	\begin{equation}\label{eq:sys ginfty definition}
+		G=\sum_{k=1}^\infty\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
+	\end{equation}
+	As discussed in previous works, \cite{Stefanatos2022EfficientEG, Artuso2010StronglyCQ}, extreme high--order interactions appear to not affect system evolution in practice, so we shall use the following truncated version in our computations:
+	\begin{equation}\label{eq:sys gn definition}
+		G_N=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
+	\end{equation}
+	The exact value of $N$ is subject to investigation and fine tuning, depending on the numerical stability of the obtained solutions.
+	
+	Furthermore, we can also substitute the constant complex Rabi frequency, $\Omega_0$, by a more general time dependent Rabi frequency:
+	\begin{equation}\label{eq:sys time dependend rabi def}
+		\Omega(t)=\Omega_0 f(t),
+	\end{equation}
+	where $f(t)$ is the pulse's dimensionless envelope. Then, Eq.~\eqref{eq:sys esqd n=1 compact} reads:
+	\begin{equation}\label{eq:sys esqd gn compact}
+		\esqd(t)=\frac{\hbar}{\mu}\qn{\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}.
+	\end{equation}
+	In the above, $\sigma(t)=\sigma_{10}=\rho_{10}(t)e^{i(\omega t+\phi(t))}$ is the slowly varying off--diagonal element of the system's density matrix. Given that we have used the density matrix to express $\esqd$, we shall also express the dynamics of our system using $\sigma=(\sigma_{ij})_{i,j}$. We start by expressing the SQD--MNP system dynamics in terms of the regular density matrix, $\rho=(\rho_{ij})_{i,j}$ using the Liouville -- von Neumann equation:
+	\begin{equation}\label{eq:sys liouville von neumann eqn}
+		i\hbar\dot{\rho}=\qn{H,\rho}+i\hbar\lcal(\rho),
+	\end{equation}
+	where $[A,B]=AB-BA$ is the commutator of two operators\ednote{Move the commutator definition somewhere in the beginning of the thesis.} and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. We shall start by expressing the system dynamics ignoring any decays, i.e., through:
+	\begin{equation}\label{eq:sys von neumann eqn}
+		i\hbar\dot{\rho}=\qn{H,\rho}.
+	\end{equation}
+	To that end, we first compute:
+	\begin{subequations}\label{eq:sys h rho commutator}
+		\begin{align}
+			H\rho&\xlongequal{\eqref{eq:202}}\pn{\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}}\rho=\\\notag
+			&=\hbar\omega_0\ket{1}\bra{1}\rho-\mu\esqd(t)\pn{\ket{0}\bra{1}\rho+\ket{1}\bra{0}\rho}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
+			&=\hbar\omega_0\sum_{j=0}^1\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\sum_{j=0}^1\pn{\rho_{1j}\ket{0}\bra{j}+\rho_{0j}\ket{1}\bra{j}}=\\\notag
+			&=\sum_{j=0}^1\hbar\omega_0\rho_{1j}\ket{1}\bra{j}-\mu\esqd(t)\pn{\rho_{1j}\ket{0}\bra{j}+\rho_{0j}\ket{1}\bra{j}}=\\\notag
+			&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{10}\ket{0}\bra{0}+\rho_{00}\ket{1}\bra{0}}+\\
+			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho_{11}\ket{0}\bra{1}+\rho_{01}\ket{1}\bra{1}},\\\notag
+			\rho H&=\rho\pn{\hbar\omega_0\ket{1}\bra{1}-\mu\esqd(t)\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}}=\\\notag
+			&=\hbar\omega_0\rho\ket{1}\bra{1}-\mu\esqd(t)\pn{\rho\ket{0}\bra{1}+\rho\ket{1}\bra{0}}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
+			&=\hbar\omega_0\sum_{i=0}^1\rho_{i1}\ket{i}\bra{1}-\mu\esqd\sum_{i=0}^1\pn{\rho_{i0}\ket{i}\bra{1}+\rho_{i1}\ket{i}\bra{0}}=\\\notag
+			&=\sum_{i=0}^1\hbar\omega_0\rho_{i1}\ket{i}\bra{1}-\mu\esqd\pn{\rho_{i0}\ket{i}\bra{1}+\rho_{i1}\ket{i}\bra{0}}=\\\notag
+			&=\hbar\omega_0\rho_{01}\ket{0}\bra{1}-\mu\esqd\pn{\rho_{00}\ket{0}\bra{1}+\rho_{01}\ket{0}\bra{0}}+\\
+			&\eqpad+\hbar\omega_0\rho_{11}\ket{1}\bra{1}-\mu\esqd\pn{\rho_{10}\ket{1}\bra{1}+\rho_{11}\ket{1}\bra{0}}.
+		\end{align}
+	\end{subequations}
+	Given Eqs.~\eqref{eq:sys h rho commutator}, we can compute the commutator, $[H,\rho]$ as follows:
+	\begin{align}\notag
+		[H,\rho]&=H\rho-\rho H=\\\notag
+		&=\hbar\omega_0\rho_{10}\ket{1}\bra{0}-\mu\esqd(t)\pn{\rho_{10}\ket{0}\bra{0}+\rho_{00}\ket{1}\bra{0}}+\\\notag
+		&\eqpad+\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}-\mu\esqd(t)\pn{\rho_{11}\ket{0}\bra{1}+\rho_{01}\ket{1}\bra{1}}\\\notag
+		&\eqpad-\hbar\omega_0\rho_{01}\ket{0}\bra{1}+\mu\esqd\pn{\rho_{00}\ket{0}\bra{1}+\rho_{01}\ket{0}\bra{0}}\\\notag
+		&\eqpad-\cancel{\hbar\omega_0\rho_{11}\ket{1}\bra{1}}+\mu\esqd\pn{\rho_{10}\ket{1}\bra{1}+\rho_{11}\ket{1}\bra{0}}=\\\notag
+		&=-\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{0}\bra{0}+\pn{-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11})}\ket{0}\bra{1}+\\
+		&\eqpad+\pn{\hbar\omega_0\rho_{10}-\mu\esqd\pn{\rho_{00}-\rho_{11}}}\ket{1}\bra{0}+\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{1}\bra{1}.
+	\end{align}
+	Then, the Liouville von--Neumann equation ignoring any decays reads:
+	\begin{align}\notag
+		i\hbar\dot{\rho}&=-\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{0}\bra{0}+\pn{-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11})}\ket{0}\bra{1}+\\
+		&\eqpad+\pn{\hbar\omega_0\rho_{10}-\mu\esqd\pn{\rho_{00}-\rho_{11}}}\ket{1}\bra{0}+\mu\esqd\pn{\rho_{10}-\rho_{01}}\ket{1}\bra{1}.\label{eq:sys liouville von-neumann no decay full}
+	\end{align}
+	Now, we introduce the slowly varying elements defined by:
+	\begin{subequations}\label{eq:sys slowly varying elements}
+		\begin{align}
+			\sigma_{00}&=\rho_{00},\\
+			\sigma_{01}&=e^{-i(\omega t+\phi(t))}\rho_{01},\\
+			\sigma_{10}&=e^{i(\omega t+\phi(t))}\rho_{10},\\
+			\sigma_{11}&=\rho_{11}.
+		\end{align}
+	\end{subequations}
+	Then, their time derivatives read:
+	\begin{subequations}\label{eq:sys slowly varying elements derivatives}
+		\begin{align}
+			\dot{\sigma}_{00}&=\dot{\rho}_{00},\\\notag
+			\dot{\sigma}_{01}&=-i\pn{\omega+\dot{\phi}(t)}e^{-i(\omega t+\phi(t))}\rho_{01}+e^{-i(\omega t+\phi(t))}\dot{\rho}_{01}=\\
+			&=-i\pn{\omega+\dot{\phi}(t)}\sigma_{01}+e^{-i(\omega t+\phi(t))}\dot{\rho}_{01},\\\notag
+			\dot{\sigma}_{10}&=i\pn{\omega+\dot{\phi}(t)}e^{i(\omega t+\phi(t))}\rho_{10}+e^{i(\omega t+\phi(t))}\dot{\rho}_{10}=\\
+			&=i\pn{\omega+\dot{\phi}(t)}\sigma_{10}+e^{i(\omega t+\phi(t))}\dot{\rho}_{10},\\
+			\dot{\sigma}_{11}&=\dot{\rho}_{11}.
+		\end{align}
+	\end{subequations}
+	In order to express system dynamics in terms of the slowly varying density matrix $\sigma$ we first express Eq.~\eqref{eq:sys liouville von-neumann no decay full}, as four distinct differential equations:
+	\begin{subequations}\label{eq:sys lvn rho}
+		\begin{align}
+			i\hbar\dot{\rho}_{00}&=-\mu\esqd(\rho_{10}-\rho_{01}),\label{eq:sys lvn rho 00}\\
+			i\hbar\dot{\rho}_{01}&=-\hbar\omega_0\rho_{01}+\mu\esqd\pn{\rho_{00}-\rho_{11}},\label{eq:sys lvn rho 01}\\
+			i\hbar\dot{\rho}_{10}&=\hbar\omega_0\rho_{10}-\mu\esqd\pn{\rho_{00}-\rho_{11}},\label{eq:sys lvn rho 10}\\
+			i\hbar\dot{\rho}_{11}&=\mu\esqd(\rho_{10}-\rho_{01}).\label{eq:sys lvn rho 11}
+		\end{align}
+	\end{subequations}
+	Then, we can compute system dynamics in terms of the slowly varying density matrix, $\sigma$, as follows, taking into account that $\rho_{10}=\rho_{01}^\dagger$ and, hence, that $\sigma_{10}=\sigma_{01}^\dagger$:
+	\begin{subequations}\label{eq:sys lvn sigma}
+		\begin{align}\notag
+			i\hbar\dot{\sigma}_{00}&=i\hbar\dot{\rho}_{00}\xlongequal{\eqref{eq:sys lvn rho 00}}\\\notag
+			&=-\mu\esqd(\rho_{10}-\rho_{01})=\\
+			&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\label{eq:sys lvn sigma 00}\\\notag
+			%%%
+			i\hbar\dot{\sigma}_{01}&=i\hbar\pn{-i\pn{\omega+\dot{\phi}(t)}\sigma_{01}+e^{-i(\omega t+\phi(t))}\dot{\rho}_{01}}=\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}+e^{-i(\omega t+\phi(t))}i\hbar\dot{\rho}_{01}\xlongequal{\eqref{eq:sys lvn rho 01}}\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}+e^{-i(\omega t+\phi(t))}\pn{-\hbar\omega_0\rho_{01}+\mu\esqd\pn{\rho_{00}-\rho_{11}}}=\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0e^{-i(\omega t+\phi(t))}\rho_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\rho_{00}-\rho_{11}}\\\notag
+			&=\hbar\omega\sigma_{01}+\hbar\dot{\phi}(t)\sigma_{01}-\hbar\omega_0\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}\\
+			&=\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 01}\\\notag
+			%%%
+			i\hbar\dot{\sigma}_{10}&=i\hbar\pn{\dot{\sigma}_{01}}^*=\\\notag
+			&=\pn{-i\hbar\sigma_{01}}^*=\\
+			&=-\hbar(\omega-\omega_0+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}.\label{eq:sys lvn sigma 10}\\\notag
+			%%%
+			i\hbar\dot{\sigma}_{11}&=i\hbar\dot{\rho}_{11}\xlongequal{\eqref{eq:sys lvn rho 11}}\\\notag
+			&=\mu\esqd(\rho_{10}-\rho_{01})=\\
+			&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\label{eq:sys lvn sigma 11}
+		\end{align}
+	\end{subequations}
+	
+	Regarding decays, in our case, we will consider ones introduced by spontaneous emission and (pure) dephasing, so, the Lindblad operator in this case takes the form (we use the slowly varying density matrix, as above):
+	\begin{equation}\label{eq:sys lindblad as sum}
+		\lcal(\sigma)=\sum_{k=1}^n\gamma_k\pn{L_k\sigma L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\sigma}},
+	\end{equation}
+	where $\mn{A,B}=AB+BA$ is the anti--commutator of $A,B$. In our case, we consider $n=2$, $L_1=\ket{0}\bra{1}$, $L_2=\sigma_z$, $\gamma_1=\Gamma_{21}$, and $\gamma_2=\frac{\gamma_{12}'}{2}$, where $\sigma_z$ is the $z$ Pauli matrix, $\Gamma_{21}$ is the spontaneous emission rate and $\gamma_{12}'$ is the pure dephasing rate\footnote{As a piece of intuition behind the choices for $L_1$, $L_2$, $L_1$ corresponds to interaction between $\ket{0}$ and $\ket{1}$ while $L_2$ captures mostly population transfer between $\ket{0}$ and $\ket{1}$ due to pure dephasing, hence the corresponding $\gamma_i$ coefficients.}. We can expand the above sum and compute the matrix form of $\lcal(\sigma)$ as follows:
+	\begin{subequations}\label{eq:sys lindblad computation}
+		\begin{align}
+			L_1^\dagger&=\pn{\ket{0}\bra{1}}^\dagger=\ket{1}\bra{0},\\
+			L_2^\dagger&=\sigma_z^\dagger=\sigma_z,\\
+			L_1^\dagger L_1&=\pn{\ket{0}\bra{1}}^\dagger\ket{0}\bra{1}=\ket{1}\cancelto{0}{\ip{0}{0}}\bra{1}=\ket{1}\bra{1},\\
+			L_2^\dagger L_2&=\sigma_z^\dagger\sigma_z=\sigma_z\sigma_z=\sigma_z^2=I_2.
+		\end{align}
+	\end{subequations}
+	Then, using Eqs~\eqref{eq:sys lindblad computation}, we can compute the terms of the sum of Eq.~\eqref{eq:sys lindblad as sum}, as follows:
+	\begin{subequations}\label{eq:sys lindblad computation 2}
+		\begin{align}
+			L_1\sigma L_1^\dagger&=\ket{0}\bra{1}\sigma\ket{1}\bra{0}=\ket{0}\sigma_{11}\bra{0}=\sigma_{11}\ket{0}\bra{0},\\\notag
+			L_2\sigma L_2^\dagger&=\sigma_z\sigma\sigma_z=\\\notag
+			&=\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}\sigma\pn{\ket{0}\bra{0}-\ket{1}\bra{1}}=\\\notag
+			&=\ket{0}\bra{0}\sigma\ket{0}\bra{0}-\ket{0}\bra{0}\sigma\ket{1}\bra{1}-\ket{1}\bra{1}\sigma\ket{0}\bra{0}+\ket{1}\bra{1}\sigma\ket{1}\bra{1}=\\
+			&=\sigma_{00}\ket{0}\bra{0}-\sigma_{01}\ket{0}\bra{1}-\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1},\\\notag
+			\mn{L_1^\dagger L_1,\sigma}&=L_1^\dagger L_1\sigma+\sigma L_1^\dagger L_1=\\\notag
+			&=\ket{1}\bra{1}\sigma+\sigma\ket{1}\bra{1}\xlongequal{\eqref{eq:appa matrix braket elements}}\\\notag
+			&=\sum_{j=0}^1\sigma_{1j}\ket{1}\bra{j}+\sum_{i=0}^1\sigma_{i1}\ket{i}\bra{1}=\\\notag
+			&=\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1}+\sigma_{01}\ket{0}\bra{1}+\sigma_{11}\ket{1}\bra{1}=\\
+			&=\sigma_{10}\ket{1}\bra{0}+\sigma_{01}\ket{0}\bra{1}+2\sigma_{11}\ket{1}\bra{1}.\\\notag
+			\mn{L_2^\dagger L_2,\sigma}&=L_2^\dagger L_2\sigma+\sigma L_2^\dagger L_2=\\\notag
+			&=I_2\sigma+\sigma I_2=\\
+			&=2\sigma.
+		\end{align}
+	\end{subequations}
+	So, we substitute Eqs.~\eqref{eq:sys lindblad computation 2} into Eq.~\eqref{eq:sys lindblad as sum} to obtain:
+	\begin{align}\notag
+		\lcal(\sigma)&=\sum_{k=1}^n\gamma_k\pn{L_k\sigma L_k^\dagger-\frac{1}{2}\mn{L_k^\dagger L_k,\sigma}}=\\\notag
+		&=\gamma_1\pn{L_1\sigma L_1^\dagger-\frac{1}{2}\mn{L_1^\dagger L_1,\sigma}}+\gamma_2\pn{L_2\sigma L_2^\dagger-\frac{1}{2}\mn{L_2^\dagger L_2,\sigma}}=\\\notag
+		&=\gamma_1\pn{\sigma_{11}\ket{0}\bra{0}-\frac{1}{2}\pn{\sigma_{10}\ket{1}\bra{0}+\sigma_{01}\ket{0}\bra{1}+2\sigma_{11}\ket{1}\bra{1}}}+\\\notag
+		&\eqpad+\gamma_2\pn{\sigma_{00}\ket{0}\bra{0}-\sigma_{01}\ket{0}\bra{1}-\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1}-\frac{1}{2}2\sigma}=\\\notag
+		&=\gamma_1\pn{\sigma_{11}\ket{0}\bra{0}-\frac{1}{2}\sigma_{10}\ket{1}\bra{0}-\frac{1}{2}\sigma_{01}\ket{0}\bra{1}-\sigma_{11}\ket{1}\bra{1}}+\\\notag
+		&\eqpad+\gamma_2\pn{\sigma_{00}\ket{0}\bra{0}-\sigma_{01}\ket{0}\bra{1}-\sigma_{10}\ket{1}\bra{0}+\sigma_{11}\ket{1}\bra{1}-\sigma}\xlongequal{\sigma=\sum_{i,j=0}^1\sigma_{ij}\ket{i}\bra{j}}\\\notag
+		&=\gamma_1\pn{\sigma_{11}\ket{0}\bra{0}-\frac{1}{2}\sigma_{01}\ket{0}\bra{1}-\frac{1}{2}\sigma_{10}\ket{1}\bra{0}-\sigma_{11}\ket{1}\bra{1}}+\\\notag
+		&\eqpad-2\gamma_2\pn{\sigma_{01}\ket{0}\bra{1}+\sigma_{10}\ket{1}\bra{0}}=\\
+		&=\gamma_1\sigma_{11}\ket{0}\bra{0}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{01}\ket{0}\bra{1}-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{10}\ket{1}\bra{0}-\gamma_1\sigma_{11}\ket{1}\bra{1}.\label{eq:sys lindblad as braket}
+	\end{align}
+	Eq.~\eqref{eq:sys lindblad as braket} can also be written in matrix notation as:
+	\begin{equation}
+		\lcal(\sigma)=\qmatr{\gamma_1\sigma_{11}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{01}}{-\pn{\frac{\gamma_1}{2}+2\gamma_2}\sigma_{10}}{-\gamma_1\sigma_{11}}.
+	\end{equation}
+	
+	Denoting by $T_1,T_2$ the spontaneous emission and dephasing relaxation times, respectively, i.e.:
+	\begin{subequations}\label{eq:sys decay times}
+		\begin{align}
+			\frac{1}{T_1}&=\frac{1}{\gamma_1},\\
+			\frac{1}{T_2}&=\frac{\gamma_1}{2}+2\gamma_2,
+		\end{align}
+	\end{subequations}
+	we can express $\lcal(\sigma)$ as follows:
+	\begin{equation}\label{eq:207}
+		\lcal(\sigma)=\qmatr{\frac{1}{T_1}\sigma_{11}}{-\frac{1}{T_2}\sigma_{01}}{-\frac{1}{T_2}\sigma_{10}}{-\frac{1}{T_1}\sigma_{11}},
+	\end{equation}
+	So, adding the corresponding elements of $i\hbar\lcal(\sigma)$ to the RHS of Eqs.~\eqref{eq:sys lvn sigma}, we obtain the full system dynamics, including any decays of interest:
+	\begin{subequations}\label{eq:sys system dynamics full}
+		\begin{align}
+			i\hbar\dot{\sigma}_{00}&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{i\hbar}{T_1}\sigma_{11},\label{eq:sys system dynamics full a}\\
+			%%%
+			i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{01}.\label{eq:sys system dynamics full b}\\
+			%%%
+			i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{i\hbar}{T_2}\sigma_{10}.\label{eq:sys system dynamics full c}\\
+			%%%
+			i\hbar\dot{\sigma}_{11}&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}-\frac{i\hbar}{T_1}\sigma_{11},\label{eq:sys system dynamics full d}
+		\end{align}
+	\end{subequations}
+	where, by $\delta=\omega-\omega_0$, we denote the (constant) detuning between the external electric field and the SQD. Dividing both sides in all equations by $i\hbar$ yields:
+	\begin{subequations}\label{eq:sys system dynamics no hbar}
+		\begin{align}
+			\dot{\sigma}_{00}&=i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{1}{T_1}\sigma_{11},\label{eq:sys system dynamics no hbar a}\\
+			%%%
+			\dot{\sigma}_{01}&=-i(\delta+\dot{\phi}(t))\sigma_{01}-i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{01}.\label{eq:sys system dynamics no hbar b}\\
+			%%%
+			\dot{\sigma}_{10}&=i(\delta+\dot{\phi}(t))\sigma_{10}+i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}}-\frac{1}{T_2}\sigma_{10}.\label{eq:sys system dynamics no hbar c}\\
+			%%%
+			\dot{\sigma}_{11}&=-i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}-\frac{1}{T_1}\sigma_{11},\label{eq:sys system dynamics no hbar d}
+		\end{align}
+	\end{subequations}
+	
+	Now, observe that Eq.~\eqref{eq:sys system dynamics no hbar c} is the complex conjugate of Eq.~\eqref{eq:sys system dynamics no hbar b}, so we can drop either of the two, say the latter, and maintain the other three. Furthermore, the repeated occurrences of:
+	\begin{equation}\label{eq:sys population difference def}
+		\Delta:=\sigma_{00}-\sigma_{11}=\rho_{00}-\rho_{11},
+	\end{equation}
+	inspire us to subtract Eq.~\eqref{eq:sys system dynamics no hbar d} from Eq.~\eqref{eq:sys system dynamics no hbar a} to obtain:
+	\begin{equation}\label{eq:sys population difference as sigma}
+		\dot{\sigma}_{00}-\dot{\sigma}_{11}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}}+\frac{2}{T_1}\sigma_{11}.
+	\end{equation}
+	Abusing notation for a moment by setting\footnote{We have already denoted the slowly varying density matrix by $\sigma$ and now we are also denoting, for notational simplicity, one of its off--diagonal elements by $\sigma$, as well. In the sequel, if not mentioned otherwise, $\sigma$ has the latter meaning, i.e., $\sigma:=\sigma_{10}$.} $\sigma=\sigma_{10}$, so $\sigma^*=\sigma_{01}$, we can re--write Eq.~\eqref{eq:sys population difference as sigma} as follows:
+	\begin{equation}\label{eq:sys population difference pre pre final}
+		\dot{\Delta}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{2}{T_1}\sigma_{11}.
+	\end{equation}
+	Recall also that:
+	\begin{equation}\label{eq:sys sigma delta 1}
+		\sigma_{00}+\sigma_{11}=\rho_{00}+\rho_{11}=1,
+	\end{equation}
+	so, since:
+	\begin{equation}\label{eq:sys sigma delta 2}
+		\sigma_{00}-\sigma_{11}=\Delta,
+	\end{equation}
+	by subtracting Eq.~\eqref{eq:sys sigma delta 2} from Eq.~\eqref{eq:sys sigma delta 1} we obtain:
+	\begin{equation}
+		2\sigma_{11}=1-\Delta.
+	\end{equation}
+	Thus, Eq.~\eqref{eq:sys population difference pre pre final} reads:
+	\begin{equation}\label{eq:sys population difference pre final}
+		\dot{\Delta}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-\Delta}{T_1}.
+	\end{equation}
+	Also, Eq.~\eqref{eq:sys system dynamics no hbar c} reads, in terms of $\sigma$ and $\Delta$:
+	\begin{equation}\label{eq:sys sigma pre final}
+		\dot{\sigma}=i(\delta+\dot{\phi}(t))\sigma^*+i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\Delta-\frac{1}{T_2}\sigma.
+	\end{equation}
+	Now, it will be convenient in the sequel to work under the Rotating Wave Approximation (RWA), in which we omit any higher frequency contributions. Under RWA, we can make the following approximations:
+	\begin{subequations}\label{eq:sys rwa esqd}
+		\begin{align}\notag
+			&\eqpad\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}\xlongequal{\eqref{eq:sys esqd gn compact}}\\\notag
+			&=\qn{\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}e^{i(\omega t+\phi(t))}=\\\notag
+			&=\frac{\Omega(t)}{2}+G_N\sigma(t)+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{2i(\omega t+\phi(t))}\approx\\
+			&\approx \frac{\Omega(t)}{2}+G_N\sigma(t),\label{eq:sys rwa esqd a}\\\notag
+			&\eqpad \frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}\xlongequal{\eqref{eq:sys esqd gn compact}}\\\notag
+			&=\qn{\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)}e^{i(\omega t+\phi(t))}}e^{-i(\omega t+\phi(t))}=\\\notag
+			&=\pn{\frac{\Omega(t)}{2}+G_N\sigma(t)}e^{-2i(\omega t+\phi(t))}+\frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t)\approx\\
+			&\approx \frac{\Omega^*(t)}{2}+G_N^*\sigma^*(t).\label{eq:sys rwa esqd b}
+		\end{align}
+	\end{subequations}
+	So, given the above, Eq.~\eqref{eq:sys population difference pre final} reads:
+	\begin{align}\notag
+		\dot{\Delta}&=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-\Delta}{T_1}=\\\notag
+		&=2i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\sigma-2i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\sigma^*+\frac{1-\Delta}{T_1}\xlongequal{\eqref{eq:sys rwa esqd}}\\\notag
+		&=2i\pn{\frac{\Omega^*}{2}+G^*_N\sigma^*}\sigma-2i\pn{\frac{\Omega}{2}+G_N\sigma}\sigma^*+\frac{1-\Delta}{T_1}=\\\notag
+		&=i\Omega^*\sigma-2iG_N^*\sigma^*\sigma-i\Omega\sigma^*+2iG_N\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\\notag
+		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(G_N-G_N^*)\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\\notag
+		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(2\Im G_N)\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\
+		&=i\Omega^*\sigma-i\Omega\sigma^*+4iG_{N,I}\sigma^*\sigma+\frac{1-\Delta}{T_1},\label{eq:sys population difference final}
+	\end{align}
+	where, for convenience, we have set $\Im G_N=G_{N,I}$ and $\Re G_N=G_{N,R}$. Similarly, we can simplify Eq.~\eqref{eq:sys sigma pre final} using the RWA approximation expressions from Eqs.~\eqref{eq:sys rwa esqd}:
+	\begin{align}\notag
+		\dot{\sigma}&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\pn{\frac{\Omega}{2}+G_N\sigma}\Delta-\frac{1}{T_2}\sigma=\\
+		&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\frac{\Omega}{2}\Delta+iG_N\sigma\Delta-\frac{1}{T_2}\sigma.\label{eq:sys sigma final}
+	\end{align}
+	So, summarizing the above, system dynamics can be fully captured by the following two dimensional non--linear system with the population difference, $\Delta(t)$, and one of the two off--diagonal slowly varying density matrix elements, $\sigma(t):=\sigma_{10}(t)$:
+	\begin{subequations}\label{eq:sys system dynamics final}
+		\begin{align}
+			\dot{\Delta}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4iG_{N,I}\sigma^*(t)\sigma(t)+\frac{1-\Delta(t)}{T_1},\\
+			\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t)+iG_N\sigma(t)\Delta(t).
+		\end{align}
+	\end{subequations}
+	%
+	%
+	%
+	\section{Modified RC Protocol Application On The SQD--MNP System}\label{sec:Modified-RC-Protocol-Application-On-The-SQD--MNP-System}
+	%
+	Having fully described the dynamics of the SQD--MNP system, as in Eqs.~\eqref{eq:sys system dynamics final}, we will now proceed to apply the optimal pulse sequences computed in Chapter~\ref{chap:Modified Roland Cerf Protocol} on it. To that end, recall that the optimal pulse sequences computed are of a bang--bang shape, in the sense that the optimal pulse sequence has the form of Eq.~\eqref{eq:mrc optimal u}, also depicted in Figure~\ref{fig:mrc optimal u shape}:
+	\begin{equation}
+		u(\tau)=\begin{cases}
+			v & \tau\in[0,T]\setminus\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}\\
+			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
+		\end{cases}.
+	\end{equation}
+	Values for the optimal timings are presented in Appendix~\ref{app:Numerical Results}. The rescaled time, $\tau$, in which the above are expressed, is related to the original time--frame, $t$, by Eq.~\eqref{eq:rc tau def}:
+	\begin{equation}
+		d\tau=\frac{\Omega}{\sin\theta}dt.
+	\end{equation}
+	Related to the system's parameters, $u(\tau)$ is expressed in terms of the polar angle, $\theta$, as follows:
+	\begin{equation}
+		u(\tau)=-\theta(\tau)^\prime=\dd{}{\tau}\theta(\tau).
+	\end{equation}
+	Then, in the original time frame, the time derivative of the polar angle $\theta$ reads, as per Eq.~\eqref{eq:rc theta tau}:
+	\begin{equation}\label{eq:sys theta dot}
+		\dot{\theta}=\frac{\Omega}{\sin\theta}\theta^\prime\Rightarrow\theta^\prime=\frac{\sin\theta}{\Omega}\dot{\theta}.
+	\end{equation}
+	So, combining the above, we obtain an expression for the control function $u$ in the original time frame:
+	\begin{equation}\label{eq:sys u original t}
+		u(t)=-\frac{\sin\theta(t)}{\abs{\Omega(t)}}\dot{\theta}(t).
+	\end{equation}
+	Observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $\Delta$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, where $\Omega_0$ is 
+\end{document}

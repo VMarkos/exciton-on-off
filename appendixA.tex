@@ -1,0 +1,828 @@
+\documentclass[a4paper, 10pt]{report}
+
+\input{local_definitions.tex}
+
+\begin{document}
+
+In this Appendix we present any mathematical results utilized throughout this thesis.
+
+\begin{lemma}\label{lem:eigenstuff}
+	For a two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ its characteristic polynomial is given by:
+	\begin{equation}\label{eq:appa char polynomial}
+		\chi_A(x)=x^2-\tr A x+\det A,
+	\end{equation}
+	where $\tr A=a_{11}+a_{22}$ is the trace of $A$ and $\det A=a_{11}a_{22}-a_{12}a_{21}$. Moreover, its eigenvalues $\lambda_{\pm}$ are given by:
+	\begin{equation}
+		\lambda_{\pm}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2},
+	\end{equation}
+	while the corresponding normalized eigenvectors $v_{\pm}$ are given by:
+	\begin{equation}\label{eq:appa eigenvectors generic}
+		v_{\pm}=\frac{1}{\sqrt{a_{12}^2+(a_{11}-\lambda_{\pm})^2}}\dCol{a_{12}}{a_{11}-\lambda_{\pm}}=\frac{1}{\sqrt{a_{21}^2+(a_{22}-\lambda_{\pm})^2}}\dCol{a_{22}-\lambda_{\pm}}{a_{21}}.
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	We start by proving \eqref{eq:appa char polynomial}. By definition, we have:\ednote{Again, define here if not elsewhere above the notation $I_n$ for the identity matrix of dimension $n$.}
+	\begin{align}\notag
+		\chi_A(x)&=\det\pn{A-xI_2}=\\\notag
+		&=\det\qmatr{a_{11}-x}{a_{12}}{a_{21}}{a_{22}-x}=\\\notag
+		&=(a_{11}-x)(a_{22}-x)-a_{12}a_{21}=\\\notag
+		&=x^2-(a_{11}+a_{22})x+a_{11}a_{22}-a_{12}a_{21}=\\
+		&=x^2-\tr Ax+\det A.
+	\end{align}
+	As far as the corresponding eigenvalues are concerned, we compute the roots of $\chi_A$:
+	\begin{equation}
+		\lambda_{\pm}=\frac{-(-\tr A)\pm\sqrt{(\tr A)^2-4\det A}}{2\cdot 1}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2}.
+	\end{equation}
+	To compute the eigenvectors we have to solve the degenerate system\footnote{Since $\det(A-\lambda I_2)=\chi_A(\lambda_{\pm})=0$, so the two equations are linearly dependent.}:
+	\begin{align}\notag
+		(A-\lambda_{\pm}I_2)\vec{x}=\vec{0}&\Leftrightarrow\qmatr{a_{11}-\lambda_{\pm}}{a_{12}}{a_{21}}{a_{22}-\lambda_{\pm}}\dCol{x_1}{x_2}=\dCol{0}{0}\\\notag
+		&\Leftrightarrow\begin{cases}
+			(a_{11}-\lambda_{\pm})x_1+a_{12}x_2=0\\
+			a_{21}x_1+(a_{22}-\lambda_{\pm})x_2=0
+		\end{cases}.
+	\end{align}
+	Since the two equations are linearly dependent, we can solve whichever of the two to compute $\vec{x}$. Using the first one we can obtain:
+	\begin{equation}
+		x_1=a_{12},\quad x_{2}=a_{11}-\lambda_{\pm},
+	\end{equation}
+	while using the second one we can obtain:
+	\begin{equation}
+		x_1=a_{22}-\lambda_{\pm},\quad x_2=a_{21}.
+	\end{equation}
+	Normalizing both solutions we obtain, as required:
+	\begin{equation}
+		v_{\pm}=\frac{1}{\sqrt{\abs{a_{12}}^2+\abs{a_{11}-\lambda_{\pm}}^2}}\dCol{a_{12}}{a_{11}-\lambda_{\pm}}=\frac{1}{\sqrt{\abs{a_{21}}^2+\abs{a_{22}-\lambda_{\pm}}^2}}\dCol{a_{22}-\lambda_{\pm}}{a_{21}}.
+	\end{equation}
+\end{proof}
+
+\begin{cor}[of Lemma~\ref{lem:eigenstuff}]\label{cor:trig eigenvectors complex}
+	For a Hermitian and traceless ($\tr A=0$) two--dimensional square matrix $A=(a_{ij})\in\Co^{2\times 2}$ the normalized eigenvectors can be written in the form:
+	\begin{equation}\label{eq:appa trigonometric eigenvectors}
+		v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}e^{i\varphi}},\quad v_-=\dCol{\sin\frac{\theta}{2}e^{-i\varphi}}{-\cos\frac{\theta}{2}},
+	\end{equation}
+	where:
+	\begin{equation}
+		\theta=\arccot\frac{a_{11}}{\abs{a_{21}}},
+	\end{equation}
+	and $a_{21}=\abs{a_{21}}e^{i\varphi}$.
+\end{cor}
+
+\begin{proof}
+	Since $A$ is Hermitian, $a_{12}=a_{21}^*=\abs{a_{21}}e^{-i\varphi}$. Also, observe that, using Vieta's formulas, $\lambda_++\lambda_-=\tr A=0$, so:
+	\begin{equation}
+		\pn{a_{11}-\lambda_{\pm}}+\pn{a_{22}-\lambda_{\mp}}=a_{11}+a_{22}-(\lambda_{\pm}+\lambda_{\mp})=\tr A-\tr A=0.
+	\end{equation}
+	In particular:
+	\begin{equation}\label{eq:appa root symmetry}
+		a_{11}-\lambda_-=-\pn{a_{22}-\lambda_+}.
+	\end{equation}
+	So, given Eq.~\eqref{eq:appa root symmetry}, Eq.~\eqref{eq:appa eigenvectors generic} reads:
+	\begin{subequations}\label{eq:appa initial eigenvectors}
+		\begin{equation}
+			v_{+}=\frac{1}{\sqrt{\abs{a_{21}}^2+\abs{a_{22}-\lambda_{+}}^2}}\dCol{a_{22}-\lambda_{+}}{\abs{a_{21}}e^{i\varphi}}.
+		\end{equation}
+		\begin{equation}
+			v_{-}=\frac{1}{\sqrt{\abs{a_{21}}^2+\abs{a_{22}-\lambda_+}^2}}\dCol{\abs{a_{21}}e^{-i\varphi}}{-(a_{22}-\lambda_+)}.
+		\end{equation}
+	\end{subequations}
+	Also, since $\tr A=0\Leftrightarrow a_{22}=-a_{11}$:
+	\begin{equation}
+		\lambda_{\pm}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2}=\pm\sqrt{-\det A}=\pm\sqrt{a_{11}^2+\abs{a_{21}}^2}=\pm\sqrt{a_{22}^2+\abs{a_{21}}^2}.
+	\end{equation}
+	Furthermore:
+	\begin{align}\notag
+		\abs{a_{21}}^2+\pn{a_{22}-\lambda_{+}}^2&=\abs{a_{21}}^2+a_{22}^2-2a_{22}\lambda_{+}+\lambda_{+}^2=\\\notag
+		&=2\lambda_{+}^2-2a_{22}\lambda_{+}=\\
+		&=2\lambda_{+}\pn{\lambda_{+}-a_{22}}.\label{eq:appa eigenlength}
+	\end{align}
+	Under the light of Eq.~\eqref{eq:appa eigenlength}, Eqs.~\eqref{eq:appa initial eigenvectors} read:
+	\begin{subequations}\label{eq:appa eigenvectors v2}
+		\begin{equation}
+			v_{+}=\frac{1}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}\dCol{a_{22}-\lambda_{+}}{\abs{a_{21}}e^{i\varphi}}.
+		\end{equation}
+		\begin{equation}
+			v_{-}=\frac{1}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}\dCol{\abs{a_{21}}e^{-i\varphi}}{-(a_{22}-\lambda_+)}.
+		\end{equation}
+	\end{subequations}
+	Now, setting $\theta=\arccot\frac{a_{11}}{\abs{a_{21}}}$ we get:
+	\begin{subequations}
+		\begin{align}
+			\cos\theta&=\cos\arccot\frac{a_{11}}{\abs{a_{21}}}=\frac{a_{11}}{\sqrt{a_{11}^2+\abs{a_{21}}^2}}=-\frac{a_{22}}{\lambda_{+}}.\label{eq:appa costheta}\\
+			\sin\theta&=\sin\arccot\frac{a_{11}}{\abs{a_{21}}}=\frac{\abs{a_{21}}}{\sqrt{a_{11}^2+\abs{a_{21}}^2}}=\frac{a_{21}}{\lambda_{+}}.\label{eq:appa sintheta}
+		\end{align}
+	\end{subequations}
+	For the corresponding half angle values, we have:
+	\begin{subequations}\label{eq:appa half angles}
+		\begin{align}\notag
+			\cos^2\frac{\theta}{2}&=\frac{1+\cos\theta}{2}\xlongequal{\eqref{eq:appa costheta}}\\\notag
+			&=\frac{1-\frac{a_{22}}{\lambda_{+}}}{2}=\\\notag
+			&=\frac{\lambda_{+}-a_{22}}{2\lambda_{+}}=\\
+			&=\frac{\pn{\lambda_{+}-a_{22}}^2}{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}.\\\notag
+			\sin^2\frac{\theta}{2}&=\frac{1-\cos\theta}{2}\xlongequal{\eqref{eq:appa sintheta}}\\\notag
+			&=\frac{1+\frac{a_{22}}{\lambda_{+}}}{2}=\\\notag
+			&=\frac{\lambda_{+}+a_{22}}{2\lambda_{+}}=\\\notag
+			&=\frac{\pn{\lambda_{+}-a_{22}}\pn{\lambda_{+}+a_{22}}}{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}=\\\notag
+			&=\frac{\lambda_{+}^2-a_{22}^2}{2\lambda_{+}^2-2a_{22}\lambda_{+}}=\\
+			&=\frac{\abs{a_{21}}^2}{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}.
+		\end{align}
+	\end{subequations}
+	With the appropriate sign choice on Eqs.~\eqref{eq:appa half angles} we finally obtain:
+	\begin{subequations}\label{eq:appa final half angles}
+		\begin{align}
+			\cos\frac{\theta}{2}&=\frac{a_{22}-\lambda_{+}}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}.\\
+			\sin\frac{\theta}{2}&=\frac{\abs{a_{21}}}{\sqrt{2\lambda_{+}\pn{\lambda_{+}-a_{22}}}}.
+		\end{align}
+	\end{subequations}
+	So, using Eqs.~\eqref{eq:appa final half angles}, Eqs.~\eqref{eq:appa eigenvectors v2} read:
+	\begin{equation}
+		v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}e^{i\varphi}},\quad v_-=\dCol{\sin\frac{\theta}{2}e^{-i\varphi}}{-\cos\frac{\theta}{2}}.
+	\end{equation}
+\end{proof}
+
+\begin{cor}[of Lemma~\ref{lem:eigenstuff}]\label{cor:trig eigenvectors}
+	For a symmetric and traceless ($\tr A=0$) two--dimensional square matrix $A=(a_{ij})\in\R^{2\times 2}$ the normalized eigenvectors can be written in the form:
+	\begin{equation}\label{eq:appa trigonometric eigenvectors real}
+		v_{+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\quad v_-=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}},
+	\end{equation}
+	where:
+	\begin{equation}
+		\theta=\arccot\frac{a_{11}}{a_{21}}.
+	\end{equation}
+\end{cor}
+
+\begin{proof}
+	Follows directly from Corollary~\ref{cor:trig eigenvectors complex} for $\varphi=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:appa skew-symmetric to cross-product}
+	If $M=(m_{ij})\in\R^{3\times 3}$ is a skew--symmetric matrix, i.e., $m_{ij}=-m_{ji}$, and $\vec{v}\in\Co^{3\times 1}$ is an arbitrary vector then:
+	\begin{equation}\label{eq:appa mult to cross}
+		M\vec{v}=\vec{m}\times\vec{v},
+	\end{equation}
+	where $\vec{m}=\qn{m_{32},-m_{31},m_{21}}^T=\qn{-m_{23},m_{13},-m_{12}}^T$.
+\end{lemma}
+
+\begin{proof}
+	We start by computing $M\vec{v}$, assuming $\vec{v}=\qn{v_1,v_2,v_3}^T$:
+	\begin{align}\notag
+		M\vec{v}&=\tmatr{0}{m_{12}}{m_{13}}{m_{21}}{0}{m_{23}}{m_{31}}{m_{32}}{0}\tCol{v_1}{v_2}{v_3}=\\\notag
+		&=\tCol{m_{12}v_2+m_{13}v_3}{m_{21}v_1+m_{23}v_3}{m_{31}v_1+m_{32}v_2}\xlongequal{m_{ij}=-m_{ji}}\\
+		&=\tCol{-m_{21}v_2-m_{31}v_3}{m_{21}v_1-m_{32}v_3}{m_{31}v_1+m_{32}v_2}.\label{eq:appa mv}
+	\end{align}
+	Similarly, computing $\vec{m}\times\vec{v}$ we get:
+	\begin{align}\notag
+		\vec{m}\times\vec{v}&=\qn{m_{32},-m_{31},m_{21}}^T\times\qn{v_1,v_2,v_3}^T=\\\notag
+		&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{m_{32}}{-m_{31}}{m_{21}}{v_1}{v_2}{v_3}=\\\notag
+		&=(-m_{31}v_3-m_{21}v_2)\vec{i}-(m_{32}v_3-m_{21}v_1)\vec{j}+(m_{32}v_2+m_{31}v_1)\vec{k}=\\
+		&=\tCol{-m_{31}v_3-m_{21}v_2}{-m_{32}v_3+m_{21}v_1}{m_{32}v_2+m_{31}v_1}.\label{eq:appa mcv}
+	\end{align}
+	Comparing \eqref{eq:appa mv} and \eqref{eq:appa mcv} we observe that:
+	\begin{equation}
+		M\vec{v}=\vec{m}\times\vec{v}.
+	\end{equation}
+	Finally, due to the skew--symmetry of $M$, it follows that:
+	\begin{equation}
+		\vec{m}=\qn{m_{32},-m_{31},m_{21}}^T=\qn{-m_{23},m_{13},-m_{12}}^T,
+	\end{equation}
+	which completes the proof.
+\end{proof}
+
+\begin{lemma}[Mixed product invariance under cyclic permutations]\label{lemma:mixed product cyclic permutation}
+	For any $\vec{a},\vec{b},\vec{c}\in\R^{3}$ if holds that:\ednote{Here we denote the real three dimensional space by $\R^3$, however all those vectors are implicitly columns in the rest of the thesis. Maybe then treat them as columns here as well for uniformity?}
+	\begin{equation}\label{eq:appa mixed product cyclic invariance}
+		\ip{\vec{a}}{\vec{b}\times\vec{c}}=\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}}.
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	Let $\vec{a}=\qn{a_1,a_2,a_3}^T$, $\vec{b}=\qn{b_1,b_2,b_3}^T$, $\vec{c}=\qn{c_1,c_2,c_3}^T$. Then:
+	\begin{subequations}\label{eq:appa cross products}
+		\begin{align}\notag
+			\vec{b}\times\vec{c}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{b_1}{b_2}{b_3}{c_1}{c_2}{c_3}=\\\notag
+			&=\pn{b_2c_3-b_3c_2}\vec{i}-\pn{b_1c_3-b_3c_1}\vec{j}+\pn{b_1c_2-b_2c_1}\vec{k}=\\
+			&=\tCol{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1},\\\notag
+			\vec{c}\times\vec{a}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{c_1}{c_2}{c_3}{a_1}{a_2}{a_3}=\\\notag
+			&=\pn{c_2a_3-c_3a_2}\vec{i}-\pn{c_1a_3-c_3a_1}\vec{j}+\pn{c_1a_2-c_2a_1}\vec{k}=\\
+			&=\tCol{c_2a_3-c_3a_2}{c_3a_1-c_1a_3}{c_1a_2-c_2a_1}.
+		\end{align}
+	\end{subequations}
+	Then, we compute the corresponding mixed products:
+	\begin{subequations}\label{eq:appa mixed products}
+		\begin{align}
+			\ip{\vec{a}}{\vec{b}\times\vec{c}}&=\qn{a_1,a_2,a_3}\tCol{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1}=\\\notag
+			&=a_1\pn{b_2c_3-b_3c_2}+a_2\pn{b_3c_1-b_1c_3}+a_3\pn{b_1c_2-b_2c_1}=\\
+			&=a_1b_2c_3-a_1b_3c_2+a_2b_3c_1-a_2b_1c_3+a_3b_1c_2-a_3b_2c_1,\label{eq:appa mp 1}\\\notag
+			\ip{\vec{b}}{\vec{c}\times\vec{a}}&=\qn{b_1,b_2,b_3}\tCol{c_2a_3-c_3a_2}{c_3a_1-c_1a_3}{c_1a_2-c_2a_1}=\\\notag
+			&=b_1\pn{c_2a_3-c_3a_2}+b_2\pn{c_3a_1-c_1a_3}+b_3\pn{c_1a_2-c_2a_1}=\\
+			&=a_3b_1c_2-a_2b_1c_3+a_1b_2c_3-a_3b_2c_1+a_2b_3c_1-a_1b_3c_2.\label{eq:appa mp 2}
+		\end{align}
+	\end{subequations}
+	Now, by comparing Eqs.~\eqref{eq:appa mp 1} and \eqref{eq:appa mp 2} we observe that:
+	\begin{equation}\label{eq:appa mp first}
+		\ip{\vec{a}}{\vec{b}\times\vec{c}}=\ip{\vec{b}}{\vec{c}\times\vec{a}}.
+	\end{equation}
+	Substituting in Eq.~\eqref{eq:appa mp first} $\vec{a}\leftarrow\vec{b}$, $\vec{b}\leftarrow\vec{c}$, $\vec{c}\leftarrow\vec{a}$ we also obtain:
+	\begin{equation}
+		\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}},
+	\end{equation}
+	which completes the proof.
+\end{proof}
+
+\begin{lemma}[Triple Cross Product]\label{lem:triple cross product}
+	For vectors $\vec{a},\vec{b},\vec{c}\in\R^{3}$ it holds that:
+	\begin{equation}\label{eq:appa triple cross product}
+		\vec{a}\times\pn{\vec{b}\times\vec{c}}=\ip{\vec{a}}{\vec{c}}\vec{b}-\ip{\vec{a}}{\vec{b}}\vec{c}.
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	Let $\vec{a}=\qn{a_1,a_2,a_3}^T$, $\vec{b}=\qn{b_1,b_2,b_3}^T$, $\vec{c}=\qn{c_1,c_2,c_3}^T$. Then:
+	\begin{subequations}
+		\begin{align}
+			\vec{b}\times\vec{c}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{b_1}{b_2}{b_3}{c_1}{c_2}{c_3}=\tCol{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1},\\\notag
+			\vec{a}\times\pn{\vec{b}\times\vec{c}}&=\det\tmatr{\vec{i}}{\vec{j}}{\vec{k}}{a_1}{a_2}{a_3}{b_2c_3-b_3c_2}{b_3c_1-b_1c_3}{b_1c_2-b_2c_1}=\\\notag
+			&=\tCol{a_2\pn{b_1c_2-b_2c_1}-a_3\pn{b_3c_1-b_1c_3}}{a_3\pn{b_2c_3-b_3c_2}-a_1\pn{b_1c_2-b_2c_1}}{a_1\pn{b_3c_1-b_1c_3}-a_2\pn{b_2c_3-b_3c_2}}=\\
+			&=\tCol{a_2b_1c_2-a_2b_2c_1-a_3b_3c_1+a_3b_1c_3}{a_3b_2c_3-a_3b_3c_2-a_1b_1c_2+a_1b_2c_1}{a_1b_3c_1-a_1b_1c_3-a_2b_2c_3+a_2b_3c_2}.\label{eq:triple cross outer}
+		\end{align}
+	\end{subequations}
+	Regarding the RHS of Eq.~\eqref{eq:appa triple cross product}, we have:
+	\begin{align}\notag
+		\ip{\vec{a}}{\vec{c}}\vec{b}-\ip{\vec{a}}{\vec{b}}\vec{c}&=\pn{a_1c_1+a_2c_2+a_3c_3}\tCol{b_1}{b_2}{b_3}-\pn{a_1b_1+a_2b_2+a_3b_3}\tCol{c_1}{c_2}{c_3}=\\\notag
+		&=\tCol{\pn{a_1c_1+a_2c_2+a_3c_3}b_1-\pn{a_1b_1+a_2b_2+a_3b_3}c_1}{\pn{a_1c_1+a_2c_2+a_3c_3}b_2-\pn{a_1b_1+a_2b_2+a_3b_3}c_2}{\pn{a_1c_1+a_2c_2+a_3c_3}b_3-\pn{a_1b_1+a_2b_2+a_3b_3}c_3}=\\\notag
+		&=\tCol{\cancel{a_1b_1c_1}+a_2b_1c_2+a_3b_1c_3-\cancel{a_1b_1c_1}-a_2b_2c_1-a_3b_3c_1}{a_1b_2c_1+\cancel{a_2b_2c_2}+a_3b_2c_3-a_1b_1c_2-\cancel{a_2b_2c_2}-a_3b_3c_2}{a_1b_3c_1+a_2b_3c_2+\cancel{a_3b_3c_3}-a_1b_1c_3-a_2b_2c_3-\cancel{a_3b_3c_3}}=\\
+		&=\tCol{a_2b_1c_2-a_2b_2c_1-a_3b_3c_1+a_3b_1c_3}{a_3b_2c_3-a_3b_3c_2-a_1b_1c_2+a_1b_2c_1}{a_1b_3c_1-a_1b_1c_3-a_2b_2c_3+a_2b_3c_2}.\label{eq:triple dots}
+	\end{align}
+	Comparing Eqs.~\eqref{eq:triple cross outer} and \eqref{eq:triple dots} we get, as desired:
+	\begin{equation}
+		\vec{a}\times\pn{\vec{b}\times\vec{c}}=\ip{\vec{a}}{\vec{c}}\vec{b}-\ip{\vec{a}}{\vec{b}}\vec{c}.
+	\end{equation}
+\end{proof}
+
+\begin{lemma}\label{lem:appa spehrical move lemma}
+	Let $\vec{v}\in\R^3$ be a real three--dimensional vector that evolves according to the following dynamics:
+	\begin{equation}\label{eq:appa vector rotation dynamics}
+		\dd{\vec{v}}{t}=\vec{a}\times\vec{v},
+	\end{equation}
+	Then:
+	\begin{enumerate}[label=\roman*)]
+		\item $\vec{v}$ moves on a sphere $S$ with center $\vec{0}=\qn{0,0,0}$, and;
+		\item in case $\vec{a}$ is constant (with respect to $t$), then $\vec{v}$ rotates around $\vec{a}$, i.e., it moves on the circle defined by the intersection of $S$ with some plane perpendicular to $\vec{a}$.
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	The main takeaway from Eq.~\eqref{eq:appa vector rotation dynamics} is that $\dd{\vec{v}}{t}$ is perpendicular to the plane defined by $\vec{a}$ and $\vec{v}$, in particular, to both $\vec{a}$ and $\vec{v}$, so, equivalently:
+	\begin{subequations}
+		\begin{align}
+			\ip{\dd{\vec{v}}{t}}{\vec{a}}&=0.\label{eq:appa dv perp a}\\
+			\ip{\dd{\vec{v}}{t}}{\vec{v}}&=0.\label{eq:appa dv perp v}
+		\end{align}
+	\end{subequations}
+	\begin{enumerate}[label=\roman*)]
+		\item We start by proving that if Eq.~\eqref{eq:appa vector rotation dynamics} holds then $\vec{v}$ moves on a sphere with center $\vec{0}$. To prove that, we shall prove that the (squared) measure of $\vec{\phi}$ is constant, i.e., that:
+		\begin{equation}
+			\dd{\vec{\norm{\vec{v}}}^2}{t}=0.
+		\end{equation}
+		Indeed, observe that:
+		\begin{align}\notag
+			\dd{\norm{\vec{v}}^2}{t}&=\dd{}{t}\ip{\vec{v}}{\vec{v}}=\\\notag
+			&=\ip{\dd{\vec{v}}{t}}{\vec{v}}+\ip{\vec{v}}{\dd{\vec{v}}{t}}=\\\notag
+			&=\ip{\dd{\vec{v}}{t}}{\vec{v}}+\ip{\dd{\vec{v}}{t}}{\vec{v}}=\\
+			&=2\ip{\dd{\vec{v}}{t}}{\vec{v}}\xlongequal{\eqref{eq:appa dv perp v}}\\
+			&=0.
+		\end{align}
+		So, $\norm{\vec{v}}$ is constant, i.e., $\vec{v}$ is moving on a sphere with center $\vec{0}$.
+		\item We shall prove that the distance of $\vec{v}$ from the straight line defined by $\vec{a}$ is constant which, in combination with the fact that $\vec{v}$ is constrained on a sphere, implies that $\vec{v}$ is moving on a circle on $S$. In particular, we shall prove that the distance of $\vec{v}$ from its projection $\proj_{\vec{m}}\vec{v}$ on $\vec{m}$ is constant. We start by computing this distance first:
+		\begin{align}\notag
+			\norm{\vec{v}-\proj_{\vec{m}}\vec{v}}^2&=\ip{\vec{v}-\proj_{\vec{m}}\vec{v}}{\vec{v}-\proj_{\vec{m}}\vec{v}}=\\\notag
+			&=\ip{\vec{v}-\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}{\vec{v}-\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}=\\\notag
+			&=\ip{\vec{v}}{\vec{v}}-\ip{\vec{v}}{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}-\ip{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}{\vec{v}}+\ip{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}=\\\notag
+			&=\ip{\vec{v}}{\vec{v}}-2\ip{\vec{v}}{\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\vec{a}}+\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}^{\cancel{2}}}\cancel{\ip{\vec{a}}{\vec{a}}}=\\\notag
+			&=\ip{\vec{v}}{\vec{v}}-2\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\ip{\vec{v}}{\vec{a}}+\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}=\\\notag
+			&=\ip{\vec{v}}{\vec{v}}-2\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}+\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}=\\
+			&=\ip{\vec{v}}{\vec{v}}-\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}.\label{eq:appa v projmv distance}
+		\end{align}
+		Now, differentiating Eq.~\eqref{eq:appa v projmv distance} we obtain:
+		\begin{align}\notag
+			\dd{}{t}\norm{\vec{v}-\proj_{\vec{m}}\vec{v}}^2&=\dd{}{t}\pn{\ip{\vec{v}}{\vec{v}}-\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}}=\\\notag
+			&=\dd{}{t}\ip{\vec{v}}{\vec{v}}-\dd{}{t}\frac{\ip{\vec{v}}{\vec{a}}^2}{\ip{\vec{a}}{\vec{a}}}=\\\notag
+			&=\ip{\dd{\vec{v}}{t}}{\vec{v}}+\ip{\vec{v}}{\dd{\vec{v}}{t}}-\frac{1}{\ip{\vec{a}}{\vec{a}}}\dd{}{t}\ip{\vec{v}}{\vec{a}}^2=\\\notag
+			&=2\ip{\dd{\vec{v}}{t}}{\vec{v}}-2\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\ip{\dd{\vec{v}}{t}}{\vec{a}}\xlongequal[\eqref{eq:appa dv perp a}]{\eqref{eq:appa dv perp v}}\\\notag
+			&=2\cdot 0-2\frac{\ip{\vec{v}}{\vec{a}}}{\ip{\vec{a}}{\vec{a}}}\cdot0=\\
+			&=0.
+		\end{align}
+		So, as desired, $\vec{v}$ has a constant distance from $\vec{a}$, so, combined with the fact that $\vec{v}$ is constrained on a sphere\footnote{Strictly speaking, $\norm{\vec{v}-\proj_{\vec{m}}\vec{v}}$ being constant implies that $\vec{v}$ moves on a \emph{cylinder} around $\vec{a}$. This cylinder's intersection with $S$ yields (at most) two circles on which $\vec{v}$ can be located. The smoothness of the motion of $\vec{v}$, as silently assumed above, restricts motion to just one of those (in general) two circles.}, implies that $\vec{v}$ moves on a circle around $\vec{a}$.
+	\end{enumerate}
+\end{proof}
+
+\begin{lemma}\label{lem:appa skew-symmetric exponenetial}
+	Let $M\in\mathcal{M}_{3,3}(\R)$ be a skew--symmetric matrix, i.e.:
+	\begin{equation}
+		M=\tmatr{0}{-\gamma}{\beta}{\gamma}{0}{-\alpha}{-\beta}{\alpha}{0},\quad\alpha,\beta,\gamma\in\R.
+	\end{equation}
+	Then, letting $\omega=\sqrt{\alpha^2+\beta^2+\gamma^2}$, the matrix exponential $e^{tM}$, $t\in\R$, reads:
+	\begin{equation}\label{eq:appa skew-symmetric exponential}
+		e^{tM}=I_3+\frac{\sin\omega t}{\omega}M+\frac{1-\cos\omega t}{\omega^2}M^2.
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	At first, let $\hat{M}:=\frac{1}{\omega}M$ and consider its characteristic polynomial:
+	\begin{align}\notag
+		\chi_{\hat{M}}(x)&=\det\tmatr{-x}{-\gamma/\omega}{\beta/\omega}{\gamma/\omega}{-x}{-\alpha/\omega}{-\beta/\omega}{\alpha/\omega}{-x}=\\\notag
+		&=-x\pn{x^2+\frac{\alpha^2}{\omega^2}}+\frac{\gamma}{\omega}\pn{-\frac{\gamma}{\omega}x-\frac{\alpha\beta}{\omega^2}}+\frac{\beta}{\omega}\pn{\frac{\alpha\gamma}{\omega^2}-\frac{\beta}{\omega}x}=\\\notag
+		&=-x^3-\frac{\alpha^2}{\omega^2}x-\frac{\gamma^2}{\omega^2}x-\frac{\alpha\beta\gamma}{\omega^3}+\frac{\alpha\beta\gamma}{\omega^3}-\frac{\beta^2}{\omega^2}x=\\\notag
+		&=-x^3-\frac{\alpha^2+\beta^2+\gamma^2}{\omega^2}x=\\\notag
+		&=-x^3-\frac{\omega^2}{\omega^2}x=\\
+		&=-x^3-x.
+	\end{align}
+	Then, by Cayley--Hamilton Theorem, we have:
+	\begin{equation}\label{eq:appa m^3 = -m}
+		\chi_{\hat{M}}(\hat{M})=0\Leftrightarrow-\hat{M}^3-\hat{M}=0\Leftrightarrow\hat{M}^3=-\hat{M}.
+	\end{equation}
+	Then, observe that:
+	\begin{subequations}
+		\begin{align}
+			\hat{M}^4&=\hat{M}^3\hat{M}=-\hat{M}\hat{M}=-\hat{M}^2,\\
+			\hat{M}^5&=\hat{M}^3\hat{M}^2=-\hat{M}\hat{M}^2=-\hat{M}^3=\hat{M}.
+		\end{align}
+	\end{subequations}
+	Inductively, it follows that:
+	\begin{subequations}\label{eq:appa skew-symmetric powers}
+		\begin{align}
+			\hat{M}^{2n}&=-(-1)^{n}\hat{M}^2,\\
+			\hat{M}^{2n+1}&=(-1)^n\hat{M}.
+		\end{align}
+	\end{subequations}
+	Given the above, we can compute the matrix exponential $e^{tM}$ by its power--series expansion, as follows:
+	\begin{align}\notag
+		e^{tM}&=e^{\omega t\hat{M}}=\\\notag
+		&=\sum_{n=0}^\infty\frac{(\omega t)^n}{n!}\hat{M}^n=\\\notag
+		&=I_3+\sum_{n=0}^\infty\frac{(\omega t)^{2n+1}}{(2n+1)!}\hat{M}^{2n+1}+\sum_{n=1}^\infty\frac{(\omega t)^{2n}}{(2n)!}\hat{M}^{2n}=\\\notag
+		&=I_3+\sum_{n=0}^\infty\frac{(\omega t)^{2n+1}}{(2n+1)!}(-1)^{n}\hat{M}-\sum_{n=1}^\infty\frac{(\omega t)^{2n}}{(2n)!}(-1)^{n}\hat{M}^{2}=\\\notag
+		&=I_3+\sum_{n=0}^\infty\frac{(\omega t)^{2n+1}}{(2n+1)!}(-1)^{n}\frac{1}{\omega}M+\pn{1-\sum_{n=0}^\infty\frac{(\omega t)^{2n}}{(2n)!}(-1)^{n}}\frac{1}{\omega^2}{M}^{2}=\\
+		&=I_3+\frac{\sin\omega t}{\omega}M+\frac{1-\cos\omega t}{\omega^2}{M}^{2},
+	\end{align}
+	as expected.
+\end{proof}
+
+\begin{lemma}\label{lem:appa m0 diagonalisation}
+	Given a matrix $M_0$ as follows:
+	\begin{equation}
+		M_0=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},
+	\end{equation}
+	where $u$ is constant, its eigenvalues are:
+	\begin{subequations}\label{eq:appa m0 eigenvalues}
+		\begin{align}
+			\lambda_0&=0,\\
+			\lambda_\pm&=\pm i\norm{\vec{m}_0},
+		\end{align}
+	\end{subequations}
+	while the corresponding eigenvectors are:
+	\begin{subequations}\label{eq:appa normalized eigenvecs}
+		\begin{align}
+			\vo&=\frac{1}{\norm{\vec{m}_0}}\vec{m}_0=\qn{0,-\frac{u}{\norm{\vec{m}_0}},\frac{1}{\hbar\norm{\vec{m}_0}}}^T,\\
+			\vpm&=\qn{\pm\frac{i}{\sqrt{2}},\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}},\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}^T.
+		\end{align}
+	\end{subequations}
+	Moreover, the orthonormal diagonalisation matrix, $P_0$, such that:
+	\begin{equation}
+		M_0=P_0\Delta_0P_0^\dagger,
+	\end{equation}
+	reads:
+	\begin{equation}\label{eq:appa p0}
+		P_0=\qn{\vo;\vp;\vm}=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\hbar\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}.
+	\end{equation}
+	Also, the diagonal matrix $\Delta_0$ is:
+	\begin{equation}\label{eq:appa delta 0}
+		\Delta_0=\diag\pn{0,i\norm{\vec{m}_0},-i\norm{\vec{m}_0}}.
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	The characteristic polynomial of $M$, $\chi_{M_0}(x)$ is:
+	\begin{align}\notag
+		\chi_{M_0}(x)&=\det\pn{M_0-xI_3}=\\\notag
+		&=\det\tmatr{-x}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{-x}{0}{u}{0}{-x}=\\\notag
+		&=u(-ux)-x\pn{x^2+\frac{1}{\hbar^2}}=\\
+		&=-x\pn{x^2+u^2+\frac{1}{\hbar^2}}.\label{eq:mrc m0 char poly}
+	\end{align}
+	Defining the corresponding cross product vector for $M_0$:
+	\begin{equation}\label{eq:mrc m0 cross vec}
+		\vec{m}_0=\qn{0,-u,\frac{1}{\hbar}}^T,
+	\end{equation}
+	we observe the Eq.~\eqref{eq:mrc m0 char poly} can be written as follows:
+	\begin{equation}\label{eq:mrc m0 vec char poly}
+		\chi_{M_0}(x)=-x\pn{x^2+\norm{\vec{m}_0}^2}.
+	\end{equation}
+	The corresponding eigenvalues are:
+	\begin{subequations}\label{eq:mrc m0 eigenvalues}
+		\begin{align}
+			\lambda_0&=0,\\
+			\lambda_\pm&=\pm i\norm{\vec{m}_0}.
+		\end{align}
+	\end{subequations}
+	Correspondingly, $M_0$ is diagonisable, with eigenvectors\footnote{We make for each eigenvector specific choices out of the infinite available in each case.}:
+	\begin{subequations}\label{eq:mrc m0 eigenvecs}
+		\begin{align}\notag
+			&\lrapad (M_0-0I_3)\vec{x}=\vec{0}\\\notag
+			&\Leftrightarrow \tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0}\tCol{x}{y}{z}=\tCol{0}{0}{0}\\\notag
+			&\Leftrightarrow\begin{cases}
+				&-\frac{1}{\hbar}y-uz=0\\
+				&\frac{1}{\hbar}x=0\\
+				&ux=0
+			\end{cases}\\\notag
+			&\Rightarrow x=0,\quad y=-u,\quad z=\frac{1}{\hbar}\\
+			&\Leftrightarrow\vec{x}=\vec{m}_0.\label{eq:mrc 0 eigenvec}\\\notag
+			&\lrapad(M_0\mp i\norm{\vec{m}_0} I_3)\vec{x}=\vec{0}\\\notag
+			&\Leftrightarrow \tmatr{\mp i\norm{\vec{m}_0}}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{\mp i\norm{\vec{m}_0}}{0}{u}{0}{\mp i\norm{\vec{m}_0}}\tCol{x}{y}{z}=\tCol{0}{0}{0}\\\notag
+			&\Leftrightarrow \begin{cases}
+				\mp i\norm{\vec{m}_0}x-\frac{1}{\hbar}y-uz=0\\
+				\frac{1}{\hbar}x\mp i\norm{\vec{m}_0}y=0\\
+				ux\mp i\norm{\vec{m}_0}z=0
+			\end{cases}\\\notag
+			&\Rightarrow x=\mp i\norm{\vec{m}_0},\quad y=-\frac{1}{\hbar},\quad z=-u\\
+			&\Leftrightarrow\vec{x}_{\pm}=\qn{\mp i\norm{\vec{m}_0},-\frac{1}{\hbar},-u}^T.\label{eq:mrc pm eigenvec}
+		\end{align}
+	\end{subequations}
+	Given Eqs.~\eqref{eq:mrc m0 eigenvecs} we can compute normalized eigenvectors of $M_0$ as follows:
+	\begin{subequations}\label{eq:mrc normalized eigenvecs}
+		\begin{align}
+			\vo&=\frac{1}{\norm{\vec{m}_0}}\vec{m}_0=\qn{0,-\frac{u}{\norm{\vec{m}_0}},\frac{1}{\hbar\norm{\vec{m}_0}}}^T,\\
+			\vpm&=\qn{\pm\frac{i}{\sqrt{2}},\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}},\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}^T.
+		\end{align}
+	\end{subequations}
+	Correspondingly, the diagonalisation matrix, $P_0$ is given by:
+	\begin{equation}\label{eq:mrc p0}
+		P_0=\qn{\vo;\vp;\vm}=\tmatr{0}{\frac{i}{\sqrt{2}}}{-\frac{i}{\sqrt{2}}}{-\frac{u}{\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\sqrt{2}\hbar\norm{\vec{m}_0}}}{\frac{1}{\hbar\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}{\frac{u}{\sqrt{2}\norm{\vec{m}_0}}}.
+	\end{equation}
+	Also, observe that:
+	\begin{subequations}\label{eq:mrc eigenvec orthognality}
+		\begin{align}
+			\ip{\vo}{\vpm}&=0\pn{\pm\frac{i}{\sqrt{2}}}-\cancel{\frac{u}{\sqrt{2}\hbar\norm{\vec{m}_0}}}+\cancel{\frac{u}{\sqrt{2}\hbar\norm{\vec{m}_0}}}=0,\\\notag
+			\ip{\vp}{\vm}&=\overline{\frac{i}{\sqrt{2}}}\frac{-i}{\sqrt{2}}+\frac{1}{\pn{\sqrt{2}\hbar\norm{\vec{m}_0}}^2}+\frac{u^2}{\pn{\sqrt{2}\norm{\vec{m}_0}}^2}=\\\notag
+			&=\frac{i^2}{2}+\frac{1}{2\hbar^2\norm{\vec{m}_0}^2}+\frac{u^2}{2\norm{\vec{m}_0}^2}=\\\notag
+			&=-\frac{1}{2}+\frac{1}{2}\frac{\frac{1}{\hbar^2}+u^2}{\norm{\vec{m}_0}^2}=\\\notag
+			&=-\frac{1}{2}+\frac{1}{2}\frac{\cancel{\norm{\vec{m}_0}^2}}{\cancel{\norm{\vec{m}_0}^2}}=\\\notag
+			&=-\frac{1}{2}+\frac{1}{2}=\\
+			&=0.
+		\end{align}
+	\end{subequations}
+	So, given the normality of $\vo$ and $\vpm$, $P_0$ is orthonormal, i.e.:
+	\begin{equation}
+		P_0^{-1}=P_0^\dagger.
+	\end{equation}
+	Finally, the corresponding diagonal matrix $\Delta_0$ such that:
+	\begin{equation}\label{eq:mrc diagonalisation condition}
+		M_0=P_0\Delta_0P_0^{-1},
+	\end{equation}
+	is:
+	\begin{equation}\label{eq:mrc delta 0}
+		\Delta_0=\diag\pn{0,i\norm{\vec{m}_0},-i\norm{\vec{m}_0}}.
+	\end{equation}
+\end{proof}
+
+\begin{lemma}\label{lem:matrix exponential diagonal}
+	Let two matrices $A,B\in\Co^{n\times n}$ and define $e^{A}$ as:\ednote{Since we provide the definition, we might also need to prove that the matrix exponential is well defined (?).}
+	\begin{equation}
+		e^{A}=\sum_{k=0}^\infty\frac{1}{k!}A^k.
+	\end{equation}
+	Then, the following hold:
+	\begin{enumerate}
+		\item $\pn{e^A}^\dagger=e^{A^\dagger}$.
+		\item If $A$, $B$ commute, then $e^{A}e^{B}=e^{A+B}$.
+		\item If $B$ is invertible, then $e^{BAB^{-1}}=Be^AB^{-1}$.
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	\begin{enumerate}
+		\item Observe that, by the definition of the matrix exponential, we have:
+		\begin{align}\notag
+			\pn{e^A}^\dagger&=\pn{\sum_{k=0}^\infty\frac{1}{k!}A^k}^\dagger=\\\notag
+			&=\sum_{k=0}^\infty\frac{1}{k!}\pn{A^k}^\dagger=\\\notag
+			&=\sum_{k=0}^\infty\frac{1}{k!}\pn{A^\dagger}^k=\\
+			&=e^{A^\dagger}.
+		\end{align}
+		\item Given that $AB=BA$ we have:
+		\begin{equation}\label{eq:appa binomial thm}
+			\pn{A+B}^n=\sum_{k=0}^n\binom{n}{k}A^kB^{n-k}.
+		\end{equation}
+		Given the above binomial expansion, we have:
+		\begin{align}\notag
+			e^{A+B}&=\sum_{n=0}^\infty\frac{1}{n!}\pn{A+B}^n\xlongequal{\eqref{eq:appa binomial thm}}\\\notag
+			&=\sum_{n=0}^\infty\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}A^kB^{n-k}=\\\notag
+			&=\sum_{n=0}^\infty\frac{1}{n!}\sum_{k=0}^n\frac{n!}{k!(n-k)!}A^kB^{n-k}=\\\notag
+			&=\sum_{n=0}^\infty\sum_{k=0}^n\frac{1}{k!(n-k)!}A^kB^{n-k}=\\\notag
+			&=\sum_{k=0}^\infty\sum_{n=k}^\infty\frac{1}{k!(n-k)!}A^kB^{n-k}\xlongequal[m\in\N]{m=n-k}\\\notag
+			&=\sum_{n=0}^\infty\sum_{m=0}^\infty\frac{1}{k!m!}A^{k}B^m=\\\notag
+			&=\sum_{n=0}^\infty\frac{1}{k!}A^k\sum_{m=0}^\infty\frac{1}{m!}B^m=\\
+			&=e^{A}e^{B}.
+		\end{align}
+		\item Assuming that $B$ is invertible, observe at first that:
+		\begin{align}\notag
+			\pn{BAB^{-1}}^k&=\underbrace{(BAB^{-1})(BAB^{-1})\cdots(BAB^{-1})}_{k\text{ times}}=\\\notag
+			&=B\underbrace{(A\cancelto{I}{B^{-1}B})(A\cancelto{I}{B^{-1}B})\cdots(A\cancelto{I}{B^{-1}B})}_{k-1\text{ times}}AB^{-1}=\\\notag
+			&=B\underbrace{AA\cdots A}_{k-1\text{ times}}AB^{-1}=\\
+			&=BA^kB^{-1}.\label{eq:appa a to k}
+		\end{align}
+		Using Eq.\eqref{eq:appa a to k} we get:
+		\begin{align}\notag
+			e^{BAB^{-1}}&=\sum_{k=0}^\infty\frac{1}{k!}\pn{BAB^{-1}}^k\xlongequal{\eqref{eq:appa a to k}}\\\notag
+			&=\sum_{k=0}^\infty\frac{1}{k!}BA^kB^{-1}=\\\notag
+			&=B\pn{\sum_{k=0}^\infty\frac{1}{k!}A^k}B^{-1}=\\
+			&=Be^AB^{-1}.
+		\end{align}
+	\end{enumerate}
+\end{proof}
+
+\begin{lemma}\label{lem:appa [X,Y]_k}
+	For $M=\frac{1}{\hbar}Z-uY$, where $X$, $Y$, $Z$ are the skew--symmetric matrices corresponding to the usual orthonormal basis of $\R^3$, $\vecx$, $\vecy$, $\vecz$, it holds that:
+	\begin{subequations}\label{eq:appa [Y,X]_k}
+		\begin{align}
+			[Y,X]_{2n+1}&=\frac{(-1)^n\omega^{2n}}{\hbar}X,\\
+			[Y,X]_{2n}&=\frac{(-1)^n\omega^{2n-2}}{\hbar}\pn{\frac{1}{\hbar}Z+uY}.
+		\end{align}
+	\end{subequations}
+\end{lemma}
+
+\begin{proof}
+	\tbc
+\end{proof}
+
+\begin{lemma}\label{lem:appa cot eq negative}
+	Let $\lambda<0$ and $\theta\in\pn{0,\pi}$. Then the equation:
+	\begin{equation}\label{eq:appa cot eq}
+		\sin\theta+\lambda(1-\cos\theta)=0,
+	\end{equation}
+	has a unique solution:
+	\begin{equation}\label{eq:appa cot eq sol}
+		\theta=2\arccot(-\lambda).
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	To begin with, observe that since $\theta\in\pn{0,\pi}$:
+	\begin{subequations}\label{eq:appa cot eq restrictions}
+		\begin{align}
+			0<\sin\theta<1,\\
+			-1<\cos\theta<1.
+		\end{align}
+	\end{subequations}
+	Thus, we can divide by $\sin\theta$ and transform the equation as follows:
+	\begin{equation}\label{eq:appa cot eq divided}
+		1+\lambda\frac{1-\cos\theta}{\sin\theta}=0.
+	\end{equation}
+	Then, recall that:
+	\begin{equation}
+		\frac{1-\cos\theta}{\sin\theta}=\tan\frac{\theta}{2},
+	\end{equation}
+	so Eq.~\eqref{eq:appa cot eq divided} reads:
+	\begin{equation}
+		1+\lambda\tan\frac{\theta}{2}=0\Leftrightarrow\tan\frac{\theta}{2}=-\frac{1}{\lambda}.
+	\end{equation}
+	Since $\theta\neq0$ we can re--write the above as follows:
+	\begin{equation}
+		\frac{1}{\tan\frac{\theta}{2}}=-\lambda\Leftrightarrow\cot\frac{\theta}{2}=-\lambda.
+	\end{equation}
+	From the above, it follows that for $\theta\in(0,\pi)$ the solution of the equation is:
+	\begin{equation}
+		\frac{\theta}{2}=\arccot(-\lambda)\Leftrightarrow\theta=2\arccot(-\lambda).
+	\end{equation}
+	For a visual argument for the existence of a unique solution, see also Fig.~\ref{fig:appa cot eq}.
+	%		
+	\begin{figure}[!tb]
+		\centering
+		\input{./assets/cot_eq_01.tex}
+		\caption{A graphical representation of solutions to Eq.~\eqref{eq:appa cot eq} for $\theta\in(0,\pi)$ and $\lambda<0$. Eq.~\eqref{eq:appa cot eq} can be re--written as $\sin\theta=-\lambda(1-\cos\theta)$, so solutions to Eq.~\eqref{eq:appa cot eq} correspond to intersection points of $y=\sin\theta$ (\legendrule{main}) with $y=-\lambda(1-\cos\theta)$ (\legendrule{secondary}). Observe that for $\lambda<-1$ the solution $\theta\in\pn{0,\frac{\pi}{2}}$ and that for $-1<\lambda<0$ the solution $\theta\in\pn{\frac{\pi}{2},\pi}$. Also, for $\lambda=-1$ we obtain $\theta=\frac{\pi}{2}$.}
+		\label{fig:appa cot eq}
+	\end{figure}
+\end{proof}
+
+\begin{lemma}\label{lem:appa cot eq positive}
+	Let $\lambda>0$ and $\theta\in\pn{\pi,2\pi}$. Then the equation:
+	\begin{equation}\label{eq:appa cot eq pos}
+		\sin\theta+\lambda(1-\cos\theta)=0,
+	\end{equation}
+	has a unique solution:
+	\begin{equation}\label{eq:appa cot eq sol pos}
+		\theta=2\arccot(-\lambda).
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	Similar to the proof of Lemma~\ref{lem:appa cot eq negative}. For a visual illustration of the existence of the solution, see Figure~\ref{fig:appa cot eq pos}.
+	
+	\begin{figure}[!tb]
+		\centering
+		\input{./assets/cot_eq_02.tex}
+		\caption{A graphical representation of solutions to Eq.~\eqref{eq:appa cot eq pos} for $\theta\in(\pi,2\pi)$ and $\lambda>0$. Eq.~\eqref{eq:appa cot eq pos} can be re--written as $\sin\theta=-\lambda(1-\cos\theta)$, so solutions to Eq.~\eqref{eq:appa cot eq pos} correspond to intersection points of $y=\sin\theta$ (\legendrule{main}) with $y=-\lambda(1-\cos\theta)$ (\legendrule{secondary}). Observe that for $\lambda>1$ the solution $\theta\in\pn{\frac{3\pi}{2},2\pi}$ and that for $0<\lambda<1$ the solution $\theta\in\pn{\pi,\frac{3\pi}{2}}$. Also, for $\lambda=1$ we obtain $\theta=\frac{3\pi}{2}$.}
+		\label{fig:appa cot eq pos}
+	\end{figure}
+\end{proof}
+
+\begin{lemma}\label{lem:appa cot eq}
+	Let $\lambda\in\R$ and $\theta\in\pn{0,2\pi}$. Then the equation:
+	\begin{equation}\label{eq:appa cot eq gen}
+		\sin\theta+\lambda(1-\cos\theta)=0,
+	\end{equation}
+	has a unique solution:
+	\begin{equation}\label{eq:appa cot eq sol gen}
+		\theta=2\arccot(-\lambda).
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	Observe that for $\lambda=0$ Eq.~\eqref{eq:appa cot eq gen} has a single solution, $\theta=\pi$, for $\theta\in\pn{0,2\pi}$, while for $\lambda\neq0$ the result follows from Lemmata~\ref{lem:appa cot eq negative} and \ref{lem:appa cot eq positive}.
+\end{proof}
+
+\begin{lemma}\label{lem:appa pauli trace}
+	Let $U=\sum\limits_{\alpha\in\ca}u_\alpha\sigma_\alpha$, where $\ca=\{I,x,y,z\}$ is an index set, $\sigma_I=I_2$ and $\sigma_x$, $\sigma_y$, $\sigma_z$ are the Pauli matrices. Then:
+	\begin{equation}\label{eq:appa pauli trace}
+		\tr\pn{\sigma_\omega U}=2u_\omega,\quad\omega\in\ca.
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	By the linearity of trace we get:
+	\begin{align}\notag
+		\tr\pn{\sigma_\omega U}&=\tr\pn{\sigma_\omega\sum_{\alpha\in\ca}u_\alpha\sigma_\alpha}=\\\notag
+		&=\tr\pn{\sum_{\alpha\in\ca}u_\alpha\sigma_\omega\sigma_\alpha}=\\
+		&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\omega\sigma_\alpha).\label{eq:appa trace partial derivation}
+	\end{align}
+	Then, consider the following cases:
+	\begin{itemize}
+		\item For $\omega=I$ we have $\sigma_\omega=\sigma_I=I_2$, so Eq.~\eqref{eq:appa trace partial derivation} reads:
+		\begin{align}\notag
+			\tr\pn{\sigma_\omega U}&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+			&=\sum_{\alpha\in\ca}u_\alpha\tr(I_2\sigma_\alpha)=\\\notag
+			&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\alpha)=\\
+			&=2u_I,
+		\end{align}
+		since $\tr I_2=2$ and the Pauli matrices are traceless.
+		\item For $\omega\neq I$, Eq.~\eqref{eq:appa trace partial derivation} reads:
+		\begin{align}\notag
+			\tr\pn{\sigma_\omega U}&=\sum_{\alpha\in\ca}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+			\tr\pn{\sigma_\omega U}&=u_I\cancelto{0}{\tr(\sigma_\omega I_2)}+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+			&=\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\tr(\sigma_\omega\sigma_\alpha)=\\\notag
+			&=\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\tr{\delta_{\omega\alpha}\pn{I_2+i\epsilon_{\omega\alpha\beta}\sigma_\beta}}=\\\notag
+			&=\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}u_\alpha\pn{\delta_{\omega\alpha}\cancelto{2}{\tr I_2}+i\epsilon_{\omega\alpha\beta}\cancelto{0}{\tr\sigma_\beta}}=\\
+			&=2u_\omega.
+		\end{align}
+	\end{itemize}
+	So, in any case, $\tr\pn{\sigma_\omega U}=2u_\omega$, $\omega\in\ca$, as desired.
+\end{proof}
+
+\begin{lemma}\label{lem:appa Fn expression}
+	Let $f_i:\mtwoc\to\mtwoc$, $i=1,2,3$ defined as $f_i(A)=U_iAU_i$, where $U_i$ are defined as in Eq.~\eqref{eq:mrc time evolution ops}. Then, defining $F_n:=\pn{f_3\circ f_2}^nf_1$, we have:
+	\begin{equation}\label{eq:appa Fn expression}
+		F_n(\sigma_y)=\sum_{\alpha\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}}}\sigma_{\alpha},
+	\end{equation}
+	where $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$, are defined as in Eq.~\eqref{eq:mrc fi expansion}.
+\end{lemma}
+
+\begin{proof}
+	\tbc
+\end{proof}
+
+
+\begin{lemma}\label{lem:appa fi xyz coefficients}
+	Let $U=\sum\limits_{\alpha\in\ca}u_\alpha\sigma_\alpha$, where $\ca=\{I,x,y,z\}$ is an index set, $\sigma_I=I_2$ and $\sigma_x$, $\sigma_y$, $\sigma_z$ are the Pauli matrices. Then:
+	\begin{equation}
+		U\so U=2u_I\uo I_2+\pn{u_I^2+\uo^2-\uoo^2-\uot^2}\so+2\uo\uoo\soo+2\uo\uot\sot,
+	\end{equation}
+	where $\omega\in\{x,y,z\}:=\ci$ and $\pn{\omega,\omega+1,\omega+2}$ is a cyclic permutation of $(x,y,z)$, starting from\footnote{Another way to think of this is to map $\{x,y,z\}$ to $\{0,1,2\}$ modulo 3 and perform any index arithmetic there.} $\omega$.
+\end{lemma}
+
+\begin{proof}
+	Observe that:
+	\begin{align}\notag
+		U\so U&=U\so\pn{u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha}=\\\notag
+		&=U\pn{u_I\sigma_\omega I_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\omega\sigma_\alpha}=\\\notag
+		&=U\pn{u_I\sigma_\omega+\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha\omega} I_2+i\epsilon_{\omega\alpha\gamma}\sigma_\gamma}}=\\\notag
+		&=U\pn{u_I\sigma_\omega+\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha\omega} I_2+i\sum_{\alpha\in\ci}u_\alpha\epsilon_{\omega\alpha\gamma}\sigma_\gamma}=\\\notag
+		&=U\pn{u_I\sigma_\omega+\uo I_2+i\pn{\uoo\sot-\uot\soo}}=\\\notag
+		&=\pn{u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha}\pn{u_I\sigma_\omega+\uo I_2+i\pn{\uoo\sot-\uot\soo}}=\\\notag
+		&=u_I^2 I_2\so+u_I\uo I_2^2+iu_I\uoo\sot I_2-iu_I\uot\soo I_2+u_I\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha\so+\\\notag
+		&\eqpad{}+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha I_2-i\uot\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha\soo+i\uoo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha\sot=\\\notag
+		&=u_I^2\so+u_I\uo I_2+iu_I\uoo\sot-iu_I\uot\soo+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\\\notag
+		&\eqpad{}+u_I\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha\omega}I_2+i\epsilon_{\alpha\omega\gamma}\sigma_\gamma}-i\uot\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha,\omega+1}I_2+i\epsilon_{\alpha,\omega+1,\gamma}\sigma_\gamma}\\\notag
+		&\eqpad{}+i\uoo\sum_{\alpha\in\ci}u_\alpha\pn{\delta_{\alpha,\omega+2}I_2+i\epsilon_{\alpha,\omega+2,\gamma}\sigma_\gamma}=\\\notag
+		&=u_I^2\so+u_I\uo I_2+iu_I\uoo\sot-iu_I\uot\soo+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\\\notag
+		&\eqpad{}+u_I\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha\omega}I_2+iu_I\sum_{\alpha\in\ci}u_\alpha\epsilon_{\alpha\omega\gamma}\sigma_\gamma-i\uot\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha,\omega+1}I_2+\\\notag
+		&\eqpad{}+\uot\sum_{\alpha\in\ci}u_\alpha\epsilon_{\alpha,\omega+1,\gamma}\sigma_\gamma+i\uoo\sum_{\alpha\in\ci}u_\alpha\delta_{\alpha,\omega+2}I_2-\uoo\sum_{\alpha\in\ci}u_\alpha\epsilon_{\alpha,\omega+2,\gamma}\sigma_\gamma=\\\notag
+		&=u_I^2\so+u_I\uo I_2+\cancel{iu_I\uoo\sot-iu_I\uot\soo}+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\\\notag
+		&\eqpad{}+u_I\uo I_2+\cancel{iu_I\pn{\uot\soo-\uoo\sot}}-\cancel{i\uot\uoo I_2}+\\\notag
+		&\eqpad{}+\uot\pn{\uo\sot-\uot\so}+\cancel{i\uoo\uot I_2}-\uoo\pn{\uoo\so-\uo\soo}=\\\notag
+		&=u_I^2\so+2u_I\uo I_2+\uo\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha+\uo\uot\sot-\uot^2\so-\uoo^2\so+\\\notag
+		&\eqpad{}+\uo\uoo\soo=\\
+		&=2u_I\uo I_2+\pn{u_I^2+\uo^2-\uoo^2-\uot^2}\so+2\uo\uoo\soo+2\uo\uot\sot.
+	\end{align}
+\end{proof}
+
+
+\begin{lemma}\label{lem:appa fi I coefficients}
+	The values of $c_{\alpha}^{i,I}$, $\alpha\in\ca$, $i=1,2,3$ are as shown in Tables~\ref{tab:mrc fi coefficients values}.
+\end{lemma}
+
+\begin{proof}
+	To compute the values of $c_\alpha^{i,I}$, $\alpha\in\ca$, $i=1,2,3$, we need to compute:
+	\begin{equation}
+		f_i(I)=U_iI_2U_i=U_iU_i=U_i^2.
+	\end{equation}
+	To that end, let:
+	\begin{equation}
+		U_i=\sum_{\alpha\in\ca}c_\alpha^i\sigma_\alpha,
+	\end{equation}
+	and observe that:
+	\begin{align}\notag
+		U_i^2&=\pn{\sum_{\alpha\in\ca}c_\alpha^i\sigma_\alpha}\pn{\sum_{\beta\in\ca}c_\beta^i\sigma_\alpha}=\\\notag
+		&=\sum_{\alpha,\beta\in\ca}c_{\alpha}^ic_\beta^i\sigma_\alpha\sigma_\beta=\\\notag
+		&=\pn{c_I^i}^2I_2+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^iI_2\sigma_\alpha+\sum_{\substack{\beta\in\ca\\\beta\neq I}}c_\beta^ic_I^i\sigma_\beta I_2+\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}c_\alpha^ic_\beta^i\sigma_\alpha\sigma_\beta\xlongequal{\eqref{eq:mrc pauli products}}\\\notag
+		&=\pn{c_I^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}c_\alpha^ic_\beta^i(\delta_{\alpha\beta}I_2+i\epsilon_{\alpha\beta\gamma}\sigma_\gamma)=\\\notag
+		&=\pn{c_I^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}\pn{c_\alpha^i}^2I_2+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I}}\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma=\\\notag
+		&=\sum_{\alpha\in\ca}\pn{c_\alpha^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I\\\alpha<\beta}}\pn{\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma+\epsilon_{\beta\alpha\gamma}c_\beta^i c_\alpha^i\sigma_\gamma}=\\\notag
+		&=\sum_{\alpha\in\ca}\pn{c_\alpha^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha+i\sum_{\substack{\alpha,\beta\in\ca\\\alpha,\beta\neq I\\\alpha<\beta}}\cancelto{0}{\pn{\epsilon_{\alpha\beta\gamma}c_\alpha^ic_\beta^i\sigma_\gamma-\epsilon_{\alpha\beta\gamma}c_\beta^i c_\alpha^i\sigma_\gamma}}=\\
+		&=\sum_{\alpha\in\ca}\pn{c_\alpha^i}^2I_2+2\sum_{\substack{\alpha\in\ca\\\alpha\neq I}}c_I^ic_\alpha^i\sigma_\alpha.
+	\end{align}
+	So, given the above, the coefficients $c_\alpha^{i,I}$ read:
+	\begin{subequations}
+		\begin{align}
+			c_I^{i,I}&=\pn{c_I^i}^2+\pn{c_x^i}^2+\pn{c_y^i}^2+\pn{c_z^i}^2,\\
+			c_x^{i,I}&=2c_I^ic_x^i,\\
+			c_y^{i,I}&=2c_I^ic_y^i,\\
+			c_z^{i,I}&=2c_I^ic_z^i.
+		\end{align}
+	\end{subequations}
+	So, using the expressions for $c_\alpha^i$ from Eqs.~\eqref{eq:mrc time evolution trig}, we obtain, for $i=1$:
+	\begin{subequations}\label{eq:appa c1I}
+		\begin{align}\notag
+			c_I^{1,I}&=\cos^2\frac{\omega\tau_1}{2}+i^2\hatm_y^2\sin^2\frac{\omega\tau_1}{2}+i^2\hatm_z^2\sin^2\frac{\omega\tau_1}{2}=\\\notag
+			&=\cos^2\frac{\omega\tau_1}{2}-\hatm_y^2\sin^2\frac{\omega\tau_1}{2}-\hatm_z^2\sin^2\frac{\omega\tau_1}{2}=\\\notag
+			&=\cos^2\frac{\omega\tau_1}{2}-\cancelto{1}{\pn{\hatm_y^2+\hatm_z^2}}\sin^2\frac{\omega\tau_1}{2}=\\\notag
+			&=\cos^2\frac{\omega\tau_1}{2}-\sin^2\frac{\omega\tau_1}{2}=\\
+			&=\cos{\omega\tau_1},\\
+			c_x^{1,I}&=2c_I^1\cdot0=0,\\\notag
+			c_y^{1,I}&=2\cos\frac{\omega\tau_1}{2}\pn{-i\hatm_y\sin\frac{\omega\tau_1}{2}}=\\\notag
+			&=-2i\hatm_y\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}=\\
+			&=-i\hatm_y\sin{\omega\tau_1},\\\notag
+			c_z^{1,I}&=2\cos\frac{\omega\tau_1}{2}\pn{-i\hatm_z\sin\frac{\omega\tau_1}{2}}=\\\notag
+			&=-2i\hatm_z\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}=\\
+			&=-i\hatm_z\sin{\omega\tau_1}.
+		\end{align}
+	\end{subequations}
+	From Eqs.~\eqref{eq:appa c1I} we can obtain the expressions for $c_{\alpha}^{2,I}$, $\alpha\in\ca$, by substituting $\tau_1\leftarrow\tau_2$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$, and $\omega\leftarrow\frac{1}{\hbar}$, from where we get:
+	\begin{subequations}\label{eq:appa c2I}
+		\begin{align}
+			c_I^{2,I}&=\cos\frac{\tau_2}{\hbar},\\
+			c_x^{2,I}&=0,\\
+			c_y^{2,I}&=0,\\
+			c_z^{2,I}&=-i\sin\frac{\tau_1}{\hbar}.
+		\end{align}
+	\end{subequations}
+	Also, from Eqs.~\eqref{eq:appa c1I} we can obtain the expressions for $c_{\alpha}^{3,I}$, $\alpha\in\ca$, by substituting $\tau_1\leftarrow\tau_3$, from where we get:
+	\begin{subequations}\label{eq:appa c3I}
+		\begin{align}
+			c_I^{3,I}&=\cos{\omega\tau_3},\\
+			c_x^{3,I}&=0,\\
+			c_y^{3,I}&=-i\hatm_y\sin{\omega\tau_3},\\
+			c_z^{3,I}&=-i\hatm_z\sin{\omega\tau_1}.
+		\end{align}
+	\end{subequations}
+\end{proof}
+%
+%
+%
+\begin{lemma}\label{appa:matrix braket elements}
+	Let $A=(a_{ij})_{i,j}$ be an operator such that:
+	\begin{equation}
+		A=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\bra{j}.
+	\end{equation}
+	Then, for any $\alpha,\beta\in\N$ we have:
+	\begin{subequations}\label{eq:appa matrix braket elements}
+		\begin{align}
+			A\ket{\alpha}\bra{\beta}&=\sum_{i=0}^\infty a_{i\alpha}\ket{i}\bra{\beta},\\
+			\ket{\alpha}\bra{\beta}A&=\sum_{j=0}^\infty a_{\beta j}\ket{\alpha}\bra{j}.
+		\end{align}
+	\end{subequations}
+\end{lemma}
+%
+\begin{proof}
+	By the definition of $A$ we get:
+	\begin{align}\notag
+		A\ket{\alpha}\bra{\beta}&=\pn{\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\bra{j}}\ket{\alpha}\bra{\beta}=\\\notag
+		&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\ip{j}{\alpha}\bra{\beta}=\\\notag
+		&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\delta_{j\alpha}\bra{\beta}=\\
+		&=\sum_{i=0}^\infty a_{i\alpha}\ket{i}\bra{\beta}.
+	\end{align}
+	Similarly, we obtain:
+	\begin{align}\notag
+		\ket{\alpha}\bra{\beta}A&=\ket{\alpha}\bra{\beta}\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{i}\bra{j}=\\\notag
+		&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{\alpha}\ip{\beta}{i}\bra{j}=\\\notag
+		&=\sum_{i=0}^\infty\sum_{j=0}^\infty a_{ij}\ket{\alpha}\delta_{\beta i}\bra{j}=\\
+		&=\sum_{j=0}^\infty a_{\beta j}\ket{\alpha}\bra{j}.
+	\end{align}
+\end{proof}
+
+\end{document}
