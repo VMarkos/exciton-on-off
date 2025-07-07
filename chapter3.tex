@@ -1,3 +1,4 @@
+% !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
 
 \input{local_definitions.tex}
@@ -50,7 +51,7 @@ Observe that $P^2=I_2$ and, since $P$ ($\det P=-\cos^2\frac{\theta}{2}-\sin^2\fr
 \begin{align}\notag
 	P^2&=\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
 	&=\qmatr{\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}}{\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}-\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}}{\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}-\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}}{\sin^2\frac{\theta}{2}+\cos^2\frac{\theta}{2}}=\\
-	&=\qmatr{1}{0}{0}{2}=I_2
+	&=\qmatr{1}{0}{0}{1}=I_2
 \end{align}
 Now, denoting by $\vec{b}=\dRow{b_0}{b_1}^T$ the state vector coordinates in the adiabatic reference frame, i.e., we have:
 \begin{equation}
@@ -237,8 +238,8 @@ In Section~\ref{sec:Roland--Cerf Protocol For A Two--Level System With Detuning 
 To begin with, we will use the Bloch vector formalization for Eq.~\eqref{eq:rc two system had tau} in the rescaled time $\tau$, by defining the Bloch vector components as follows:
 \begin{subequations}\label{eq:mrc bloch eqns}
 	\begin{align}
-		s_x&=b_0^*b_1+b_0b_1^*,\\
-		s_y&=\frac{b_0^*b_1-b_0b_1^*}{i},\\
+		s_x&=b_0^*b_1+b_0b_1^*=2\Re\pn{b_0^*b_1},\\
+		s_y&=\frac{b_0^*b_1-b_0b_1^*}{i}=2\Im\pn{b_0^*b_1},\\
 		s_z&=\abs{b_0}^2-\abs{b_1}^2.
 	\end{align}
 \end{subequations}
@@ -257,12 +258,14 @@ Then, we compute $\vec{s}^\prime$ as follows:
 \begin{subequations}\label{eq:mrc bloch derivatives}
 	\begin{align}\notag
 		s_x^\prime&=\dd{s_x}{\tau}=\\\notag
-		&=\dd{}{\tau}\pn{b_0^*b_1+b_0b_1^*}=\\\notag
-		&=\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime+b_0^\prime b_1^*+b_0\pn{b_1^\prime}^*\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
-		&=\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1+b_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}+\pn{-\frac{i}{2\hbar}b_0+\frac{u}{2}b_1}b_1^*+b_0\pn{-\frac{u}{2}b_0^*-\frac{i}{2\hbar}b_1^*}=\\\notag
-		&=\frac{i}{2\hbar}b_0^*b_1+\frac{u}{2}b_1^*b_1-\frac{u}{2}b_0^*b_0+\frac{i}{2\hbar}b_0^*b_1-\frac{i}{2\hbar}b_1^*b_0+\frac{u}{2}b_1^*b_1-\frac{u}{2}b_0^*b_0-\frac{i}{2\hbar}b_1^*b_0=\\\notag
-		&=\frac{i}{\hbar}\pn{b_0^*b_1-b_0b_1^*}-u\pn{b_0^*b_0-b_1^*b_1}=\\\notag
-		&=-\frac{1}{\hbar}\frac{b_0^*b_1-b_1b_1^*}{i}-u\pn{\abs{b_0}^2-\abs{b_1}^2}=\\
+		&=\dd{}{\tau}\pn{2\Re\pn{b_0^*b_1}}=\\\notag
+		&=2\Re\dd{}{\tau}\pn{b_0^*b_1}=\\\notag
+		&=2\Re\pn{\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime}\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
+		&=2\Re\pn{\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1+b_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}}=\\\notag
+		&=2\Re\pn{\frac{i}{2\hbar}b_0^*b_1+\frac{u}{2}b_1^*b_1-\frac{u}{2}b_0^*b_0+\frac{i}{2\hbar}b_0^*b_1}=\\\notag
+		&=2\Re\pn{\frac{i}{\hbar}b_0^*b_1-\frac{u}{2}\pn{b_0^*b_0-b_1^*b_1}}=\\\notag
+		&=\frac{1}{\hbar}2\Re\pn{ib_0^*b_1}-u\Re\pn{\abs{b_0}^2-\abs{b_1}^2}=\\
+		&=-\frac{1}{\hbar}2\Im\pn{b_0^*b_1}-u\Re\pn{\abs{b_0}^2-\abs{b_1}^2}=\\
 		&=-\frac{1}{\hbar}s_y-us_z,\\\notag
 		s_y^\prime&=\dd{s_y}{\tau}=\\\notag
 		&=\dd{}{\tau}\frac{b_0^*b_1-b_0b_1^*}{i}=\\\notag
@@ -577,7 +580,7 @@ where $\omega=\sqrt{v^2+\frac{1}{\hbar^2}}$. Next, we compute $\hat{M}_{+}^2$:
 	&=\tmatr{-\omega^2}{0}{0}{0}{-\frac{1}{\hbar^2}}{-\frac{v}{\hbar}}{0}{-\frac{v}{\hbar}}{-v^2}.\label{eq:mrc mplus square}
 \end{align}
 Let also:
-\begin{equation}
+\begin{equation}\label{eq:mrc hatm def}
 	\hatm:=(\hatm_x,\hatm_y,\hatm_z)=\frac{1}{\omega}\pn{0,-v,\frac{1}{\hbar}},
 \end{equation}
 be the normalized vector corresponding to $M_{+}$. Then, by substituting Eq.~\eqref{eq:mrc mplus square} into Eq.~\eqref{eq:mrc tau1 mplus exponential} we obtain:
@@ -720,7 +723,7 @@ Then, substituting into Eq.~\eqref{eq:mrc hall reversed}, we obtain:
 	&=\frac{u^2}{\omega^2}Y+\frac{1}{\hbar^2\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{1}{\hbar^2\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y - \frac{u}{\hbar\omega^2}\pn{1-\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}}Z=\\\notag
 	&=\frac{u^2}{\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{1}{\hbar^2\omega^2}\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z=\\\notag
 	&=\frac{u^2}{\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{\cos\omega\tau_3}{\hbar^2\omega^2}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z=\\
-	&=\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{u^2+\frac{1}{\hbar^2}\cos\omega\tau_3}{\omega^2}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z.\label{eq;mrc Y3 martix}
+	&=\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{u^2+\frac{1}{\hbar^2}\cos\omega\tau_3}{\omega^2}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z.\label{eq:mrc Y3 matrix}
 \end{align}
 Given the above expression for $Y_3$ we can derive he corresponding expression for $Y_2$ by making the following substitutions, as before:
 \begin{itemize}
@@ -760,11 +763,7 @@ So, we compute $\vec{s}(\tau_1+\tau_2)$ as follows:
 	{-\frac{v}{\omega}\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}-\frac{v}{\hbar\omega^2}\pn{1-\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}%
 	{\frac{1}{\hbar^2\omega^2}+\frac{v^2}{\omega^2}\cos{\omega\tau_1}}.\label{eq:mrc s tau1 tau2}
 \end{align}
-Observe that by defining:
-\begin{equation}\label{eq:mrc hatm}
-	\hatm:=\frac{1}{\norm{\vec{m}_+}}\vec{m}_+=\frac{1}{\omega}\vec{m}_+=\qn{0,-\frac{v}{\omega},\frac{1}{\hbar\omega}}^T,
-\end{equation}
-and denoting by $\hatm_x$, $\hatm_y$ and $\hatm_z$ its coordinates, we can re--write Eq.~\eqref{eq:mrc s tau1 tau2} as follows:\ednote{This appears to be reducible to some form of vector product between $\hatm$, $\vec{s}(0)$ and, maybe, $\vec{m}_-$\ldots}
+Using $\hatm$ and its components, as per Eq.~\eqref{eq:mrc hatm def}, we can express the above as follows:
 \begin{equation}\label{eq:mrc s tau1 tau2 compact}
 	\vec{s}(\tau_1+\tau_2)=\tCol{\hatm_y\sin{\omega\tau_1}\cos\frac{\tau_2}{\hbar}-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}}%
 	{\hatm_y\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}+\hatm_y\hatm_z\pn{1-\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}%

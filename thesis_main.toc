@@ -15,8 +15,8 @@
 \contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{14}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{16}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {3.2.3}Computing $u$}{20}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{28}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{37}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{29}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{38}{subsection.3.2.5}%
 \contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{44}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{45}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Modified RC Protocol Application On The SQD--MNP System}{53}{section.4.2}%
