@@ -268,12 +268,13 @@ Then, we compute $\vec{s}^\prime$ as follows:
 		&=-\frac{1}{\hbar}2\Im\pn{b_0^*b_1}-u\Re\pn{\abs{b_0}^2-\abs{b_1}^2}=\\
 		&=-\frac{1}{\hbar}s_y-us_z,\\\notag
 		s_y^\prime&=\dd{s_y}{\tau}=\\\notag
-		&=\dd{}{\tau}\frac{b_0^*b_1-b_0b_1^*}{i}=\\\notag
-		&=\frac{\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime}{i}-\frac{b_0^\prime b_1^*+b_0\pn{b_1^\prime}^*}{i}=\\\notag
-		&=-i\pn{b_0^\prime}^*b_1-ib_0^*b_1^\prime+ib_0^\prime b_1^*+ib_0\pn{b_1^\prime}^*\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
-		&=-i\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1-ib_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}+i\pn{-\frac{i}{2\hbar}b_0+\frac{u}{2}b_1}b_1^*+ib_0\pn{-\frac{u}{2}b_0^*-\frac{i}{2\hbar}b_1^*}=\\\notag
-		&=\frac{1}{2\hbar}b_0^*b_1-\cancel{\frac{iu}{2}b_1^*b_1+\frac{iu}{2}b_0^*b_0}+\frac{1}{2\hbar}b_0^*b_1+\frac{1}{2\hbar}b_0b_1^*+\cancel{\frac{iu}{2}b_1^*b_1-\frac{iu}{2}b_0^*b_0}+\frac{1}{2\hbar}b_0b_1^*=\\\notag
-		&=\frac{1}{\hbar}\pn{b_0^*b_1+b_0b_1^*}=\\
+		&=\dd{}{\tau}\pn{2\Im\pn{b_0^*b_1}}=\\\notag
+		&=2\Im\dd{}{\tau}\pn{b_0^*b_1}=\\\notag
+		&=2\Im\pn{\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime}\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
+		&=2\Im\pn{\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1+b_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}}=\\\notag
+		&=2\Im\pn{\frac{i}{\hbar}b_0^*b_1-\frac{u}{2}\pn{\abs{b_0}^2-\abs{b_1}^2}}=\\\notag
+		&=2\Im\pn{\frac{i}{\hbar}b_0^*b_1}-\cancelto{0}{\Im\pn{u\pn{\abs{b_0}^2-\abs{b_1}^2}}}=\\\notag
+		&=\frac{1}{\hbar}2\Re\pn{b_0^*b_1}=\\
 		&=\frac{1}{\hbar}s_x,\\\notag
 		s_z^\prime&=\dd{s_z}{\tau}=\\\notag
 		&=\dd{}{\tau}\pn{\abs{b_0}^2-\abs{b_1}^2}=\\\notag
@@ -1457,4 +1458,11 @@ In Figures~\ref{fig:mrc partial optimal timings} and ~\ref{fig:mrc optimal timin
 	\caption{Minimum values for $T_k$ for $k=1,2,3$, based on the values of Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}.}
 	\label{fig:mrc optimal timings}
 \end{figure}
+
+\section{Summarizing}\label{sec:mrc summarising}
+%
+In this section we summarize the approach presented in this Chapter at a more abstract level, to facilitate applying it to broader contexts.
+%
+%
+%
 \end{document}
