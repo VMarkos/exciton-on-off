@@ -4,6 +4,9 @@
 \input{local_definitions.tex}
 
 \begin{document}
+	%
+	\chapter{Application On The SQD--MNP System}\label{chap:Application On The SQD--MNP System}
+	%
 	In this Chapter we apply the optimal pulses computed in Chapter~\ref{chap:Modified Roland Cerf Protocol} onto a specific structure comprising of a Semiconductor Quantum Dot (SQD) and a spherical Metal Nanoparticle (MNP). This is a structure that has been studied in previous works \cite{Paspalakis2013ControlgEP, Paspalakis2013ControlgEP} using various pulses and has proven to poses interesting properties. Our aim is to explore the effects of the optimal control pulses derived above on this hybrid structure.
 	%
 	%
@@ -109,7 +112,7 @@
 	The exact value of $N$ is subject to investigation and fine tuning, depending on the numerical stability of the obtained solutions.
 	
 	Furthermore, we can also substitute the constant complex Rabi frequency, $\Omega_0$, by a more general time dependent Rabi frequency:
-	\begin{equation}\label{eq:sys time dependend rabi def}
+	\begin{equation}\label{eq:sys time dependent rabi def}
 		\Omega(t)=\Omega_0 f(t),
 	\end{equation}
 	where $f(t)$ is the pulse's dimensionless envelope. Then, Eq.~\eqref{eq:sys esqd n=1 compact} reads:
@@ -388,5 +391,31 @@
 	\begin{equation}\label{eq:sys u original t}
 		u(t)=-\frac{\sin\theta(t)}{\abs{\Omega(t)}}\dot{\theta}(t).
 	\end{equation}
-	Observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $\Delta$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, where $\Omega_0$ is 
+	Observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $\Delta$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, as per Eq.~\eqref{eq:sys time dependent rabi def}, the complex part of the Rabi frequency is due to the ``amplitude'' term $\Omega_0$, thus we can split $\Omega$ into a time dependent real part and a constant complex phase, i.e.:
+	\begin{equation}\label{eq:sys complex rabi freq}
+		\Omega(t)=\abs{\Omega_0}f(t)e^{i\varphi}.
+	\end{equation}
+	Now, in order to apply the approach presented in Chapter~\ref{chap:Modified Roland Cerf Protocol} into the given non--linear SQD--MNP system including any decays, we will adopt the following approach:
+	\begin{itemize}
+		\item At first, we shall briefly repeat the computations from Chapter~\ref{chap:Modified Roland Cerf Protocol} to introduce the complex Rabi frequency phase, $\varphi$, as defined above, considering $G=0$, i.e., ignoring non--linearities\footnote{The non--linear part of the system dynamics essentially prohibits moving faithfully into the adiabatic frame of reference as done in Chapter~\ref{chap:Modified Roland Cerf Protocol}. Nevertheless, it would be interesting to explore the possibility of a non--linear adiabaticity, as, e.g., in \cite{Pu2007AdiabaticCF,Kammerer2020ANonlinearQA}.} and / or decays;
+		\item Given the above system, we shall numerically compute optimal pulses and study their effect in the system ignoring any non--linearities, to verify the validity of the methodology to the (still, simplified) SQD--MNP system;
+		\item Then, we will introduce any non--linearities by choosing $R\ll\infty$, i.e., $G\neq 0$, ignoring only decays, exploring the effect of the chosen optimal pulses in the presence of interaction between the SQD and the MNP;
+		\item Then, we will introduce decays, to study the behavior of the system using the optimal pulse sequences found above.
+	\end{itemize}
+	%
+	%
+	%
+	\subsection{Introducing A Complex Rabi Frequency}\label{subsec:Introducing A Complex Rabi Frequency}
+	%
+	Consider the two--level system of Eq.~\eqref{eq:RC Two level system}:
+	\begin{equation}\label{eq:sys two level system}
+		H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_y.
+	\end{equation}
+	In our case, we substitute $\Delta(t)\leftarrow\delta$ and $\Omega\leftarrow\abs{\Omega(t)}e^{i\varphi}$, so we obtain:
+	\begin{equation}\label{eq:sys two level varphi}
+		H(t)=\frac{\delta}{2}\sigma_z+\frac{\abs{\Omega(t)}e^{i\varphi}}{2}\sigma_x.
+	\end{equation}
+	%
+	%
+	%
 \end{document}
