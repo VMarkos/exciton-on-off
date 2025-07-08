@@ -415,6 +415,21 @@
 	\begin{equation}\label{eq:sys two level varphi}
 		H(t)=\frac{\delta}{2}\sigma_z+\frac{\abs{\Omega(t)}e^{i\varphi}}{2}\sigma_x.
 	\end{equation}
+	Then, after setting:
+	\begin{equation}\label{eq:sys theta def}
+		\theta=\arccot\frac{\delta}{\abs{\Omega(t)}}=\arccot\frac{\delta}{\abs{\Omega_0}f(t)},
+	\end{equation}
+	we can write the Hamiltonian as:
+	\begin{equation}\label{eq:sys hamiltonian theta varphi}
+		H=\frac{\abs{\Omega}}{2\sin\theta}\qmatr{\cos\theta}{e^{i\varphi}\sin\theta}{e^{i\varphi}\sin\theta}{-\cos\theta}.
+	\end{equation}
+	Then, observe that, according to Corollary~\ref{cor:trig eigenvectors complex}, the (time--dependent) eigenstates of the Hamiltonian read:
+	\begin{subequations}\label{eq:sys eigenstates varphi}
+		\begin{align}
+			\ket{\phi_+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}e^{i\varphi}}\\
+			\ket{\phi_-}=\dCol{\sin\frac{\theta}{2}e^{-i\varphi}}{-\cos\frac{\theta}{2}}
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%

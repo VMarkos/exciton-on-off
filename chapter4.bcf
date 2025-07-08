@@ -2392,6 +2392,8 @@
     <bcf:citekey order="12" intorder="1">Yan2008OpticalPC</bcf:citekey>
     <bcf:citekey order="13" intorder="1">Stefanatos2022EfficientEG</bcf:citekey>
     <bcf:citekey order="13" intorder="2">Artuso2010StronglyCQ</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">Pu2007AdiabaticCF</bcf:citekey>
+    <bcf:citekey order="14" intorder="2">Kammerer2020ANonlinearQA</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
