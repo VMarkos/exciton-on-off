@@ -375,7 +375,7 @@
 			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
 		\end{cases}.
 	\end{equation}
-	Values for the optimal timings are presented in Appendix~\ref{app:Numerical Results}. The rescaled time, $\tau$, in which the above are expressed, is related to the original time--frame, $t$, by Eq.~\eqref{eq:rc tau def}:
+	Values for the optimal timings  for that case are presented in Appendix~\ref{app:Numerical Results}. The rescaled time, $\tau$, in which the above are expressed, is related to the original time--frame, $t$, by Eq.~\eqref{eq:rc tau def}:
 	\begin{equation}
 		d\tau=\frac{\Omega}{\sin\theta}dt.
 	\end{equation}
@@ -391,7 +391,7 @@
 	\begin{equation}\label{eq:sys u original t}
 		u(t)=-\frac{\sin\theta(t)}{\abs{\Omega(t)}}\dot{\theta}(t).
 	\end{equation}
-	Observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $\Delta$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, as per Eq.~\eqref{eq:sys time dependent rabi def}, the complex part of the Rabi frequency is due to the ``amplitude'' term $\Omega_0$, thus we can split $\Omega$ into a time dependent real part and a constant complex phase, i.e.:
+	We shall proceed to show that a similar approach can be applied to the non--linear SQD--MNP system. However, observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $\Delta$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, as per Eq.~\eqref{eq:sys time dependent rabi def}, the complex part of the Rabi frequency is due to the ``amplitude'' term $\Omega_0$, thus we can split $\Omega$ into a time dependent real part and a constant complex phase, i.e.:
 	\begin{equation}\label{eq:sys complex rabi freq}
 		\Omega(t)=\abs{\Omega_0}f(t)e^{i\varphi}.
 	\end{equation}
@@ -483,18 +483,121 @@
 	\begin{equation}\label{eq:sys hadt pauli varphi}
 		\hadt=\frac{1}{2}\sigma_z+\frac{\hbar u}{2}\sin\varphi\sigma_x-\frac{\hbar u}{2}\cos\varphi\sigma_y.
 	\end{equation}
-	Expanding the above according to:
-	\begin{equation}
-		i\hbar\vec{b}^\prime=\hadt\vec{b},
-	\end{equation}
-	we obtain:
+	Now, as in Chapter~\ref{chap:Modified Roland Cerf Protocol}, we express system dynamics using the Bloch sphere vector $\vec{s}=\pn{s_x,s_y,s_z}$. To that end, we utilize again Lemma~\ref{lem:appa hamiltonian to bloch}, which leads to:
 	\begin{subequations}
 		\begin{align}
-			b_0^\prime&=-\frac{i}{2\hbar}b_0+\frac{ue^{-i\varphi}}{2}b_1,\\
-			b_1^\prime&=
+			s_x^\prime&=-\frac{1}{\hbar}s_y-u\cos\varphi s_z,\\
+			s_y^\prime&=\frac{1}{\hbar}s_x-u\sin\varphi s_z,\\
+			s_z^\prime&=u\cos\varphi s_x +u\sin\varphi s_y.
 		\end{align}
 	\end{subequations}
-	Now, as in Chapter~\ref{chap:Modified Roland Cerf Protocol}, we express system dynamics using the Bloch sphere vector $\vec{s}=\pn{s_x,s_y,s_z}$. To that end, observe that the only difference compared to Eqs.~\eqref{eq:mrc bloch derivatives} is the presence of the complex Rabi frequency phase, $\varphi$. This affects only
+	In matrix notation this reads:
+	\begin{equation}
+		\vec{s}^\prime=M_\varphi\vec{s},
+	\end{equation}
+	where:
+	\begin{equation}\label{eq:sys m varphi def}
+		M=\tmatr{0}{-\frac{1}{\hbar}}{-u\cos\varphi}{\frac{1}{\hbar}}{0}{-u\sin\varphi}{u\cos\varphi}{u\sin\varphi}{0}.
+	\end{equation}
+	Since $M$ is skew--symmetric, we can also express its action by left multiplication by a cross product, as follows:
+	\begin{equation}
+		\dot{\vec{s}}=\vec{m}\times\vec{s},
+	\end{equation}
+	where:
+	\begin{equation}
+		\vec{m}=[\vec{m}_x,\vec{m}_y,\vec{m}_z]^T=\qn{u\sin\varphi,-u\cos\varphi,\frac{1}{\hbar}}^T.
+	\end{equation}
+	Then, the pre--Hamiltonian for this system reads:
+	\begin{equation}\label{eq:sys pre-hamiltonian varphi}
+		H_c=\ip{\vec{m}}{\vec{s}\times\vec{\lambda}}+\mu u+\lambda_0,
+	\end{equation}
+	where $\lambda_0$ and $\vec{\lambda}$ are Lagrange multipliers corresponding to the object function and the Bloch state vector, whereas $\mu$ corresponds to the integral condition. Denoting the cross product $\vec{s}\times\vec{\lambda}$ by $\phi=\qn{\phi_x,\phi_y,\phi_z}^T$, we can express $H_c$ as follows, as a linear function of $u$:
+	\begin{equation}\label{eq:sys hc as linear on u}
+		H_c=\lambda_0+\frac{1}{\hbar}\phi_z+\pn{\mu+\phi_x\sin\varphi-\phi_y\cos\varphi}u.
+	\end{equation}
+	In a similar way as in Section~\ref{subsec:Shape Of The Optimal Control} we can prove that the shape of the optimal control will again be a bang--bang pulse sequence, alternating between ``off'' pulses, where $u(\tau)=0$ and ``on'' pulses, where $u(\tau)=v$. Also, using the same geometrical arguments, we can argue that the durations of the intermediate ``on'' pulses equal, and so will be those of the ``off'' ones\footnote{The only difference is that the plane on which trajectory changes occur (between ``on'' and ``off' pulses) are on the $\phi_x\sin\varphi+\phi_y\cos\varphi=\mu$ plane on the three--dimensional $(\phi_x,\phi_y,\phi_z)$ space.}. So, denoting by $\tau_1$ the duration of the first and last ``on'' pulses, $\tau_2$ the duration of the ``off'' pulses and by $\tau_3$ the duration of the intermediate ``on'' pulses, the optimal control function has the shape described by Eq.~\eqref{eq:mrc optimal u}:
+	\begin{equation}
+		u(\tau)=\begin{cases}
+			v & \tau\in[0,T]\setminus\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}\\
+			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
+		\end{cases}.
+	\end{equation}
+	Consider now the orthogonal matrices corresponding to the evolution during each of the aforementioned pulses, i.e.:
+	\begin{subequations}
+		\begin{align}
+			U_1&=e^{M_+\tau_1},\\
+			U_2&=e^{M_-\tau_2},\\
+			U_3&=e^{M_+\tau_3},
+		\end{align}
+	\end{subequations}
+	where, $M_+=M$ for $u=v$ and $M_-=M$ for $u=0$. Then, we define:
+	\begin{equation}
+		\omega=\norm{\vec{m}}=\sqrt{u^2\sin^2\varphi+u^2\cos^2\varphi+\frac{1}{\hbar^2}}=\sqrt{u^2+\frac{1}{\hbar^2}}.
+	\end{equation}
+	We also define the normalized counterpart of $\vec{m}$, $\hatm$, as follows:
+	\begin{equation}
+		\hatm=\frac{1}{\omega}\vec{m}=\qn{\hatm_x,\hatm_y,\hatm_z}^T=\qn{\frac{u}{\omega}\cos\varphi,-\frac{u}{\omega}\sin\varphi,\frac{1}{\hbar\omega}}^T.
+	\end{equation}
+	Then, by Lemma~\ref{lem:appa skew-symmetric exponenetial} we have for $U_1$:
+	\begin{equation}\label{eq:sys u1 exp expanded}
+		U_1=I_3+\frac{\sin\omega\tau_1}{\omega}M_++\frac{1-\cos\omega\tau_1}{\omega^2}M_+^2.
+	\end{equation}
+	We compute $M_+^2$ as follows:
+	\begin{align}\notag
+		M_+^2&=\tmatr{0}{-\frac{1}{\hbar}}{-v\sin\varphi}{\frac{1}{\hbar}}{0}{-v\cos\varphi}{v\sin\varphi}{v\cos\varphi}{0}^2=\\\notag
+		&=\tmatr{-\frac{1}{\hbar^2}-v^2\sin^2\varphi}{-v^2\sin\varphi\cos\varphi}{\frac{v}{\hbar}\cos\varphi}{-v^2\sin\varphi\cos\varphi}{-\frac{1}{\hbar^2}-v^2\cos^2\varphi}{-\frac{v}{\hbar}\sin\varphi}{\frac{v}{\hbar}\cos\varphi}{-\frac{v}{\hbar}\sin\varphi}{-v^2\sin^2\varphi-u^2\cos^2\varphi}=\\
+		&=\omega^2\tmatr{-\hatm_y^2-\hatm_z^2}{\hatm_x\hatm_y}{\hatm_x\hatm_z}{\hatm_x\hatm_z}{-\hatm_x^2-\hatm_z^2}{\hatm_y\hatm_z}{\hatm_x\hatm_z}{\hatm_y\hatm_z}{-\hatm_x^2-\hatm_z^2}.\label{eq:sys m squared varphi}
+	\end{align}
+	Then, using also the more convenient expression of $M_+$ through its normalized counterpart:
+	\begin{equation}
+		M_+=\omega\tmatr{0}{-\hatm_z}{\hatm_y}{\hatm_{z}}{0}{-\hatm_x}{-\hatm_y}{\hatm_x}{0},
+	\end{equation}
+	we can express $U_1$ in matrix notation, as follows:
+	\begin{subequations}\label{eq:sys ui varphi}
+	\begin{align}\notag
+		U_1&\xlongequal{\eqref{eq:sys u1 exp expanded}}I_1+\frac{\sin\omega\tau_1}{\omega}M_++\frac{1-\cos\omega\tau_1}{\omega^2}M_+^2=\\\notag
+		&=\tmatr{1}{0}{0}{0}{1}{0}{0}{0}{1}+\sin\omega\tau_1\tmatr{0}{-\hatm_z}{\hatm_y}{\hatm_{z}}{0}{-\hatm_x}{-\hatm_y}{\hatm_x}{0}+\\\notag
+		&\eqpad+(1-\cos\omega\tau_1)\tmatr{-\hatm_y^2-\hatm_z^2}{\hatm_x\hatm_y}{\hatm_x\hatm_z}{\hatm_x\hatm_z}{-\hatm_x^2-\hatm_z^2}{\hatm_y\hatm_z}{\hatm_x\hatm_z}{\hatm_y\hatm_z}{-\hatm_x^2-\hatm_z^2}=\\\notag
+		&=\left[\begin{array}{cc}
+			{\hatm_x^2+(\hatm_y^2+\hatm_z^2)\cos\omega\tau_1} & {-\hatm_z\sin\omega\tau_1+\hatm_x\hatm_y(1-\cos\omega\tau_1)} \\
+			{\hatm_z\sin\omega\tau_1+\hatm_x\hatm_y(1-\cos\omega\tau_1)} & {\hatm_y^2+(\hatm_x^2+\hatm_z^2)\cos\omega\tau_1}\\
+			{-\hatm_y\sin\omega\tau_1+\hatm_x\hatm_z(1-\cos\omega\tau_1)} & {\hatm_x\sin\omega\tau_1+\hatm_y\hatm_z(1-\cos\omega\tau_1)}
+		\end{array}\right.\\
+		&\eqpad\hspace{0.45\textwidth}\left.\begin{array}{c}
+			{\hatm_y\sin\omega\tau_1+\hatm_x\hatm_z(1-\cos\omega\tau_1)} \\
+			{-\hatm_x\sin\omega\tau_1+\hatm_y\hatm_z(1-\cos\omega\tau_1)} \\
+			{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_1}
+		\end{array}\right].\label{eq:sys u1 varphi}
+	\end{align}
+	Then, substituting $\tau_1\leftarrow\tau_2$, $\hatm_x\leftarrow0$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow 1$ and $\omega\leftarrow\frac{1}{\hbar}$, we obtain:
+	\begin{equation}\label{eq:sys u2 varphi}
+		U_2=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}.
+	\end{equation}
+	Similarly, for $U_3$ we just substitute $\tau_1\leftarrow\tau_3$ in the expression for $U_1$:
+	\begin{align}\notag
+		U_3&=\left[\begin{array}{cc}
+			{\hatm_x^2+(\hatm_y^2+\hatm_z^2)\cos\omega\tau_3} & {-\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)} \\
+			{\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)} & {\hatm_y^2+(\hatm_x^2+\hatm_z^2)\cos\omega\tau_3}\\
+			{-\hatm_y\sin\omega\tau_3+\hatm_x\hatm_z(1-\cos\omega\tau_3)} & {\hatm_x\sin\omega\tau_3+\hatm_y\hatm_z(1-\cos\omega\tau_3)}
+		\end{array}\right.\\
+		&\eqpad\hspace{0.45\textwidth}\left.\begin{array}{c}
+			{\hatm_y\sin\omega\tau_3+\hatm_x\hatm_z(1-\cos\omega\tau_3)} \\
+			{-\hatm_x\sin\omega\tau_3+\hatm_y\hatm_z(1-\cos\omega\tau_3)} \\
+			{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_3}
+		\end{array}\right].\label{eq:sys u3 varphi}
+	\end{align}
+	\end{subequations}
+	Then, following the computations in Chapter~\ref{chap:Modified Roland Cerf Protocol}, we define:
+	\begin{subequations}
+		\begin{align}
+			Y_2&=U_2YU_2^\dagger,\\
+			Y_3&=U_3^\dagger YU_3.
+		\end{align}
+	\end{subequations}
+	Using Eqs.~\eqref{eq:sys ui varphi}, we compute $Y_3$ first by using the following identity, proved in \cite{Hall2015}, as before:
+	\begin{equation}%\label{eq:hall proposition 3.35}
+		e^{A}Be^{-A}=\sum_{k=0}^\infty\frac{_k\qn{A,B}}{k!}.
+	\end{equation}
 	%
 	%
 	%

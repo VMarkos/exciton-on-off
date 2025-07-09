@@ -246,47 +246,12 @@ To begin with, we will use the Bloch vector formalization for Eq.~\eqref{eq:rc t
 		s_z&=\abs{b_0}^2-\abs{b_1}^2.
 	\end{align}
 \end{subequations}
-To compute the (rescaled) time derivatives for each of the three components of the Bloch vector $\vec{s}=\qn{s_x,s_y,s_z}^T$ we first write Eq.~\eqref{eq:rc two system had tau} explicitly as follows:\ednote{More compactly, we might define $\vec{s}=\Bc\vec{b}$, where $\Bc$ maps $\vec{b}$ to $\vec{s}$ and then compute $\vec{s}^\prime$ by using the chain rule: $\vec{s}^\prime=\pd{B}{\vec{b}}\vec{b}^\prime$. However, $\pd{\Bc}{\vec{b}}$ is not well defined wrt its $z$ component (revisit this if time allows).}
-\begin{align}\notag
-	&\lrapad i\hbar\vec{b}^\prime=\hadt\vec{b}\\\notag
-	&\Leftrightarrow i\hbar\vec{b}^\prime=\frac{1}{2}\pn{\sigma_z-\hbar u\sigma_y}\vec{b}\\\notag
-	&\Leftrightarrow i\hbar\dd{}{\tau}\dCol{b_0}{b_1}=\frac{1}{2}\qmatr{1}{i\hbar u}{-i\hbar u}{-1}\dCol{b_0}{b_1}\\
-	&\Leftrightarrow\begin{cases}
-		b_0^\prime=-\dfrac{i}{2\hbar}b_0+\dfrac{u}{2}b_1\\[1.4ex]
-		b_1^\prime=-\dfrac{u}{2}b_0+\dfrac{i}{2\hbar}b_1
-	\end{cases}.\label{eq:rc b prime explicit}
-\end{align}
-%
-Then, we compute $\vec{s}^\prime$ as follows:	
+To compute the (rescaled) time derivatives for each of the three components of the Bloch vector $\vec{s}=\qn{s_x,s_y,s_z}^T$ we follow Lemma~\ref{lem:appa hamiltonian to bloch} and obtain:
 \begin{subequations}\label{eq:mrc bloch derivatives}
 	\begin{align}\notag
-		s_x^\prime&=\dd{s_x}{\tau}=\\\notag
-		&=\dd{}{\tau}\pn{2\Re\pn{b_0^*b_1}}=\\\notag
-		&=2\Re\dd{}{\tau}\pn{b_0^*b_1}=\\\notag
-		&=2\Re\pn{\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime}\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
-		&=2\Re\pn{\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1+b_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}}=\\\notag
-		&=2\Re\pn{\frac{i}{2\hbar}b_0^*b_1+\frac{u}{2}b_1^*b_1-\frac{u}{2}b_0^*b_0+\frac{i}{2\hbar}b_0^*b_1}=\\\notag
-		&=2\Re\pn{\frac{i}{\hbar}b_0^*b_1-\frac{u}{2}\pn{b_0^*b_0-b_1^*b_1}}=\\\notag
-		&=\frac{1}{\hbar}2\Re\pn{ib_0^*b_1}-u\Re\pn{\abs{b_0}^2-\abs{b_1}^2}=\\
-		&=-\frac{1}{\hbar}2\Im\pn{b_0^*b_1}-u\Re\pn{\abs{b_0}^2-\abs{b_1}^2}=\\
-		&=-\frac{1}{\hbar}s_y-us_z,\\\notag
-		s_y^\prime&=\dd{s_y}{\tau}=\\\notag
-		&=\dd{}{\tau}\pn{2\Im\pn{b_0^*b_1}}=\\\notag
-		&=2\Im\dd{}{\tau}\pn{b_0^*b_1}=\\\notag
-		&=2\Im\pn{\pn{b_0^\prime}^*b_1+b_0^*b_1^\prime}\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
-		&=2\Im\pn{\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_1+b_0^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}}=\\\notag
-		&=2\Im\pn{\frac{i}{\hbar}b_0^*b_1-\frac{u}{2}\pn{\abs{b_0}^2-\abs{b_1}^2}}=\\\notag
-		&=2\Im\pn{\frac{i}{\hbar}b_0^*b_1}-\cancelto{0}{\Im\pn{u\pn{\abs{b_0}^2-\abs{b_1}^2}}}=\\\notag
-		&=\frac{1}{\hbar}2\Re\pn{b_0^*b_1}=\\
-		&=\frac{1}{\hbar}s_x,\\\notag
-		s_z^\prime&=\dd{s_z}{\tau}=\\\notag
-		&=\dd{}{\tau}\pn{\abs{b_0}^2-\abs{b_1}^2}=\\\notag
-		&=\dd{}{\tau}\pn{b_0^*b_0-b_1^*b_1}=\\\notag
-		&=\pn{b_0^\prime}^*b_0+b_0^*b_0^\prime-\pn{b_1^\prime}^*b_1-b_1^*b_1^\prime\xlongequal{\eqref{eq:rc b prime explicit}}\\\notag
-		&=\pn{\frac{i}{2\hbar}b_0^*+\frac{u}{2}b_1^*}b_0+b_0^*\pn{-\frac{i}{2\hbar}b_0+\frac{u}{2}b_1}-\pn{-\frac{u}{2}b_0^*-\frac{i}{2\hbar}b_1^*}b_1-b_1^*\pn{-\frac{u}{2}b_0+\frac{i}{2\hbar}b_1}=\\\notag
-		&=\cancel{\frac{i}{2\hbar}b_0^*b_0}+\frac{u}{2}b_1^*b_0-\cancel{\frac{i}{2\hbar}b_0^*b_0}+\frac{u}{2}b_0^*b_1+\frac{u}{2}b_0^*b_1+\cancel{\frac{i}{2\hbar}b_1^*b_1}+\frac{u}{2}b_1^*b_0-\cancel{\frac{i}{2\hbar}b_1^*b_1}=\\\notag
-		&=u\pn{b_0^*b_1+b_0b_1^*}=\\
-		&=us_x.
+		s_x^\prime&-\frac{1}{\hbar}s_y-us_z,\\
+		s_y^\prime&=\frac{1}{\hbar}s_x,\\
+		s_z^\prime&=us_x.
 	\end{align}
 \end{subequations}
 Summarizing the above results in matrix notation:
@@ -690,7 +655,7 @@ Recalling that the Lagrange multiplier vector $\vec{\lambda}$, corresponding to 
 \begin{equation}\label{eq:mrc det coplanar}
 	\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0.
 \end{equation}
-We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$, starting by $Y_3$. To begin with, recall that by \cite{Hall2015}, it holds that:
+We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$, starting by $Y_3$. To begin with, as proven, e.g., in \cite{Hall2015}, it holds that:
 \begin{equation}\label{eq:hall proposition 3.35}
 	e^{A}Be^{-A}=\sum_{k=0}^\infty\frac{_k\qn{A,B}}{k!},
 \end{equation}
@@ -723,13 +688,15 @@ Then, substituting into Eq.~\eqref{eq:mrc hall reversed}, we obtain:
 	&=\sum_{k=0}^\infty\frac{[Y,\tau_3 M]_k}{k!}=\\\notag
 	&=\sum_{k=0}^\infty\frac{\tau_3^k[Y,M]_k}{k!}=\\\notag
 	&=Y+\sum_{k=0}^\infty\frac{(-1)^k\omega^{2k}\tau_3^{2k+1}}{\hbar(2k+1)!}X + \sum_{k=1}^\infty\frac{(-1)^k\omega^{2k-2}\tau_3^{2k}}{\hbar(2k)!}\pn{\frac{1}{\hbar}Z-uY}=\\\notag
-	&=Y+\frac{1}{\hbar\omega}\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k+1}}{(2k+1)!}X + \frac{1}{\hbar^2\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y - \frac{u}{\hbar\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Z\xlongequal{u^2+\frac{1}{\hbar^2}=\omega^2}\\\notag
-	&=\frac{u^2}{\omega^2}Y+\frac{1}{\hbar^2\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{1}{\hbar^2\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y - \frac{u}{\hbar\omega^2}\pn{1-\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}}Z=\\\notag
+	&=Y+\frac{1}{\hbar\omega}\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k+1}}{(2k+1)!}X + \frac{1}{\hbar^2\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y\\\notag
+	&\eqpad-\frac{u}{\hbar\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Z\xlongequal{u^2+\frac{1}{\hbar^2}=\omega^2}\\\notag
+	&=\frac{u^2}{\omega^2}Y+\frac{1}{\hbar^2\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{1}{\hbar^2\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y\\\notag
+	&\eqpad-\frac{u}{\hbar\omega^2}\pn{1-\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}}Z=\\\notag
 	&=\frac{u^2}{\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{1}{\hbar^2\omega^2}\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z=\\\notag
 	&=\frac{u^2}{\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{\cos\omega\tau_3}{\hbar^2\omega^2}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z=\\
 	&=\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{u^2+\frac{1}{\hbar^2}\cos\omega\tau_3}{\omega^2}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z.\label{eq:mrc Y3 matrix}
 \end{align}
-Given the above expression for $Y_3$ we can derive he corresponding expression for $Y_2$ by making the following substitutions, as before:
+Given the above expression for $Y_3$ we can derive the corresponding expression for $Y_2$ by making the following substitutions, as before:
 \begin{itemize}
 	\item $\tau_3\leftarrow-\tau_2$;
 	\item $\omega\leftarrow\frac{1}{\hbar}$;
@@ -1492,7 +1459,7 @@ where $\vec{s}=(s_x,s_y,s_z)$, as above. Then, denoting by $u(\tau)$ the optimal
 \begin{equation}\label{eq:mrc summary optimal control}
     u(\tau)=-\dd{\theta}{\tau}=-\theta^\prime,
 \end{equation}
-we seek the optimal control function minimising the total duration of the population transfer. To that end, we formalize this under the semantics of the Pontryagin Maximum Principle. In particular, in case $M$ in Eq.~\eqref{eq:mrc summary bloch system} is skew-symmetric, we can write Eq.~\eqref{eq:mrc summary bloch system} as follows:
+we seek the optimal control function minimizing the total duration of the population transfer. To that end, we formalize this under the semantics of the Pontryagin Maximum Principle. In particular, in case $M$ in Eq.~\eqref{eq:mrc summary bloch system} is skew-symmetric\footnote{This is essentially guaranteed by Lemma~\ref{lem:appa hamiltonian to bloch}, given the presented isomorphism between $\frak{su}(2)$ and $\frak{so}(3)$.}, we can write Eq.~\eqref{eq:mrc summary bloch system} as follows:
 \begin{equation}\label{eq:mrc summary cross shape}
     \vec{s}^\prime=\vec{m}\times\vec{s}.
 \end{equation}
@@ -1512,7 +1479,7 @@ which, in the case of a skew-symmetric matrix, $M$, reads:
 \begin{equation}
     \vec{\lambda}^\prime=\vec{m}\times\vec{\lambda}=M\vec{\lambda}.
 \end{equation}
-For the case of a skew--symmetric matrix, $M$, we can also determine the shape of the optimal solution, as we have done in Section~\ref{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}, which takes a bang--bang form. In that particular case, we can further proceed to compute the optimal timings $\tau_1$, $\tau_2$, $\tau_3$, which correspond to the time durations of the first / last ''on`` pulses, the intermediate ''off`` and the intermediate''on`` pulses, respectively.. To that end, from the dependence of the total duration to the three timing parameters:
+For the case of a skew--symmetric matrix, $M$, we can also determine the shape of the optimal solution, as we have done in Section~\ref{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}, which takes a bang--bang form. In that particular case, we can further proceed to compute the optimal timings $\tau_1$, $\tau_2$, $\tau_3$, which correspond to the time durations of the first / last ''on`` pulses, the intermediate ''off`` and the intermediate ''on`` pulses, respectively.. To that end, from the dependence of the total duration to the three timing parameters:
 \begin{equation}\label{eq:mrc summary t total}
     T_k=2\tau_1+k\tau_2+(k-1)\tau_3,
 \end{equation}
@@ -1520,11 +1487,11 @@ where $k$ is the number of the intermediate ''off`` pulses, combined with the in
 \begin{equation}\label{eq:mrc summary t1 as t3}
     \tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},
 \end{equation}
-so, we are left with solving the system for $\tau_2$ and $\tau_3$. To that end, utillizing the time evolution dynamics of the system and the final condition of population inversion, we obtain a second equation, expressing $\tau_2$ in terms of $\tau_1$ and $\tau_3$:
+so, we are left with solving the system for $\tau_2$ and $\tau_3$. To that end, utilizing the time evolution dynamics of the system and the final condition of population inversion, we obtain a second equation, expressing $\tau_2$ in terms of $\tau_1$ and $\tau_3$:
 \begin{equation}\label{eq:mrc summary t2 as t3}
     \cot\frac{\tau_2}{2\hbar}=-\frac{\hatm_y^2\sin\omega\tau_1+\hatm_z^2\sin\omega\tau_3+\hatm_y^2\sin\pn{omega(\tau_3-\tau_1)}}{\hatm_z(1-\cos\omega\tau_3)}.
 \end{equation}
-Then, we can also compute $\tau_2$ as a function of $\tau_3$ and, hence, we need one more equation, which we can derive by first expressing the total time evolution operator $\hatu_T$ as a linear combination of the identiy matrix, $I_2$ and the Paulli matrices:
+Then, we can also compute $\tau_2$ as a function of $\tau_3$ and, hence, we need one more equation, which we can derive by first expressing the total time evolution operator $\hatu_T$ as a linear combination of the identity matrix, $I_2$ and the Pauli matrices:
 \begin{equation}\label{eq:mrc summary t3}
     \hatu_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z.
 \end{equation}
@@ -1532,7 +1499,7 @@ In the above we then demanded that $a_y=0$, which gives the third equation to so
 \begin{equation}\label{eq:mrc summary general condition}
     a_x+ia_y=0.
 \end{equation}
-Observe that this also implies that $a_x-ia_y=0$ (provided that $a_x$ and $a_y$ are real), hence $a_x\sigma_x+a_y\sigma_y=0$. Solving Eq.~\eqref{eq:mrc sumary general condition} for $\tau_3$ whenever possible and the substituting to Eqs.\eqref{eq:mrc summary t1 as t3} and \eqref{eq:mrc summary t2 as t3} fully determines the three timing parameters and, hence, the optimal control function, $u$.
+Observe that this also implies that $a_x-ia_y=0$ (provided that $a_x$ and $a_y$ are real), hence $a_x\sigma_x+a_y\sigma_y=0$. Solving Eq.~\eqref{eq:mrc summary general condition} for $\tau_3$ whenever possible and the substituting to Eqs.\eqref{eq:mrc summary t1 as t3} and \eqref{eq:mrc summary t2 as t3} fully determines the three timing parameters and, hence, the optimal control function, $u$.
 %
 %
 %

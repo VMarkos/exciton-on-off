@@ -13,19 +13,19 @@
 \contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{6}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{12}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{12}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{14}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{18}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{27}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{36}{subsection.3.2.5}%
-\contentsline {section}{\numberline {3.3}Summarizing}{42}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{44}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{44}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Modified RC Protocol Application On The SQD--MNP System}{53}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{54}{subsection.4.2.1}%
-\contentsline {chapter}{\numberline {5}Conclusions}{55}{chapter.5}%
-\contentsline {chapter}{Appendix}{58}{section*.12}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{59}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Python Scripts}{78}{appendix.a.B}%
-\contentsline {section}{\numberline {B.1}Utility Scripts}{78}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{83}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{86}{appendix.a.C}%
+\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{13}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{17}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{26}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{35}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Summarizing}{41}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{43}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{43}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Modified RC Protocol Application On The SQD--MNP System}{52}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{53}{subsection.4.2.1}%
+\contentsline {chapter}{\numberline {5}Conclusions}{58}{chapter.5}%
+\contentsline {chapter}{Appendix}{61}{section*.12}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{62}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{83}{appendix.a.B}%
+\contentsline {section}{\numberline {B.1}Utility Scripts}{83}{section.a.B.1}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{88}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{91}{appendix.a.C}%
