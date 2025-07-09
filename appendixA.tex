@@ -378,25 +378,35 @@ In this Appendix we present any mathematical results utilized throughout this th
 			&=\qmatr{0}{2\rho_{01}}{-2\rho_{10}}{0}=\\
 			&=\qmatr{0}{s_x-is_y}{-s_x-is_y}{0}.
 		\end{align}
-		Then, we can compute the time derivatives of the components of $\vec{s}$ by considering the corresponding elements of the commutator $[H,\rho]$ as follows:
-		\begin{subequations}\label{eq:appa bloch time derivatives}
-			\begin{align}\notag
-				\dot{s}_x&=\dd{}{t}\pn{2\Re(\rho_{10})}=\\\notag
-				&=2\Re\pn{\dot{\rho}_{10}}\xlongequal{\eqref{eq:appa split commutator}}\\\notag
-				&=2\Re\pn{-\frac{i}{\hbar}\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}}=\\\notag
-				&=\frac{2}{\hbar}\Im\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}=\\\notag
-				&=\frac{2}{\hbar}\pn{a_ys_z-a_zs_y}=\\
-				&=-\frac{2}{\hbar}a_zs_y+\frac{2}{\hbar}a_ys_z,\\\notag
-				\dot{s}_y&=\dd{}{t}\pn{2\Im(\rho_{10})}=\\\notag
-				&=2\Im\pn{\dot{\rho_{10}}}\xlongequal{\eqref{eq:appa split commutator}}\\\notag
-				&=2\Im\pn{-\frac{i}{\hbar}\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}}=\\\notag
-				&=-\frac{2}{\hbar}\Re\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}=\\\notag
-				&=\frac{2}{\hbar}\pn{a_xs_z-a_zs_x}=\\
-				&=-\frac{2}{\hbar}a_zs_x+\frac{2}{\hbar}a_xs_z,\\\notag
-				\dot{s}_z&=\dd{}{t}\pn{\rho_{00}-\rho_{11}}=\\\notag
-				&=
-			\end{align}
-		\end{subequations}
+	\end{subequations}
+	Then, we can compute the time derivatives of the components of $\vec{s}$ by considering the corresponding elements of the commutator $[H,\rho]$ as follows:
+	\begin{subequations}\label{eq:appa bloch time derivatives}
+		\begin{align}\notag
+			\dot{s}_x&=\dd{}{t}\pn{2\Re(\rho_{10})}=\\\notag
+			&=2\Re\pn{\dot{\rho}_{10}}\xlongequal{\eqref{eq:appa split commutator}}\\\notag
+			&=2\Re\pn{-\frac{i}{\hbar}\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}}=\\\notag
+			&=\frac{2}{\hbar}\Im\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}=\\\notag
+			&=\frac{2}{\hbar}\pn{a_ys_z-a_zs_y}=\\
+			&=-\frac{2}{\hbar}a_zs_y+\frac{2}{\hbar}a_ys_z,\\\notag
+			\dot{s}_y&=\dd{}{t}\pn{2\Im(\rho_{10})}=\\\notag
+			&=2\Im\pn{\dot{\rho}_{10}}\xlongequal{\eqref{eq:appa split commutator}}\\\notag
+			&=2\Im\pn{-\frac{i}{\hbar}\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}}=\\\notag
+			&=-\frac{2}{\hbar}\Re\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}=\\\notag
+			&=\frac{2}{\hbar}\pn{a_xs_z-a_zs_x}=\\
+			&=-\frac{2}{\hbar}a_zs_x+\frac{2}{\hbar}a_xs_z,\\\notag
+			\dot{s}_z&=\dd{}{t}\pn{\rho_{00}-\rho_{11}}=\\\notag
+			&=\dot{\rho}_{00}-\dot{\rho}_{11}\xlongequal{\eqref{eq:appa split commutator}}\\\notag
+			&=-\frac{i}{\hbar}\pn{ia_xs_y-ia_ys_x}+\frac{i}{\hbar}\pn{-ia_xs_y+ia_ys_x}=\\
+			&=-\frac{2}{\hbar}a_ys_x+\frac{2}{\hbar}a_xs_y.
+		\end{align}
+	\end{subequations}
+	So, summarizing:
+	\begin{subequations}
+		\begin{align}
+			\dot{s}_x&=-\frac{2}{\hbar}a_zs_y+\frac{2}{\hbar}a_ys_z,\\
+			\dot{s}_y&=\frac{2}{\hbar}a_zs_x-\frac{2}{\hbar}a_xs_z,\\
+			\dot{s}_z&=-\frac{2}{\hbar}a_ys_x+\frac{2}{\hbar}a_xs_y.
+		\end{align}
 	\end{subequations}
 \end{proof}
 
