@@ -318,6 +318,88 @@ In this Appendix we present any mathematical results utilized throughout this th
 	\end{enumerate}
 \end{proof}
 
+\begin{lemma}\label{lem:appa hamiltonian to bloch}
+	Let $H$ be a Hamiltonian expanded on Pauli matrices as follows:
+	\begin{equation}\label{eq:appa hamiltonian pauli expansion}
+		H=a_x\sigma_x+a_y\sigma_y+a_z\sigma_z,
+	\end{equation}
+	where $a_x,a_y,a_z\in\R$. Then, the dynamics captured by the corresponding Schr\"odinger equation:
+	\begin{equation}
+		i\hbar\dot{\vec{a}}=H\vec{a},
+	\end{equation}
+	are equivalent to the following system on the Bloch sphere\footnote{Considering $H$ as an element of $\frak{su}(2)$ and the matrix $M\in\frak{so}(3)$ such that $\dot{\vec{s}}=M\vec{s}$, this Lemma essentially claims that the mapping:\[H:=a_x\sigma_x+a_y\sigma_y+a_z\sigma_z\mapsto \frac{2}{\hbar}\pn{a_xX+a_yY+a_zZ}=:M,\]where $X$, $Y$, $Z$ are the usual basis of $\frak{so}(3)$, is an isomorphism between $\frak{su}(2)$ and $\frak{so}(3)$.}:
+	\begin{subequations}
+		\begin{align}
+			\dot{s}_x&=-\frac{2}{\hbar}a_zs_y+\frac{2}{\hbar}a_ys_z,\\
+			\dot{s}_y&=\frac{2}{\hbar}a_zs_x-\frac{2}{\hbar}a_xs_z,\\
+			\dot{s}_z&=-\frac{2}{\hbar}a_ys_x+\frac{2}{\hbar}a_xs_y.
+		\end{align}
+	\end{subequations}
+\end{lemma}
+
+\begin{proof}
+	At first, recall the definitions of the Bloch vector components with respect to the density matrix elements, $\rho=(\rho_{ij})_{i,j}$:
+	\begin{subequations}\label{eq:appa bloch to rho}
+		\begin{align}
+			s_x&=2\Re(\rho_{10})=\rho_{10}+\rho_{01},\\
+			s_y&=2\Im(\rho_{10})=\frac{\rho_{10}-\rho_{01}}{i},\\
+			s_z&=\rho_{00}-\rho_11.
+		\end{align}
+	\end{subequations}
+	Then, using the Liouville von Neumann equation for the system dynamics:
+	\begin{equation}
+		i\hbar\dot{\rho}=[H,\rho],
+	\end{equation}
+	we can expand the RHS using Eq.~\eqref{eq:appa hamiltonian pauli expansion} as follows:
+	\begin{equation}\label{eq:appa split commutator}
+		i\hbar\dot{\rho}=a_x[\sigma_x,\rho]+a_y[\sigma_y,\rho]+a_z[\sigma_z,\rho].
+	\end{equation}
+	The commutators of the Pauli matrices with $\rho$ are given by the following equations, in terms of the (real) Bloch vector components\footnote{One useful shorthand for left / right multiplication by the Pauli matrices is that:
+	\begin{enumerate*}[label=(\roman*)]
+		\item left multiplication by $\sigma_x$ flips rows;
+		\item right multiplication by $\sigma_x$ flips columns;
+		\item left multiplication by $\sigma_y$ flips rows, flipping also the sign of the (resulting) first one and multiplying everything by $i$;
+		\item right multiplication by $\sigma_y$ flips columns, flipping also the sign of the (resulting) second one and multiplying everything by $i$;
+		\item left multiplication by $\sigma_z$ flips the sign of the second row, and;
+		\item right multiplication by $\sigma_z$ flips the sign of the second column.
+		\end{enumerate*}}:
+	\begin{subequations}\label{eq:appa h rho commutator as bloch}
+		\begin{align}\notag
+			[\sigma_x,\rho]&=\sigma_x\rho-\rho\sigma_x=\\\notag
+			&=\qmatr{\rho_{10}}{\rho_{11}}{\rho_{00}}{\rho_{01}}-\qmatr{\rho_{01}}{\rho_{00}}{\rho_{11}}{\rho_{10}}=\\\notag
+			&=\qmatr{\rho_{10}-\rho_{01}}{\rho_{11}-\rho_{00}}{\rho_{00}-\rho_{11}}{\rho_{01}-\rho_{10}}=\\
+			&=\qmatr{is_y}{-s_z}{s_z}{-is_y}.\\\notag
+			[\sigma_y,\rho]&=\sigma_y\rho-\rho\sigma_y=\\\notag
+			&=i\qmatr{-\rho_{10}}{-\rho_{11}}{\rho_{00}}{\rho_{01}}-i\qmatr{\rho_{01}}{-\rho_{00}}{\rho_{11}}{-\rho_{10}}=\\\notag
+			&=i\qmatr{-(\rho_{10}+\rho_{01})}{\rho_{00}-\rho_{11}}{\rho_{00}-\rho_{11}}{\rho_{01}+\rho_{10}}=\\
+			&=\qmatr{-is_x}{is_z}{is_z}{is_x},\\\notag
+			[\sigma_z,\rho]&=\sigma_z\rho-\rho\sigma_z=\\\notag
+			&=\qmatr{\rho_{00}}{\rho_{01}}{-\rho_{10}}{-\rho_{11}}-\qmatr{\rho_{00}}{-\rho_{01}}{\rho_{10}}{-\rho_{11}}=\\\notag
+			&=\qmatr{0}{2\rho_{01}}{-2\rho_{10}}{0}=\\
+			&=\qmatr{0}{s_x-is_y}{-s_x-is_y}{0}.
+		\end{align}
+		Then, we can compute the time derivatives of the components of $\vec{s}$ by considering the corresponding elements of the commutator $[H,\rho]$ as follows:
+		\begin{subequations}\label{eq:appa bloch time derivatives}
+			\begin{align}\notag
+				\dot{s}_x&=\dd{}{t}\pn{2\Re(\rho_{10})}=\\\notag
+				&=2\Re\pn{\dot{\rho}_{10}}\xlongequal{\eqref{eq:appa split commutator}}\\\notag
+				&=2\Re\pn{-\frac{i}{\hbar}\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}}=\\\notag
+				&=\frac{2}{\hbar}\Im\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}=\\\notag
+				&=\frac{2}{\hbar}\pn{a_ys_z-a_zs_y}=\\
+				&=-\frac{2}{\hbar}a_zs_y+\frac{2}{\hbar}a_ys_z,\\\notag
+				\dot{s}_y&=\dd{}{t}\pn{2\Im(\rho_{10})}=\\\notag
+				&=2\Im\pn{\dot{\rho_{10}}}\xlongequal{\eqref{eq:appa split commutator}}\\\notag
+				&=2\Im\pn{-\frac{i}{\hbar}\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}}=\\\notag
+				&=-\frac{2}{\hbar}\Re\pn{a_xs_z+ia_ys_z-a_z(s_x+is_y)}=\\\notag
+				&=\frac{2}{\hbar}\pn{a_xs_z-a_zs_x}=\\
+				&=-\frac{2}{\hbar}a_zs_x+\frac{2}{\hbar}a_xs_z,\\\notag
+				\dot{s}_z&=\dd{}{t}\pn{\rho_{00}-\rho_{11}}=\\\notag
+				&=
+			\end{align}
+		\end{subequations}
+	\end{subequations}
+\end{proof}
+
 \begin{lemma}\label{lem:appa skew-symmetric exponenetial}
 	Let $M\in\mathcal{M}_{3,3}(\R)$ be a skew--symmetric matrix, i.e.:
 	\begin{equation}

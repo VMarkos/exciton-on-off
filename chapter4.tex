@@ -407,17 +407,19 @@
 	%
 	\subsection{Introducing A Complex Rabi Frequency}\label{subsec:Introducing A Complex Rabi Frequency}
 	%
+	First, we shall briefly review the computations of Sections~\ref{sec:Roland--Cerf Protocol For A Two--Level System With Detuning Control} and \ref{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control} to include the Rabi frequency phase, $\varphi$ introduced by a complex Rabi frequency, in the case of the SQD--MNP system.
+	
 	Consider the two--level system of Eq.~\eqref{eq:RC Two level system}:
 	\begin{equation}\label{eq:sys two level system}
-		H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_y.
+		H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x.
 	\end{equation}
-	In our case, we substitute $\Delta(t)\leftarrow\delta$ and $\Omega\leftarrow\abs{\Omega(t)}e^{i\varphi}$, so we obtain:
+	In our case, we substitute $\Delta(t)\leftarrow\delta$ and $\Omega\leftarrow\abs{\Omega(t)}e^{i\varphi}$, so we obtain, in matrix notation:
 	\begin{equation}\label{eq:sys two level varphi}
-		H(t)=\frac{\delta}{2}\sigma_z+\frac{\abs{\Omega(t)}e^{i\varphi}}{2}\sigma_x.
+		H(t)=\frac{1}{2}\qmatr{\delta}{\Omega(t)e^{-i\varphi}}{\Omega(t)e^{i\varphi}}{-\delta}.
 	\end{equation}
 	Then, after setting:
 	\begin{equation}\label{eq:sys theta def}
-		\theta=\arccot\frac{\delta}{\abs{\Omega(t)}}=\arccot\frac{\delta}{\abs{\Omega_0}f(t)},
+		\theta(t)=\arccot\frac{\delta}{\abs{\Omega(t)}}=\arccot\frac{\delta}{\abs{\Omega_0}f(t)},
 	\end{equation}
 	we can write the Hamiltonian as:
 	\begin{equation}\label{eq:sys hamiltonian theta varphi}
@@ -426,10 +428,73 @@
 	Then, observe that, according to Corollary~\ref{cor:trig eigenvectors complex}, the (time--dependent) eigenstates of the Hamiltonian read:
 	\begin{subequations}\label{eq:sys eigenstates varphi}
 		\begin{align}
-			\ket{\phi_+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}e^{i\varphi}}\\
-			\ket{\phi_-}=\dCol{\sin\frac{\theta}{2}e^{-i\varphi}}{-\cos\frac{\theta}{2}}
+			\ket{\phi_+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}e^{i\varphi}},\\
+			\ket{\phi_-}=\dCol{\sin\frac{\theta}{2}e^{-i\varphi}}{-\cos\frac{\theta}{2}},
 		\end{align}
 	\end{subequations}
+	with the corresponding eigenvalues being:
+	\begin{equation}\label{eq:sys eigenvalues varphi}
+		E_{\pm}=\pm\frac{\abs{\Omega}}{2\sin\theta}.
+	\end{equation}
+	Then, the diagonalization matrix, $P$, for $H$, reads:
+	\begin{equation}\label{eq:sys P varphi}
+		P=\qn{\ket{\phi_+};\ket{\phi_-}}=\qmatr{\cos\frac{\theta}{2}}{e^{-i\varphi}\sin\frac{\theta}{2}}{e^{i\varphi}\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.
+	\end{equation}
+	Following the same approach, the adiabatic Hamiltonian, $\had$, satisfying:
+	\begin{equation}
+		i\hbar\dot{\vec{a}}=\had\vec{a},
+	\end{equation}
+	will be given by:
+	\begin{equation}\label{eq:sys had varphi}
+		\had=PHP-i\hbar P\dot{P}.
+	\end{equation}
+	So, we start by computing $\dot{P}$:
+	\begin{equation}\label{eq:sys dot p varphi}
+		\dot{P}=\dd{}{t}\qmatr{\cos\frac{\theta}{2}}{e^{-i\varphi}\sin\frac{\theta}{2}}{e^{i\varphi}\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\frac{\dot{\theta}}{2}\qmatr{-\sin\frac{\theta}{2}}{e^{-i\varphi}\cos\frac{\theta}{2}}{e^{i\varphi}\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}.
+	\end{equation}
+	Then, substituting Eq.~\eqref{eq:sys dot p varphi} into Eq.~\eqref{eq:sys had varphi}, we obtain:
+	\begin{align}\notag
+		\had&=PHP-i\hbar P\dot{P}=\\\notag
+		&=\qmatr{E_+}{0}{0}{E_-}-i\hbar\frac{\dot{\theta}}{2}\qmatr{\cos\frac{\theta}{2}}{e^{-i\varphi}\sin\frac{\theta}{2}}{e^{i\varphi}\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}\qmatr{-\sin\frac{\theta}{2}}{e^{-i\varphi}\cos\frac{\theta}{2}}{e^{i\varphi}\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}=\\\notag
+		&=\qmatr{\frac{\abs{\Omega}}{2\sin\theta}}{0}{0}{-\frac{\abs{\Omega}}{2\sin\theta}}-i\hbar\frac{\dot{\theta}}{2}\qmatr{0}{e^{-i\varphi}}{e^{i\varphi}}{0}=\\
+		&=\frac{1}{2}\qmatr{\frac{\abs{\Omega}}{\sin\theta}}{-i\hbar\dot{\theta}e^{-i\varphi}}{i\hbar\dot{\theta}e^{i\varphi}}{-\frac{\abs{\Omega}}{\sin\theta}}.\label{eq:sys had matrix varphi}
+	\end{align}
+	Then, expanding $e^{i\varphi}$ using the Euler identity, as $e^{i\varphi}=\cos\varphi+i\sin\varphi$, we obtain:
+	\begin{equation}\label{eq:sys had euler varphi}
+		\had=\frac{1}{2}\qmatr{\frac{\abs{\Omega}}{\sin\theta}}{-i\hbar\dot{\theta}\cos\varphi-\hbar\dot{\theta}\sin\varphi}{i\hbar\dot{\theta}\cos\varphi-\hbar\dot{\theta}\sin\varphi}{-\frac{\abs{\Omega}}{\sin\theta}}.
+	\end{equation}
+	Using Pauli matrices, we can express Eq.~\eqref{eq:sys had euler varphi} as follows:
+	\begin{equation}\label{eq:sys had pauli varphi}
+		\had=\frac{\abs{\Omega}}{2\sin\theta}\sigma_z-\frac{\hbar\dot{\theta}}{2}\sin\varphi\sigma_x+\frac{\hbar\dot{\theta}}{2}\cos\varphi\sigma_y.
+	\end{equation}
+	Moving into a rescaled time frame with the substitution:
+	\begin{equation}
+		d\tau=\frac{\abs{\Omega}}{\sin\theta}dt,
+	\end{equation}
+	we obtain the corresponding Hamiltonian in the new time frame:
+	\begin{equation}\label{eq:sys hadt varphi}
+		\hadt=\frac{1}{2}\sigma_z-\frac{\hbar\theta^\prime}{2}\sin\varphi\sigma_x+\frac{\hbar\theta^\prime}{2}\cos\varphi\sigma_y,
+	\end{equation}
+	where:
+	\begin{equation}
+		\theta^\prime=\dd{\theta}{\tau}=\frac{\sin\theta}{\abs{\Omega}}\dot{\theta}.
+	\end{equation}
+	Letting $u=-\theta^\prime$, Eq.~\eqref{eq:sys hadt varphi} reads:
+	\begin{equation}\label{eq:sys hadt pauli varphi}
+		\hadt=\frac{1}{2}\sigma_z+\frac{\hbar u}{2}\sin\varphi\sigma_x-\frac{\hbar u}{2}\cos\varphi\sigma_y.
+	\end{equation}
+	Expanding the above according to:
+	\begin{equation}
+		i\hbar\vec{b}^\prime=\hadt\vec{b},
+	\end{equation}
+	we obtain:
+	\begin{subequations}
+		\begin{align}
+			b_0^\prime&=-\frac{i}{2\hbar}b_0+\frac{ue^{-i\varphi}}{2}b_1,\\
+			b_1^\prime&=
+		\end{align}
+	\end{subequations}
+	Now, as in Chapter~\ref{chap:Modified Roland Cerf Protocol}, we express system dynamics using the Bloch sphere vector $\vec{s}=\pn{s_x,s_y,s_z}$. To that end, observe that the only difference compared to Eqs.~\eqref{eq:mrc bloch derivatives} is the presence of the complex Rabi frequency phase, $\varphi$. This affects only
 	%
 	%
 	%

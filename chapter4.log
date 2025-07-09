@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.8)  8 JUL 2025 21:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.8)  9 JUL 2025 08:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1576,19 +1576,38 @@ LaTeX Warning: Citation 'Kammerer2020ANonlinearQA' on page 10 undefined on inpu
 t line 400.
 
 
-LaTeX Warning: Reference `eq:RC Two level system' on page 10 undefined on input
- line 410.
+LaTeX Warning: Reference `sec:Roland--Cerf Protocol For A Two--Level System Wit
+h Detuning Control' on page 10 undefined on input line 410.
+
+
+LaTeX Warning: Reference `sec:Modified Roland--Cerf Protocol For A Two--Level S
+ystem With Detuning Control' on page 10 undefined on input line 410.
 
 
 
 [10]
 
+LaTeX Warning: Reference `eq:RC Two level system' on page 11 undefined on input
+ line 412.
+
+
 LaTeX Warning: Reference `cor:trig eigenvectors complex' on page 11 undefined o
-n input line 426.
+n input line 428.
 
 
 
-[11] (./chapter4.aux)
+[11]
+
+LaTeX Warning: Reference `chap:Modified Roland Cerf Protocol' on page 12 undefi
+ned on input line 497.
+
+
+LaTeX Warning: Reference `eq:mrc bloch derivatives' on page 12 undefined on inp
+ut line 497.
+
+
+
+[12] (./chapter4.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
@@ -1612,13 +1631,13 @@ Package logreq Info: Writing requests to 'chapter4.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 40194 strings out of 469826
- 813474 string characters out of 5483777
- 1614071 words of memory out of 5000000
- 67807 multiletter control sequences out of 15000+600000
+ 40223 strings out of 469826
+ 814078 string characters out of 5483777
+ 1614674 words of memory out of 5000000
+ 67819 multiletter control sequences out of 15000+600000
  640177 words of font info for 90 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
- 103i,19n,108p,1201b,1447s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 103i,20n,108p,1201b,1447s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <c:/Users/alice/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1000.
 600pk><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:
 /texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/
@@ -1643,10 +1662,10 @@ fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/texlive/2025/texmf-dist/fonts/type
 msfonts/cm/cmsy8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/la
 txfont/line10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbo
 ls/msbm10.pfb>
-Output written on chapter4.pdf (11 pages, 315064 bytes).
+Output written on chapter4.pdf (12 pages, 322751 bytes).
 PDF statistics:
- 543 PDF objects out of 1000 (max. 8388607)
- 325 compressed objects within 4 object streams
- 126 named destinations out of 1000 (max. 500000)
+ 570 PDF objects out of 1000 (max. 8388607)
+ 351 compressed objects within 4 object streams
+ 143 named destinations out of 1000 (max. 500000)
  45 words of extra memory for PDF output out of 10000 (max. 10000000)
 
