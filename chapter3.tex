@@ -655,46 +655,11 @@ Recalling that the Lagrange multiplier vector $\vec{\lambda}$, corresponding to 
 \begin{equation}\label{eq:mrc det coplanar}
 	\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0.
 \end{equation}
-We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$, starting by $Y_3$. To begin with, as proven, e.g., in \cite{Hall2015}, it holds that:
-\begin{equation}\label{eq:hall proposition 3.35}
-	e^{A}Be^{-A}=\sum_{k=0}^\infty\frac{_k\qn{A,B}}{k!},
-\end{equation}
-where:
-\begin{equation}
-	_k\qn{A,B}=[\underbrace{A,\cdots[A}_{k},B]\cdots],\quad _0[A,B]=B.
-\end{equation}
-Observe that for $A\leftarrow -A$ one has:
-\begin{equation}
-	_k\qn{-A,B}=[\underbrace{-A,\cdots[-A}_{k},B]\cdots]=[\cdots[B,\underbrace{A],\cdots,A}_{k}]=:[B,A]_k,\quad _0[-A,B]=B=:[B,A]_0.
-\end{equation}
-So, we can re--write Eq.~\eqref{eq:hall proposition 3.35} as follows, for $A\leftarrow -B$:
-\begin{equation}\label{eq:mrc hall reversed}
-	e^{-A}Be^{A}=\sum_{k=0}^\infty\frac{_k[-A,B]}{k!}=\sum_{k=0}^\infty\frac{[B,A]_k}{k!}.
-\end{equation}
-By Lemma~\ref{lem:appa [X,Y]_k} we have, for $A\leftarrow M$ and $B\leftarrow Y$:
-\begin{subequations}\label{eq:mrc [Y,X]_k}
-	\begin{align}
-		[Y,M]_{2n+1}&=\frac{(-1)^n\omega^{2n}}{\hbar}X,\\
-		[Y,M]_{2n}&=\frac{(-1)^n\omega^{2n-2}}{\hbar}\pn{\frac{1}{\hbar}Z+uY}.
-	\end{align}
-\end{subequations}
-Furthermore, observe that:
-\begin{equation}
-	[A,tB]_n=t^n[A,B].
-\end{equation}
-Then, substituting into Eq.~\eqref{eq:mrc hall reversed}, we obtain:
+We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$, substituting into the result of Lemma~\ref{lem:appa so3 conjugate} $a\leftarrow 0$, $b\leftarrow-v$ and $c\leftarrow\frac{1}{\hbar}$, to obtain:
+%
 \begin{align}\notag
-	U_3^\dagger YU_3&=e^{-\tau_3M}Ye^{\tau_3 M}=\\\notag
-	&=\sum_{k=0}^\infty\frac{[Y,\tau_3 M]_k}{k!}=\\\notag
-	&=\sum_{k=0}^\infty\frac{\tau_3^k[Y,M]_k}{k!}=\\\notag
-	&=Y+\sum_{k=0}^\infty\frac{(-1)^k\omega^{2k}\tau_3^{2k+1}}{\hbar(2k+1)!}X + \sum_{k=1}^\infty\frac{(-1)^k\omega^{2k-2}\tau_3^{2k}}{\hbar(2k)!}\pn{\frac{1}{\hbar}Z-uY}=\\\notag
-	&=Y+\frac{1}{\hbar\omega}\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k+1}}{(2k+1)!}X + \frac{1}{\hbar^2\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y\\\notag
-	&\eqpad-\frac{u}{\hbar\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Z\xlongequal{u^2+\frac{1}{\hbar^2}=\omega^2}\\\notag
-	&=\frac{u^2}{\omega^2}Y+\frac{1}{\hbar^2\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{1}{\hbar^2\omega^2}\sum_{k=1}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y\\\notag
-	&\eqpad-\frac{u}{\hbar\omega^2}\pn{1-\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}}Z=\\\notag
-	&=\frac{u^2}{\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{1}{\hbar^2\omega^2}\sum_{k=0}^\infty\frac{(-1)^k(\omega\tau_3)^{2k}}{(2k)!}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z=\\\notag
-	&=\frac{u^2}{\omega^2}Y+\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{\cos\omega\tau_3}{\hbar^2\omega^2}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z=\\
-	&=\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{u^2+\frac{1}{\hbar^2}\cos\omega\tau_3}{\omega^2}Y - \frac{u(1-\cos\omega\tau_3)}{\hbar\omega^2}Z.\label{eq:mrc Y3 matrix}
+	U_3^\dagger YU_3&=e^{-\tau_3M}Ye^{\tau_3 M}=\\
+	&=\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{v^2+\frac{1}{\hbar^2}\cos\omega\tau_3}{\omega^2}Y - \frac{v(1-\cos\omega\tau_3)}{\hbar\omega^2}Z.\label{eq:mrc Y3 matrix}
 \end{align}
 Given the above expression for $Y_3$ we can derive the corresponding expression for $Y_2$ by making the following substitutions, as before:
 \begin{itemize}

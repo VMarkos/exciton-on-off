@@ -689,8 +689,15 @@ In this Appendix we present any mathematical results utilized throughout this th
 		&=\sum_{k=0}^\infty\frac{[Y,tM]_k}{k!}=\\\notag
 		&=\sum_{k=0}^\infty\frac{t^k[Y,M]_k}{k!}=\\\notag
 		&=Y+\sum_{k=0}^\infty\frac{t^{2k+1}[Y,M]_{2k+1}}{(2k+1)!}+\sum_{k=1}^\infty\frac{t^{2k}[Y,M]_{2k}}{(2k)!}=\\\notag
-		&=Y+\sum_{k=0}^\infty\frac{(-1)^kt^{2k+1}\omega^{2k}}{(2k+1)!}(cX-aZ)+\sum_{k=1}^\infty\frac{(-1)^k\omega^{2k-2}}{(2k)!}\pn{-abX+(a^2+c^2)Y-bcZ}=\\\notag
-		&=
+		&=Y+\sum_{k=0}^\infty\frac{(-1)^kt^{2k+1}\omega^{2k}}{(2k+1)!}(cX-aZ)+\sum_{k=1}^\infty\frac{(-1)^kt^{2k}\omega^{2k-2}}{(2k)!}\pn{-abX+(a^2+c^2)Y-bcZ}=\\\notag
+		&=Y+\frac{1}{\omega}\sum_{k=0}^\infty\frac{(-1)^kt^{2k+1}\omega^{2k+1}}{(2k+1)!}(cX-aZ)+\\\notag
+		&\eqpad+\frac{1}{\omega^2}\sum_{k=1}^\infty\frac{(-1)^kt^{2k}\omega^{2k}}{(2k)!}\pn{-abX+(a^2+c^2)Y-bcZ}=\\\notag
+		&=Y+\frac{1}{\omega}\sum_{k=0}^\infty\frac{(-1)^k(\omega t)^{2k+1}}{(2k+1)!}(cX-aZ)+\\\notag
+		&\eqpad+\frac{1}{\omega^2}\pn{\sum_{k=0}^\infty\frac{(-1)^k(\omega t)^{2k}}{(2k)!}-1}\pn{-abX+(a^2+c^2)Y-bcZ}=\\\notag
+		&=Y+\frac{\sin\omega t}{\omega}(cX-aZ)+\frac{\cos\omega t-1}{\omega^2}(-abX+(a^2+c^2)Y-bcZ)=\\\notag
+		&=\frac{b^2}{\omega^2}Y+\frac{a^2+c^2}{\omega^2}Y+\frac{\sin\omega t}{\omega}(cX-aZ)+\frac{1-\cos\omega t}{\omega^2}(abX-(a^2+c^2)Y+bcZ)=\\\notag
+		&=\pn{\frac{c}{\omega}\sin\omega t+\frac{ab}{\omega^2}(1-\cos\omega t)}X+\frac{b^2+(a^2+c^2)\cos\omega t}{\omega^2}Y+\\
+		&\eqpad+\pn{-\frac{a}{\omega}\sin\omega t+\frac{bc}{\omega^2}(1-\cos\omega t)}Z.
 	\end{align}
 \end{proof}
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.8)  9 JUL 2025 08:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.8)  10 JUL 2025 22:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1599,15 +1599,43 @@ n input line 428.
 [11]
 
 LaTeX Warning: Reference `chap:Modified Roland Cerf Protocol' on page 12 undefi
-ned on input line 497.
+ned on input line 486.
 
 
-LaTeX Warning: Reference `eq:mrc bloch derivatives' on page 12 undefined on inp
-ut line 497.
+LaTeX Warning: Reference `lem:appa hamiltonian to bloch' on page 12 undefined o
+n input line 486.
 
 
 
-[12] (./chapter4.aux)
+[12]
+
+LaTeX Warning: Reference `subsec:Shape Of The Optimal Control' on page 13 undef
+ined on input line 518.
+
+
+LaTeX Warning: Reference `eq:mrc optimal u' on page 13 undefined on input line 
+518.
+
+
+LaTeX Warning: Reference `lem:appa skew-symmetric exponenetial' on page 13 unde
+fined on input line 541.
+
+
+
+[13]
+
+LaTeX Warning: Reference `chap:Modified Roland Cerf Protocol' on page 14 undefi
+ned on input line 590.
+
+
+LaTeX Warning: Reference `lem:appa so3 conjugate' on page 14 undefined on input
+ line 597.
+
+
+
+[14]
+
+[15] (./chapter4.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
@@ -1631,10 +1659,10 @@ Package logreq Info: Writing requests to 'chapter4.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 40223 strings out of 469826
- 814078 string characters out of 5483777
- 1614674 words of memory out of 5000000
- 67819 multiletter control sequences out of 15000+600000
+ 40262 strings out of 469826
+ 814721 string characters out of 5483777
+ 1621283 words of memory out of 5000000
+ 67831 multiletter control sequences out of 15000+600000
  640177 words of font info for 90 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  103i,20n,108p,1201b,1447s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1661,11 +1689,12 @@ fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/texlive/2025/texmf-dist/fonts/type
 1/public/amsfonts/cm/cmsy7.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/a
 msfonts/cm/cmsy8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/la
 txfont/line10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbo
-ls/msbm10.pfb>
-Output written on chapter4.pdf (12 pages, 322751 bytes).
+ls/msbm10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/m
+sbm7.pfb>
+Output written on chapter4.pdf (15 pages, 341498 bytes).
 PDF statistics:
- 570 PDF objects out of 1000 (max. 8388607)
- 351 compressed objects within 4 object streams
- 143 named destinations out of 1000 (max. 500000)
+ 635 PDF objects out of 1000 (max. 8388607)
+ 396 compressed objects within 4 object streams
+ 170 named destinations out of 1000 (max. 500000)
  45 words of extra memory for PDF output out of 10000 (max. 10000000)
 

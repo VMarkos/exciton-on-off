@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Termux) (preloaded format=pdflatex 2025.7.3)  8 JUL 2025 10:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.8)  10 JUL 2025 22:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -6,13 +6,9 @@ entering extended mode
 (./chapter3.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
-
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/base/r
-eport.cls
+(c:/texlive/2025/texmf-dist/tex/latex/base/report.cls
 Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
-
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/base/s
-ize10.clo
+(c:/texlive/2025/texmf-dist/tex/latex/base/size10.clo
 File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count275
@@ -27,38 +23,32 @@ File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen148
-) (./local_definitions.tex
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tools/
-afterpage.sty
+)
+(./local_definitions.tex
+(c:/texlive/2025/texmf-dist/tex/latex/tools/afterpage.sty
 Package: afterpage 2023/07/04 v1.08 After-Page Package (DPC)
 \AP@output=\toks17
 \AP@partial=\box53
 \AP@footins=\box54
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsmat
-h/amsmath.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/06/16 v2.17y AMS math features
 \@mathmargin=\skip51
 
 For additional information on amsmath, use the `?' option.
-
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsmat
-h/amstext.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsmat
-h/amsgen.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks18
 \ex@=\dimen149
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsmat
-h/amsbsy.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen150
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsmat
-h/amsopn.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count284
@@ -109,8 +99,7 @@ LaTeX Info: Redefining \Relbar on input line 970.
 LaTeX Info: Redefining \[ on input line 2949.
 LaTeX Info: Redefining \] on input line 2950.
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amscls
-/amsthm.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks23
 \thm@bodyfont=\toks24
@@ -122,12 +111,10 @@ Package: amsthm 2020/05/29 v2.20.6
 \thm@headsep=\skip56
 \dth@everypar=\toks28
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsfon
-ts/amssymb.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsfon
-ts/amsfonts.sty
+(c:/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
@@ -135,13 +122,11 @@ LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/base/a
-tbegshi-ltx.sty
+(c:/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tools/
-bm.sty
+(c:/texlive/2025/texmf-dist/tex/latex/tools/bm.sty
 Package: bm 2023/12/19 v1.2f Bold Symbol Support (DPC/FMi)
 \symboldoperators=\mathgroup6
 \symboldletters=\mathgroup7
@@ -151,8 +136,7 @@ Package bm Info: No bold for \U/msa/m/n, using \pmb.
 Package bm Info: No bold for \U/msb/m/n, using \pmb.
 LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/bookta
-bs/booktabs.sty
+(c:/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen158
 \lightrulewidth=\dimen159
@@ -172,16 +156,13 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count299
 \@thisrulewidth=\dimen170
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/cancel
-/cancel.sty
+(c:/texlive/2025/texmf-dist/tex/latex/cancel/cancel.sty
 Package: cancel 2013/04/12 v2.2 Cancel math terms
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/collce
-ll/collcell.sty
+(c:/texlive/2025/texmf-dist/tex/latex/collcell/collcell.sty
 Package: collcell 2025/02/21 v0.6 Collect the content of a tabular cell
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tools/
-array.sty
+(c:/texlive/2025/texmf-dist/tex/latex/tools/array.sty
 Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \col@sep=\dimen171
 \ar@mcellbox=\box57
@@ -191,40 +172,33 @@ Package: array 2025/06/08 v2.6j Tabular extension package (FMi)
 \backup@length=\skip58
 \ar@cellbox=\box58
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/etoolb
-ox/etoolbox.sty
+(c:/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count300
 )
 \collect@cell@count=\count301
 \l@collect@cell@env@cnt=\count302
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/colort
-bl/colortbl.sty
+(c:/texlive/2025/texmf-dist/tex/latex/colortbl/colortbl.sty
 Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/color.sty
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
 Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs-cfg/color.cfg
+(c:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package color Info: Driver file: pdftex.def on input line 149.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs-def/pdftex.def
+(c:/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/mathcolor.ltx))
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx))
 \everycr=\toks30
 \minrowclearance=\skip59
 \rownum=\count303
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/csvsim
-ple/csvsimple-l3.sty
+(c:/texlive/2025/texmf-dist/tex/latex/csvsimple/csvsimple-l3.sty
 Package: csvsimple-l3 2024/09/27 v2.7.0 LaTeX3 CSV file processing
 \g__csvsim_col_int=\count304
 \g__csvsim_colmax_int=\count305
@@ -234,19 +208,15 @@ Package: csvsimple-l3 2024/09/27 v2.7.0 LaTeX3 CSV file processing
 \l__csvsim_tmpa_int=\count309
 \l__csvsim_tmpb_int=\count310
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/esvect
-/esvect.sty
+(c:/texlive/2025/texmf-dist/tex/latex/esvect/esvect.sty
 Package: esvect 
 \symesvector=\mathgroup9
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/extarr
-ows/extarrows.sty
+(c:/texlive/2025/texmf-dist/tex/latex/extarrows/extarrows.sty
 Package: extarrows 2020/03/12 v1.2.0 Some extensible arrows
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/listin
-gs/listings.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/keyval.sty
+(c:/texlive/2025/texmf-dist/tex/latex/listings/listings.sty
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks31
 )
@@ -263,25 +233,21 @@ Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \lst@lineno=\count316
 \lst@maxwidth=\dimen176
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/listin
-gs/lstpatch.sty
+(c:/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
 File: lstpatch.sty 2024/09/23 1.10c (Carsten Heinz)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/listin
-gs/lstmisc.sty
+(c:/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
 \c@lstnumber=\count317
 \lst@skipnumbers=\count318
 \lst@framebox=\box60
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/listin
-gs/listings.cfg
+(c:/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
 File: listings.cfg 2024/09/23 1.10c listings configuration
 ))
 Package: listings 2024/09/23 1.10c (Carsten Heinz)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tools/
-longtable.sty
+(c:/texlive/2025/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2024-12-18 v4.23 Multi-page Table package (DPC)
 \LTleft=\skip60
 \LTright=\skip61
@@ -300,19 +266,16 @@ Package: longtable 2024-12-18 v4.23 Multi-page Table package (DPC)
 \c@LT@chunks=\count323
 \LT@p@ftn=\toks33
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/makece
-ll/makecell.sty
+(c:/texlive/2025/texmf-dist/tex/latex/makecell/makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
 \rotheadsize=\dimen178
 \c@nlinenum=\count324
 \TeXr@lab=\toks34
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/mathto
-ols/mathtools.sty
+(c:/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
 Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tools/
-calc.sty
+(c:/texlive/2025/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count325
 \calc@Bcount=\count326
@@ -325,8 +288,7 @@ LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count327
 \calc@Cskip=\skip66
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/mathto
-ols/mhsetup.sty
+(c:/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
 \g_MT_multlinerow_int=\count328
@@ -341,41 +303,33 @@ Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 \xmathstrut@box=\box66
 \xmathstrut@dim=\dimen188
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pdflsc
-ape/pdflscape.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pdflsc
-ape/pdflscape-nometadata.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
 Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PD
 F (HO)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/ifte
-x/iftex.sty
+(c:/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/lscape.sty
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/lscape.sty
 Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/graphics.sty
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/trig.sty
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs-cfg/graphics.cfg
+(c:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
 ))
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/siunit
-x/siunitx.sty
+(c:/texlive/2025/texmf-dist/tex/latex/siunitx/siunitx.sty
 Package: siunitx 2025-07-05 v3.4.13 A comprehensive (SI) units package
 \l__siunitx_number_uncert_offset_int=\count329
 \l__siunitx_number_exponent_fixed_int=\count330
@@ -405,15 +359,12 @@ Package: siunitx 2025-07-05 v3.4.13 A comprehensive (SI) units package
 \l__siunitx_unit_position_int=\count341
 \l__siunitx_unit_total_int=\count342
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/stacke
-ngine/stackengine.sty
+(c:/texlive/2025/texmf-dist/tex/latex/stackengine/stackengine.sty
 Package: stackengine 2021/07/22 v4.11\ Stacking text and objects in convenient 
 ways
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/list
-ofitems/listofitems.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/list
-ofitems/listofitems.tex
+(c:/texlive/2025/texmf-dist/tex/generic/listofitems/listofitems.sty
+(c:/texlive/2025/texmf-dist/tex/generic/listofitems/listofitems.tex
 \loi_cnt_foreach_nest=\count343
 \loi_nestcnt=\count344
 )
@@ -433,16 +384,13 @@ sep char (CT)
 \@centerbox=\box80
 \c@ROWcellindex@=\count346
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/captio
-n/subcaption.sty
+(c:/texlive/2025/texmf-dist/tex/latex/caption/subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/captio
-n/caption.sty
+(c:/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/captio
-n/caption3.sty
+(c:/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen194
 \captionmargin=\dimen195
@@ -459,8 +407,7 @@ Package caption Info: Standard document class detected.
 Package caption Info: listings package is loaded.
 Package caption Info: longtable package is loaded.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/captio
-n/ltcaption.sty
+(c:/texlive/2025/texmf-dist/tex/latex/caption/ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 ))
 Package caption Info: New subtype `subfigure' on input line 238.
@@ -468,8 +415,7 @@ Package caption Info: New subtype `subfigure' on input line 238.
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count350
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tools/
-tabularx.sty
+(c:/texlive/2025/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@col@width=\dimen258
 \TX@old@table=\dimen259
@@ -479,55 +425,42 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@cols=\count351
 \TX@ftn=\toks35
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tcolor
-box/tcolorbox.sty
+(c:/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
 Package: tcolorbox 2025/06/04 version 6.6.0 text color boxes
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/fr
-ontendlayer/tikz.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/ba
-siclayer/pgf.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/ut
-ilities/pgfrcs.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-utilities/pgfutil-common.tex
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
 \pgfutil@everybye=\toks36
 \pgfutil@tempdima=\dimen263
 \pgfutil@tempdimb=\dimen264
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-utilities/pgfutil-latex.def
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
 \pgfutil@abb=\box81
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-utilities/pgfrcs.code.tex
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-pgf.revision.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/pgf.revision.tex)
 Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
 ))
 Package: pgf 2023-01-15 v3.1.10 (3.1.10)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/ba
-siclayer/pgfcore.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/graphicx.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 \Gin@req@height=\dimen265
 \Gin@req@width=\dimen266
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/sy
-stemlayer/pgfsys.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-systemlayer/pgfsys.code.tex
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
 Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-utilities/pgfkeys.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks37
 \pgfkeys@temptoks=\toks38
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-utilities/pgfkeyslibraryfiltered.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.co
+de.tex
 \pgfkeys@tmptoks=\toks39
 ))
 \pgf@x=\dimen267
@@ -550,44 +483,34 @@ utilities/pgfkeyslibraryfiltered.code.tex
 \t@pgf@tokb=\toks41
 \t@pgf@tokc=\toks42
 \pgf@sys@id@count=\count356
-
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-systemlayer/pgf.cfg
+ (c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
 Driver file for pgf: pgfsys-pdftex.def
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-systemlayer/pgfsys-pdftex.def
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
 File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-systemlayer/pgfsys-common-pdf.def
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
 File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
 )))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-systemlayer/pgfsyssoftpath.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfsyssoftpath@smallbuffer@items=\count357
 \pgfsyssoftpath@bigbuffer@items=\count358
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-systemlayer/pgfsysprotocol.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/xcolor
-/xcolor.sty
+)) (c:/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs-cfg/color.cfg
+(c:/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
 LaTeX Info: Redefining \color on input line 762.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/graphi
-cs/mathcolor.ltx)
+(c:/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -598,16 +521,12 @@ Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcore.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
 Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmath.code.tex
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathutil.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathparser.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen277
 \pgfmath@count=\count359
 \pgfmath@box=\box82
@@ -615,34 +534,29 @@ math/pgfmathparser.code.tex
 \pgfmath@stack@operand=\toks44
 \pgfmath@stack@operation=\toks45
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.basic.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.trigonometric.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.random.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.comparison.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.base.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.round.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.misc.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfunctions.integerarithmetics.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathcalc.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmathfloat.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.te
+x)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric
+.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.t
+ex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.co
+de.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.te
+x)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithm
+etics.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
 \c@pgfmathroundto@lastzeros=\count360
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfint.code.tex)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorepoints.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@picminx=\dimen278
 \pgf@picmaxx=\dimen279
@@ -659,130 +573,108 @@ File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@zx=\dimen290
 \pgf@zy=\dimen291
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorepathconstruct.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.cod
+e.tex
 File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@path@lastx=\dimen292
 \pgf@path@lasty=\dimen293
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorepathusage.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.te
+x
 File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@shorten@end@additional=\dimen294
 \pgf@shorten@start@additional=\dimen295
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorescopes.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfpic=\box83
 \pgf@hbox=\box84
 \pgf@layerbox@main=\box85
 \pgf@picture@serial@count=\count361
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcoregraphicstate.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code
+.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgflinewidth=\dimen296
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcoretransformations.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.c
+ode.tex
 File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@pt@x=\dimen297
 \pgf@pt@y=\dimen298
 \pgf@pt@temp=\dimen299
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorequick.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcoreobjects.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
 File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorepathprocessing.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.co
+de.tex
 File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorearrows.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfarrowsep=\dimen300
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcoreshade.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@max=\dimen301
 \pgf@sys@shading@range@num=\count362
 \pgf@shadingcount=\count363
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcoreimage.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcoreexternal.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfexternal@startupbox=\box86
-)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorelayers.code.tex
+) (c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcoretransparency.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code
+.tex
 File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorepatterns.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
 File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-basiclayer/pgfcorerdf.code.tex
+) (c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
 File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-modules/pgfmoduleshapes.code.tex
+))) (c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.te
+x
 File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfnodeparttextbox=\box87
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-modules/pgfmoduleplot.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/co
-mpatibility/pgfcomp-version-0-65.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.st
+y
 Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
 \pgf@nodesepstart=\dimen302
 \pgf@nodesepend=\dimen303
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/co
-mpatibility/pgfcomp-version-1-18.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.st
+y
 Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
-))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/ut
-ilities/pgffor.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/ut
-ilities/pgfkeys.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-utilities/pgfkeys.code.tex))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/pgf/ma
-th/pgfmath.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-math/pgfmath.code.tex))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-utilities/pgffor.code.tex
+)) (c:/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 \pgffor@iter=\dimen304
 \pgffor@skip=\dimen305
 \pgffor@stack=\toks46
 \pgffor@toks=\toks47
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-frontendlayer/tikz/tikz.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-libraries/pgflibraryplothandlers.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.co
+de.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@plot@mark@count=\count364
 \pgfplotmarksize=\dimen306
@@ -804,8 +696,7 @@ File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \tikznumberofcurrentchild=\count367
 \tikz@fig@count=\count368
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-modules/pgfmodulematrix.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfmatrixcurrentrow=\count369
 \pgfmatrixcurrentcolumn=\count370
@@ -813,23 +704,20 @@ File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
 \tikz@expandcount=\count372
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/tools/
-verbatim.sty
+(c:/texlive/2025/texmf-dist/tex/latex/tools/verbatim.sty
 Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
 \every@verbatim=\toks48
 \verbatim@line=\toks49
 \verbatim@in@stream=\read3
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/enviro
-n/environ.sty
+(c:/texlive/2025/texmf-dist/tex/latex/environ/environ.sty
 Package: environ 2014/05/04 v0.3 A new way to define environments
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/trimsp
-aces/trimspaces.sty
+(c:/texlive/2025/texmf-dist/tex/latex/trimspaces/trimspaces.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
 \tcb@titlebox=\box92
@@ -846,8 +734,7 @@ Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 \tcb@temp=\box99
 \tcb@temp=\box100
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/xfrac/
-xfrac.sty
+(c:/texlive/2025/texmf-dist/tex/latex/xfrac/xfrac.sty
 Package: xfrac 2024-06-04 Split-level fractions
 \l__xfrac_slash_box=\box101
 \l__xfrac_tmp_box=\box102
@@ -872,15 +759,13 @@ LaTeX template Info: Declaring instance 'cmss' of type xfrac on line 392.
 LaTeX template Info: Declaring instance 'cmtt' of type xfrac on line 392.
 
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/append
-ix/appendix.sty
+(c:/texlive/2025/texmf-dist/tex/latex/appendix/appendix.sty
 Package: appendix 2020/02/08 v1.2c extra appendix facilities
 \c@@pps=\count376
 \c@@ppsavesec=\count377
 \c@@ppsaveapp=\count378
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/enumit
-em/enumitem.sty
+(c:/texlive/2025/texmf-dist/tex/latex/enumitem/enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \labelindent=\skip72
 \enit@outerparindent=\dimen321
@@ -889,12 +774,10 @@ Package: enumitem 2025/02/06 v3.11 Customized lists
 \enit@count@id=\count379
 \enitdp@description=\count380
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/geomet
-ry/geometry.sty
+(c:/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/ifte
-x/ifvtex.sty
+(c:/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
 \Gm@cnth=\count381
@@ -910,63 +793,50 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layoutvoffset=\dimen329
 \Gm@dimlist=\toks51
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/hyperr
-ef/hyperref.sty
+(c:/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2025-06-21 v7.01n Hypertext links for LaTeX
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/kvsetk
-eys/kvsetkeys.sty
+(c:/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/kvde
-finekeys/kvdefinekeys.sty
+(c:/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pdfe
-scape/pdfescape.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/ltxc
-mds/ltxcmds.sty
+(c:/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pdft
-excmds/pdftexcmds.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/infw
-arerr/infwarerr.sty
+(c:/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/hycolo
-r/hycolor.sty
+(c:/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/hyperr
-ef/nameref.sty
+(c:/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/refcou
-nt/refcount.sty
+(c:/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/gett
-itlestring/gettitlestring.sty
+(c:/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/kvopti
-ons/kvoptions.sty
+(c:/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count384
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/stri
-ngenc/stringenc.sty
+(c:/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
@@ -974,20 +844,17 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 \Hy@linkcounter=\count385
 \Hy@pagecounter=\count386
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/hyperr
-ef/pd1enc.def
+(c:/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-06-21 v7.01n Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/intc
-alc/intcalc.sty
+(c:/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count387
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/hyperr
-ef/puenc.def
+(c:/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-06-21 v7.01n Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -1002,20 +869,17 @@ Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
 \c@Hy@tempcnt=\count388
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/url/ur
-l.sty
+(c:/texlive/2025/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip20
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4787.
 \XeTeXLinkMargin=\dimen331
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/bits
-et/bitset.sty
+(c:/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/bigi
-ntcalc/bigintcalc.sty
+(c:/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
@@ -1035,18 +899,15 @@ Package hyperref Info: PDF/A mode OFF on input line 6096.
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/hyperr
-ef/hpdftex.def
+(c:/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2025-06-21 v7.01n Hyperref driver for pdfTeX
 \Fld@listcount=\count393
 \c@bookmark@seq@number=\count394
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/rerunf
-ilecheck/rerunfilecheck.sty
+(c:/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/uniq
-uecounter/uniquecounter.sty
+(c:/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
@@ -1054,21 +915,17 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip73
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/biblatex.sty
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.sty
 Package: biblatex 2024/03/21 v3.20 programmable bibliographies (PK/MW)
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/logreq
-/logreq.sty
+(c:/texlive/2025/texmf-dist/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
 \lrq@indent=\count395
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/logreq
-/logreq.def
+(c:/texlive/2025/texmf-dist/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/base/i
-fthen.sty
+(c:/texlive/2025/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
 \c@tabx@nest=\count396
@@ -1131,8 +988,7 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/blx-dm.def
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/blx-dm.def
 File: blx-dm.def 2024/03/21 v3.20 biblatex datamodel (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex custom data model...
@@ -1222,15 +1078,13 @@ Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/blx-compat.def
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/blx-compat.def
 File: blx-compat.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/biblatex.def
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.def
 File: biblatex.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
 \c@textcitecount=\count510
 \c@textcitetotal=\count511
@@ -1249,14 +1103,12 @@ File: biblatex.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/bbx/numeric.bbx
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
 File: numeric.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'standard'...
 Package biblatex Info: ... file 'standard.bbx' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/bbx/standard.bbx
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
 File: standard.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
 \c@bbx:relatedcount=\count519
 \c@bbx:relatedtotal=\count520
@@ -1264,8 +1116,7 @@ File: standard.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load citation style 'numeric'...
 Package biblatex Info: ... file 'numeric.cbx' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/cbx/numeric.cbx
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx
 File: numeric.cbx 2024/03/21 v3.20 biblatex citation style (PK/MW)
 Package biblatex Info: Redefining '\cite'.
 Package biblatex Info: Redefining '\parencite'.
@@ -1282,19 +1133,16 @@ Package biblatex Info: Redefining '\smartcites'.
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/biblatex.cfg
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.cfg
 File: biblatex.cfg 
 )
 Package biblatex Info: Input encoding 'utf8' detected.
 Package biblatex Info: Document encoding is UTF8 ....
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/l3kern
-el/expl3.sty
+(c:/texlive/2025/texmf-dist/tex/latex/l3kernel/expl3.sty
 Package: expl3 2025-06-09 L3 programming layer (loader) 
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/l3back
-end/l3backend-pdftex.def
+(c:/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-06-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count521
 ))
@@ -1303,36 +1151,33 @@ Package biblatex Info: ... and expl3
 (biblatex)             is new enough (at least 2020/04/06),
 (biblatex)             setting 'casechanger=expl3'.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/blx-case-expl3.sty
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/l3pack
-ages/xparse/xparse.sty
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
+(c:/texlive/2025/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
 Package: xparse 2024-08-16 L3 Experimental document command parser
 )
 Package: blx-case-expl3 2024/03/21 v3.20 expl3 case changing code for biblatex
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-frontendlayer/tikz/libraries/tikzlibraryintersections.code.tex
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-libraries/pgflibraryintersections.code.tex
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-libraries/pgflibraryfpu.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+braryintersections.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryintersections.c
+ode.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex)
 \pgf@intersect@solutions=\count522
 ))
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-frontendlayer/tikz/libraries/tikzlibrarydecorations.pathreplacing.code.tex
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-frontendlayer/tikz/libraries/tikzlibrarydecorations.code.tex
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-modules/pgfmoduledecorations.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarydecorations.pathreplacing.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarydecorations.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.t
+ex
 \pgfdecoratedcompleteddistance=\dimen334
 \pgfdecoratedremainingdistance=\dimen335
 \pgfdecoratedinputsegmentcompleteddistance=\dimen336
@@ -1344,8 +1189,8 @@ modules/pgfmoduledecorations.code.tex
 )
 \tikz@lib@dec@box=\box104
 )
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/generic/pgf/
-libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex))
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydec
+orations.pathreplacing.code.tex))
 LaTeX Font Info:    Trying to load font information for T1+txtt on input line 6
 5.
 LaTeX Font Info:    No file T1txtt.fd. on input line 65.
@@ -1387,8 +1232,7 @@ LaTeX Font Info:    ... okay on input line 6.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 6.
 LaTeX Font Info:    ... okay on input line 6.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/context/base
-/mkii/supp-pdf.mkii
+(c:/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count530
 \scratchdimen=\dimen341
@@ -1401,15 +1245,12 @@ LaTeX Font Info:    ... okay on input line 6.
 \MPnumerator=\count534
 \makeMPintoPDFobject=\count535
 \everyMPtoPDFconversion=\toks53
-)
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/epstop
-df-pkg/epstopdf-base.sty
+) (c:/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/latexc
-onfig/epstopdf-sys.cfg
+(c:/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
@@ -1460,8 +1301,7 @@ Package hyperref Info: Link coloring ON on input line 6.
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/biblat
-ex/lbx/english.lbx
+(c:/texlive/2025/texmf-dist/tex/latex/biblatex/lbx/english.lbx
 File: english.lbx 2024/03/21 v3.20 biblatex localization (PK/MW)
 )
 Package biblatex Info: Input encoding 'utf8' detected.
@@ -1470,287 +1310,287 @@ Package biblatex Info: Automatic encoding selection.
 \openout4 = `chapter3.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'chapter3.bbl' not found.
-
-No file chapter3.bbl.
+Package biblatex Info: ... file 'chapter3.bbl' found.
+ (./chapter3.bbl)
 Package biblatex Info: Reference section=0 on input line 6.
 Package biblatex Info: Reference segment=0 on input line 6.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 7.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsfon
-ts/umsa.fd
+Chapter 1.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 10.
+
+(c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 7.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 10.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/amsfon
-ts/umsb.fd
+
+(c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+esvect on input line 
-7.
+10.
 
-(/data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/tex/latex/esvect
-/uesvect.fd
+(c:/texlive/2025/texmf-dist/tex/latex/esvect/uesvect.fd
 File: uesvect.fd 
 )
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 1 undefined on input
- line 7.
+ line 10.
 
 
 LaTeX Warning: Citation 'Roland2002QuantumSB' on page 1 undefined on input line
- 9.
+ 12.
 
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 1 undefined on input
- line 9.
+ line 12.
 
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 1 undefined on input
- line 9.
+ line 12.
 
 
-Overfull \hbox (74.28348pt too wide) in paragraph at lines 9--10
+Overfull \hbox (74.28348pt too wide) in paragraph at lines 12--13
 \OT1/cmr/m/n/10 orig-i-nally de-vised to ac-cel-er-ate quan-tum search in adi-a
 -batic quan-tum com-pu-ta-tion [[]].
  []
 
 
-Overfull \hbox (46.38179pt too wide) in paragraph at lines 9--10
+Overfull \hbox (46.38179pt too wide) in paragraph at lines 12--13
 \OT1/cmr/m/n/10 We will fol-low and fur-ther dis-cuss and an-a-lyze the ap-proa
 ch pre-sented by [[]]
  []
 
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 1 undefined on input
- line 32.
-
-
-LaTeX Warning: Reference `cor:trig eigenvectors' on page 1 undefined on input l
-ine 36.
+ line 35.
 
 
 
 [1
 
-{/data/data/com.termux/files/usr/share/texlive/2025/texmf-var/fonts/map/pdftex/
-updmap/pdftex.map}]
+
+{c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Warning: Reference `cor:trig eigenvectors' on page 2 undefined on input l
+ine 39.
+
+
 
 [2]
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 3 undefined on input
- line 95.
+ line 98.
 
 
 
 [3]
 
-LaTeX Warning: Marginpar on page 4 moved.
-
-
-
 [4]
+
+LaTeX Warning: Marginpar on page 5 moved.
+
+
 
 [5]
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 6 undefined on input
- line 200.
+ line 203.
 
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 6 undefined on input
- line 226.
-
-
-Overfull \hbox (2.40735pt too wide) in paragraph at lines 230--230
-[]\OT1/cmr/bx/n/14.4 Modified Roland--Cerf Pro-to-col For A Two--Level Sys-
- []
-
-
-LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 6 undefined on input
- line 232.
+ line 229.
 
 
 
 [6]
+Overfull \hbox (2.40735pt too wide) in paragraph at lines 233--233
+[]\OT1/cmr/bx/n/14.4 Modified Roland--Cerf Pro-to-col For A Two--Level Sys-
+ []
+
+
+LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 7 undefined on input
+ line 235.
+
+
+LaTeX Warning: Reference `lem:appa hamiltonian to bloch' on page 7 undefined on
+ input line 249.
+
+
+LaTeX Warning: Reference `eq:appa mult to cross' on page 7 undefined on input l
+ine 265.
+
+
+LaTeX Warning: Reference `lem:appa skew-symmetric to cross-product' on page 7 u
+ndefined on input line 265.
+
+
+LaTeX Warning: Citation 'Boscain2021IntroductionPMP' on page 7 undefined on inp
+ut line 271.
+
+
 
 [7]
 
-LaTeX Warning: Reference `eq:appa mult to cross' on page 8 undefined on input l
-ine 297.
-
-
-LaTeX Warning: Reference `lem:appa skew-symmetric to cross-product' on page 8 u
-ndefined on input line 297.
+LaTeX Warning: Citation 'Boscain2021IntroductionPMP' on page 8 undefined on inp
+ut line 279.
 
 
 LaTeX Warning: Citation 'Boscain2021IntroductionPMP' on page 8 undefined on inp
-ut line 303.
+ut line 290.
 
 
 LaTeX Warning: Citation 'Boscain2021IntroductionPMP' on page 8 undefined on inp
-ut line 311.
+ut line 301.
+
+
+LaTeX Warning: Reference `eq:appa mixed product cyclic invariance' on page 8 un
+defined on input line 316.
+
+
+LaTeX Warning: Reference `lemma:mixed product cyclic permutation' on page 8 und
+efined on input line 316.
 
 
 
 [8]
 
-LaTeX Warning: Citation 'Boscain2021IntroductionPMP' on page 9 undefined on inp
-ut line 322.
-
-
-LaTeX Warning: Citation 'Boscain2021IntroductionPMP' on page 9 undefined on inp
-ut line 333.
-
-
 LaTeX Warning: Reference `eq:appa mixed product cyclic invariance' on page 9 un
-defined on input line 348.
+defined on input line 331.
 
 
 LaTeX Warning: Reference `lemma:mixed product cyclic permutation' on page 9 und
-efined on input line 348.
+efined on input line 331.
 
 
-LaTeX Warning: Reference `eq:appa mixed product cyclic invariance' on page 9 un
-defined on input line 363.
+LaTeX Warning: Reference `eq:appa triple cross product' on page 9 undefined on 
+input line 364.
 
 
-LaTeX Warning: Reference `lemma:mixed product cyclic permutation' on page 9 und
-efined on input line 363.
+LaTeX Warning: Reference `eq:appa triple cross product' on page 9 undefined on 
+input line 364.
+
+
+LaTeX Warning: Reference `eq:appa triple cross product' on page 9 undefined on 
+input line 364.
+
+
+LaTeX Warning: Reference `eq:appa triple cross product' on page 9 undefined on 
+input line 364.
+
+
+LaTeX Warning: Reference `eq:appa triple cross product' on page 9 undefined on 
+input line 364.
+
+
+LaTeX Warning: Reference `eq:appa triple cross product' on page 9 undefined on 
+input line 364.
 
 
 
 [9]
 
-LaTeX Warning: Reference `eq:appa triple cross product' on page 10 undefined on
- input line 396.
-
-
-LaTeX Warning: Reference `eq:appa triple cross product' on page 10 undefined on
- input line 396.
-
-
-LaTeX Warning: Reference `eq:appa triple cross product' on page 10 undefined on
- input line 396.
-
-
-LaTeX Warning: Reference `eq:appa triple cross product' on page 10 undefined on
- input line 396.
-
-
-LaTeX Warning: Reference `eq:appa triple cross product' on page 10 undefined on
- input line 396.
-
-
-LaTeX Warning: Reference `eq:appa triple cross product' on page 10 undefined on
- input line 396.
-
-
 LaTeX Warning: Reference `lem:appa spehrical move lemma' on page 10 undefined o
-n input line 401.
+n input line 369.
 
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 10 undefined on inpu
-t line 401.
+t line 369.
+
+
+LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 10 undefined on inpu
+t line 374.
+
+
+LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 10 undefined on inpu
+t line 392.
+
+
+Overfull \hbox (14.27357pt too wide) in paragraph at lines 392--392
+\OT1/cmss/m/n/5 [[]] 
+ []
 
 
 
 [10]
 
 LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 11 undefined on inpu
-t line 406.
+t line 425.
+
+(./assets/u_shape.tex)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 458.
 
 
-LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 11 undefined on inpu
-t line 424.
-
-
-Overfull \hbox (14.27357pt too wide) in paragraph at lines 424--424
-\OT1/cmss/m/n/5 [[]] 
- []
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 458.
 
 
 
 [11]
 
-LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 12 undefined on inpu
-t line 457.
-
-(./assets/u_shape.tex)
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 490.
+LaTeX Warning: Reference `lem:appa skew-symmetric to cross-product' on page 12 
+undefined on input line 475.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 490.
+LaTeX Warning: Reference `app:Mathematical Results' on page 12 undefined on inp
+ut line 479.
+
+
+LaTeX Warning: Reference `app:Mathematical Results' on page 12 undefined on inp
+ut line 483.
 
 
 
 [12]
 
-LaTeX Warning: Reference `lem:appa skew-symmetric to cross-product' on page 13 
-undefined on input line 507.
-
-
-LaTeX Warning: Reference `app:Mathematical Results' on page 13 undefined on inp
-ut line 511.
-
-
-LaTeX Warning: Reference `app:Mathematical Results' on page 13 undefined on inp
-ut line 515.
-
-
 LaTeX Warning: Reference `eq:appa mixed product cyclic invariance' on page 13 u
-ndefined on input line 533.
+ndefined on input line 501.
 
 
 LaTeX Warning: Reference `lemma:mixed product cyclic permutation' on page 13 un
-defined on input line 533.
+defined on input line 501.
+
+
+LaTeX Warning: Reference `lem:appa skew-symmetric exponenetial' on page 13 unde
+fined on input line 540.
 
 
 
 [13]
 
-LaTeX Warning: Reference `lem:appa skew-symmetric exponenetial' on page 14 unde
-fined on input line 572.
-
-
-
 [14]
+
+LaTeX Warning: Reference `lem:appa skew-symmetric to cross-product' on page 15 
+undefined on input line 610.
+
+
 
 [15]
 
 LaTeX Warning: Reference `lem:appa skew-symmetric to cross-product' on page 16 
-undefined on input line 642.
+undefined on input line 647.
+
+
+LaTeX Warning: Reference `lem:appa so3 conjugate' on page 16 undefined on input
+ line 658.
 
 
 
 [16]
 
-LaTeX Warning: Reference `lem:appa skew-symmetric to cross-product' on page 17 
-undefined on input line 679.
-
-
-LaTeX Warning: Citation 'Hall2015' on page 17 undefined on input line 690.
-
-
-LaTeX Warning: Reference `lem:appa [X,Y]_k' on page 17 undefined on input line 
-706.
-
-
-Overfull \hbox (56.20079pt too wide) detected at line 728
+[17]
+Overfull \hbox (26.04485pt too wide) detected at line 731
 []
  []
 
 
-
-[17]
 
 [18]
-Overfull \hbox (26.04485pt too wide) detected at line 796
-[]
- []
+
+LaTeX Warning: Reference `lem:appa cot eq' on page 19 undefined on input line 7
+94.
 
 
 
@@ -1758,184 +1598,180 @@ Overfull \hbox (26.04485pt too wide) detected at line 796
 
 [20]
 
-LaTeX Warning: Reference `lem:appa cot eq' on page 21 undefined on input line 8
-59.
+LaTeX Warning: Reference `lem:appa pauli trace' on page 21 undefined on input l
+ine 897.
 
 
 
 [21]
 
+LaTeX Warning: Reference `lem:appa fi xyz coefficients' on page 22 undefined on
+ input line 928.
+
+
+
 [22]
 
 LaTeX Warning: Reference `lem:appa pauli trace' on page 23 undefined on input l
-ine 962.
+ine 960.
 
 
 
 [23]
 
-LaTeX Warning: Reference `lem:appa fi xyz coefficients' on page 24 undefined on
- input line 993.
-
-
-LaTeX Warning: Reference `lem:appa pauli trace' on page 24 undefined on input l
-ine 1025.
-
-
-
 [24]
+
+LaTeX Warning: Reference `lem:appa fi I coefficients' on page 25 undefined on i
+nput line 1112.
+
+
+LaTeX Warning: Reference `lem:appa fi I coefficients' on page 25 undefined on i
+nput line 1112.
+
+
 
 [25]
 
-LaTeX Warning: Reference `lem:appa fi I coefficients' on page 26 undefined on i
-nput line 1177.
-
-
-LaTeX Warning: Reference `lem:appa fi I coefficients' on page 26 undefined on i
-nput line 1177.
+LaTeX Warning: Reference `lem:appa Fn expression' on page 26 undefined on input
+ line 1127.
 
 
 
 [26]
 
-LaTeX Warning: Reference `lem:appa Fn expression' on page 27 undefined on input
- line 1192.
-
-
-
 [27]
 
 [28]
 
+LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 29 undefined on inpu
+t line 1256.
+
+
+
 [29]
 
-[30]
-
-LaTeX Warning: Citation 'Stefanatos2019SpeedingUA' on page 31 undefined on inpu
-t line 1321.
-
-
-
-[31]
-
-LaTeX Warning: Reference `app:Numerical Results' on page 32 undefined on input 
-line 1429.
+LaTeX Warning: Reference `app:Numerical Results' on page 30 undefined on input 
+line 1364.
 
 
 LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 32 undefined on input line 1429.
+ page 30 undefined on input line 1364.
 
 
 LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1429.
+ page 30 undefined on input line 1364.
 
 
 LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1429.
+ page 30 undefined on input line 1364.
 
-<scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf, id=930, 462.5
+<scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf, id=859, 462.5
 2798pt x 346.89601pt>
 File: scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf Graphic f
 ile (type pdf)
 <use scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf>
 Package pdftex.def Info: scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0
-.0025.pdf  used on input line 1435.
+.0025.pdf  used on input line 1370.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf, id=931, 462.5
+<scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf, id=860, 462.5
 2798pt x 346.89601pt>
 File: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf Graphic f
 ile (type pdf)
 <use scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf>
 Package pdftex.def Info: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0
-.0025.pdf  used on input line 1441.
+.0025.pdf  used on input line 1376.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf, id=932, 462.5
+<scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf, id=861, 462.5
 2798pt x 346.89601pt>
 File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf Graphic f
 ile (type pdf)
 <use scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf>
 Package pdftex.def Info: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0
-.0025.pdf  used on input line 1447.
+.0025.pdf  used on input line 1382.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
 
 LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 32 undefined on input line 1451.
+ page 30 undefined on input line 1386.
 
 
 LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1451.
+ page 30 undefined on input line 1386.
 
 
 LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1451.
+ page 30 undefined on input line 1386.
 
 
 LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 32 undefined on input line 1451.
+ page 30 undefined on input line 1386.
 
 
 LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1451.
+ page 30 undefined on input line 1386.
 
 
 LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1451.
+ page 30 undefined on input line 1386.
 
-<scripts/python/plots/min_timings_k1-2-3.pdf, id=933, 462.52798pt x 346.89601pt
+<scripts/python/plots/min_timings_k1-2-3.pdf, id=862, 462.52798pt x 346.89601pt
 >
 File: scripts/python/plots/min_timings_k1-2-3.pdf Graphic file (type pdf)
 <use scripts/python/plots/min_timings_k1-2-3.pdf>
 Package pdftex.def Info: scripts/python/plots/min_timings_k1-2-3.pdf  used on i
-nput line 1457.
+nput line 1392.
 (pdftex.def)             Requested size: 409.60544pt x 307.21732pt.
 
 LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 32 undefined on input line 1458.
+ page 30 undefined on input line 1393.
 
 
 LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1458.
+ page 30 undefined on input line 1393.
 
 
 LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1458.
+ page 30 undefined on input line 1393.
 
 
 LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 32 undefined on input line 1458.
+ page 30 undefined on input line 1393.
 
 
 LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1458.
+ page 30 undefined on input line 1393.
 
 
 LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 32 undefined on input line 1458.
+ page 30 undefined on input line 1393.
 
 
 
-[32]
+[30]
 
-[33 <./scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf> <./scri
+[31 <./scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf> <./scri
 pts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf> <./scripts/python/
 plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf>]
 
-[34 <./scripts/python/plots/min_timings_k1-2-3.pdf>]
+[32 <./scripts/python/plots/min_timings_k1-2-3.pdf>]
 
-[35]
+[33]
 
-[36]
+[34]
 
-LaTeX Warning: Reference `eq:mrc summary bloch system' on page 37 undefined on 
-input line 1492.
-
-
-LaTeX Warning: Reference `eq:mrc summary bloch system' on page 37 undefined on 
-input line 1492.
+LaTeX Warning: Reference `lem:appa hamiltonian to bloch' on page 35 undefined o
+n input line 1427.
 
 
+Package amsfonts Warning: Obsolete command \frak; \mathfrak should be used inst
+ead on input line 1427.
 
-[37
+LaTeX Font Info:    Trying to load font information for U+euf on input line 142
+7.
+(c:/texlive/2025/texmf-dist/tex/latex/amsfonts/ueuf.fd
+File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
+)
+
+[35
 
 
 
@@ -1944,20 +1780,7 @@ input line 1492.
 
 ]
 
-LaTeX Warning: Reference `eq:mrc sumary general condition' on page 38 undefined
- on input line 1532.
-
-
-LaTeX Warning: Reference `eq:mrc summary t1 as t3' on page 38 undefined on inpu
-t line 1532.
-
-
-LaTeX Warning: Reference `eq:mrc summary t2 as t3' on page 38 undefined on inpu
-t line 1532.
-
-
-
-[38] (./chapter3.aux)
+[36] (./chapter3.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
@@ -1969,11 +1792,8 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 LaTeX Warning: There were undefined references.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `chapter3.out' has not changed.
-(rerunfilecheck)             Checksum: D9A97D55FCBA08B9582A3D3B25548629;2206.
+(rerunfilecheck)             Checksum: A59D5F531A61FC85BE29FAB1318CEB41;2430.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                chapter3
@@ -1984,74 +1804,56 @@ Package logreq Info: Writing requests to 'chapter3.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 40918 strings out of 469826
- 844075 string characters out of 5480195
- 1667646 words of memory out of 5000000
- 68271 multiletter control sequences out of 15000+600000
- 644965 words of font info for 109 fonts, out of 8000000 for 9000
+ 40930 strings out of 469826
+ 828893 string characters out of 5483777
+ 1665964 words of memory out of 5000000
+ 68285 multiletter control sequences out of 15000+600000
+ 647058 words of font info for 117 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  103i,28n,108p,1768b,1391s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </data/data/com.termux/files/home/.texlive2025/texmf-var/fonts/pk/ljfour/jkn
-appen/ec/tcrm1000.600pk></data/data/com.termux/files/usr/share/texlive/2025/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></data/data/com.termux/files/
-usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></d
-ata/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmbx5.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf
--dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></data/data/com.termux/files/usr
-/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></data/
-data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsf
-onts/cm/cmex10.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf-di
-st/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></data/data/com.termux/files/u
-sr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb>
-</data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmmi10.pfb></data/data/com.termux/files/usr/share/texlive/2025/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></data/data/com.termux/file
-s/usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></
-data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmmi6.pfb></data/data/com.termux/files/usr/share/texlive/2025/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></data/data/com.termux/files/us
-r/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></data
-/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/ams
-fonts/cm/cmmi9.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmmib10.pfb></data/data/com.termux/files/usr/
-share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib5.pfb></
-data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public
-/amsfonts/cmextra/cmmib7.pfb></data/data/com.termux/files/usr/share/texlive/202
-5/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb></data/data/com.ter
-mux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra
-/cmmib9.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/font
-s/type1/public/amsfonts/cm/cmr10.pfb></data/data/com.termux/files/usr/share/tex
-live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></data/data/com.t
-ermux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-r5.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmr6.pfb></data/data/com.termux/files/usr/share/texlive/2
-025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></data/data/com.termux/f
-iles/usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb>
-</data/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmr9.pfb></data/data/com.termux/files/usr/share/texlive/2025/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></data/data/com.termux/files/
-usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></d
-ata/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmss8.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf
--dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></data/data/com.termux/files/
-usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></d
-ata/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmsy5.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf
--dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></data/data/com.termux/files/usr
-/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></data/
-data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsf
-onts/cm/cmsy8.pfb></data/data/com.termux/files/usr/share/texlive/2025/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmsy9.pfb></data/data/com.termux/files/usr/sha
-re/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/latxfont/line10.pfb></da
-ta/data/com.termux/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/a
-msfonts/symbols/msbm10.pfb></data/data/com.termux/files/usr/share/texlive/2025/
-texmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb></data/data/com.termux
-/files/usr/share/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/ms
-bm7.pfb>
-Output written on chapter3.pdf (38 pages, 760746 bytes).
+ <c:/Users/alice/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1000.
+600pk><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:
+/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/
+2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx5.pfb><c:/texlive/2025/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/texlive/2025/texmf-dist/font
+s/type1/public/amsfonts/cm/cmbx8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmex10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsf
+onts/cmextra/cmex8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/
+cmextra/cmex9.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb>
+<c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2025/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/texlive/2025/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi9.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmmib10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm
+extra/cmmib5.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextr
+a/cmmib7.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cm
+mib8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9
+.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/t
+exlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/texlive/202
+5/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/texlive/2025/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2025/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr7.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmr8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmr9.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb>
+<c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb><c:/texli
+ve/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/texlive/2025/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/texlive/2025/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2025/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmsy5.pfb><c:/texlive/2025/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy6.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmsy7.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.
+pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/te
+xlive/2025/texmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb><c:/texlive/
+2025/texmf-dist/fonts/type1/public/amsfonts/latxfont/line10.pfb><c:/texlive/202
+5/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/texlive/2025/te
+xmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb><c:/texlive/2025/texmf-d
+ist/fonts/type1/public/amsfonts/symbols/msbm7.pfb>
+Output written on chapter3.pdf (36 pages, 756152 bytes).
 PDF statistics:
- 1349 PDF objects out of 1440 (max. 8388607)
- 967 compressed objects within 10 object streams
- 373 named destinations out of 1000 (max. 500000)
- 97 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1290 PDF objects out of 1440 (max. 8388607)
+ 953 compressed objects within 10 object streams
+ 362 named destinations out of 1000 (max. 500000)
+ 105 words of extra memory for PDF output out of 10000 (max. 10000000)
 
