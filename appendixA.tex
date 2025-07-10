@@ -1,3 +1,4 @@
+% !TeX spellcheck = en_US
 \documentclass[a4paper, 10pt]{report}
 
 \input{local_definitions.tex}
@@ -632,17 +633,65 @@ In this Appendix we present any mathematical results utilized throughout this th
 \end{proof}
 
 \begin{lemma}\label{lem:appa [X,Y]_k}
-	For $M=\frac{1}{\hbar}Z-uY$, where $X$, $Y$, $Z$ are the skew--symmetric matrices corresponding to the usual orthonormal basis of $\R^3$, $\vecx$, $\vecy$, $\vecz$, it holds that:
+	For $M=aX+bY+cZ$, where $X$, $Y$, $Z$ are the skew--symmetric matrices corresponding to the usual orthonormal basis of $\R^3$, $\vecx$, $\vecy$, $\vecz$, it holds that:
 	\begin{subequations}\label{eq:appa [Y,X]_k}
 		\begin{align}
-			[Y,X]_{2n+1}&=\frac{(-1)^n\omega^{2n}}{\hbar}X,\\
-			[Y,X]_{2n}&=\frac{(-1)^n\omega^{2n-2}}{\hbar}\pn{\frac{1}{\hbar}Z+uY}.
+			[Y,M]_{2n+1}&=(-1)^nc\omega^{2n}X-(-1)^na\omega^{2n}Z,\\
+			[Y,M]_{2n}&=-(-1)^nab\omega^{2n-2}X+(-1)^n(a^2+c^2)\omega^{2n-2}Y-(-1)^nbc\omega^{2n-2}Z,
 		\end{align}
 	\end{subequations}
+	where $\omega=\sqrt{a^2+b^2+c^2}$.
 \end{lemma}
 
 \begin{proof}
 	\tbc
+\end{proof}
+
+\begin{lemma}\label{lem:appa so3 conjugate}
+	For $M=aX+bY+cZ$, as in Lemma~\ref{lem:appa [X,Y]_k} and $\tau\in\R$, it holds that:
+	\begin{align}\notag
+		e^{-tM}Ye^{tM}&=\pn{\frac{c}{\omega}\sin\omega t+\frac{ab}{\omega^2}(1-\cos\omega t)}X+\frac{b^2+(a^2+c^2)\cos\omega t}{\omega^2}Y+\\
+		&\eqpad+\pn{-\frac{a}{\omega}\sin\omega t+\frac{bc}{\omega^2}(1-\cos\omega t)}Z.\label{eq:appa so3 conjugate}
+	\end{align}
+\end{lemma}
+
+\begin{proof}
+	as proven, e.g., in \cite{Hall2015}, it holds that:
+	\begin{equation}\label{eq:appa hall proposition 3.35}
+		e^{A}Be^{-A}=\sum_{k=0}^\infty\frac{_k\qn{A,B}}{k!},
+	\end{equation}
+	where:
+	\begin{equation}
+		_k\qn{A,B}=[\underbrace{A,\cdots[A}_{k},B]\cdots],\quad _0[A,B]=B.
+	\end{equation}
+	Observe that for $A\leftarrow -A$ one has:
+	\begin{equation}
+		_k\qn{-A,B}=[\underbrace{-A,\cdots[-A}_{k},B]\cdots]=[\cdots[B,\underbrace{A],\cdots,A}_{k}]=:[B,A]_k,\quad _0[-A,B]=B=:[B,A]_0.
+	\end{equation}
+	So, we can re--write Eq.~\eqref{eq:appa hall proposition 3.35} as follows, for $A\leftarrow -B$:
+	\begin{equation}\label{eq:appa hall reversed}
+		e^{-A}Be^{A}=\sum_{k=0}^\infty\frac{_k[-A,B]}{k!}=\sum_{k=0}^\infty\frac{[B,A]_k}{k!}.
+	\end{equation}
+	By Lemma~\ref{lem:appa [X,Y]_k} we have, for $A\leftarrow M$ and $B\leftarrow Y$:
+	\begin{subequations}\label{eq:appa Y M commutators}
+		\begin{align}
+			[Y,M]_{2n+1}&=(-1)^nc\omega^{2n}X-(-1)^na\omega^{2n}Z,\\
+			[Y,M]_{2n}&=-(-1)^nab\omega^{2n-2}X+(-1)^n(a^2+c^2)\omega^{2n-2}Y-(-1)^nbc\omega^{2n-2}Z,
+		\end{align}
+	\end{subequations}
+	Furthermore, observe that:
+	\begin{equation}
+		[A,tB]_n=t^n[A,B].
+	\end{equation}
+	Then, substituting into Eq.~\eqref{eq:appa hall reversed}, we obtain:
+	\begin{align}\notag
+		&\eqpad e^{-tM}Ye^{tM}=\\\notag
+		&=\sum_{k=0}^\infty\frac{[Y,tM]_k}{k!}=\\\notag
+		&=\sum_{k=0}^\infty\frac{t^k[Y,M]_k}{k!}=\\\notag
+		&=Y+\sum_{k=0}^\infty\frac{t^{2k+1}[Y,M]_{2k+1}}{(2k+1)!}+\sum_{k=1}^\infty\frac{t^{2k}[Y,M]_{2k}}{(2k)!}=\\\notag
+		&=Y+\sum_{k=0}^\infty\frac{(-1)^kt^{2k+1}\omega^{2k}}{(2k+1)!}(cX-aZ)+\sum_{k=1}^\infty\frac{(-1)^k\omega^{2k-2}}{(2k)!}\pn{-abX+(a^2+c^2)Y-bcZ}=\\\notag
+		&=
+	\end{align}
 \end{proof}
 
 \begin{lemma}\label{lem:appa cot eq negative}
