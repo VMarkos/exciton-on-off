@@ -625,13 +625,50 @@
 	\begin{subequations}\label{eq:sys det cols}
 		\begin{align}
 			\vecy-\vec{y}_2&=\tCol{0}{1}{0}-\tCol{-\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}=\tCol{\sin\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{0},\\\notag
-			\vec{y}-\vec{y}_3&=\tCol{0}{1}{0}-\tCol{\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)}{\hatm_y^2+(\hatm_x^2+\hatm_z^2)\cos\omega\tau_3}{-\hatm_x\sin\omega\tau_3+\hatm_y\hatm_z(1-\cos\omega\tau_3)}\xlongequal{\hatm_x^2+\hatm_y^2+\hatm_z^2=1}\\
+			\vecy-\vec{y}_3&=\tCol{0}{1}{0}-\tCol{\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)}{\hatm_y^2+(\hatm_x^2+\hatm_z^2)\cos\omega\tau_3}{-\hatm_x\sin\omega\tau_3+\hatm_y\hatm_z(1-\cos\omega\tau_3)}\xlongequal{\hatm_x^2+\hatm_y^2+\hatm_z^2=1}\\
 			&=\tCol{-\hatm_z\sin\omega\tau_3-\hatm_x\hatm_y(1-\cos\omega\tau_3)}{(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)}{\hatm_x\sin\omega\tau_3-\hatm_y\hatm_z(1-\cos\omega\tau_3)}\\\notag
 			\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)=\\\notag
 			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}\tCol{\hatm_y\sin\omega\tau_1+\hatm_x\hatm_z(1-\cos\omega\tau_1)}{-\hatm_x\sin\omega\tau_1+\hatm_y\hatm_z(1-\cos\omega\tau_1)}{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_1}=\\
 			&=\tCol{\sin\omega\tau_1\pn{\hatm_y\cos\frac{\tau_2}{\hbar}+\hatm_x\sin\frac{\tau_2}{\hbar}}+\hatm_z(1-\cos\omega\tau_1)\pn{\hatm_x\cos\frac{\tau_2}{\hbar}+\hatm_y\sin\frac{\tau_2}{\hbar}}}%
 			{\sin\omega\tau_1\pn{\hatm_y\sin\frac{\tau_2}{\hbar}-\hatm_x\cos\frac{\tau_2}{\hbar}}+\hatm_z(1-\cos\omega\tau_1)\pn{\hatm_x\sin\frac{\tau_2}{\hbar}-\hatm_y\cos\frac{\tau_2}{\hbar}}}%
 			{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_1}
+		\end{align}
+	\end{subequations}
+	Now, let for convenience $\vecy-\vec{y}_3=\qn{a_1,a_2,a_3}^T$ and $\vec{s}(\tau_1+\tau_2)=\qn{b_1\cos\frac{\tau_2}{\hbar}-b_2\sin\frac{\tau_2}{\hbar},b_1\sin\frac{\tau_2}{\hbar}+b_2\cos\frac{\tau_2}{\hbar},b_3}^T$, so Eq.~\eqref{eq:sys optimality condition as det} reads:
+	\begin{equation}
+		\det\tmatr{\sin\frac{\tau_2}{\hbar}}{a_1}{b_1\cos\frac{\tau_2}{\hbar}-b_2\sin\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{a_2}{b_1\sin\frac{\tau_2}{\hbar}+b_2\cos\frac{\tau_2}{\hbar}}{0}{a_3}{b_3}=0.
+	\end{equation}
+	We start by expressing the above determinant as follows:
+	\begin{align}\notag
+		&\eqpad\det\tmatr{\sin\frac{\tau_2}{\hbar}}{a_1}{b_1\cos\frac{\tau_2}{\hbar}-b_2\sin\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{a_2}{b_1\sin\frac{\tau_2}{\hbar}+b_2\cos\frac{\tau_2}{\hbar}}{0}{a_3}{b_3}\xlongequal{c_3\leftarrow c_3+b_2c_1}\\\notag
+		&=\det\tmatr{\sin\frac{\tau_2}{\hbar}}{a_1}{b_1\cos\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{a_2}{b_1\sin\frac{\tau_2}{\hbar}+b_2}{0}{a_3}{b_3}=\\\notag
+		&=\det\tmatr{\sin\frac{\tau_2}{\hbar}}{a_1}{b_1-b_1(1-\cos\frac{\tau_2}{\hbar})}{1-\cos\frac{\tau_2}{\hbar}}{a_2}{b_2+b_1\sin\frac{\tau_2}{\hbar}}{0}{a_3}{b_3}=\\\notag
+		&=\det\tmatr{\sin\frac{\tau_2}{\hbar}}{a_1}{b_1}{1-\cos\frac{\tau_2}{\hbar}}{a_2}{b_2}{0}{a_3}{b_3}+b_1\det\tmatr{\sin\frac{\tau_2}{\hbar}}{a_1}{1-\cos\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{a_2}{\sin\frac{\tau_2}{\hbar}}{0}{a_3}{0}=\\\notag
+		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{a_2}{b_2}{a_3}{b_3}-\pn{1-\cos\frac{\tau_2}{\hbar}}\det\qmatr{a_1}{b_1}{a_3}{b_3}-a_3b_1\pn{\sin^2\frac{\tau_2}{\hbar}-\pn{1-\cos\frac{\tau_2}{\hbar}}^2}=\\\notag
+		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{a_2}{b_2}{a_3}{b_3}-\pn{1-\cos\frac{\tau_2}{\hbar}}\pn{a_1b_3-a_3b_1}-2a_3b_1\pn{1-\cos\frac{\tau_2}{\hbar}}=\\\notag
+		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{a_2}{b_2}{a_3}{b_3}-\pn{1-\cos\frac{\tau_2}{\hbar}}\pn{a_1b_3+a_3b_1}=\\
+		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{a_2}{b_2}{a_3}{b_3}+\pn{1-\cos\frac{\tau_2}{\hbar}}\det\qmatr{a_1}{b_1}{a_3}{-b_3}.\label{eq:sys optimality det as dets}
+	\end{align}
+	Then, letting\footnote{Observe that the (intermediate) result of Eq.~\eqref{eq:sys optimality det as dets} generalizes the result obtained for the particular case explored in Section~\ref{subsec:Computing u} and, furthermore, regardless of the shape of the ``on'' pulses,``off'' pulses maintain the same time evolution, i.e., $U_2$ is as in Eq.~\eqref{eq:sys u2 varphi}, so $Y_2$ and, consequently, $\vec{y}_2$ are not affected by the shape of the ``on'' pulses. Then, since the computations in Eq.~\eqref{eq:sys optimality det as dets} only rely on the shape of $\vec{y}_2$, they can be repeated in any such case, meaning that the optimality condition, in case of bang--bang optimal pulses, is always of the form:\[\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A},\]with $A$ and $B$ defined as in Eqs.~\eqref{eq:sys A B defs}.}:
+	\begin{subequations}\label{eq:sys A B defs}
+		\begin{align}
+			A&=\det\qmatr{a_2}{b_2}{a_3}{b_3},\\
+			B&=\det\qmatr{a_1}{b_1}{a_3}{-b_3},
+		\end{align}
+	\end{subequations}
+	the optimality condition reads:
+	\begin{equation}
+		\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A}.
+	\end{equation}
+	The RHS explicitly expressed in terms of $\tau_1$ and $\tau_3$ reads:
+	\begin{subequations}
+		\begin{align}\notag
+			A&=\det\qmatr{a_2}{b_2}{a_3}{b_3}=\\\notag
+			&=a_2b_3-a_3b_2=\\\notag
+			&=\\\notag
+			B&=\det\qmatr{a_1}{b_1}{a_3}{-b_3}\\\notag
+			-\frac{B}{A}&=\\\notag
+			&=
 		\end{align}
 	\end{subequations}
 	%
