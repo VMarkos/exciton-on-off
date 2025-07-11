@@ -587,7 +587,7 @@
 		\end{array}\right].\label{eq:sys u3 varphi}
 	\end{align}
 	\end{subequations}
-	Then, following the computations in Chapter~\ref{chap:Modified Roland Cerf Protocol}, we define:
+	Then, following the computations in Chapter~\ref{chap:Modified Roland Cerf Protocol}, we assume that the system starts at state $\vec{s}(0)=\qn{0,0,1}^T$ and we define:
 	\begin{subequations}
 		\begin{align}
 			Y_2&=U_2YU_2^\dagger,\\
@@ -598,8 +598,42 @@
 	\begin{align}\notag
 		Y_3&=U_3^\dagger YU_3=\\\notag
 		&=e^{-\tau_3M_+}Ye^{\tau_3M_+}=\\\notag
-		&=
+		&=\pn{\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)}X+\pn{\hatm_y^2+(\hatm_x^2+\hatm_z^2)\cos\omega\tau_3}Y+\\
+		&\eqpad+\pn{-\hatm_x\sin\omega\tau_3+\hatm_y\hatm_z(1-\cos\omega\tau_3)}Z.\label{eq:sys y3 as matrix}
 	\end{align}
+	Then, we substitute $\hatm_x\leftarrow0$, $\hatm_y\leftarrow0$, $\hatm_z\leftarrow1$, $\omega\leftarrow\frac{1}{\hbar}$ and $\tau_3\leftarrow-\tau_2$ to obtain the expression for $Y_2$:
+	\begin{equation}\label{eq:sys y2 as matrix}
+		Y_2=U_2YU_2^\dagger=-\sin\frac{\tau_2}{\hbar}X+\cos\frac{\tau_2}{\hbar} Y.
+	\end{equation}
+	Then, the corresponding vectors, $\vec{y}_2$ and $\vec{y}_3$ read:
+	\begin{subequations}\label{eq:sys y2 y3 as vectors}
+		\begin{align}
+			\vec{y}_2&=\qn{-\sin\frac{\tau_2}{\hbar},\cos\frac{\tau_2}{\hbar},0}^T,\\\notag
+			\vec{y}_3&=\left[\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3),\hatm_y^2+(\hatm_x^2+\hatm_z^2)\cos\omega\tau_3,\right.\\
+			&\eqpad\hspace{0.45\textwidth}\left.-\hatm_x\sin\omega\tau_3+\hatm_y\hatm_z(1-\cos\omega\tau_3)\right]^T.
+		\end{align}
+	\end{subequations}
+	Then, following the same line of argumentation as in Section~\ref{subsec:Computing u}, we can derive the optimality condition:
+	\begin{equation}\label{eq:sys optimality condition as det}
+		\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0,
+	\end{equation}
+	where $\vec{s}(\tau_1+\tau_2)$ can be computed by:
+	\begin{equation}\label{eq:sys s t1 t2 def}
+		\vec{s}(\tau_1+\tau_2)=U_2U_1\vec{s}(0).
+	\end{equation}
+	We start by computing each column vector separately\footnote{Multiplication of a matrix $A\in\Co^{3\times 3}$ by $\vec{s}(0)=\qn{0,0,1}^T$ just yields the third column of the matrix, so we skip writing $U_1$ explicitly as in \eqref{eq:sys u1 varphi}, as its expression is quite lengthy.}:
+	\begin{subequations}\label{eq:sys det cols}
+		\begin{align}
+			\vecy-\vec{y}_2&=\tCol{0}{1}{0}-\tCol{-\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}=\tCol{\sin\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{0},\\\notag
+			\vec{y}-\vec{y}_3&=\tCol{0}{1}{0}-\tCol{\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)}{\hatm_y^2+(\hatm_x^2+\hatm_z^2)\cos\omega\tau_3}{-\hatm_x\sin\omega\tau_3+\hatm_y\hatm_z(1-\cos\omega\tau_3)}\xlongequal{\hatm_x^2+\hatm_y^2+\hatm_z^2=1}\\
+			&=\tCol{-\hatm_z\sin\omega\tau_3-\hatm_x\hatm_y(1-\cos\omega\tau_3)}{(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)}{\hatm_x\sin\omega\tau_3-\hatm_y\hatm_z(1-\cos\omega\tau_3)}\\\notag
+			\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)=\\\notag
+			&=\tmatr{\cos\frac{\tau_2}{\hbar}}{-\sin\frac{\tau_2}{\hbar}}{0}{\sin\frac{\tau_2}{\hbar}}{\cos\frac{\tau_2}{\hbar}}{0}{0}{0}{1}\tCol{\hatm_y\sin\omega\tau_1+\hatm_x\hatm_z(1-\cos\omega\tau_1)}{-\hatm_x\sin\omega\tau_1+\hatm_y\hatm_z(1-\cos\omega\tau_1)}{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_1}=\\
+			&=\tCol{\sin\omega\tau_1\pn{\hatm_y\cos\frac{\tau_2}{\hbar}+\hatm_x\sin\frac{\tau_2}{\hbar}}+\hatm_z(1-\cos\omega\tau_1)\pn{\hatm_x\cos\frac{\tau_2}{\hbar}+\hatm_y\sin\frac{\tau_2}{\hbar}}}%
+			{\sin\omega\tau_1\pn{\hatm_y\sin\frac{\tau_2}{\hbar}-\hatm_x\cos\frac{\tau_2}{\hbar}}+\hatm_z(1-\cos\omega\tau_1)\pn{\hatm_x\sin\frac{\tau_2}{\hbar}-\hatm_y\cos\frac{\tau_2}{\hbar}}}%
+			{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_1}
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
