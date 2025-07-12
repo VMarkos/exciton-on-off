@@ -366,7 +366,7 @@
 	%
 	%
 	%
-	\section{Modified RC Protocol Application On The SQD--MNP System}\label{sec:Modified-RC-Protocol-Application-On-The-SQD--MNP-System}
+	\section{Derivation Of Optimal Timings For The SQD--MNP System}\label{sec:Derivation-Of-Optimal-Timings-For-The-SQD--MNP-System}
 	%
 	Having fully described the dynamics of the SQD--MNP system, as in Eqs.~\eqref{eq:sys system dynamics final}, we will now proceed to apply the optimal pulse sequences computed in Chapter~\ref{chap:Modified Roland Cerf Protocol} on it. To that end, recall that the optimal pulse sequences computed are of a bang--bang shape, in the sense that the optimal pulse sequence has the form of Eq.~\eqref{eq:mrc optimal u}, also depicted in Figure~\ref{fig:mrc optimal u shape}:
 	\begin{equation}
@@ -522,6 +522,10 @@
 			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
 		\end{cases}.
 	\end{equation}
+	%
+	%
+	%
+	\subsection{Time Evolution Operators}\label{subsec:Time Evolution Operators}
 	Consider now the orthogonal matrices corresponding to the evolution during each of the aforementioned pulses, i.e.:
 	\begin{subequations}
 		\begin{align}
@@ -634,7 +638,18 @@
 			{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_1}
 		\end{align}
 	\end{subequations}
-	Now, let for convenience $\vecy-\vec{y}_3=\qn{a_1,a_2,a_3}^T$ and $\vec{s}(\tau_1+\tau_2)=\qn{b_1\cos\frac{\tau_2}{\hbar}-b_2\sin\frac{\tau_2}{\hbar},b_1\sin\frac{\tau_2}{\hbar}+b_2\cos\frac{\tau_2}{\hbar},b_3}^T$, so Eq.~\eqref{eq:sys optimality condition as det} reads:
+	Now, let for convenience:
+	\begin{subequations}
+		\begin{align}
+			\vecy-\vec{y}_3&=\qn{a_1,a_2,a_3}^T,\\
+			\vec{s}(\tau_1)&=U_1\vec{s}(0)=\qn{b_1,b_2,b_3}^T,
+		\end{align}
+	\end{subequations}
+	so:
+	\begin{equation}
+		\vec{s}(\tau_1+\tau_2)=U_2\vec{s}(\tau_1)=\qn{b_1\cos\frac{\tau_2}{\hbar}-b_2\sin\frac{\tau_2}{\hbar},b_1\sin\frac{\tau_2}{\hbar}+b_2\cos\frac{\tau_2}{\hbar},b_3}^T.
+	\end{equation}
+	Consequently, Eq.~\eqref{eq:sys optimality condition as det} reads:
 	\begin{equation}
 		\det\tmatr{\sin\frac{\tau_2}{\hbar}}{a_1}{b_1\cos\frac{\tau_2}{\hbar}-b_2\sin\frac{\tau_2}{\hbar}}{1-\cos\frac{\tau_2}{\hbar}}{a_2}{b_1\sin\frac{\tau_2}{\hbar}+b_2\cos\frac{\tau_2}{\hbar}}{0}{a_3}{b_3}=0.
 	\end{equation}
@@ -660,17 +675,108 @@
 	\begin{equation}
 		\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A}.
 	\end{equation}
-	The RHS explicitly expressed in terms of $\tau_1$ and $\tau_3$ reads:
+	The RHS coefficients, $A$ and $B$ are explicitly expressed in terms of $\tau_1$ and $\tau_3$ as follows:
 	\begin{subequations}
 		\begin{align}\notag
 			A&=\det\qmatr{a_2}{b_2}{a_3}{b_3}=\\\notag
 			&=a_2b_3-a_3b_2=\\\notag
-			&=\\\notag
-			B&=\det\qmatr{a_1}{b_1}{a_3}{-b_3}\\\notag
-			-\frac{B}{A}&=\\\notag
-			&=
+			&=(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)\pn{1-(\hatm_x^2+\hatm_y^2)(1-\cos\omega\tau_1)}\\\notag
+			&\eqpad-\pn{-\hatm_x\sin\omega\tau_1+\hatm_y\hatm_z(1-\cos\omega\tau_1)}\pn{\hatm_x\sin\omega\tau_3-\hatm_y\hatm_z(1-\cos\omega\tau_3)}=\\\notag
+			&=(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)-(\hatm_x^2+\hatm_z^2)(\hatm_x^2+\hatm_y^2)(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)\\\notag
+			&\eqpad+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3-\hatm_x\hatm_y\hatm_z\sin\omega\tau_1(1-\cos\omega\tau_3)\\\notag
+			&\eqpad-\hatm_x\hatm_y\hatm_z(1-\cos\omega\tau_1)\sin\omega\tau_3+\hatm_y^2\hatm_z^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)\\\notag
+			&=(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)-\pn{\hatm_x^4+\hatm_x^2\hatm_y^2+\hatm_x^2\hatm_z^2+\cancel{\hatm_y^2\hatm_z^2}}(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)\\\notag
+			&\eqpad+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\\\notag
+			&\eqpad+\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1\cos\omega\tau_3+\sin\omega\tau_3\cos\omega\tau_1)+\cancel{\hatm_y^2\hatm_z^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)}=\\\notag
+			&=(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)-\hatm_x^2\pn{\hatm_x^2+\hatm_y^2+\hatm_z^2}(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)\\\notag
+			&\eqpad+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\\\notag
+			&\eqpad+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)}\xlongequal{\hatm_x^2+\hatm_y^2+\hatm_z^2=1}\\\notag
+			&=(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)-\hatm_x^2\pn{\hatm_x^2+\hatm_y^2+\hatm_z^2}(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)\\\notag
+			&\eqpad+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\\\notag
+			&\eqpad+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)}\xlongequal{\hatm_x^2+\hatm_y^2+\hatm_z^2=1}\\\notag
+			&=(\hatm_x^2+\hatm_z^2)(1-\cos\omega\tau_3)-\hatm_x^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3\\\notag
+			&\eqpad-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)}=\\\notag
+			&=\pn{\hatm_x^2+\hatm_z^2-\hatm_x^2(1-\cos\omega\tau_1)}(1-\cos\omega\tau_3)+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3\\\notag
+			&\eqpad-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)}=\\\notag
+			&=\pn{\hatm_z^2+\hatm_x^2\cos\omega\tau_1)}(1-\cos\omega\tau_3)+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3\\\notag
+			&\eqpad-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)}=\\\notag
+			&=\hatm_z^2(1-\cos\omega\tau_3)+\hatm_x^2\cos\omega\tau_1(1-\cos\omega\tau_3)+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3\\\notag
+			&\eqpad-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)}=\\\notag
+			&=\hatm_z^2(1-\cos\omega\tau_3)+\hatm_x^2\cos\omega\tau_1-\hatm_x^2\cos\omega\tau_1\cos\omega\tau_3+\hatm_x^2\sin\omega\tau_1\sin\omega\tau_3\\\notag
+			&\eqpad-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)}=\\\notag
+			&=\hatm_z^2(1-\cos\omega\tau_3)+\hatm_x^2\cos\omega\tau_1-\hatm_x^2\cos\pn{\omega(\tau_1+\tau_3)}-\hatm_x\hatm_y\hatm_z(\sin\omega\tau_1+\sin\omega\tau_3)+\\
+			&\eqpad+\hatm_x\hatm_y\hatm_z\sin\pn{\omega(\tau_1+\tau_3)},\\\notag
+			B&=\det\qmatr{a_1}{b_1}{a_3}{-b_3}=\\\notag
+			&=-a_1b_3-a_3b_1=\\\notag
+			&=\pn{\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)}\pn{\hatm_z^2+(\hatm_x^2+\hatm_y^2)\cos\omega\tau_1}\\\notag
+			&\eqpad-\pn{\hatm_x\sin\omega\tau_3-\hatm_y\hatm_z(1-\cos\omega\tau_3)}\pn{\hatm_y\sin\omega\tau_1+\hatm_x\hatm_z(1-\cos\omega\tau_1)}\xlongequal[=1-\hatm_z^2]{\hatm_x^2+\hatm_y^2=}\\\notag
+			&=\pn{\hatm_z\sin\omega\tau_3+\hatm_x\hatm_y(1-\cos\omega\tau_3)}\pn{\cos\omega\tau_1+\hatm_z^2(1-\cos\omega\tau_1)}\\\notag
+			&\eqpad-\pn{\hatm_x\sin\omega\tau_3-\hatm_y\hatm_z(1-\cos\omega\tau_3)}\pn{\hatm_y\sin\omega\tau_1+\hatm_x\hatm_z(1-\cos\omega\tau_1)}=\\\notag
+			&=\hatm_z\sin\omega\tau_3\cos\omega\tau_1+\hatm_z^3\sin\omega\tau_3(1-\cos\omega\tau_1)+\hatm_x\hatm_y\cos\omega\tau_1(1-\cos\omega\tau_3)+\\\notag
+			&\eqpad+\hatm_x\hatm_y\hatm_z^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)-\hatm_x\hatm_y\sin\omega\tau_1\sin\omega\tau_3\\\notag
+			&\eqpad-\hatm_x^2\hatm_z(1-\cos\omega\tau_1)\sin\omega\tau_3+\hatm_y^2\hatm_z\sin\omega\tau_1(1-\cos\omega\tau_3)+\\\notag
+			&\eqpad+\hatm_x\hatm_y\hatm_z^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)=\\\notag
+			&=\hatm_z\sin\omega\tau_3\cos\omega\tau_1+\hatm_z\pn{1-\hatm_x^2-\hatm_y^2}\sin\omega\tau_3(1-\cos\omega\tau_1)+\\\notag
+			&\eqpad+2\hatm_x\hatm_y\hatm_z^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)+\hatm_x\hatm_y\cos\omega\tau_1\\\notag
+			&\eqpad-\hatm_x\hatm_y\cos\omega\tau_1\cos\omega\tau_3-\hatm_x\hatm_y\sin\omega\tau_1\sin\omega\tau_3\\\notag
+			&\eqpad-\hatm_x^2\hatm_z(1-\cos\omega\tau_1)\sin\omega\tau_3+\hatm_y^2\hatm_z\sin\omega\tau_1(1-\cos\omega\tau_3)=\\\notag
+			&=\hatm_z\sin\omega\tau_3-2\hatm_x^2\hatm_z\sin\omega\tau_3(1-\cos\omega\tau_1)+2\hatm_x\hatm_y\hatm_z^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)+\\\notag
+			&\eqpad+\hatm_x\hatm_y\cos\omega\tau_1-\hatm_x\hatm_y\cos\pn{\omega(\tau_3-\tau_1)}-\hatm_y^2\hatm_z\sin\omega\tau_3(1-\cos\omega\tau_1)+\\\notag
+			&\eqpad+\hatm_y^2\hatm_z\sin\omega\tau_1(1-\cos\omega\tau_3)=\\\notag
+			&=\hatm_z\sin\omega\tau_3-2\hatm_x^2\hatm_z\sin\omega\tau_3(1-\cos\omega\tau_1)+2\hatm_x\hatm_y\hatm_z^2(1-\cos\omega\tau_1)(1-\cos\omega\tau_3)+\\\notag
+			&\eqpad+\hatm_x\hatm_y\cos\omega\tau_1-\hatm_x\hatm_y\cos\pn{\omega(\tau_3-\tau_1)}+\hatm_y^2\hatm_z\pn{\sin\omega\tau_1-\sin\omega\tau_3}+\\\notag
+			&\eqpad+\hatm_y^2\hatm_z\sin\pn{\omega(\tau_3-\tau_1)}.
 		\end{align}
 	\end{subequations}
+	Observe that the above results, both generalize those in Eqs.~\eqref{eq:mrc det a b}.
+	%
+	%
+	%
+	\subsection{Full Determination Of Optimal Timings}\label{subsec:SQD MNP Full Determination Of Optimal Timings}
+	%
+	As in Section~\ref{subsec:Full Determination Of Timing Parameters}, the third condition comes from the demand that the time evolution operator, $\hatu_T$, corresponding to the transition from $\vec{s}(0)=\qn{0,0,1}^T$ back to the initial state at the final time, $T$, , i.e., $\vec{s}(T)=\qn{0,0,1}^T$, is diagonal. To that end, observe that $\hatu_T$ can be expressed as a linear combination of $I_2$ and the Pauli matrices, $\sigma_\alpha$, $\alpha\in\ci$, i.e.:
+	\begin{equation}
+		\hatu_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z.
+	\end{equation}
+	The only terms contributing to the off--diagonal elements of $\hatu_T$ are $a_x\sigma_x$ and $a_y\sigma_y$, so the additional equation that should be satisfied in this case is\footnote{Eq.~\eqref{eq:sys additional equation complex} is the most generic expression, given the definitions of $\sigma_x$ and $\sigma_y$ and this is what should be taken into consideration in case $a_x$ and / or $a_y$ are complex (non--real, in particular). For both $a_x$ and $a_y$ real, $a_x=a_y=0$ is an equivalent demand, which however yields two equations, making the system to be solved for the optimal timings overdetermined, and thus raising the possibility of no solutions existing at all. One particularly interesting case is that of $a_x$ being real and $a_y$ being entirely imaginary, in which case Eq.~\eqref{eq:sys additional equation complex} is reduced to a single real equation.}:
+	\begin{equation}\label{eq:sys additional equation complex}
+		a_x+ia_y=0.
+	\end{equation}
+	Now, recall that the corresponding Hamiltonian reads, as per Eq.~\eqref{eq:sys hadt varphi}:
+	\begin{equation}
+		\hadt=\frac{1}{2}\sigma_z-\frac{\hbar v}{2}\sin\varphi\sigma_x-\frac{\hbar v}{2}\cos\varphi\sigma_y=\frac{\hbar\omega}{2}\hatm\cdot\vec{\sigma}.
+	\end{equation}
+	So, the time evolution operator or the first and last ``on'' pulses reads:
+	\begin{subequations}\label{eq:sys u1 u2 u3 as pauli}
+	\begin{equation}\label{eq:sys u1 as pauli}
+		\hatu_1=e^{-\frac{i}{\hbar}\hadt\tau_1}=e^{-i\frac{\omega\tau_1}{2}\hatm\cdot\vec{\sigma}}\xlongequal{\eqref{eq:rc pauli vector}}I_2\cos\frac{\omega\tau_1}{2}-i\sin\frac{\omega\tau_1}{2}\pn{\hatm_x\sigma_x+\hatm_y\sigma_y+\hatm_z\sigma_z}.
+	\end{equation}
+	Substituting $\tau_1\leftarrow\tau_2$, $v\leftarrow0$, $\hatm_z\leftarrow1$ and $\omega=\frac{1}{\hbar}$ we can directly obtain the expansion for $\hatu_2$:
+	\begin{equation}
+		\hatu_2=I_2\cos\frac{\tau_2}{2\hbar}-i\sin\frac{\tau_2}{2\hbar}\sigma_z.
+	\end{equation}
+	Also, substituting $\tau_1\leftarrow\tau_3$ in Eq.~\eqref{eq:sys u1 as pauli} we obtain the expansion for $\hatu_3$:
+	\begin{equation}
+		\hatu_3=I_2\cos\frac{\omega\tau_3}{2}-i\sin\frac{\omega\tau_3}{2}\pn{\hatm_x\sigma_x+\hatm_y\sigma_y+\hatm_z\sigma_z}.
+	\end{equation}
+	\end{subequations}
+	In the same spirit as Section~\ref{subsec:Full Determination Of Timing Parameters}, we collect all coefficients $u_{i,\alpha}$ of $\hatu_i$ for $i=1,2,3$ and $\alpha\in\ca$ in Table~\ref{tab:sys uia coefficients}.
+	
+	\begin{table}[!tb]
+		\centering
+		\begin{tabular}{*{5}{l}}
+			\toprule%
+			& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
+			$i$	& $I$	& $x$	& $y$	& $z$ 	\\\midrule
+			$1$	& $\cos\frac{\omega\tau_1}{2}$ & $-i\hatm_x\sin\frac{\omega\tau_1}{2}$ & $-i\hatm_y\sin\frac{\omega\tau_1}{2}$ & $-i\hatm_z\sin\frac{\omega\tau_1}{2}$ \\
+			$2$	& $\cos\frac{\tau_2}{2\hbar}$ & $0$ & $0$ & $-i\sin\frac{\tau_2}{2\hbar}$ \\
+			$3$	& $\cos\frac{\omega\tau_3}{2}$ & $-i\hatm_x\sin\frac{\omega\tau_3}{2}$ & $-i\hatm_y\sin\frac{\omega\tau_3}{2}$ & $-i\hatm_z\sin\frac{\omega\tau_3}{2}$ \\\bottomrule
+		\end{tabular}
+		\caption{Values of $u_{i,\alpha}$ coefficients, $\alpha\in\ca$, $i=1,2,3$, as derived by Eqs.~\eqref{eq:sys u1 u2 u3 as pauli}.}
+		\label{tab:sys uia coefficients}
+	\end{table}
+
+	\edcom{Here use again $f_i(\sigma_\beta)$ and that monster function $F_n(\sigma_\beta)$ for $\beta=x,y$}
 	%
 	%
 	%
