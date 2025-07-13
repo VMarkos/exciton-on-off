@@ -22,12 +22,14 @@
 \contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{42}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{51}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{52}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Time Evolution Operators}{54}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{54}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{59}{subsection.4.2.3}%
-\contentsline {chapter}{\numberline {5}Conclusions}{61}{chapter.5}%
-\contentsline {chapter}{Appendix}{64}{section*.13}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{65}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Python Scripts}{87}{appendix.a.B}%
-\contentsline {section}{\numberline {B.1}Utility Scripts}{87}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{92}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{95}{appendix.a.C}%
+\contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{61}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And Decays}{61}{subsection.4.3.1}%
+\contentsline {chapter}{\numberline {5}Conclusions}{63}{chapter.5}%
+\contentsline {chapter}{Appendix}{66}{section*.14}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{67}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{89}{appendix.a.B}%
+\contentsline {section}{\numberline {B.1}Utility Scripts}{89}{section.a.B.1}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{94}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{97}{appendix.a.C}%

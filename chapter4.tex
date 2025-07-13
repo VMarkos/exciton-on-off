@@ -371,8 +371,8 @@
 	Having fully described the dynamics of the SQD--MNP system, as in Eqs.~\eqref{eq:sys system dynamics final}, we will now proceed to apply the optimal pulse sequences computed in Chapter~\ref{chap:Modified Roland Cerf Protocol} on it. To that end, recall that the optimal pulse sequences computed are of a bang--bang shape, in the sense that the optimal pulse sequence has the form of Eq.~\eqref{eq:mrc optimal u}, also depicted in Figure~\ref{fig:mrc optimal u shape}:
 	\begin{equation}
 		u(\tau)=\begin{cases}
-			v & \tau\in[0,T]\setminus\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}\\
-			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
+			v & \tau\in[0,T]\setminus\bigcup_{k=0}^{n-1}\qn{\tau_1+k\tau_2+k\tau_3,\tau_1+(k+1)\tau_2+k\tau_3}\\
+			0 & \tau\in\bigcup_{k=0}^{n-1}\qn{\tau_1+k\tau_2+k\tau_3,\tau_1+(k+1)\tau_2+k\tau_3}
 		\end{cases}.
 	\end{equation}
 	Values for the optimal timings  for that case are presented in Appendix~\ref{app:Numerical Results}. The rescaled time, $\tau$, in which the above are expressed, is related to the original time--frame, $t$, by Eq.~\eqref{eq:rc tau def}:
@@ -381,7 +381,7 @@
 	\end{equation}
 	Related to the system's parameters, $u(\tau)$ is expressed in terms of the polar angle, $\theta$, as follows:
 	\begin{equation}
-		u(\tau)=-\theta(\tau)^\prime=\dd{}{\tau}\theta(\tau).
+		u(\tau)=-\theta^\prime(\tau)=\dd{}{\tau}\theta(\tau).
 	\end{equation}
 	Then, in the original time frame, the time derivative of the polar angle $\theta$ reads, as per Eq.~\eqref{eq:rc theta tau}:
 	\begin{equation}\label{eq:sys theta dot}
@@ -397,9 +397,9 @@
 	\end{equation}
 	Now, in order to apply the approach presented in Chapter~\ref{chap:Modified Roland Cerf Protocol} into the given non--linear SQD--MNP system including any decays, we will adopt the following approach:
 	\begin{itemize}
-		\item At first, we shall briefly repeat the computations from Chapter~\ref{chap:Modified Roland Cerf Protocol} to introduce the complex Rabi frequency phase, $\varphi$, as defined above, considering $G=0$, i.e., ignoring non--linearities\footnote{The non--linear part of the system dynamics essentially prohibits moving faithfully into the adiabatic frame of reference as done in Chapter~\ref{chap:Modified Roland Cerf Protocol}. Nevertheless, it would be interesting to explore the possibility of a non--linear adiabaticity, as, e.g., in \cite{Pu2007AdiabaticCF,Kammerer2020ANonlinearQA}.} and / or decays;
+		\item At first, we shall briefly repeat the computations from Chapter~\ref{chap:Modified Roland Cerf Protocol} to introduce the complex Rabi frequency phase, $\varphi$, as defined above, considering $G=0$, i.e., ignoring non--linearities\footnote{The non--linear part of the system dynamics essentially prohibits moving faithfully into the adiabatic frame of reference as done in Chapter~\ref{chap:Modified Roland Cerf Protocol}. Nevertheless, it would be interesting to explore the possibility of non--linear adiabaticity, as, e.g., in \cite{Pu2007AdiabaticCF,Kammerer2020ANonlinearQA}.} and / or decays;
 		\item Given the above system, we shall numerically compute optimal pulses and study their effect in the system ignoring any non--linearities, to verify the validity of the methodology to the (still, simplified) SQD--MNP system;
-		\item Then, we will introduce any non--linearities by choosing $R\ll\infty$, i.e., $G\neq 0$, ignoring only decays, exploring the effect of the chosen optimal pulses in the presence of interaction between the SQD and the MNP;
+		\item AT last, we will introduce any non--linearities by choosing $R\ll\infty$, i.e., $G\neq 0$, ignoring only decays, exploring the effect of the chosen optimal pulses in the presence of interaction between the SQD and the MNP;
 		\item Then, we will introduce decays, to study the behavior of the system using the optimal pulse sequences found above.
 	\end{itemize}
 	%
@@ -518,14 +518,14 @@
 	In a similar way as in Section~\ref{subsec:Shape Of The Optimal Control} we can prove that the shape of the optimal control will again be a bang--bang pulse sequence, alternating between ``off'' pulses, where $u(\tau)=0$ and ``on'' pulses, where $u(\tau)=v$. Also, using the same geometrical arguments, we can argue that the durations of the intermediate ``on'' pulses equal, and so will be those of the ``off'' ones\footnote{The only difference is that the plane on which trajectory changes occur (between ``on'' and ``off' pulses) are on the $\phi_x\sin\varphi+\phi_y\cos\varphi=\mu$ plane on the three--dimensional $(\phi_x,\phi_y,\phi_z)$ space.}. So, denoting by $\tau_1$ the duration of the first and last ``on'' pulses, $\tau_2$ the duration of the ``off'' pulses and by $\tau_3$ the duration of the intermediate ``on'' pulses, the optimal control function has the shape described by Eq.~\eqref{eq:mrc optimal u}:
 	\begin{equation}
 		u(\tau)=\begin{cases}
-			v & \tau\in[0,T]\setminus\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}\\
-			0 & \tau\in\bigcup_{k=0}^n\qn{\tau_1+k\tau_3,\tau_1+k\tau_2+k\tau_3}
+			v & \tau\in[0,T]\setminus\bigcup_{k=0}^{n-1}\qn{\tau_1+k\tau_2+k\tau_3,\tau_1+(k+1)\tau_2+k\tau_3}\\
+			0 & \tau\in\bigcup_{k=0}^{n-1}\qn{\tau_1+k\tau_2+k\tau_3,\tau_1+(k+1)\tau_2+k\tau_3}
 		\end{cases}.
 	\end{equation}
 	%
 	%
 	%
-	\subsection{Time Evolution Operators}\label{subsec:Time Evolution Operators}
+	\subsection{Optimality Condition}\label{subsec:Optimality Condition}
 	Consider now the orthogonal matrices corresponding to the evolution during each of the aforementioned pulses, i.e.:
 	\begin{subequations}
 		\begin{align}
@@ -738,7 +738,7 @@
 	\begin{equation}
 		\hatu_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z.
 	\end{equation}
-	The only terms contributing to the off--diagonal elements of $\hatu_T$ are $a_x\sigma_x$ and $a_y\sigma_y$, so the additional equation that should be satisfied in this case is\footnote{Eq.~\eqref{eq:sys additional equation complex} is the most generic expression, given the definitions of $\sigma_x$ and $\sigma_y$ and this is what should be taken into consideration in case $a_x$ and / or $a_y$ are complex (non--real, in particular). For both $a_x$ and $a_y$ real, $a_x=a_y=0$ is an equivalent demand, which however yields two equations, making the system to be solved for the optimal timings overdetermined, and thus raising the possibility of no solutions existing at all. One particularly interesting case is that of $a_x$ being real and $a_y$ being entirely imaginary, in which case Eq.~\eqref{eq:sys additional equation complex} is reduced to a single real equation.}:
+	The only terms contributing to the off--diagonal elements of $\hatu_T$ are $a_x\sigma_x$ and $a_y\sigma_y$, so the additional equation that should be satisfied in this case is:
 	\begin{equation}\label{eq:sys additional equation complex}
 		a_x+ia_y=0.
 	\end{equation}
@@ -776,7 +776,133 @@
 		\label{tab:sys uia coefficients}
 	\end{table}
 
-	\edcom{Here use again $f_i(\sigma_\beta)$ and that monster function $F_n(\sigma_\beta)$ for $\beta=x,y$}
+	Define now the functions $f_i:\mathcal{M}_{2,2}(\Co)\to\mathcal{M}_{2,2}(\Co)$ such that $f_i(A)=\hatu_iA\hatu_I$, and let, as in Eq.~\eqref{eq:mrc fi expansion}:
+	\begin{equation}\label{eq:sys fi sigma b expansion}
+		f_i(\sigma_\beta):=\sum_{\alpha\in\ca}c_\alpha^{i,\beta}\sigma_\alpha.
+	\end{equation}
+	Given the coefficients $c_{\alpha}^{i,\beta}$, we can define the function $F_n:=(f_3\circ f_2)^n\circ f_1$, which can be expressed as a linear combination of $\sigma_\alpha$, $\alpha\in\ca$, as in Eq.~\eqref{eq:mrc F linear form}:
+	\begin{equation}
+		F_n(\sigma_\beta)=\sum_{\alpha\in\ca}c_{\alpha,n}\sigma_{\alpha}.
+	\end{equation}
+	The coefficients above are given by:
+	\begin{equation}
+		c_{\alpha,n}:=\begin{cases}
+			\displaystyle\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}} & n > 0\\[4ex]
+			c_\alpha^{1,\beta} & n=0
+		\end{cases},\quad \alpha,\beta\in\ca,
+	\end{equation}
+	as per Lemma~\ref{lem:appa Fn expression}. Following Lemma~\ref{lem:appa fi xyz coefficients}, we compute $\hatu_1\sigma_x\hatu_1$ as follows:
+	\begin{align}\notag
+		\hatu_1\sigma_x\hatu_1&=2u_{1,I}u_{1,x}+\pn{u_{1,I}^2+u_{1,x}^2-u_{1,y}^2-u_{1,z}^2}\sigma_x+2u_{1,x}u_{1,y}\sigma_y+2u_{1,x}u_{1,z}\sigma_z=\\\notag
+		&=-2i\hatm_x\sin\frac{\omega\tau_1}{2}\cos\frac{\omega\tau_1}{2}I_2+\pn{\cos^2\frac{\omega\tau_1}{2}-\hatm_x^2\sin^2\frac{\omega\tau_1}{2}+\pn{\hatm_y^2+\hatm_z^2}\sin^2\frac{\omega\tau_1}{2}}\sigma_x\\\notag
+		&\eqpad-\hatm_x\hatm_y\sin^2\frac{\omega\tau_1}{2}\sigma_y-\hatm_y\hatm_z\sin^2\frac{\omega\tau_1}{2}\sigma_z=\\\notag
+		&=-i\hatm_x\sin\omega\tau_1I_2+\\\notag
+		&\eqpad+\pn{\hatm_x^2\cos^2\frac{\omega\tau_1}{2}+\pn{\hatm_y^2+\hatm_z^2}\cos\frac{\omega\tau_1}{2}-\hatm_x^2\sin^2\frac{\omega\tau_1}{2}+\pn{\hatm_y^2+\hatm_z^2}\sin^2\frac{\omega\tau_1}{2}}\sigma_x\\\notag
+		&\eqpad-\hatm_x\hatm_y(1-\cos\omega\tau_1)\sigma_y-\hatm_y\hatm_z(1-\cos\omega\tau_1)\sigma_z=\\\notag
+		&=-i\hatm_x\sin\omega\tau_1I_2+\pn{\hatm_x^2\cos\omega\tau_1+\pn{\hatm_y^2+\hatm_z^2}}\sigma_x-\hatm_x\hatm_y(1-\cos\omega\tau_1)\sigma_y\\\notag
+		&\eqpad-\hatm_y\hatm_z(1-\cos\omega\tau_1)\sigma_z=\\\notag
+		&=-i\hatm_x\sin\omega\tau_1I_2+\pn{\hatm_x^2\cos\omega\tau_1+1-\hatm_x^2}\sigma_x-\hatm_x\hatm_y(1-\cos\omega\tau_1)\sigma_y\\\notag
+		&\eqpad-\hatm_y\hatm_z(1-\cos\omega\tau_1)\sigma_z=\\\notag
+		&=-i\hatm_x\sin\omega\tau_1I_2+\pn{1-\hatm_x^2(1-\cos\omega\tau_1)}\sigma_x-\hatm_x\hatm_y(1-\cos\omega\tau_1)\sigma_y\\
+		&\eqpad-\hatm_y\hatm_z(1-\cos\omega\tau_1)\sigma_z.\label{eq:sys u1 sigmax u1}
+	\end{align}
+	Given the symmetry of Eq.~\eqref{eq:appa fi xyz coefficients} and the values of Table~\ref{tab:sys uia coefficients}, we can compute the values of $f_i(\sigma_\beta)$ and, in particular, the coefficients in the expansion of Eq.~\eqref{eq:sys fi sigma b expansion}, for all combinations of $i=1,2,3$ and $\beta\in\ca$, as shown in Tables~\ref{tab:sys cia coefficients}.
+
+	\begin{table}[!tb]
+		\centering
+		\begin{subtable}{\textwidth}
+			\centering
+			\begin{tabular}{*{5}{l}}
+				\toprule
+				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
+				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
+				$I$ & $\cos{\omega\tau_1}$ & $-i\hatm_x\sin\omega\tau_1$ & $-i\hatm_y\sin{\omega\tau_1}$ & $-i\hatm_z\sin{\omega\tau_1}$ \\
+				$x$ & $-i\hatm_x\cos\omega\tau_1$ & $1-\hatm_x^2(1-\cos\omega\tau_1)$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_1)$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_1)$ \\
+				$y$ & $-i\hatm_y\sin{\omega\tau_1}$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_1)$ & $1-\hatm_y^2(1-\cos{\omega\tau_1})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ \\
+				$z$ & $-i\hatm_z\sin{\omega\tau_1}$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_1)$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ & $1-\hatm_z^2(1-\cos{\omega\tau_1})$ \\\bottomrule
+			\end{tabular}
+			\caption{Values of $c_{\alpha}^{1,\beta}$.}
+		\end{subtable}%
+		\vspace{2\topsep}
+		%
+		\begin{subtable}{\textwidth}
+			\centering
+			\begin{tabular}{*{5}{p{1.8cm}}}
+				\toprule
+				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
+				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
+				$I$ & $\cos\frac{\tau_2}{\hbar}$ & $0$ & $0$ & $-i\sin\frac{\tau_2}{\hbar}$ \\
+				$x$ & $0$ & $1$ & $0$ & $0$ \\
+				$y$ & $0$ & $0$ & $1$ & $0$ \\
+				$z$ & $-i\sin\frac{\tau_2}{\hbar}$ & $0$ & $0$ & $\cos\frac{\tau_2}{\hbar}$ \\\bottomrule
+			\end{tabular}
+			\caption{Values of $c_{\alpha}^{2,\beta}$.}
+		\end{subtable}%
+		\vspace{2\topsep}
+		%
+		\begin{subtable}{\textwidth}
+			\centering
+			\begin{tabular}{*{5}{l}}
+				\toprule
+				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
+				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
+				$I$ & $\cos{\omega\tau_3}$ & $-i\hatm_x\sin\omega\tau_1$ & $-i\hatm_y\sin{\omega\tau_3}$ & $-i\hatm_z\sin{\omega\tau_3}$ \\
+				$x$ & $-i\hatm_x\cos\omega\tau_3$ & $1-\hatm_x^2(1-\cos\omega\tau_3)$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_3)$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_3)$ \\
+				$y$ & $-i\hatm_y\sin{\omega\tau_3}$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_3)$ & $1-\hatm_y^2(1-\cos{\omega\tau_3})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_3})$ \\
+				$z$ & $-i\hatm_z\sin{\omega\tau_3}$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_3)$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_3})$ & $1-\hatm_z^2(1-\cos{\omega\tau_3})$ \\\bottomrule
+			\end{tabular}
+			\caption{Values of $c_{\alpha}^{3,\beta}$.}
+		\end{subtable}
+		\caption{Values of $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$. As with Table~\ref{tab:fi coefficients}, observe that the tables above correspond to the matrix representation of $f_i$, $i=1,2,3$, respectively, considering as an ordered basis of $\mtwoc$ the matrix vector $\qn{I_2,\sigma_x,\sigma_y,\sigma_z}$. As discussed above, the shape of $\hatu_2$ coefficients is the same as in Tables~\ref{tab:fi coefficients} since the time evolution during ``off'' pulses is independent of the shape of the corresponding ``on'' pulses. Also, for the first rows of each table, corresponding to $c_{\alpha}^{i,I}$, Eqs.~\eqref{eq:appa caiI coefficients} from Lemma~\ref{lem:appa fi I coefficients} have been used.}
+		\label{tab:sys cia coefficients}
+	\end{table}
+
+	Using the coefficients from Tables~\ref{tab:sys cia coefficients} and the following result for $\tr\pn{\sigma_\beta\hatu_T}$:
+	\begin{equation}\label{eq:sys tr sigmab ut using Fn}
+		\tr\pn{\sigma_\beta\hatu_T}=\begin{cases}
+			\tr\pn{F_{\frac{k-1}{2}}(\sigma_\beta)\hatu_2} & k\text{ odd}\\[1.4ex]
+			\tr\pn{f_2\pn{F_{\frac{k-2}{2}}(\sigma_\beta)}\hatu_3} & k\text{ even}
+		\end{cases},
+	\end{equation}
+	we can compute the values of $a_x=\frac{1}{2}\tr\pn{\sigma_x\hatu_T}$ and $a_y=\frac{1}{2}\tr\pn{\sigma_y\hatu_T}$, and, hence, solve for the third equation to fully determine the timing parameters, $\tau_1$, $\tau_2$, and $\tau_3$.
+	%
+	%
+	%
+	\section{Optimal Control Of The SQD--MNP System}\label{sec:Optimal Control Of The SQD--MNP System}
+	%
+	Having derived analytically the equations required to determine the optimal timings, we proceed to apply the derived pulses to the SQD--MNP system.
+	%
+	%
+	%
+	\subsection{Ignoring Non--linearities And Decays}\label{subsec:Ignoring Non--linearities And Decays}
+	%
+	We shall start by verifying that the results obtained in Section~\ref{sec:Derivation-Of-Optimal-Timings-For-The-SQD--MNP-System} are similar to the ones obtained for the simple two--level system with detuning control in the case of Chapter~\ref{chap:Modified Roland Cerf Protocol}. To that end, the SQD--MNP dynamics for $G=0$ (i.e., $R\to\infty$) and no decays, i.e., $T_1,T_2\to\infty$, read:
+	\begin{subequations}\label{eq:sqd mnp dynamics linear no decays}
+		\begin{align}
+			\dot{\Delta}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t),\\
+			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t).
+		\end{align}
+	\end{subequations}
+	Also, recall that:
+	\begin{equation}\label{eq:sys omega0 def}
+		\Omega_0=\frac{\mu E_0}{\hbar\epseffs}\pn{1+\frac{s_a\gamma a^3}{R^3}}\xlongrightarrow{R\to\infty}\frac{\mu E_0}{\hbar\epseffs},
+	\end{equation}
+	which is a real quantity, so for $R\to\infty$ the Rabi frequency complex phase vanishes, i.e., $\varphi=0$, so $\Omega(t)$ is real and the system dynamics can be further simplified to:
+	\begin{subequations}\label{eq:sqd mnp dynamics linear no decays real}
+		\begin{align}
+			\dot{\Delta}(t)&=i\Omega(t)\sigma(t)-i\Omega(t)\sigma^*(t),\\
+			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t).
+		\end{align}
+	\end{subequations}
+	Recall that by Eq.~\eqref{eq:sys u original t} we have, in the original time frame:
+	\begin{equation}
+		u(t)=-\frac{\sin\theta(t)}{\abs{\Omega(t)}}\dot{\theta}(t).
+	\end{equation}
+	Ignoring the complex absolute value, as $\Omega$ is real in this case and solving for $\Omega$, we obtain:
+	\begin{equation}
+		\Omega(t)=-\frac{\sin\theta(t)}{u(t)}\dot{\theta}(t).
+	\end{equation}
+	Then, substituting 
 	%
 	%
 	%

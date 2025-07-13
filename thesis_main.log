@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  12 JUL 2025 21:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2025.2.22)  13 JUL 2025 11:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1527,7 +1527,7 @@ Overfull \hbox (26.04485pt too wide) detected at line 731
  []
 
 [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34]
-<scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf, id=1119, 462.
+<scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf, id=1129, 462.
 52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0.0025.pdf Graphic f
 ile (type pdf)
@@ -1535,7 +1535,7 @@ ile (type pdf)
 Package pdftex.def Info: scripts/python/plots/timings_k1_vmin0.1_vmax1.2_vstep0
 .0025.pdf  used on input line 1370.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1120, 462.
+<scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1130, 462.
 52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.0025.pdf Graphic f
 ile (type pdf)
@@ -1543,7 +1543,7 @@ ile (type pdf)
 Package pdftex.def Info: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0
 .0025.pdf  used on input line 1376.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1121, 462.
+<scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf, id=1131, 462.
 52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.0025.pdf Graphic f
 ile (type pdf)
@@ -1551,7 +1551,7 @@ ile (type pdf)
 Package pdftex.def Info: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0
 .0025.pdf  used on input line 1382.
 (pdftex.def)             Requested size: 204.80272pt x 153.60336pt.
-<scripts/python/plots/min_timings_k1-2-3.pdf, id=1128, 462.52798pt x 346.89601p
+<scripts/python/plots/min_timings_k1-2-3.pdf, id=1138, 462.52798pt x 346.89601p
 t>
 File: scripts/python/plots/min_timings_k1-2-3.pdf Graphic file (type pdf)
 <use scripts/python/plots/min_timings_k1-2-3.pdf>
@@ -1594,9 +1594,9 @@ Overfull \hbox (1.19128pt too wide) in paragraph at lines 485--488
 s-ing the Bloch sphere vec-tor $\OML/cmm/b/it/10 s \OT1/cmr/m/n/10 = []$.
  []
 
-[53] [54] [55] [56] [57] [58] [59]) [60]
+[53] [54] [55] [56] [57] [58] [59] [60] [61]) [62]
 Chapter 5.
-[61
+[63
 
 
 
@@ -1606,9 +1606,9 @@ Overfull \hbox (2.40193pt too wide) in paragraph at lines 47--47
 -semiconductor and metal-molecule
  []
 
-[62
+[64
 
-] [63] [64
+] [65] [66
 
 
 ]
@@ -1616,12 +1616,12 @@ Overfull \hbox (2.40193pt too wide) in paragraph at lines 47--47
 
  (./appendixA.tex
 Appendix A.
-[65
+[67
 
 
-] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78] [79]
-[80] (./assets/cot_eq_01.tex) (./assets/cot_eq_02.tex) [81] [82] [83] [84]
-[85]) [86]
+] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78] [79] [80] [81]
+[82] (./assets/cot_eq_01.tex) (./assets/cot_eq_02.tex) [83] [84] [85] [86]
+[87]) [88]
 Appendix B.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 57.
@@ -1629,30 +1629,30 @@ nput line 57.
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2020/03/24 1.8d listings language file
 )
-(./scripts/python/utils.py [87
+(./scripts/python/utils.py [89
 
 
 
 ]) (./scripts/python/api/TimingsTestCase.py
-[88] [89]) (./scripts/python/api/TimingsPlotter.py [90]
+[90] [91]) (./scripts/python/api/TimingsPlotter.py [92]
 LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
 28.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
 File: ts1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
-) [91])
+) [93])
 (./scripts/python/compute_timings.py) (./scripts/python/plot_timings.py
-[92]) (./scripts/python/compute_timings.help [93])
-(./scripts/python/plot_timings.help) [94]
+[94]) (./scripts/python/compute_timings.help [95])
+(./scripts/python/plot_timings.help) [96]
 Appendix C.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 101.
 See the caption package documentation for explanation.
 
-[95
+[97
 
-] [96] [97] [98] [99] [100] [101]
+] [98] [99] [100] [101] [102] [103]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 108.
@@ -1684,7 +1684,7 @@ Overfull \hbox (9.76083pt too wide) in alignment at lines 108--108
  [] [] [] [] [] 
  []
 
-[102] [103] [104]
+[104] [105] [106]
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 115.
@@ -1696,19 +1696,19 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.a.C.3})
 <to be read again> 
                    \relax 
 l.115 ...mings_k3_vmin0.1_vmax0.6_vstep0.0025.csv}
-                                                   [105] [106] [107] [108]
+                                                   [107] [108] [109] [110]
 (./thesis_main.lof)
 \tf@lof=\write7
 \openout7 = `thesis_main.lof'.
 
- [109
+ [111
 
 
 ] (./thesis_main.lot)
 \tf@lot=\write8
 \openout8 = `thesis_main.lot'.
 
- [110
+ [112
 
 
 ] (./thesis_main.lol
@@ -1726,7 +1726,7 @@ Overfull \hbox (110.61032pt too wide) in paragraph at lines 6--6
 \tf@lol=\write9
 \openout9 = `thesis_main.lol'.
 
- [111
+ [113
 
 
 ] (./thesis_main.aux (./introduction.aux) (./literature_review.aux)
@@ -1735,21 +1735,16 @@ Overfull \hbox (110.61032pt too wide) in paragraph at lines 6--6
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `thesis_main.out' has not changed.
-(rerunfilecheck)             Checksum: 9B71FD91FD15ED63D1A65A4DC69A9378;6993.
-
-Package biblatex Warning: Please (re)run Biber on the file:
-(biblatex)                thesis_main
-(biblatex)                and rerun LaTeX afterwards.
-
+(rerunfilecheck)             Checksum: 5EF6BB017E6A17C87BFF3E00010C5AA4;7477.
 Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 \openout1 = `thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 45985 strings out of 476091
- 935846 string characters out of 5794081
- 2648330 words of memory out of 5000000
- 64252 multiletter control sequences out of 15000+600000
+ 46018 strings out of 476091
+ 936505 string characters out of 5794081
+ 2649330 words of memory out of 5000000
+ 64266 multiletter control sequences out of 15000+600000
  535511 words of font info for 121 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  125i,28n,134p,2015b,2911s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1803,10 +1798,10 @@ blic/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
 lic/amsfonts/symbols/msbm5.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
 c/amsfonts/symbols/msbm7.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm
 1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0800.pfb>
-Output written on thesis_main.pdf (113 pages, 1248766 bytes).
+Output written on thesis_main.pdf (115 pages, 1259824 bytes).
 PDF statistics:
- 3711 PDF objects out of 4296 (max. 8388607)
- 2824 compressed objects within 29 object streams
- 1326 named destinations out of 1440 (max. 500000)
- 297 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 3781 PDF objects out of 4296 (max. 8388607)
+ 2888 compressed objects within 29 object streams
+ 1345 named destinations out of 1440 (max. 500000)
+ 313 words of extra memory for PDF output out of 10000 (max. 10000000)
 
