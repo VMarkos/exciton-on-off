@@ -11,12 +11,13 @@ from typing import Iterable
 
 class TimingsTestCase:
     """ Computes t1, t2, t3 and tk for given k and a range of values for v """
-    def __init__(self, k: int, vmin: float=0.2, vmax: float=1.2, vstep: float=0.05) -> None:
+    def __init__(self, k: int, vmin: float=0.2, vmax: float=1.2, vstep: float=0.05, phase: float=0.00) -> None:
         self._init_params()
         self.k = k
         self.vmin = vmin
         self.vmax = vmax
         self.vstep = vstep
+        self.phase = phase
         self.timings: dict[float, tuple[float, float, float, float]] = dict()
         self.target_path: str = ""
 
@@ -28,22 +29,28 @@ class TimingsTestCase:
         self.t = sp.Symbol('t')
         self.hbar = sp.Symbol("hbar")
         self.omega = sp.Symbol("omega")
+        self.m_x = sp.Symbol("m_x")
+        self.varphi = sp.Symbol("varphi")
         self.m_y = sp.Symbol("m_y")
         self.m_z = sp.Symbol("m_z")
-        self.f1 = sp.cos(self.omega * self.t)
-        self.f2 = -sp.I * self.m_y * sp.sin(self.omega * self.t)
-        self.f3 = -sp.I * self.m_z * sp.sin(self.omega * self.t)
-        self.f4 = 1 - self.m_y ** 2 * (1 - sp.cos(self.omega * self.t))
-        self.f5 = -self.m_y * self.m_z * (1 - sp.cos(self.omega * self.t))
-        self.f6 = 1 - self.m_z ** 2 * (1 - sp.cos(self.omega * self.t))
+        self.f01 = sp.cos(self.omega * self.t)
+        self.f02 = -sp.I * self.m_x * sp.sin(self.omega * self.t)
+        self.f03 = -sp.I * self.m_y * sp.sin(self.omega * self.t)
+        self.f04 = -sp.I * self.m_z * sp.sin(self.omega * self.t)
+        self.f05 = 1 - self.m_x ** 2 * (1 - sp.cos(self.omega * self.t))
+        self.f06 = -self.m_x * self.m_y * (1 - sp.cos(self.omega * self.t))
+        self.f07 = -self.m_x * self.m_z * (1 - sp.cos(self.omega * self.t))
+        self.f08 = 1 - self.m_y ** 2 * (1 - sp.cos(self.omega * self.t))
+        self.f09 = -self.m_y * self.m_z * (1 - sp.cos(self.omega * self.t))
+        self.f10 = 1 - self.m_z ** 2 * (1 - sp.cos(self.omega * self.t))
         self.c = (
-            (self.f1, 0, self.f2, self.f3),
-            (0, 1, 0, 0),
-            (self.f2, 0, self.f4, self.f5),
-            (self.f3, 0, self.f5, self.f6),
+            (self.f01, self.f02, self.f03, self.f04),
+            (self.f02, self.f05, self.f06, self.f07),
+            (self.f03, self.f06, self.f08, self.f09),
+            (self.f04, self.f07, self.f09, self.f10),
         )
         self.c1 = [ [ e.subs({ self.t: self.t1 }) if not isinstance(e, int) else e for e in row ] for row in self.c ]
-        self.c2 = [ [ e.subs({ self.t: self.t2, self.m_y: 0, self.m_z: 1 }) if not isinstance(e, int) else e for e in row ] for row in self.c ]
+        self.c2 = [ [ e.subs({ self.t: self.t2, self.m_x: 0, self.m_y: 0, self.m_z: 1 }) if not isinstance(e, int) else e for e in row ] for row in self.c ]
         self.c3 = [ [ e.subs({ self.t: self.t3 }) if not isinstance(e, int) else e for e in row ] for row in self.c ]
         self.cs = (self.c1, self.c2, self.c3)
         self.A = [0, 1, 2, 3]
@@ -56,23 +63,17 @@ class TimingsTestCase:
         self.CWD = os.path.abspath(os.path.dirname(__file__))
 
     def run(self) -> None:
-        sr = self._trivial_run if self.k == 1 else self.single_run
+        sr = self._trivial_run if self.k == 1 else self._single_run
         vs = np.arange(self.vmin, self.vmax, self.vstep)
         for v in vs:
             sr(v)
 
-    def single_run(self, v: float) -> None:
-        ay = 0
-        can_2_sum = lambda beta: sum([ self._compute_can(a, (self.k - 2) // 2) * self.c2[beta][a] for a in self.A ])
-        if self.k & 1 == 0:
-            ay = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3))
-        else:
-            ay = sp.simplify(self._compute_can(0, (self.k - 1) // 2) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2) * sp.sin(self.t2 / (2 * self.hbar)))
+    def _single_run(self, v: float) -> None:
+        ax, ay = self._get_off_diagonal()
         values = self._get_values(v)
-        # ay = ay.subs(self.t2, values[self.t2]) # Sympy does not always make recursive substitutions correctly?
-        # ay = ay.subs({ k: v if k != self.t2 for k, v in values.items() })
+        ax = ax.subs(values)
         ay = ay.subs(values)
-        f = sp.lambdify(self.t3, ay / sp.I)
+        f = sp.lambdify(self.t3, ax + sp. I * ay)
         # Numerical solution using scipy's fsolve
         t3_sol = fsolve(f, 0.01)[0] # Compute t3 from the third equations, ay == 0
         t3_step = 2 * np.pi / values[self.omega] # Compute period for t3
@@ -83,6 +84,17 @@ class TimingsTestCase:
         t2_sol = self._find_min_pos_root(t2_sol, step=t2_step) # Make sure t2 is positive
         tk = 2 * t1_sol + self.k * t2_sol + (self.k - 1) * t3_sol
         self.timings[v] = [float(t) for t in (t1_sol, t2_sol, t3_sol, tk)]
+
+    def _get_off_diagonal(self) -> tuple:
+        ax, ay = 0, 0
+        can_2_sum = lambda b, beta: sum([ self._compute_can(a, (self.k - 2) // 2, beta) * self.c2[b][a] for a in self.A ])
+        if self.k & 1 == 0:
+            ax = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 1) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 1) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3))
+            ay = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 2) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 2) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3))
+        else:
+            ax = sp.simplify(self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 1) * sp.sin(self.t2 / (2 * self.hbar)))
+            ay = sp.simplify(self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 2) * sp.sin(self.t2 / (2 * self.hbar)))
+        return ax, ay
 
     def _trivial_run(self, v: float) -> None:
         """ Special case for k=1, when t3 == 0 and the system can be solved faster """
@@ -120,17 +132,17 @@ class TimingsTestCase:
         pos_roots = it.dropwhile(lambda x: x <= 0, it.count(start=r, step=step))
         return next(pos_roots)
 
-    def _compute_can(self, alpha: int, n: int):
+    def _compute_can(self, alpha: int, n: int, beta: int=2):
         """alpha: 0: I, 1: x, 2: y, 3: z, n = 0,1,2,..."""
         if n == 0:
             return self.c1[alpha][2]
         alpha_combinations = it.product(self.A, repeat= 2 * n)
-        can = sp.simplify(sum(map(lambda a: self._compute_can_term(a, n, alpha), alpha_combinations)))
+        can = sp.simplify(sum(map(lambda a: self._compute_can_term(a, n, alpha, beta), alpha_combinations)))
         return can
         
-    def _compute_can_term(self, alphas: Iterable[int], n: int, alpha: int):
+    def _compute_can_term(self, alphas: Iterable[int], n: int, alpha: int, beta: int=2):
         # print(alphas)
-        c01y = self.c1[alphas[0]][2]
+        c01y = self.c1[alphas[0]][beta]
         c120 = self.c2[alphas[1]][alphas[0]]
         ca32n_1 = self.c3[alpha][alphas[-1]]
         product_terms = []
