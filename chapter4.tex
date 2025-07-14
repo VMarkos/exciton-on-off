@@ -782,11 +782,11 @@
 	\end{equation}
 	Given the coefficients $c_{\alpha}^{i,\beta}$, we can define the function $F_n:=(f_3\circ f_2)^n\circ f_1$, which can be expressed as a linear combination of $\sigma_\alpha$, $\alpha\in\ca$, as in Eq.~\eqref{eq:mrc F linear form}:
 	\begin{equation}
-		F_n(\sigma_\beta)=\sum_{\alpha\in\ca}c_{\alpha,n}\sigma_{\alpha}.
+		F_n(\sigma_\beta)=\sum_{\alpha\in\ca}c_{\alpha,n,\beta}\sigma_{\alpha}.
 	\end{equation}
 	The coefficients above are given by:
 	\begin{equation}
-		c_{\alpha,n}:=\begin{cases}
+		c_{\alpha,n,\beta}:=\begin{cases}
 			\displaystyle\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}} & n > 0\\[4ex]
 			c_\alpha^{1,\beta} & n=0
 		\end{cases},\quad \alpha,\beta\in\ca,
@@ -857,7 +857,16 @@
 		\label{tab:sys cia coefficients}
 	\end{table}
 
-	Using the coefficients from Tables~\ref{tab:sys cia coefficients} and the following result for $\tr\pn{\sigma_\beta\hatu_T}$:
+	Using the coefficients from Tables~\ref{tab:sys cia coefficients} and the following results for $\tr\pn{\sigma_\beta\hatu_T}$ for even values of $k$:
+	\begin{equation}\label{eq:sys tr sigma beta ut odd}
+		\tr\pn{\sigma_\beta\hatu_T}2c_{I,\frac{k-1}{2},\beta}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2},\beta}\sin\frac{\tau_2}{2\hbar}.
+	\end{equation}
+	Analogously, for odd $k$ we have:
+	\begin{align}
+		\tr\pn{\sigma_\beta\hatu_T}&=2\cos\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}-2i\hatm_{y}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}\\
+		&\hphantom{{}={}}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}.\label{eq:sys tr sigma beta ut even}
+	\end{align}
+	
 	\begin{equation}\label{eq:sys tr sigmab ut using Fn}
 		\tr\pn{\sigma_\beta\hatu_T}=\begin{cases}
 			\tr\pn{F_{\frac{k-1}{2}}(\sigma_\beta)\hatu_2} & k\text{ odd}\\[1.4ex]
