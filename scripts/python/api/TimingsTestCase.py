@@ -8,10 +8,11 @@ import itertools as it
 import json
 import os
 from typing import Iterable
+from tqdm import tqdm # Just for the cool progress bars
 
 class TimingsTestCase:
     """ Computes t1, t2, t3 and tk for given k and a range of values for v """
-    def __init__(self, k: int, vmin: float=0.2, vmax: float=1.2, vstep: float=0.05, phase: float=0.00) -> None:
+    def __init__(self, k: int, vmin: float=0.1, vmax: float=1.2, vstep: float=0.05, phase: float=0.00) -> None:
         self._init_params()
         self.k = k
         self.vmin = vmin
@@ -65,7 +66,7 @@ class TimingsTestCase:
     def run(self) -> None:
         sr = self._trivial_run if self.k == 1 else self._single_run
         vs = np.arange(self.vmin, self.vmax, self.vstep)
-        for v in vs:
+        for v in tqdm(vs):
             sr(v)
 
     def _single_run(self, v: float) -> None:
@@ -73,9 +74,9 @@ class TimingsTestCase:
         values = self._get_values(v)
         ax = ax.subs(values)
         ay = ay.subs(values)
-        f = sp.lambdify(self.t3, ax + sp. I * ay)
+        f = sp.lambdify(self.t3, ax + sp.I * ay)
         # Numerical solution using scipy's fsolve
-        t3_sol = fsolve(f, 0.01)[0] # Compute t3 from the third equations, ay == 0
+        t3_sol = fsolve(f, 0.01)[0] # Compute t3 from the third equation, ax + i * ay == 0
         t3_step = 2 * np.pi / values[self.omega] # Compute period for t3
         t3_sol = self._find_min_pos_root(t3_sol, t3_step) # Make sure t3 is the minimum positive root of f
         t1_sol = sp.N(values[self.t1].subs({ self.t3: t3_sol })) # Compute t1 using t3
@@ -89,11 +90,11 @@ class TimingsTestCase:
         ax, ay = 0, 0
         can_2_sum = lambda b, beta: sum([ self._compute_can(a, (self.k - 2) // 2, beta) * self.c2[b][a] for a in self.A ])
         if self.k & 1 == 0:
-            ax = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 1) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 1) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3))
-            ay = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 2) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 2) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3))
+            ax = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 1) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 1) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3, 1))
+            ay = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 2) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 2) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3, 2))
         else:
             ax = sp.simplify(self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 1) * sp.sin(self.t2 / (2 * self.hbar)))
-            ay = sp.simplify(self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 2) * sp.sin(self.t2 / (2 * self.hbar)))
+            ay = sp.simplify(self._compute_can(0, (self.k - 1) // 2, 2) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 2) * sp.sin(self.t2 / (2 * self.hbar)))
         return ax, ay
 
     def _trivial_run(self, v: float) -> None:
@@ -119,9 +120,11 @@ class TimingsTestCase:
         t2_val = 2 * self.hbar * sp.acot(-b_coeff / a_coeff)
         values = {
             self.hbar: hbar_val,
+            self.varphi: self.phase * np.pi,
             self.omega: omega_val,
             self.t1: t1_val,
-            self.m_y: -v / omega_val,
+            self.m_x: v * sp.sin(self.phase) / omega_val,
+            self.m_y: -v * sp.cos(self.phase) / omega_val,
             self.m_z: 1 / (hbar_val * omega_val),
         }
         t2_val = t2_val.subs(values)
@@ -135,7 +138,7 @@ class TimingsTestCase:
     def _compute_can(self, alpha: int, n: int, beta: int=2):
         """alpha: 0: I, 1: x, 2: y, 3: z, n = 0,1,2,..."""
         if n == 0:
-            return self.c1[alpha][2]
+            return self.c1[alpha][beta]
         alpha_combinations = it.product(self.A, repeat= 2 * n)
         can = sp.simplify(sum(map(lambda a: self._compute_can_term(a, n, alpha, beta), alpha_combinations)))
         return can
@@ -159,7 +162,7 @@ class TimingsTestCase:
             RESULTS_PATH = os.path.join(self.CWD, "..", "results")
             if not os.path.isdir(RESULTS_PATH):
                 os.mkdir(RESULTS_PATH)
-            filename = f"timings_k{self.k}_vmin{self.vmin}_vmax{self.vmax}_vstep{self.vstep}.json"
+            filename = f"timings_k{self.k}_vmin{self.vmin}_vmax{self.vmax}_vstep{self.vstep}_ph{self.phase}.json"
             target_path = os.path.join(RESULTS_PATH, filename)
         self.target_path = target_path
         with open(target_path, "w") as file:

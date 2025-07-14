@@ -10,7 +10,8 @@ def prepare_timings_parser() -> ArgumentParser:
     parser.add_argument("-k", "--off-pulses", type=int, default=2, help="Number of 'off' pulses for the control function u. Default value: 2")
     parser.add_argument("-vmin", "--v-minimum", type=float, default=0.1, help="Minimum value of v (max control pulse magnitude). Default value: 0.1")
     parser.add_argument("-vmax", "--v-maximum", type=float, default=1.2, help="Maximum value of v (max control pulse magnitude). Default value: 1.2.")
-    parser.add_argument("-vstep", "--v-step", type=float, default=0.05, help="v step between vmin and vmax. The range generated is equivalent to the output of numpy's np.arange(vmin, vmax, vstep). Default value: 0.05")
+    parser.add_argument("-vstep", "--v-step", type=float, default=0.05, help="v step between vmin and vmax. The range generated is equivalent to the output of numpy's np.arange(vmin, vmax, vstep). Default value: 0.05.")
+    parser.add_argument("-ph", "--phase", type=float, default=0.00, help="Complex Rabi frequency time independent phase as a multiply of pi radians. So `ph=0.75` is interpreted as 0.75pi == 3pi/4. Default value: 0.00.")
     parser.add_argument("-d", "--directory", type=str, default="results", help="Directory where timings reside. Default value: 'results'.")
     parser.add_argument("-f", "--filename", type=str, default="", help="Filename for reading / writing timings. Default value: '' (empty string). If not provided, the target script filename is generate by using the values of all other arguments in the following way:'DIRECTORY/timings_vminV_MIN_vmaxV_MAX_vstepV_STEP.json'. **REMARK**: The name generation process is identical between timings computing and plotting scripts thus, there is no need to use this attribute other than using entirely custom naming conventions.")
     return parser

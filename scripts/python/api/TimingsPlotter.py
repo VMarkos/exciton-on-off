@@ -42,8 +42,8 @@ class TimingsPlotter:
     def _split_pos(self, data: tuple, i: int) -> tuple:
         pos, n_pos = [], []
         for d in zip(*data):
-            (pos if d > 0 else n_pos).append(d)
-        return (zip(*pos), zip(*n_pos))
+            (pos if d[i] > 0 else n_pos).append(d)
+        return (tuple(zip(*pos)), tuple(zip(*n_pos)))
 
     def save(self, filename: str) -> None:
         CWD = os.path.abspath(os.path.dirname(__file__))

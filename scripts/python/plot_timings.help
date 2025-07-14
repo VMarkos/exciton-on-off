@@ -1,6 +1,7 @@
 usage: plot_timings.py [-h] [-k OFF_PULSES] [-vmin V_MINIMUM]
-                       [-vmax V_MAXIMUM] [-vstep V_STEP] [-d DIRECTORY]
-                       [-f FILENAME] [-ks [KS ...]] [-fs [FILENAMES ...]]
+                       [-vmax V_MAXIMUM] [-vstep V_STEP] [-ph PHASE]
+                       [-d DIRECTORY] [-f FILENAME] [-ks [KS ...]]
+                       [-fs [FILENAMES ...]]
 
 options:
   -h, --help            show this help message and exit
@@ -16,7 +17,11 @@ options:
   -vstep V_STEP, --v-step V_STEP
                         v step between vmin and vmax. The range generated is
                         equivalent to the output of numpy's np.arange(vmin,
-                        vmax, vstep). Default value: 0.05
+                        vmax, vstep). Default value: 0.05.
+  -ph PHASE, --phase PHASE
+                        Complex Rabi frequency time independent phase as a
+                        multiply of pi radians. So `ph=0.75` is interpreted as
+                        0.75pi == 3pi/4. Default value: 0.00.
   -d DIRECTORY, --directory DIRECTORY
                         Directory where timings reside. Default value:
                         'results'.

@@ -14,7 +14,8 @@ def main():
     vmin = args['v_minimum']
     vmax = args['v_maximum']
     vstep = args['v_step']
-    filename = args['filename'] if args['filename'] != "" else f"timings_k{k}_vmin{vmin}_vmax{vmax}_vstep{vstep}.json"
+    phase = args['phase']
+    filename = args['filename'] if args['filename'] != "" else f"timings_k{k}_vmin{vmin}_vmax{vmax}_vstep{vstep}_ph{phase}.json"
     timings_path = os.path.join(CWD, args['directory'], filename)
     test = TimingsTestCase(k, vmin, vmax, vstep)
     print("Running test...")
