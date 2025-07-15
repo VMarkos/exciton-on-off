@@ -862,24 +862,45 @@
 		\tr\pn{\sigma_\beta\hatu_T}2c_{I,\frac{k-1}{2},\beta}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2},\beta}\sin\frac{\tau_2}{2\hbar}.
 	\end{equation}
 	Analogously, for odd $k$ we have:
-	\begin{align}
-		\tr\pn{\sigma_\beta\hatu_T}&=2\cos\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_I^{2,\alpha}-2i\hatm_{y}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_y^{2,\alpha}\\
-		&\hphantom{{}={}}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2}}c_z^{2,\alpha}.\label{eq:sys tr sigma beta ut even}
+	\begin{align}\notag
+		\tr\pn{\sigma_\beta\hatu_T}&=2\cos\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2},\beta}c_I^{2,\alpha}-2i\hatm_{y}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2},\beta}c_y^{2,\alpha}\\
+		&\hphantom{{}={}}-2i\hatm_{z}\sin\frac{\omega\tau_3}{2}\sum_{\alpha\in\ca}c_{\alpha,\frac{k-2}{2},\beta}c_z^{2,\alpha}.\label{eq:sys tr sigma beta ut even}
 	\end{align}
-	
-	\begin{equation}\label{eq:sys tr sigmab ut using Fn}
-		\tr\pn{\sigma_\beta\hatu_T}=\begin{cases}
-			\tr\pn{F_{\frac{k-1}{2}}(\sigma_\beta)\hatu_2} & k\text{ odd}\\[1.4ex]
-			\tr\pn{f_2\pn{F_{\frac{k-2}{2}}(\sigma_\beta)}\hatu_3} & k\text{ even}
-		\end{cases},
+	Then, from the above we can evaluate the third equation for the determination of the timing parameters\footnote{Observe that $a_x$ and $a_y$ are, in general, complex numbers, often purely imaginary, so $a_x+ia_y$ might be a (non--real) complex number. Then, Eq.~\eqref{eq:sys third equation} might also be expressed in the following equivalent form:\[\abs{\tr\pn{\sigma_x\hatu_T}+i\tr\pn{\sigma_y\hatu_T}}=0,\]which results to a single real equation for $\tau_3$.}:
+	\begin{equation}\label{eq:sys third equation}
+		a_x+ia_y=0\Leftrightarrow\frac{1}{2}\pn{\tr\pn{\sigma_x\hatu_T}+i\tr\pn{\sigma_y\hatu_T}}=0\Leftrightarrow\tr\pn{\sigma_x\hatu_T}+i\tr\pn{\sigma_y\hatu_T}=0
 	\end{equation}
-	we can compute the values of $a_x=\frac{1}{2}\tr\pn{\sigma_x\hatu_T}$ and $a_y=\frac{1}{2}\tr\pn{\sigma_y\hatu_T}$, and, hence, solve for the third equation to fully determine the timing parameters, $\tau_1$, $\tau_2$, and $\tau_3$.
+	Given the shape of $u(\tau)$, as in Figure~\ref{fig:mrc optimal u shape}, we can also compute $\theta(\tau)$ in the rescaled time frame:
+	\begin{equation}\label{eq:sys theta as integral}
+		u(\tau)=-\theta^\prime(\tau)\Rightarrow\theta(\tau)=\theta_i-\int_0^\tau u(s)ds.
+	\end{equation}
 	%
 	%
 	%
 	\section{Optimal Control Of The SQD--MNP System}\label{sec:Optimal Control Of The SQD--MNP System}
 	%
-	Having derived analytically the equations required to determine the optimal timings, we proceed to apply the derived pulses to the SQD--MNP system.
+	Having derived analytically the equations required to determine the optimal timings, we proceed to apply the derived pulses to the SQD--MNP system. To that end, we shall also move to the rescaled time frame since the shape of the optimal control function, $u(\tau)$ is more convenient to work with in this frame. So, using the substitution:
+	\begin{equation}
+		d\tau=\frac{\abs{\Omega}}{\sin\theta}dt,
+	\end{equation}
+	Eqs.~\eqref{eq:sys system dynamics final}, read:
+	\begin{subequations}\label{eq:sys system dynamics dtau}
+		\begin{align}
+			\Delta^\prime(\tau)&=i\frac{\Omega^*(\tau)}{\abs{\Omega(\tau)}}\sin\theta\sigma(\tau)-i\frac{\Omega(\tau)}{\abs{\Omega(\tau)}}\sin\theta\sigma^*(\tau)+4iG_{N,I}\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma^*(\tau)\sigma(\tau)+\frac{1-\Delta(\tau)}{T_1}\frac{\sin\theta}{\abs{\Omega(\tau)}},\\\notag
+			\sigma^\prime(\tau)&=-\frac{1}{T_2}\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma(\tau)+i\pn{\delta+\dot{\phi}(\tau)}\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma^*(\tau)+i\frac{\Omega(\tau)}{2\abs{\Omega(\tau)}}\sin\theta\Delta(\tau)+\\\notag&\eqpad+iG_N\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma(\tau)\Delta(\tau).
+		\end{align}
+	\end{subequations}
+	The above can be expressed more compactly, utilizing the fact that $\Omega=\abs{\Omega}e^{i\varphi}$ and observing that, by the definition of the polar angle $\theta$, we have:
+	\begin{equation}
+		\frac{\abs{\Omega}}{\sin\theta}=\frac{\hatd}{\cos\theta},
+	\end{equation}
+	where $\hatd=\delta+\dot\phi(t)$. Then, Eqs.~\eqref{eq:sys system dynamics dtau} read:
+	\begin{subequations}\label{eq:sys system dynamics rescaled}
+		\begin{align}
+			\Delta^\prime&=ie^{-i\varphi}\sin\theta\sigma-ie^{i\varphi}\sin\theta\sigma^*+4iG_{N,I}\frac{\cos\theta}{\hatd}\sigma^*\sigma+\frac{\cos\theta}{\hatd}\frac{1-\Delta}{T_1},\\
+			\sigma^\prime&=-\frac{1}{T_2}\frac{\cos\theta}{\hatd}\sigma+ie^{i\varphi}\cos\theta\sigma^*+i\frac{e^{i\varphi}}{2}\sin\theta\Delta+iG_N\frac{\cos\theta}{\hatd}\sigma\Delta.
+		\end{align}
+	\end{subequations}
 	%
 	%
 	%
