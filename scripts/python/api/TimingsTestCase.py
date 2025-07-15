@@ -74,7 +74,8 @@ class TimingsTestCase:
         values = self._get_values(v)
         ax = ax.subs(values)
         ay = ay.subs(values)
-        f = sp.lambdify(self.t3, ax + sp.I * ay)
+        # print(ax, ay, sep="=" * 50)
+        f = sp.lambdify(self.t3, sp.Abs(ax + sp.I * ay))
         # Numerical solution using scipy's fsolve
         t3_sol = fsolve(f, 0.01)[0] # Compute t3 from the third equation, ax + i * ay == 0
         t3_step = 2 * np.pi / values[self.omega] # Compute period for t3

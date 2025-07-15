@@ -30,6 +30,7 @@ def main():
         p = tp(timings_path, args['off_pulses'])
     p.generate_plot()
     p.save(filename[:-4] + "pdf")
+    print(f"Figure saved at: {timings_path[:-4] + 'pdf'}")
 
 if __name__ == "__main__":
     main()
