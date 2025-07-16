@@ -13,6 +13,7 @@ class TimingsPlotter:
             self.timings: dict[float, list[float, float, float]] = json.load(file)
         self.k: int = k
         self.fig = None
+        self.save_path = ""
 
     def generate_plot(self) -> None:
         self.fig, ax = plt.subplots()
@@ -51,6 +52,7 @@ class TimingsPlotter:
         if not os.path.isdir(PLOTS_PATH):
             os.mkdir(PLOTS_PATH)
         SAVE_PATH = os.path.join(PLOTS_PATH, filename)
+        self.save_path = SAVE_PATH
         self.fig.savefig(SAVE_PATH)
 
 

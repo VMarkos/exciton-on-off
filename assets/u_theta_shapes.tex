@@ -1,0 +1,75 @@
+\begin{tikzpicture}[scale=0.8]
+	% Axes
+	\draw[->] (0,0) -- (14,0) node[right] {$\tau$};
+	\draw[->] (0,0) -- (0,4) node[above] {$u(\tau)$};
+	
+	% Rectangle parameters
+	\def\taux{0.6}
+	\def\tauy{0.8}
+	\def\tauz{1.1}
+	\def\v{3.5}
+	\pgfmathsetmacro{\hatphi}{-0.8}
+	\pgfmathsetmacro{\vhalf}{\v/2}
+	\pgfmathsetmacro{\finalt}{2*\taux + 7*\tauy+(7-1)*\tauz}
+	\pgfmathsetmacro{\prefinalt}{\finalt-\taux}
+	
+	% Y-axis label
+	\node[left] at (0,\v) {$v$};
+%	\node[left] at (0,\hatphi) {$\hat{\phi}_y$};
+	
+	\draw[main, thick] (0, \v) -- (\taux, \v) -- (\taux, 0) -- ({\taux+\tauy},0);
+	\draw[main, thick] (\finalt, \v) -- (\prefinalt, \v) -- (\prefinalt, 0);
+	
+	\foreach \k in {1,...,6} {
+		\pgfmathsetmacro{\startx}{\taux + \k*\tauy+ (\k-1)*\tauz}
+		\pgfmathsetmacro{\endx}{\taux + \k*(\tauy+\tauz)}
+		\draw[main, thick] (\startx, 0) -- (\startx, \v) -- (\endx, \v) -- (\endx, 0) -- ({\endx + \tauy},0);
+	}
+	
+	\draw[<->] (0,\vhalf) -- (\taux,\vhalf) node[pos=0.5, above] {$\tau_1$};
+	\draw[<->] (\finalt,\vhalf) -- (\prefinalt,\vhalf) node[pos=0.5, above] {$\tau_1$};
+	
+%	\node at ({\taux/2},\hatphi) {$+$};
+%	\node at ({(\finalt+\prefinalt)/2},\hatphi) {$+$};
+	
+	\foreach \k in {1,...,7} {
+		\pgfmathsetmacro{\startx}{\taux + \k*\tauy+ (\k-1)*\tauz}
+		\pgfmathsetmacro{\endx}{\taux + \k*(\tauy+\tauz)}
+		\ifnum\k<7
+		\draw[<->] (\startx,\vhalf) -- (\endx,\vhalf) node[pos=0.5, above] {$\tau_3$};
+%		\node at ({(\startx+\endx)/2},\hatphi) {$+$};
+%		\draw[densely dotted] (\endx,0) -- ++(0,{2*\hatphi});
+		\fi
+		\draw[<->, black!50] ({\startx-\tauy},\vhalf) -- ({\endx-\tauz},\vhalf) node[pos=0.5, above] {$\tau_2$};
+%		\node at ({(\startx+\endx-\tauy-\tauz)/2},\hatphi) {$-$};
+%		\draw[densely dotted] (\startx,0) -- ++(0,{2*\hatphi});
+	}
+	
+%	\draw[densely dotted] (\taux,0) -- ++(0,{2*\hatphi});
+	
+	
+	% T label on x-axis
+	\node[below] at (\finalt, 0) {$T$};
+	\draw[dashed] (\finalt, 0) -- (\finalt,4);
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% theta(tau) shape
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	% definitions
+	\pgfmathsetmacro{\thetai}{7}
+	\pgfmathsetmacro{\thetaf}{1}
+	\pgfmathsetmacro{\thetah}{\thetai + 1}
+	\pgfmathsetmacro{\dyshift}{\thetah + 1}
+	
+	\begin{scope}[yshift={-{\dyshift}cm}]
+		\draw[->] (0,0) -- (14,0) node[right] {$\tau$};
+		\draw[->] (0,0) -- (0,\thetah) node[above] {$\theta(\tau)$};
+		
+		\foreach \k in {1,...,7} {
+			\pgfmathsetmacro{\startx}{\taux + \k*\tauy+ (\k-1)*\tauz}
+			\pgfmathsetmacro{\endx}{\taux + \k*(\tauy+\tauz)}
+			
+		}
+	\end{scope}
+\end{tikzpicture}

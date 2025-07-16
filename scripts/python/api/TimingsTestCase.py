@@ -116,8 +116,12 @@ class TimingsTestCase:
         hbar_val = 1
         t1_val = 0.5 * ((self.theta_i - self.theta_f) / v - (self.k - 1) * self.t3)
         omega_val = np.sqrt(v ** 2 + 1 / hbar_val ** 2)
-        a_coeff = self.m_z * (1 - sp.cos(self.omega * self.t3)) # A / m_z
-        b_coeff = self.m_y ** 2 * ((1 - sp.cos(self.omega * self.t3)) * sp.sin(self.omega * self.t1) - sp.sin(self.omega * self.t3) * (1 - sp.cos(self.omega * self.t1))) + sp.sin(self.omega * self.t3) # B / m_z
+        a_matr = sp.Matrix([[ (self.m_x ** 2 + self.m_z ** 2) * (1 - sp.cos(self.omega * self.t3)), -self.m_x * sp.sin(self.omega * self.t1) + self.m_y * self.m_z * (1 - sp.cos(self.omega * self.t1)) ],
+                            [ self.m_x * sp.sin(self.omega * self.t3) - self.m_y * self.m_z * (1 - sp.cos(self.omega * self.t3)), self.m_z ** 2 + (self.m_x ** 2 + self.m_y ** 2) * sp.cos(self.omega * self.t1) ]])
+        b_matr = sp.Matrix([[ -self.m_z * sp.sin(self.omega * self.t3) - self.m_x * self.m_y * (1 - sp.cos(self.omega * self.t3)), self.m_y * sp.sin(self.omega * self.t1) + self.m_x * self.m_z * (1 - sp.cos(self.omega * self.t1)) ],
+                            [ self.m_x * sp.sin(self.omega * self.t3) - self.m_y * self.m_z * (1 - sp.cos(self.omega * self.t3)), -self.m_z ** 2 - (self.m_x ** 2 + self.m_y ** 2) * sp.cos(self.omega * self.t1) ]])
+        a_coeff = a_matr.det()
+        b_coeff = b_matr.det()
         t2_val = 2 * self.hbar * sp.acot(-b_coeff / a_coeff)
         values = {
             self.hbar: hbar_val,

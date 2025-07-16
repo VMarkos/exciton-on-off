@@ -20,7 +20,7 @@ def main():
     timings_path = ""
     if args['ks']:
         tp = MinTimingsPlotter
-        filename = args['filename'] if args['filename'] != "" else f"min_timings_k{'-'.join(map(str, args['ks']))}.json"
+        filename = args['filename'] if args['filename'] != "" else f"min_timings_k{'-'.join(map(str, args['ks']))}_ph{args['phase']}.json"
         timings_path = map(lambda f: os.path.join(CWD, args['directory'], f), args['filenames'])
         p = tp(timings_path, args['ks'])
     else:
@@ -30,7 +30,7 @@ def main():
         p = tp(timings_path, args['off_pulses'])
     p.generate_plot()
     p.save(filename[:-4] + "pdf")
-    print(f"Figure saved at: {timings_path[:-4] + 'pdf'}")
+    print(f"Figure saved at: {p.save_path}")
 
 if __name__ == "__main__":
     main()

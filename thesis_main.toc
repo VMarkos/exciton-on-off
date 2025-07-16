@@ -25,9 +25,9 @@
 \contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{54}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{59}{subsection.4.2.3}%
 \contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{62}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And Decays}{62}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And Decays}{63}{subsection.4.3.1}%
 \contentsline {chapter}{\numberline {5}Conclusions}{64}{chapter.5}%
-\contentsline {chapter}{Appendix}{67}{section*.14}%
+\contentsline {chapter}{Appendix}{67}{section*.15}%
 \contentsline {chapter}{\numberline {A}Mathematical Results}{68}{appendix.a.A}%
 \contentsline {chapter}{\numberline {B}Python Scripts}{90}{appendix.a.B}%
 \contentsline {section}{\numberline {B.1}Utility Scripts}{90}{section.a.B.1}%

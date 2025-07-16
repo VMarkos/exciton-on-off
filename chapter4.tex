@@ -817,7 +817,7 @@
 				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
 				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
 				$I$ & $\cos{\omega\tau_1}$ & $-i\hatm_x\sin\omega\tau_1$ & $-i\hatm_y\sin{\omega\tau_1}$ & $-i\hatm_z\sin{\omega\tau_1}$ \\
-				$x$ & $-i\hatm_x\cos\omega\tau_1$ & $1-\hatm_x^2(1-\cos\omega\tau_1)$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_1)$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_1)$ \\
+				$x$ & $-i\hatm_x\sin\omega\tau_1$ & $1-\hatm_x^2(1-\cos\omega\tau_1)$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_1)$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_1)$ \\
 				$y$ & $-i\hatm_y\sin{\omega\tau_1}$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_1)$ & $1-\hatm_y^2(1-\cos{\omega\tau_1})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ \\
 				$z$ & $-i\hatm_z\sin{\omega\tau_1}$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_1)$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ & $1-\hatm_z^2(1-\cos{\omega\tau_1})$ \\\bottomrule
 			\end{tabular}
@@ -847,7 +847,7 @@
 				& \multicolumn{4}{c}{$\alpha$} \\\cmidrule(lr){2-5}
 				$\beta$ & $I$ & $x$ & $y$ & $z$ \\\midrule
 				$I$ & $\cos{\omega\tau_3}$ & $-i\hatm_x\sin\omega\tau_1$ & $-i\hatm_y\sin{\omega\tau_3}$ & $-i\hatm_z\sin{\omega\tau_3}$ \\
-				$x$ & $-i\hatm_x\cos\omega\tau_3$ & $1-\hatm_x^2(1-\cos\omega\tau_3)$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_3)$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_3)$ \\
+				$x$ & $-i\hatm_x\sin\omega\tau_3$ & $1-\hatm_x^2(1-\cos\omega\tau_3)$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_3)$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_3)$ \\
 				$y$ & $-i\hatm_y\sin{\omega\tau_3}$ & $-\hatm_x\hatm_y(1-\cos\omega\tau_3)$ & $1-\hatm_y^2(1-\cos{\omega\tau_3})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_3})$ \\
 				$z$ & $-i\hatm_z\sin{\omega\tau_3}$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_3)$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_3})$ & $1-\hatm_z^2(1-\cos{\omega\tau_3})$ \\\bottomrule
 			\end{tabular}
@@ -874,6 +874,14 @@
 	\begin{equation}\label{eq:sys theta as integral}
 		u(\tau)=-\theta^\prime(\tau)\Rightarrow\theta(\tau)=\theta_i-\int_0^\tau u(s)ds.
 	\end{equation}
+	Since $u(\tau)$ has a bang--bang shape, oscillating between the extreme values of $0$ and $v$, $\theta(\tau)$ will gradually go down from $\theta_i$ towards $\theta_f$ in steps of slope $v$, initially and finally for duration $\tau_1$ and for intermediate ``on'' pulses for durations $\tau_3$, while it will remain constant for durations $\tau_2$ (intermediate ``off'' pulses). This is also depicted in Figure~\ref{fig:sys theta as a step function}.
+	
+	\begin{figure}[!tb]
+		\centering
+		\input{assets/u_theta_shapes.tex}
+		\caption{The shape of the optimal pulse sequence, $u(\tau)$, and the time evolution of the polar angle, $\theta(\tau)$, in the rescaled time frame.}
+		\label{fig:sys theta as a step function}
+	\end{figure}
 	%
 	%
 	%
