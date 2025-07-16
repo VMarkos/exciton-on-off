@@ -9,6 +9,7 @@ import json
 import os
 from typing import Iterable
 from tqdm import tqdm # Just for the cool progress bars
+import multiprocessing as mp # To parallelize things in machines that allow for it
 
 class TimingsTestCase:
     """ Computes t1, t2, t3 and tk for given k and a range of values for v """
@@ -66,10 +67,17 @@ class TimingsTestCase:
     def run(self) -> None:
         sr = self._trivial_run if self.k == 1 else self._single_run
         vs = np.arange(self.vmin, self.vmax, self.vstep)
-        for v in tqdm(vs):
-            sr(v)
+        pbar = tqdm(total=len(vs))
+        pool = mp.Pool()
+        manager = mp.Manager()
+        lock = manager.Lock()
+        self.timings = manager.dict()
+        for v in vs:
+            pool.apply_async(sr, (v, lock, ), callback=lambda _: pbar.update())
+        pool.close()
+        pool.join()
 
-    def _single_run(self, v: float) -> None:
+    def _single_run(self, v: float, lock) -> None:
         ax, ay = self._get_off_diagonal()
         values = self._get_values(v)
         ax = ax.subs(values)
@@ -77,25 +85,39 @@ class TimingsTestCase:
         # print(ax, ay, sep="=" * 50)
         f = sp.lambdify(self.t3, sp.Abs(ax + sp.I * ay))
         # Numerical solution using scipy's fsolve
-        t3_sol = fsolve(f, 0.01)[0] # Compute t3 from the third equation, ax + i * ay == 0
-        t3_step = 2 * np.pi / values[self.omega] # Compute period for t3
-        t3_sol = self._find_min_pos_root(t3_sol, t3_step) # Make sure t3 is the minimum positive root of f
+        # t3_sol = fsolve(f, 0.01)[0] # Compute t3 from the third equation, ax + i * ay == 0
+        t3_sol = self._approximate_t3_sol(v, f) # Approximate solution, by minimizing logarithmic error
+        # t3_step = 2 * np.pi / values[self.omega] # Compute period for t3
+        # t3_sol = self._find_min_pos_root(t3_sol, t3_step) # Make sure t3 is the minimum positive root of f
         t1_sol = sp.N(values[self.t1].subs({ self.t3: t3_sol })) # Compute t1 using t3
         t2_sol = sp.N(values[self.t2].subs(values).subs({ self.t1: t1_sol, self.t3: t3_sol }))
         t2_step = 2 * np.pi * values[self.hbar] # Compute period for t2
         t2_sol = self._find_min_pos_root(t2_sol, step=t2_step) # Make sure t2 is positive
         tk = 2 * t1_sol + self.k * t2_sol + (self.k - 1) * t3_sol
-        self.timings[v] = [float(t) for t in (t1_sol, t2_sol, t3_sol, tk)]
+        with lock:
+            self.timings[v] = [float(t) for t in (t1_sol, t2_sol, t3_sol, tk)]
+
+    def _approximate_t3_sol(self, v: float, f):
+        """ Compute the optimal value of t3 by minimizing log_error := log_10(abs(a_x + I * a_y)) """
+        t3_step = 0.00001
+        t3_min = t3_step # To avoid zero times
+        t3_max = (self.theta_i - self.theta_f) / (v * (self.k - 1))
+        t3_range = np.arange(t3_min, t3_max, t3_step)
+        log_error = lambda t: 2 * np.log10(f(t))
+        log_error_range = log_error(t3_range)
+        min_i = log_error_range.argmin()
+        min_t3 = t3_range[min_i]
+        return min_t3
 
     def _get_off_diagonal(self) -> tuple:
         ax, ay = 0, 0
         can_2_sum = lambda b, beta: sum([ self._compute_can(a, (self.k - 2) // 2, beta) * self.c2[b][a] for a in self.A ])
         if self.k & 1 == 0:
-            ax = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 1) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 1) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3, 1))
-            ay = sp.simplify(sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 2) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 2) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3, 2))
+            ax = sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 1) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 1) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3, 1)
+            ay = sp.cos(self.omega * self.t3 / 2) * can_2_sum(0, 2) - sp.I * self.m_y * sp.sin(self.omega * self.t3 / 2) * can_2_sum(2, 2) - sp.I * self.m_z * sp.sin(self.omega * self.t3 / 2) * can_2_sum(3, 2)
         else:
-            ax = sp.simplify(self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 1) * sp.sin(self.t2 / (2 * self.hbar)))
-            ay = sp.simplify(self._compute_can(0, (self.k - 1) // 2, 2) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 2) * sp.sin(self.t2 / (2 * self.hbar)))
+            ax = self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 1) * sp.sin(self.t2 / (2 * self.hbar))
+            ay = self._compute_can(0, (self.k - 1) // 2, 2) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 2) * sp.sin(self.t2 / (2 * self.hbar))
         return ax, ay
 
     def _trivial_run(self, v: float) -> None:
@@ -145,7 +167,7 @@ class TimingsTestCase:
         if n == 0:
             return self.c1[alpha][beta]
         alpha_combinations = it.product(self.A, repeat= 2 * n)
-        can = sp.simplify(sum(map(lambda a: self._compute_can_term(a, n, alpha, beta), alpha_combinations)))
+        can = sum(map(lambda a: self._compute_can_term(a, n, alpha, beta), alpha_combinations))
         return can
         
     def _compute_can_term(self, alphas: Iterable[int], n: int, alpha: int, beta: int=2):
@@ -159,7 +181,7 @@ class TimingsTestCase:
             c2j_122j = self.c2[alphas[2 * j + 1]][alphas[2 * j]]
             product_terms.append(c2j32j_1 * c2j_122j)
         product_term = np.prod(product_terms)
-        term = sp.simplify(c01y * c120 * product_term * ca32n_1)
+        term = c01y * c120 * product_term * ca32n_1
         return term
 
     def write(self, target_path: str | None=None) -> None:
@@ -171,4 +193,4 @@ class TimingsTestCase:
             target_path = os.path.join(RESULTS_PATH, filename)
         self.target_path = target_path
         with open(target_path, "w") as file:
-            json.dump(self.timings, file)
+            json.dump(dict(self.timings), file)
