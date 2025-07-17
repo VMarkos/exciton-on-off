@@ -14,6 +14,7 @@ def prepare_timings_parser() -> ArgumentParser:
     parser.add_argument("-ph", "--phase", type=float, default=0.00, help="Complex Rabi frequency time independent phase as a multiply of pi radians. So `ph=0.75` is interpreted as 0.75pi == 3pi/4. Default value: 0.00.")
     parser.add_argument("-d", "--directory", type=str, default="results", help="Directory where timings reside. Default value: 'results'.")
     parser.add_argument("-f", "--filename", type=str, default="", help="Filename for reading / writing timings. Default value: '' (empty string). If not provided, the target script filename is generate by using the values of all other arguments in the following way:'DIRECTORY/timings_vminV_MIN_vmaxV_MAX_vstepV_STEP.json'. **REMARK**: The name generation process is identical between timings computing and plotting scripts thus, there is no need to use this attribute other than using entirely custom naming conventions.")
+    parser.add_argument("-t3min", "--t3min", type=float, default=0.0, help="Minimum t3 value for the numerical approximation of the solution of |a_x + I * a_y| == 0, as a multiple of pi (Default: 0.0).")
     return parser
 
 def json_to_csv(json_file_path, round_v: int=4) -> None:

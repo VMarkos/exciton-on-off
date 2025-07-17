@@ -10,17 +10,23 @@ import os
 from typing import Iterable
 from tqdm import tqdm # Just for the cool progress bars
 import multiprocessing as mp # To parallelize things in machines that allow for it
+import pickle
 
 class TimingsTestCase:
     """ Computes t1, t2, t3 and tk for given k and a range of values for v """
-    def __init__(self, k: int, vmin: float=0.1, vmax: float=1.2, vstep: float=0.05, phase: float=0.00) -> None:
+    def __init__(self, k: int, vmin: float=0.1, vmax: float=1.2, vstep: float=0.05, phase: float=0.00, t3_min: float=0.0, keep_logs: bool=True) -> None:
         self._init_params()
         self.k = k
         self.vmin = vmin
         self.vmax = vmax
         self.vstep = vstep
-        self.phase = phase
+        self._phase = phase
+        self.phase = phase * np.pi
+        self._t3_min = t3_min
+        self.t3_min = t3_min * np.pi
         self.timings: dict[float, tuple[float, float, float, float]] = dict()
+        self._logs: dict = dict()
+        self._keep_logs = keep_logs
         self.target_path: str = ""
 
     # Symbols needed for the description of the system
@@ -61,6 +67,9 @@ class TimingsTestCase:
         self.theta_i = np.pi - np.atan(0.1)
         self.theta_f = np.atan(0.1)
 
+        # Expressions for third condition
+        # self._compute_off_diagonal()
+
         # Path related stuff
         self.CWD = os.path.abspath(os.path.dirname(__file__))
 
@@ -72,44 +81,43 @@ class TimingsTestCase:
         manager = mp.Manager()
         lock = manager.Lock()
         self.timings = manager.dict()
+        self._logs = manager.dict()
         for v in vs:
             pool.apply_async(sr, (v, lock, ), callback=lambda _: pbar.update())
         pool.close()
         pool.join()
 
     def _single_run(self, v: float, lock) -> None:
-        ax, ay = self._get_off_diagonal()
+        ax, ay = self._compute_off_diagonal()
+        with lock:
+            if "ax" not in self._logs.keys():
+                self._logs["ax"] = ax
+                self._logs["ay"] = ay
         values = self._get_values(v)
         ax = ax.subs(values)
         ay = ay.subs(values)
-        # print(ax, ay, sep="=" * 50)
-        f = sp.lambdify(self.t3, sp.Abs(ax + sp.I * ay))
-        # Numerical solution using scipy's fsolve
-        # t3_sol = fsolve(f, 0.01)[0] # Compute t3 from the third equation, ax + i * ay == 0
+        fsp = sp.Abs(ax + sp.I * ay)
+        f = sp.lambdify(self.t3, fsp)
         t3_sol = self._approximate_t3_sol(v, f) # Approximate solution, by minimizing logarithmic error
-        # t3_step = 2 * np.pi / values[self.omega] # Compute period for t3
-        # t3_sol = self._find_min_pos_root(t3_sol, t3_step) # Make sure t3 is the minimum positive root of f
         t1_sol = sp.N(values[self.t1].subs({ self.t3: t3_sol })) # Compute t1 using t3
         t2_sol = sp.N(values[self.t2].subs(values).subs({ self.t1: t1_sol, self.t3: t3_sol }))
         t2_step = 2 * np.pi * values[self.hbar] # Compute period for t2
         t2_sol = self._find_min_pos_root(t2_sol, step=t2_step) # Make sure t2 is positive
-        tk = 2 * t1_sol + self.k * t2_sol + (self.k - 1) * t3_sol
+        tk = (self.theta_i - self.theta_f) / v + self.k * t2_sol
         with lock:
             self.timings[v] = [float(t) for t in (t1_sol, t2_sol, t3_sol, tk)]
 
     def _approximate_t3_sol(self, v: float, f):
         """ Compute the optimal value of t3 by minimizing log_error := log_10(abs(a_x + I * a_y)) """
-        t3_step = 0.00001
-        t3_min = t3_step # To avoid zero times
         t3_max = (self.theta_i - self.theta_f) / (v * (self.k - 1))
-        t3_range = np.arange(t3_min, t3_max, t3_step)
+        t3_range = np.linspace(self.t3_min, t3_max, 100000, dtype=np.float64)
         log_error = lambda t: 2 * np.log10(f(t))
         log_error_range = log_error(t3_range)
         min_i = log_error_range.argmin()
         min_t3 = t3_range[min_i]
         return min_t3
-
-    def _get_off_diagonal(self) -> tuple:
+    
+    def _compute_off_diagonal(self):
         ax, ay = 0, 0
         can_2_sum = lambda b, beta: sum([ self._compute_can(a, (self.k - 2) // 2, beta) * self.c2[b][a] for a in self.A ])
         if self.k & 1 == 0:
@@ -118,9 +126,11 @@ class TimingsTestCase:
         else:
             ax = self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 1) * sp.sin(self.t2 / (2 * self.hbar))
             ay = self._compute_can(0, (self.k - 1) // 2, 2) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 2) * sp.sin(self.t2 / (2 * self.hbar))
+        # self.ax = sp.simplify(ax)
+        # self.ay = sp.simplify(ay)
         return ax, ay
 
-    def _trivial_run(self, v: float) -> None:
+    def _trivial_run(self, v: float, lock) -> None:
         """ Special case for k=1, when t3 == 0 and the system can be solved faster """
         ft2 = sp.sin(self.omega * self.t1) * sp.cos(self.t2 / (2 * self.hbar)) - self.m_z * (1 - sp.cos(self.omega * self.t1)) * sp.sin(self.t2 / (2 * self.hbar))
         values = dict(filter(lambda x: x[0] != self.t2, self._get_values(v).items()))
@@ -130,9 +140,10 @@ class TimingsTestCase:
         t1_sol = values[self.t1]
         t2_sol = self._find_min_pos_root(fsolve(lam_ft2, 0.5)[0], t2_step)
         t3_sol = 0
-        tk_sol = 2 * t1_sol + t2_sol
+        tk_sol = 2 * t1_sol + self.k * t2_sol + (self.k - 1) * t3_sol
         total_durations = (t1_sol, t2_sol, t3_sol, tk_sol)
-        self.timings[v] = [float(t) for t in total_durations]
+        with lock:
+            self.timings[v] = [float(t) for t in total_durations]
 
     def _get_values(self, v: float) -> dict:    
         hbar_val = 1
@@ -171,7 +182,6 @@ class TimingsTestCase:
         return can
         
     def _compute_can_term(self, alphas: Iterable[int], n: int, alpha: int, beta: int=2):
-        # print(alphas)
         c01y = self.c1[alphas[0]][beta]
         c120 = self.c2[alphas[1]][alphas[0]]
         ca32n_1 = self.c3[alpha][alphas[-1]]
@@ -189,8 +199,11 @@ class TimingsTestCase:
             RESULTS_PATH = os.path.join(self.CWD, "..", "results")
             if not os.path.isdir(RESULTS_PATH):
                 os.mkdir(RESULTS_PATH)
-            filename = f"timings_k{self.k}_vmin{self.vmin}_vmax{self.vmax}_vstep{self.vstep}_ph{self.phase}.json"
+            filename = f"timings_k{self.k}_vmin{self.vmin}_vmax{self.vmax}_vstep{self.vstep}_ph{self._phase}_t3min{self._t3_min}.json"
             target_path = os.path.join(RESULTS_PATH, filename)
         self.target_path = target_path
         with open(target_path, "w") as file:
-            json.dump(dict(self.timings), file)
+            json.dump({k: v for k, v in sorted(self.timings.items(), key=lambda t: t[0])}, file)
+        if self._keep_logs:
+            with open(target_path[:-4] + ".log.pkl", "wb") as file:
+                pickle.dump(self._logs, file, pickle.HIGHEST_PROTOCOL)

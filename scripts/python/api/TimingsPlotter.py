@@ -17,7 +17,7 @@ class TimingsPlotter:
 
     def generate_plot(self) -> None:
         self.fig, ax = plt.subplots()
-        vs, t1, t2, t3, tk = zip(*[ [k, *v] for k, v in map(lambda t: (float(t[0]), [float(x) for x in t[1]]), self.timings.items()) ])
+        vs, t1, t2, t3, tk = zip(*[ [k, *v] for k, v in map(lambda t: (float(t[0]), [float(x) for x in t[1]]), sorted(self.timings.items(), key=lambda i: i[0])) ])
         # Normalize time values by dividing by pi
         t1, t2, t3, tk = tuple([x / np.pi for x in t] for t in (t1, t2, t3, tk))
         # vs = np.fromiter([ round(v, 3) for v in vs ], float)
@@ -62,7 +62,7 @@ class MinTimingsPlotter(TimingsPlotter):
         all_timings = []
         for path in timings_paths:
             with open(path, 'r') as file:
-                all_timings.append([ tuple([float(k)] + v) for k, v in json.load(file).items() ])
+                all_timings.append([ tuple([float(k)] + v) for k, v in sorted(json.load(file).items(), key=lambda i: i[0]) ])
         self.timings = map(self._get_min_timing, *all_timings)
 
     def _get_min_timing(self, *ts) -> tuple[float, float]:

@@ -20,12 +20,12 @@ def main():
     timings_path = ""
     if args['ks']:
         tp = MinTimingsPlotter
-        filename = args['filename'] if args['filename'] != "" else f"min_timings_k{'-'.join(map(str, args['ks']))}_ph{args['phase']}.json"
+        filename = args['filename'] if args['filename'] != "" else f"min_timings_k{'-'.join(map(str, args['ks']))}_ph{args['phase']}_t3min{args['t3min']}.json"
         timings_path = map(lambda f: os.path.join(CWD, args['directory'], f), args['filenames'])
         p = tp(timings_path, args['ks'])
     else:
         tp = TimingsPlotter
-        filename = args['filename'] if args['filename'] != "" else f"timings_k{args['off_pulses']}_vmin{args['v_minimum']}_vmax{args['v_maximum']}_vstep{args['v_step']}_ph{args['phase']}.json"
+        filename = args['filename'] if args['filename'] != "" else f"timings_k{args['off_pulses']}_vmin{args['v_minimum']}_vmax{args['v_maximum']}_vstep{args['v_step']}_ph{args['phase']}_t3min{args['t3min']}.json"
         timings_path = os.path.join(CWD, args['directory'], filename)
         p = tp(timings_path, args['off_pulses'])
     p.generate_plot()
