@@ -14,7 +14,7 @@ import pickle
 
 class TimingsTestCase:
     """ Computes t1, t2, t3 and tk for given k and a range of values for v """
-    def __init__(self, k: int, vmin: float=0.1, vmax: float=1.2, vstep: float=0.05, phase: float=0.00, t3_min: float=0.0, keep_logs: bool=True) -> None:
+    def __init__(self, k: int, vmin: float=0.1, vmax: float=1.2, vstep: float=0.05, phase: float=0.00, t3_min: float=0.01, keep_logs: bool=True) -> None:
         self._init_params()
         self.k = k
         self.vmin = vmin
@@ -67,9 +67,6 @@ class TimingsTestCase:
         self.theta_i = np.pi - np.atan(0.1)
         self.theta_f = np.atan(0.1)
 
-        # Expressions for third condition
-        # self._compute_off_diagonal()
-
         # Path related stuff
         self.CWD = os.path.abspath(os.path.dirname(__file__))
 
@@ -87,16 +84,21 @@ class TimingsTestCase:
         pool.close()
         pool.join()
 
+    def _log(self, k, v) -> None:
+        self._logs[k] = v
+
     def _single_run(self, v: float, lock) -> None:
         ax, ay = self._compute_off_diagonal()
+        values = self._get_values(v)
         with lock:
             if "ax" not in self._logs.keys():
-                self._logs["ax"] = ax
-                self._logs["ay"] = ay
-        values = self._get_values(v)
+                self._log("ax", ax)
+                self._log("ay", ay)
         ax = ax.subs(values)
         ay = ay.subs(values)
         fsp = sp.Abs(ax + sp.I * ay)
+        with lock:
+            self._log(v, fsp)
         f = sp.lambdify(self.t3, fsp)
         t3_sol = self._approximate_t3_sol(v, f) # Approximate solution, by minimizing logarithmic error
         t1_sol = sp.N(values[self.t1].subs({ self.t3: t3_sol })) # Compute t1 using t3
@@ -109,8 +111,9 @@ class TimingsTestCase:
 
     def _approximate_t3_sol(self, v: float, f):
         """ Compute the optimal value of t3 by minimizing log_error := log_10(abs(a_x + I * a_y)) """
+        t3_min = max(1.0, 1 / (v * (self.k - 1)) - 2) * np.pi
         t3_max = (self.theta_i - self.theta_f) / (v * (self.k - 1))
-        t3_range = np.linspace(self.t3_min, t3_max, 100000, dtype=np.float64)
+        t3_range = np.linspace(t3_min, t3_max, 100000, dtype=np.float64)
         log_error = lambda t: 2 * np.log10(f(t))
         log_error_range = log_error(t3_range)
         min_i = log_error_range.argmin()
@@ -126,8 +129,6 @@ class TimingsTestCase:
         else:
             ax = self._compute_can(0, (self.k - 1) // 2, 1) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 1) * sp.sin(self.t2 / (2 * self.hbar))
             ay = self._compute_can(0, (self.k - 1) // 2, 2) * sp.cos(self.t2 / (2 * self.hbar)) - sp.I * self._compute_can(3, (self.k - 1) // 2, 2) * sp.sin(self.t2 / (2 * self.hbar))
-        # self.ax = sp.simplify(ax)
-        # self.ay = sp.simplify(ay)
         return ax, ay
 
     def _trivial_run(self, v: float, lock) -> None:
@@ -205,5 +206,5 @@ class TimingsTestCase:
         with open(target_path, "w") as file:
             json.dump({k: v for k, v in sorted(self.timings.items(), key=lambda t: t[0])}, file)
         if self._keep_logs:
-            with open(target_path[:-4] + ".log.pkl", "wb") as file:
-                pickle.dump(self._logs, file, pickle.HIGHEST_PROTOCOL)
+            with open(target_path[:-4] + "log", "w") as file:
+                file.write('\n'.join(f'{k} | {v}' for k, v in self._logs.items()))
