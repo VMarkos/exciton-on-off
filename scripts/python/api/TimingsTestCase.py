@@ -100,11 +100,13 @@ class TimingsTestCase:
         with lock:
             self._log(v, fsp)
         f = sp.lambdify(self.t3, fsp)
-        t3_sol = self._approximate_t3_sol(v, f) # Approximate solution, by minimizing logarithmic error
+        # t3_sol = self._approximate_t3_sol(v, f) # Approximate solution, by minimizing logarithmic error
+        t3_sol = self._approximate_t3_sol_2(v, f) # Approximate solution, by minimizing logarithmic error
         t1_sol = sp.N(values[self.t1].subs({ self.t3: t3_sol })) # Compute t1 using t3
         t2_sol = sp.N(values[self.t2].subs(values).subs({ self.t1: t1_sol, self.t3: t3_sol }))
         t2_step = 2 * np.pi * values[self.hbar] # Compute period for t2
         t2_sol = self._find_min_pos_root(t2_sol, step=t2_step) # Make sure t2 is positive
+        t2_sol = t2_sol.min()
         tk = (self.theta_i - self.theta_f) / v + self.k * t2_sol
         with lock:
             self.timings[v] = [float(t) for t in (t1_sol, t2_sol, t3_sol, tk)]
@@ -119,6 +121,15 @@ class TimingsTestCase:
         min_i = log_error_range.argmin()
         min_t3 = t3_range[min_i]
         return min_t3
+
+    def _approximate_t3_sol_2(self, v: float, f):
+        """ Compute the optimal value of t3 by minimizing log_error := log_10(abs(a_x + I * a_y)) """
+        t3_min = max(1.0, 1 / (v * (self.k - 1)) - 2) * np.pi
+        t3_max = (self.theta_i - self.theta_f) / (v * (self.k - 1))
+        t3_range = np.linspace(t3_min, t3_max, 100000, dtype=np.float64)
+        log_error = lambda t: 2 * np.log10(f(t))
+        log_error_range = (lambda x: np.ma.masked_where(log_error(x) < -8, x))(t3_range)
+        return log_error_range
     
     def _compute_off_diagonal(self):
         ax, ay = 0, 0
