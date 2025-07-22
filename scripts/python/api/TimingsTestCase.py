@@ -75,7 +75,7 @@ class TimingsTestCase:
 
     def run(self) -> None:
         sr = self._trivial_run if self.k == 1 else self._single_run
-        vs = np.arange(self.vmin, self.vmax, self.vstep)
+        vs = np.arange(self.vmin, self.vmax, self.vstep, dtype=np.float64)
         pbar = tqdm(total=len(vs))
         pool = mp.Pool()
         self.ax, self.ay = self._compute_off_diagonal()
@@ -99,17 +99,6 @@ class TimingsTestCase:
         t1_sol, t2_sol, t3_sol = self._approximate_timings_sol(v, f, ft1, ft2, t2_step)
         tk = (self.theta_i - self.theta_f) / v + self.k * t2_sol
         return [float(t) for t in (t1_sol, t2_sol, t3_sol, tk)]
-
-    def _approximate_t3_sol(self, v: float, f):
-        """ Compute the optimal value of t3 by minimizing log_error := log_10(abs(a_x + I * a_y)) """
-        t3_min = max(1.0, 1 / (v * (self.k - 1)) - 2) * np.pi
-        t3_max = (self.theta_i - self.theta_f) / (v * (self.k - 1))
-        t3_range = np.linspace(t3_min, t3_max, 100000, dtype=np.float64)
-        log_error = lambda t: 2 * np.log10(f(t))
-        log_error_range = log_error(t3_range)
-        min_i = log_error_range.argmin()
-        min_t3 = t3_range[min_i]
-        return min_t3
 
     def _approximate_timings_sol(self, v: float, f, ft1, ft2, t2_step):
         """ Compute the optimal value of t3 by minimizing log_error := log_10(abs(a_x + I * a_y)) """
@@ -149,10 +138,11 @@ class TimingsTestCase:
         with lock:
             self.timings[v] = [float(t) for t in total_durations]
 
-    def _get_values(self, v: float) -> dict:    
+    def _get_values(self, v: float | sp.Symbol) -> dict:    
         hbar_val = 1
         t1_val = 0.5 * ((self.theta_i - self.theta_f) / v - (self.k - 1) * self.t3)
-        omega_val = np.sqrt(v ** 2 + 1 / hbar_val ** 2)
+        # omega_val = np.sqrt(v ** 2 + 1 / hbar_val ** 2)
+        omega_val = sp.sqrt(v ** 2 + 1 / hbar_val ** 2)
         a_matr = sp.Matrix([[ (self.m_x ** 2 + self.m_z ** 2) * (1 - sp.cos(self.omega * self.t3)), -self.m_x * sp.sin(self.omega * self.t1) + self.m_y * self.m_z * (1 - sp.cos(self.omega * self.t1)) ],
                             [ self.m_x * sp.sin(self.omega * self.t3) - self.m_y * self.m_z * (1 - sp.cos(self.omega * self.t3)), self.m_z ** 2 + (self.m_x ** 2 + self.m_y ** 2) * sp.cos(self.omega * self.t1) ]])
         b_matr = sp.Matrix([[ -self.m_z * sp.sin(self.omega * self.t3) - self.m_x * self.m_y * (1 - sp.cos(self.omega * self.t3)), self.m_y * sp.sin(self.omega * self.t1) + self.m_x * self.m_z * (1 - sp.cos(self.omega * self.t1)) ],

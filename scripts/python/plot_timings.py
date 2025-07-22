@@ -18,18 +18,21 @@ def main():
     tp = None
     filename = ""
     timings_path = ""
+    target_fname = ""
     if args['ks']:
         tp = MinTimingsPlotter
         filename = args['filename'] if args['filename'] != "" else f"min_timings_k{'-'.join(map(str, args['ks']))}_ph{args['phase']}_t3min{args['t3min']}.json"
         timings_path = map(lambda f: os.path.join(CWD, args['directory'], f), args['filenames'])
         p = tp(timings_path, args['ks'])
+        target_fname = f"min_timings_k{'-'.join(map(str, args['ks']))}_ph{args['phase']}_t3min{args['t3min']}.pdf"
     else:
         tp = TimingsPlotter
         filename = args['filename'] if args['filename'] != "" else f"timings_k{args['off_pulses']}_vmin{args['v_minimum']}_vmax{args['v_maximum']}_vstep{args['v_step']}_ph{args['phase']}_t3min{args['t3min']}.json"
         timings_path = os.path.join(CWD, args['directory'], filename)
-        p = tp(timings_path, args['off_pulses'])
+        p = tp(timings_path, args['off_pulses'], args['v_minimum'], args['v_maximum'])
+        target_fname = f"timings_k{args['off_pulses']}_vmin{args['v_minimum']}_vmax{args['v_maximum']}_vstep{args['v_step']}_ph{args['phase']}_t3min{args['t3min']}.pdf"
     p.generate_plot()
-    p.save(filename[:-4] + "pdf")
+    p.save(target_fname)
     print(f"Figure saved at: {p.save_path}")
 
 if __name__ == "__main__":
