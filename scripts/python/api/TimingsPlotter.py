@@ -61,11 +61,12 @@ class TimingsPlotter:
 
 
 class MinTimingsPlotter(TimingsPlotter):
-    def __init__(self, timings_paths, ks: list[int], acc: int=3, ymin: float=-0.1, ymax: float=20.0, log: bool=True) -> None:
+    def __init__(self, timings_paths, ks: list[int], acc: int=3, ymin: float=-0.1, ymax: float=20.0, aggr: bool=True, log: bool=True) -> None:
         self.ks = ks
         self._acc = acc
         self._ymin = ymin
         self._ymax = ymax
+        self._aggr = aggr
         all_timings = dict() 
         for path in timings_paths:
             with open(path, 'r') as file:
@@ -84,7 +85,7 @@ class MinTimingsPlotter(TimingsPlotter):
         LOGS_PATH = os.path.join(CWD, "..", "logs")
         if not os.path.isdir(LOGS_PATH):
             os.mkdir(LOGS_PATH)
-        log_name = f"ks{'-'.join(map(str, self.ks))}_acc{self._acc}_ymin{self._ymin}_ymax{self._ymax}_logs.json"
+        log_name = f"ks{'-'.join(map(str, self.ks))}_acc{self._acc}_ymin{self._ymin}_ymax{self._ymax}_aggr{self._aggr}_logs.json"
         SAVE_PATH = os.path.join(LOGS_PATH, log_name)
         with open(SAVE_PATH, 'w') as logfile:
             json.dump(self.timings, logfile)
@@ -93,7 +94,26 @@ class MinTimingsPlotter(TimingsPlotter):
         min_i, min_t = min(enumerate(ts), key=lambda x: x[1])
         return min_i, min_t
 
+    def _generate_aggregate_plot(self) -> None:
+        self.fig, ax = plt.subplots()
+        vs, tks = zip(*self.timings.items())
+        min_is, tk = zip(*tks)
+        tk = [x / np.pi for x in tk]
+        ax.grid()
+        ax.plot(vs, tk, label="$\\min T_k$")
+        ax.set_xlabel("$v$", fontsize=16)
+        ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
+        lbrace = "\\{"
+        rbrace = "\\}"
+        ax.set_title(f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$")
+        ax.legend()
+        plt.ylim([self._ymin, self._ymax])
+        
+
     def generate_plot(self) -> None:
+        if self._aggr:
+            self._generate_aggregate_plot()
+            return
         self.fig, ax = plt.subplots()
         # Normalize time values by dividing by pi
         vs, tks = zip(*self.timings.items())
