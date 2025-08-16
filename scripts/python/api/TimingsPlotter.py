@@ -61,7 +61,7 @@ class TimingsPlotter:
 
 
 class MinTimingsPlotter(TimingsPlotter):
-    def __init__(self, timings_paths, ks: list[int], acc: int=3, ymin: float=-0.1, ymax: float=20.0) -> None:
+    def __init__(self, timings_paths, ks: list[int], acc: int=3, ymin: float=-0.1, ymax: float=20.0, log: bool=True) -> None:
         self.ks = ks
         self._acc = acc
         self._ymin = ymin
@@ -76,6 +76,18 @@ class MinTimingsPlotter(TimingsPlotter):
                     else:
                         all_timings[fv].append(ts[-1])
         self.timings = { v: self._get_min_timing(ts) for v, ts in sorted(all_timings.items(), key=lambda t: t[0]) }
+        if log:
+            self._save_logs()
+
+    def _save_logs(self) -> None:
+        CWD = os.path.abspath(os.path.dirname(__file__))
+        LOGS_PATH = os.path.join(CWD, "..", "logs")
+        if not os.path.isdir(LOGS_PATH):
+            os.mkdir(LOGS_PATH)
+        log_name = f"ks{'-'.join(map(str, self.ks))}_acc{self._acc}_ymin{self._ymin}_ymax{self._ymax}_logs.json"
+        SAVE_PATH = os.path.join(LOGS_PATH, log_name)
+        with open(SAVE_PATH, 'w') as logfile:
+            json.dump(self.timings, logfile)
 
     def _get_min_timing(self, ts) -> tuple[float, float]:
         min_i, min_t = min(enumerate(ts), key=lambda x: x[1])
@@ -88,15 +100,15 @@ class MinTimingsPlotter(TimingsPlotter):
         min_is, tk = zip(*tks)
         tk = [x / np.pi for x in tk]
         ds = it.groupby(zip(vs, min_is, tk), lambda x: x[1])
-        colors = plt.rcParams['axes.prop_cycle'] .by_key()['color']
-        pv, pt = [], []
+        colors = plt.rcParams['axes.prop_cycle'].by_key()['color']
+        # pv, pt = [], []
         for i, d in ds:
             ivs, imin, itk = zip(*d)
-            ivs = pv + list(ivs)
-            itk = pt + list(itk)
-            ax.plot(ivs, itk, color=colors[i], label=f"argmin$T_k=\\tau_{self.ks[i]}$")
-            pv = [ivs[-1]]
-            pt = [itk[-1]]
+            ivs = list(ivs)
+            itk = list(itk)
+            ax.plot(ivs, itk, '.', color=colors[i], label=f"argmin$T_k=\\tau_{self.ks[i]}$")
+            # pv = [ivs[-1]]
+            # pt = [itk[-1]]
         handles, labels = plt.gca().get_legend_handles_labels()
         by_label = dict(sorted(zip(labels, handles), key=lambda x:x[0]))
         """
