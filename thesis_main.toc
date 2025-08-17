@@ -31,5 +31,5 @@
 \contentsline {chapter}{\numberline {A}Mathematical Results}{68}{appendix.a.A}%
 \contentsline {chapter}{\numberline {B}Python Scripts}{90}{appendix.a.B}%
 \contentsline {section}{\numberline {B.1}Utility Scripts}{90}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{95}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{99}{appendix.a.C}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{97}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{101}{appendix.a.C}%

@@ -15,7 +15,6 @@
 	
 	% Y-axis label
 	\node[left] at (0,\v) {$v$};
-%	\node[left] at (0,\hatphi) {$\hat{\phi}_y$};
 	
 	\draw[main, thick] (0, \v) -- (\taux, \v) -- (\taux, 0) -- ({\taux+\tauy},0);
 	\draw[main, thick] (\finalt, \v) -- (\prefinalt, \v) -- (\prefinalt, 0);
@@ -29,12 +28,11 @@
 	\draw[<->] (0,\vhalf) -- (\taux,\vhalf) node[pos=0.5, above] {$\tau_1$};
 	\draw[<->] (\finalt,\vhalf) -- (\prefinalt,\vhalf) node[pos=0.5, above] {$\tau_1$};
 	
-%	\node at ({\taux/2},\hatphi) {$+$};
-%	\node at ({(\finalt+\prefinalt)/2},\hatphi) {$+$};
-	
 	\foreach \k in {1,...,7} {
 		\pgfmathsetmacro{\startx}{\taux + \k*\tauy+ (\k-1)*\tauz}
 		\pgfmathsetmacro{\endx}{\taux + \k*(\tauy+\tauz)}
+		\coordinate (top plot start \k) at ({\startx - \tauy}, 0);
+		\coordinate (top plot end \k) at ({\endx - \tauz}, 0);
 		\ifnum\k<7
 		\draw[<->] (\startx,\vhalf) -- (\endx,\vhalf) node[pos=0.5, above] {$\tau_3$};
 %		\node at ({(\startx+\endx)/2},\hatphi) {$+$};
@@ -49,7 +47,8 @@
 	
 	
 	% T label on x-axis
-	\node[below] at (\finalt, 0) {$T$};
+%	\node[below] at (\finalt, 0) {$T$};
+	\coordinate (finalt) at (\finalt, 0);
 	\draw[dashed] (\finalt, 0) -- (\finalt,4);
 	
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -61,15 +60,38 @@
 	\pgfmathsetmacro{\thetaf}{1}
 	\pgfmathsetmacro{\thetah}{\thetai + 1}
 	\pgfmathsetmacro{\dyshift}{\thetah + 1}
+	\pgfmathsetmacro{\vslope}{(\thetaf - \thetai) / (2 * \taux + 6 * \tauz)}
 	
 	\begin{scope}[yshift={-{\dyshift}cm}]
 		\draw[->] (0,0) -- (14,0) node[right] {$\tau$};
 		\draw[->] (0,0) -- (0,\thetah) node[above] {$\theta(\tau)$};
 		
+		% Draw initial and final segments
+		\draw[main, thick] (0, \thetai) -- (\taux, {\thetai + \vslope * \taux});
+		\draw[main, thick] ({\finalt - \taux}, {\thetaf - \vslope * \taux}) -- (\finalt, \thetaf);
+		
 		\foreach \k in {1,...,7} {
 			\pgfmathsetmacro{\startx}{\taux + \k*\tauy+ (\k-1)*\tauz}
 			\pgfmathsetmacro{\endx}{\taux + \k*(\tauy+\tauz)}
-			
+			\pgfmathsetmacro{\starty}{\thetai + \vslope*(\taux + (\k - 1)*\tauz)}
+			\pgfmathsetmacro{\endy}{\starty + \vslope * \tauz}
+			\coordinate (bot plot start \k) at ({\startx - \tauy}, 0);
+			\coordinate (bot plot end \k) at ({\endx - \tauz}, 0);
+			% Draw horizontal (steady) line
+			\draw[main, thick] ({\startx - \tauy}, \starty) -- ({\endx - \tauz}, \starty);
+			% Draw sloped line
+			\ifnum\k<7
+				\draw[main, thick] (\startx, \starty) -- (\endx, \endy);
+			\fi
+			% Draw grid lines
+			\draw[dashed] (top plot start \k) -- (bot plot start \k);
+			\draw[dashed] (top plot end \k) -- (bot plot end \k);
 		}
+	
+		% Draw thetai/f grid lines
+		\draw[dashed] (0, \thetaf) -- (\finalt,\thetaf) node[pos=0, left]{$\theta_f$};
+		\draw[dashed] (\finalt, 0) -- (finalt) node[pos=0, below] {$T$};
+		\node[left] at (0,\thetai) {$\theta_i$};
+		%
 	\end{scope}
 \end{tikzpicture}

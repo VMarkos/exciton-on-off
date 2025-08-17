@@ -1,0 +1,9 @@
+usage: plot_errors.py [-h] [-d DIRECTORY] [-f FILENAME]
+
+options:
+  -h, --help            show this help message and exit
+  -d DIRECTORY, --directory DIRECTORY
+                        Directory in whihc to look for log files (Default:
+                        'results').
+  -f FILENAME, --filename FILENAME
+                        Path to log files from which to read (Default: '').

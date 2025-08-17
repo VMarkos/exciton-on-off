@@ -1,6 +1,6 @@
 usage: compute_timings.py [-h] [-k OFF_PULSES] [-vmin V_MINIMUM]
                           [-vmax V_MAXIMUM] [-vstep V_STEP] [-ph PHASE]
-                          [-d DIRECTORY] [-f FILENAME]
+                          [-d DIRECTORY] [-f FILENAME] [-t3min T3MIN] [-l LOG]
 
 options:
   -h, --help            show this help message and exit
@@ -34,3 +34,10 @@ options:
                         computing and plotting scripts thus, there is no need
                         to use this attribute other than using entirely custom
                         naming conventions.
+  -t3min T3MIN, --t3min T3MIN
+                        Minimum t3 value for the numerical approximation of
+                        the solution of |a_x + I * a_y| == 0, as a multiple of
+                        pi (Default: 0.01).
+  -l LOG, --log LOG     Boolean flag, whether to keep logs, including
+                        expressions for the logarithimc error as a function of
+                        t3 (Default: True).
