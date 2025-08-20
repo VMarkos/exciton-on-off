@@ -1,9 +1,12 @@
 # api/DynamicsSolver.py
 
+import json
 import scipy as sp
 import numpy as np
+from matplotlib import pyplot as plt
+from typing import Callable
 
-from .api.ControlFunction import PolarAngle
+from .ControlFunction import PolarAngle
 
 class DynamicsSolver:
     """Class that represents a numerical solver for the SQD-MNP system dynamics
@@ -17,10 +20,10 @@ class DynamicsSolver:
                  theta: PolarAngle,
                  phase: float=0.0,
                  chirp: Callable[float, float] | None=None,
-                 detuning: float=0.0,
+                 detuning: float=0.1,
                  T_1: float=np.inf,
                  T_2: float=np.inf,
-                 G_N: complex=0.0 + 0.0j
+                 G_N: complex=0.0 + 0.0j,
             ) -> None:
         self.theta = theta
         self.phase = phase
@@ -29,6 +32,7 @@ class DynamicsSolver:
         self.T_1_inv: float = 1 / T_1
         self.T_2_inv: float = 1 / T_2
         self.G_N = G_N
+        self.sol: object | None = None
 
     def _get_dynamics(self, t, y) -> None:
         delta, sigma = y
@@ -37,5 +41,59 @@ class DynamicsSolver:
         ieiph = 1j * np.exp(1j * self.phase)
         iemiph = 1j * np.exp(-1j * self.phase)
         gni = np.imag(self.G_N)
-        dddt = iemiph * sinth * sigma - ieiph * sinth * np.conj(sigma) + 4j * gni * costh * np.conj(sigma) * sigma / self.hatd + self.T_1_inv * costh * (1 - delta) / self.hatd
-        dsdt = -self.T_2_inv * costh * sigma / self.hatd + ieiph * costh * np.conj(sigma) # TODO: you are here
+        hatd = self.hatd(t)
+        dddt = iemiph * sinth * sigma - ieiph * sinth * np.conj(sigma) + 4j * gni * costh * np.conj(sigma) * sigma / hatd + self.T_1_inv * costh * (1 - delta) / hatd
+        dsdt = -self.T_2_inv * costh * sigma / hatd + ieiph * costh * np.conj(sigma) + 0.5 * ieiph * sinth * delta + 1j * self.G_N * costh * sigma * delta / hatd
+        return [dddt, dsdt]
+
+    def solve(self,
+              t_span: tuple[float, float],
+              y0: tuple[complex, complex]=(1.0 + 0.0j, 0.0 + 0.0j), # (delta(0), sigma(0))
+              **kwargs,
+        ) -> None:
+        """Thin wrapper around scipy's integrate.solve_ivp().
+
+        * t_span: time span over which the system is solved
+        * y_0: initial conditions, default value (1, 0)
+        * any other keyword arguments are the ones expected by scipy.integrate.solve_ivp().
+        For more on kwargs see https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html."""
+        
+        DynamicsSolver._check_tspan(t_span)
+        y0 = DynamicsSolver._ensure_complex(y0)
+        self.sol = sp.integrate.solve_ivp(self._get_dynamics, t_span, y0, **kwargs)
+
+    @staticmethod
+    def _check_tspan(t_span) -> None:
+        if len(t_span) != 2:
+            raise ValueError(f"'t_span' length should be exactly 2, not {len(t_span)}.")
+        if t_span[0] >= t_span[1]:
+            raise ValueError(f"t_span should have the shape (t_i, t_f), with t_i < t_f, not ({t_span[0]}, {t_span[1]}).")
+
+    @staticmethod
+    def _ensure_complex(ys: tuple) -> tuple[complex]:
+        return tuple(complex(y) for y in ys)
+
+    def write(self, path: str) -> None:
+        if self.sol == None:
+            raise TypeError(f"Solution of type 'None' cannot be written to file. Maybe you forgot to call 'solve()'?")
+        # FIXME: We should store complex values!
+        sol_dict = {
+            "t": [float(t) for t in self.sol.t],
+            "delta": [float(d) for d in self.sol.y[0]],
+            "sigma": [float(s) for s in self.sol.y[1]],
+        }
+        with open(path, "w") as file:
+            json.dump(sol_dict, file)
+
+    def plot(self, t_span, n_t: int=200) -> None:
+        # FIXME: What if dense_output=False?
+        self._check_tspan(t_span)
+        t = np.linspace(*t_span, n_t)
+        # t = self.sol.t
+        y = self.sol.y
+        # plt.plot(t, y[0], label="$\\Delta(\\tau)$")
+        # plt.plot(t, y[1], label="$\\sigma(\\tau)$")
+        plt.plot(t, [self.theta(x) for x in t], label="$\\theta$")
+        plt.legend()
+        plt.title("SQD-MNP Dynamics Evolution")
+        plt.show()
