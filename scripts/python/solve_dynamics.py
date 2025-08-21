@@ -23,7 +23,7 @@ def main():
     all_timings = load_timings(os.path.join(RESULTS_DIR, timings_file))
     timings = all_timings[v]
     theta = PolarAngle.from_timings(timings[:3], theta_i, theta_f, k)
-    solver = DynamicsSolver(theta, detuning=0.01) # everything else is default
+    solver = DynamicsSolver(theta, chirp=lambda _: 0.01) # everything else is default
     total_duration = PolarAngle._get_total_duration(timings, k)
     # total_duration = 2 * np.pi
     t_span = (0.0, total_duration)

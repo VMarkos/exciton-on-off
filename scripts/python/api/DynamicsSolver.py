@@ -27,7 +27,7 @@ class DynamicsSolver:
             ) -> None:
         self.theta = theta
         self.phase = phase
-        self.chirp = lambda _: 0.0 if chirp == None else chirp
+        self.chirp = (lambda _: 0.0) if chirp == None else chirp
         self.hatd: Callable[float, float] = lambda t: detuning + self.chirp(t)
         self.T_1_inv: float = 1 / T_1
         self.T_2_inv: float = 1 / T_2
@@ -87,13 +87,13 @@ class DynamicsSolver:
 
     def plot(self, t_span, n_t: int=200) -> None:
         # FIXME: What if dense_output=False?
+        # self.theta.plot(*t_span)
         self._check_tspan(t_span)
         t = np.linspace(*t_span, n_t)
-        # t = self.sol.t
+        t = self.sol.t
         y = self.sol.y
-        # plt.plot(t, y[0], label="$\\Delta(\\tau)$")
-        # plt.plot(t, y[1], label="$\\sigma(\\tau)$")
-        plt.plot(t, [self.theta(x) for x in t], label="$\\theta$")
+        plt.plot(t, y[0], label="$\\Delta(\\tau)$")
+        plt.plot(t, y[1], label="$\\sigma(\\tau)$")
         plt.legend()
         plt.title("SQD-MNP Dynamics Evolution")
         plt.show()

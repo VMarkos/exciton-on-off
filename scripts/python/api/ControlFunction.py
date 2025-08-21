@@ -2,6 +2,8 @@
 
 from typing import Callable, Iterable
 import scipy as sp
+import numpy as np
+from matplotlib import pyplot as plt
 
 class ControlFunction:
     def __init__(self, control_function: Callable[float, float]) -> None:
@@ -63,6 +65,15 @@ class ControlFunction:
         if v <= 0.0:
             raise ValueError(f"Maximum control function amplitude, v, should be positive, not '{v}'.")
 
+    def plot(self, t_min: float, t_max: float, samples: int=200) -> None:
+        """Ploting method, mostly useful for debugging"""
+        ts = np.linspace(t_min, t_max, samples)
+        ys = [ self(t) for t in ts ]
+        plt.plot(ts, ys, label="Control Function")
+        plt.legend()
+        plt.title("Control Function against $\\tau$")
+        plt.show()
+
 class PolarAngle(ControlFunction):
     def __init__(self, control_function: Callable[float, float], theta_i: float, theta_f: float, integrate: bool=True) -> None:
         super().__init__(control_function)
@@ -98,7 +109,6 @@ class PolarAngle(ControlFunction):
         PolarAngle._check_input(timings, k)
         total_duration = PolarAngle._get_total_duration(timings, k)
         slope = (theta_f - theta_i) / (total_duration - k * timings[1])
-        # FIXME: There is an error with the definition of theta below!
         def theta(t: float) -> float:
             if t < 0.0 or t > total_duration:
                 raise ValueError(f"Time parameter 't' should be in [0, {total_duration}], not '{t}'.")
@@ -107,11 +117,11 @@ class PolarAngle(ControlFunction):
             if t > total_duration - timings[0]:
                 return theta_f + slope * (t - total_duration)
             if t > total_duration - timings[0] - timings[1]:
-                return theta_f + slope * (timings[0] - total_duration)
+                return theta_f + slope * (-timings[0])
             j = PolarAngle._get_timings_bin(timings, t)
-            start_x = timings[0] + j * timings[1] + (j - 1) * timings[2]
-            start_y = theta_i + slope * (timings[0] + (j - 1) * timings[2])
+            start_x = timings[0] + j * timings[1] + max(0, (j - 1) * timings[2])
+            start_y = theta_i + slope * (timings[0] + max(0, (j - 1) * timings[2]))
             if t <= timings[0] + j * (timings[1] + timings[2]) + timings[1]:
                 return start_y
-            return start_y + slope * (t - start_x)
+            return start_y + slope * (t - start_x - timings[1])
         return cls(theta, theta_i, theta_f, False)
