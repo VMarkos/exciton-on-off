@@ -93,7 +93,9 @@ class DynamicsSolver:
         t = self.sol.t
         y = self.sol.y
         plt.plot(t, y[0], label="$\\Delta(\\tau)$")
-        plt.plot(t, y[1], label="$\\sigma(\\tau)$")
+        plt.plot(t, np.real(y[1]), alpha=0.5, linestyle="dashed", label="${\\rm Re}\\sigma(\\tau)$")
+        plt.plot(t, np.imag(y[1]), alpha=0.5, linestyle="dashed", label="${\\rm Im}\\sigma(\\tau)$")
+        plt.plot(t, abs(y[1]), alpha=0.5, label="$|\\sigma(\\tau)|$")
         plt.legend()
         plt.title("SQD-MNP Dynamics Evolution")
         plt.show()
