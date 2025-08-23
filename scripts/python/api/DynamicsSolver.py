@@ -87,7 +87,8 @@ class DynamicsSolver:
 
     def plot(self, t_span, n_t: int=200) -> None:
         # FIXME: What if dense_output=False?
-        # self.theta.plot(*t_span)
+        self.theta.plot(*t_span)
+        """
         self._check_tspan(t_span)
         t = np.linspace(*t_span, n_t)
         t = self.sol.t
@@ -99,3 +100,4 @@ class DynamicsSolver:
         plt.legend()
         plt.title("SQD-MNP Dynamics Evolution")
         plt.show()
+        """

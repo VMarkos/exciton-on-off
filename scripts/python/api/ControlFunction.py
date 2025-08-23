@@ -101,13 +101,13 @@ class PolarAngle(ControlFunction):
             PolarAngle._check_timing(t, f"t{i}")
 
     @classmethod
-    def from_timings(cls, timings: tuple[float, float, float], theta_i: float, theta_f: float, k: int, original_time: bool=True) -> "PolarAngle":
+    def from_timings(cls, timings: tuple[float, float, float], theta_i: float, theta_f: float, k: int, original_time: bool=True, **kwargs) -> "PolarAngle":
         """Construct a `PolarAngle` instance from optimal timings and k
         
         Same structure as with its parent class `ControlFunction`, just computes the integral of u(t)"""
         theta = lambda _: 0 # Dummy initialisation
         if original_time:
-            theta = PolarAngle._get_theta_original(timings, theta_i, theta_f, k)
+            theta = PolarAngle._get_theta_original(timings, theta_i, theta_f, k, **kwargs)
         else:
             theta = PolarAngle._get_theta_rescaled(timings, theta_i, theta_f, k)
         return cls(theta, theta_i, theta_f, False)
@@ -144,22 +144,24 @@ class PolarAngle(ControlFunction):
             chirp: Callable[float, float]
         ) -> Callable[float, float]:
         theta_rescaled = PolarAngle._get_theta_rescaled(timings, theta_i, theta_f, k)
+        total_duration = PolarAngle._get_total_duration(timings, k)
         slope = PolarAngle._get_slope(timings, theta_i, theta_f, k, total_duration)
         t1, t2, t3 = timings
         j = 0
         def theta(t: float) -> float:
+            # FIXME: This plots a straight line
             current_theta = theta_i
             t_original = 0.0
             t_rescaled = t1
             while current_theta >= theta_f:
-                theta_loc = PolarAngle.get_theta_rescaled_interval(current_theta, t_original, slope, detuning, chirp)
+                theta_loc = PolarAngle._get_theta_rescaled_interval(current_theta, t_original, slope, detuning, chirp)
                 theta_resc = theta_rescaled(t_rescaled)
                 theta_or = theta_loc(t)
                 if theta_or >= theta_resc:
                     return theta_or
                 t_original = PolarAngle._get_on_duration(t, theta_resc, theta_loc)
                 current_theta -= theta_resc
-                t_original = self._get_off_duration(t2, t_original, current_theta, detuning, chirp)
+                t_original = PolarAngle._get_off_duration(t2, t_original, current_theta, detuning, chirp)
                 if t <= t_original:
                     return theta_resc
                 if j == k - 1:
@@ -178,7 +180,7 @@ class PolarAngle(ControlFunction):
 
     @staticmethod
     def _get_off_duration(t2: float, t_i: float, theta_i: float, detuning: float, chirp: Callable[float, float]) -> float:
-        f = lambda t_f: detuning * t_f + chirp(t_f) - detuning * t_i - chirp(t_i) - t_2 * np.cos(theta_i)
+        f = lambda t_f: detuning * t_f + chirp(t_f) - detuning * t_i - chirp(t_i) - t2 * np.cos(theta_i)
         sol = sp.optimize.fsolve(f, t_i)
         for s in sorted(sol):
             if s > t_i:
