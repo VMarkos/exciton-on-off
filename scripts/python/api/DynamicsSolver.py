@@ -20,7 +20,7 @@ class DynamicsSolver:
                  theta: PolarAngle,
                  phase: float=0.0,
                  chirp: Callable[float, float] | None=None,
-                 detuning: float=0.1,
+                 detuning: float=0.001,
                  T_1: float=np.inf,
                  T_2: float=np.inf,
                  G_N: complex=0.0 + 0.0j,

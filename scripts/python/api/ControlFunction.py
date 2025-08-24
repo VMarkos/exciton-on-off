@@ -69,6 +69,7 @@ class ControlFunction:
         """Ploting method, mostly useful for debugging"""
         ts = np.linspace(t_min, t_max, samples)
         ys = [ self(t) for t in ts ]
+        # print(',\n'.join(f"{t}: {y}" for t, y in zip(ts, ys)))
         plt.plot(ts, ys, label="Control Function")
         plt.legend()
         plt.title("Control Function against $\\tau$")
@@ -147,27 +148,32 @@ class PolarAngle(ControlFunction):
         total_duration = PolarAngle._get_total_duration(timings, k)
         slope = PolarAngle._get_slope(timings, theta_i, theta_f, k, total_duration)
         t1, t2, t3 = timings
-        j = 0
         def theta(t: float) -> float:
             # FIXME: This plots a straight line
             current_theta = theta_i
             t_original = 0.0
             t_rescaled = t1
+            j = 0
+            print(current_theta)
             while current_theta >= theta_f:
                 theta_loc = PolarAngle._get_theta_rescaled_interval(current_theta, t_original, slope, detuning, chirp)
                 theta_resc = theta_rescaled(t_rescaled)
                 theta_or = theta_loc(t)
+                print(t, theta_or, theta_resc)
                 if theta_or >= theta_resc:
                     return theta_or
-                t_original = PolarAngle._get_on_duration(t, theta_resc, theta_loc)
+                t_original = PolarAngle._get_on_duration(t_original, theta_resc, theta_loc)
                 current_theta -= theta_resc
+                print("\tt_original (bef):", t_original)
                 t_original = PolarAngle._get_off_duration(t2, t_original, current_theta, detuning, chirp)
+                print("\tt_original:", t_original)
                 if t <= t_original:
                     return theta_resc
                 if j == k - 1:
                     t_rescaled += t2 + t1
                 else:
                     t_rescaled += t2 + t3
+                print("\tt_rescaled:", t_rescaled)
                 j += 1
         return theta
 
@@ -184,7 +190,8 @@ class PolarAngle(ControlFunction):
         sol = sp.optimize.fsolve(f, t_i)
         for s in sorted(sol):
             if s > t_i:
-                return sol
+                return s
+        raise ValueError(f"tf < t_i: {sol} < {t_i}.")
 
     @staticmethod
     def _get_slope(timings: tuple[float, float, float], theta_i: float, theta_f: float, k: int, total_duration: float) -> float:
@@ -198,4 +205,10 @@ class PolarAngle(ControlFunction):
             detuning: float,
             chirp: Callable[float, float],
         ) -> Callable[float, float]:
-        return lambda t: np.asin(np.sin(theta_i) + slope * (detuning * (t - t_i) + chirp(t) - chirp(t_i)))
+        def theta(t: float) -> float:
+            arg_t = np.sin(theta_i) + slope * (detuning * (t - t_i) + chirp(t) - chirp(t_i))
+            print("\targ_t:", arg_t)
+            if arg_t <= 0.5 * np.pi:
+                return np.asin(arg_t)
+            return np.pi - np.asin(arg_t)
+        return theta
