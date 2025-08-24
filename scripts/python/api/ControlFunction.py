@@ -166,9 +166,12 @@ class PolarAngle(ControlFunction):
                         detuning,
                         chirp
                     )
-                theta_or = theta_loc(t)
+                try:
+                    theta_or = theta_loc(t)
+                except ValueError:
+                    theta_or = None
                 print(t, theta_or, theta_resc)
-                if theta_or >= theta_resc:
+                if theta_or != None and theta_or >= theta_resc:
                     return theta_or
                 t_original = PolarAngle._get_on_duration(t_original, theta_resc, theta_loc)
                 current_theta -= theta_resc
