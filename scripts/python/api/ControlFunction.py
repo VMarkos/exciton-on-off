@@ -147,6 +147,7 @@ class PolarAngle(ControlFunction):
         theta_rescaled = PolarAngle._get_theta_rescaled(timings, theta_i, theta_f, k)
         total_duration = PolarAngle._get_total_duration(timings, k)
         slope = PolarAngle._get_slope(timings, theta_i, theta_f, k, total_duration)
+        print("slope:", slope)
         t1, t2, t3 = timings
         def theta(t: float) -> float:
             # FIXME: This plots a straight line
@@ -156,8 +157,15 @@ class PolarAngle(ControlFunction):
             j = 0
             print(current_theta)
             while current_theta >= theta_f:
-                theta_loc = PolarAngle._get_theta_rescaled_interval(current_theta, t_original, slope, detuning, chirp)
                 theta_resc = theta_rescaled(t_rescaled)
+                theta_loc = PolarAngle._get_theta_rescaled_interval(
+                        (theta_resc, current_theta),
+                        current_theta,
+                        t_original,
+                        slope,
+                        detuning,
+                        chirp
+                    )
                 theta_or = theta_loc(t)
                 print(t, theta_or, theta_resc)
                 if theta_or >= theta_resc:
@@ -199,6 +207,7 @@ class PolarAngle(ControlFunction):
 
     @staticmethod
     def _get_theta_rescaled_interval(
+            interval: tuple[float, float],
             theta_i: float,
             t_i: float,
             slope: float,
@@ -206,9 +215,14 @@ class PolarAngle(ControlFunction):
             chirp: Callable[float, float],
         ) -> Callable[float, float]:
         def theta(t: float) -> float:
-            arg_t = np.sin(theta_i) + slope * (detuning * (t - t_i) + chirp(t) - chirp(t_i))
-            print("\targ_t:", arg_t)
-            if arg_t <= 0.5 * np.pi:
-                return np.asin(arg_t)
-            return np.pi - np.asin(arg_t)
+            th = np.asin(np.sin(theta_i) - slope * (detuning * (t - t_i) + chirp(t) - chirp(t_i)))
+            # TODO: Check that the '-' above is actually correct
+            # TODO: Handle exceptions appropriately!
+            if th >= interval[0] and th <= interval[1]:
+                return th
+            th = np.pi - th
+            print(th, interval)
+            if th >= interval[0] and th <= interval[1]:
+                return th
+            raise ValueError(f"Theta value '{th}' out of bounds: [{interval[0]}, {interval[1]}]")
         return theta
