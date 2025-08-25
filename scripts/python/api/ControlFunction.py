@@ -209,6 +209,12 @@ class PolarAngle(ControlFunction):
         return t
 
     @staticmethod
+    def _get_next_bang(t_i: float, theta_i: float, theta_f: float, hatD: Callable[float, float], is_on: bool=True) -> float:
+        if is_on:
+            return PolarAngle._get_on_duration(t_i, theta_i, theta_f, v, hatD)
+        return None
+
+    @staticmethod
     def _get_off_duration(t2: float, t_i: float, theta_i: float, detuning: float, chirp: Callable[float, float]) -> float:
         f = lambda t_f: detuning * t_f + chirp(t_f) - detuning * t_i - chirp(t_i) + t2 * np.cos(theta_i)
         """
@@ -219,7 +225,7 @@ class PolarAngle(ControlFunction):
         plt.show()
         """
         # TODO: Check to '+' sign before the cos(theta) term above
-        sol = sp.optimize.fsolve(f, t_i+1)
+        sol = sp.optimize.fsolve(f, t_i)
         for s in sorted(sol):
             if s > t_i:
                 return s
