@@ -6,7 +6,7 @@ import numpy as np
 from matplotlib import pyplot as plt
 from typing import Callable
 
-from .ControlFunction import PolarAngle
+from api.PolarAngle import PolarAngle
 
 class DynamicsSolver:
     """Class that represents a numerical solver for the SQD-MNP system dynamics

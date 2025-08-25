@@ -27,3 +27,29 @@ def json_to_csv(json_file_path, round_v: int=4) -> None:
     with open(CSV_PATH, "w") as csv_file:
         csv_file.writelines(csv_lines)
 
+class Interval:
+    def __init__(self, left: float, right: float, tol: float=0.0) -> None:
+        if left > right:
+            raise ValueError(f"Left / right misalignment: '{left} > {right}'.")
+        self.left = left
+        self.right = right
+        self._tol = tol
+
+    def __contains__(self, x: float) -> bool:
+        return x >= self.left - self._tol and x <= self.right + self._tol
+
+    def clamp(self, x: float) -> float:
+        if x in self:
+            return x
+        if self.is_left_of(x):
+            return self.right
+        return self.left
+
+    def is_right_of(self, x: float) -> bool:
+        return x < self.left
+
+    def is_left_of(self, x: float) -> bool:
+        return x > self.right
+
+    def __str__(self) -> str:
+        return f"[{self.left}, {self.right}]"

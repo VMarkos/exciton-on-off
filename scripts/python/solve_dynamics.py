@@ -5,7 +5,7 @@ import json
 import numpy as np
 
 from api.DynamicsSolver import DynamicsSolver
-from api.ControlFunction import PolarAngle
+from api.PolarAngle import PolarAngle
 
 def load_timings(path) -> dict:
     with open(path, 'r') as file:
@@ -24,11 +24,12 @@ def main():
     timings = all_timings[v]
     detuning = 0.1
     chirp = lambda t: 0.0
-    theta = PolarAngle.from_timings(timings[:3], theta_i, theta_f, k, detuning=detuning, chirp=chirp)
+    theta = PolarAngle(timings[:3], k, v, timings[3], theta_i, theta_f, detuning, chirp)
+    # theta = PolarAngle.from_timings(timings[:3], theta_i, theta_f, k, detuning=detuning, chirp=chirp)
     solver = DynamicsSolver(theta, detuning=detuning) # everything else is default
-    total_duration = PolarAngle._get_total_duration(timings, k)
+    total_duration = timings[3]
     # total_duration = 2 * np.pi
-    total_duration = 47 
+    # total_duration = 47 
     t_span = (0.0, total_duration)
     samples = 200
     # solver.solve(t_span, t_eval=np.linspace(0, total_duration, samples))
