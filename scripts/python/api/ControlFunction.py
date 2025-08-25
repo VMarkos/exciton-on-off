@@ -149,13 +149,15 @@ class PolarAngle(ControlFunction):
         slope = PolarAngle._get_slope(timings, theta_i, theta_f, k, total_duration)
         print("slope:", slope)
         t1, t2, t3 = timings
+        print(timings)
+        print([ theta_rescaled(t1 + j * t2 + (j - 1) * t3) for j in range(1, k + 1) ])
         def theta(t: float) -> float:
             # FIXME: This plots a straight line
             current_theta = theta_i
             t_original = 0.0
             t_rescaled = t1
             j = 0
-            print(current_theta)
+            # print(current_theta)
             while current_theta >= theta_f:
                 theta_resc = theta_rescaled(t_rescaled)
                 theta_loc = PolarAngle._get_theta_rescaled_interval(
@@ -170,38 +172,58 @@ class PolarAngle(ControlFunction):
                     theta_or = theta_loc(t)
                 except ValueError:
                     theta_or = None
-                print(t, theta_or, theta_resc)
+                # print(t, theta_or, theta_resc)
                 if theta_or != None and theta_or >= theta_resc:
                     return theta_or
                 t_original = PolarAngle._get_on_duration(t_original, theta_resc, theta_loc)
-                current_theta -= theta_resc
-                print("\tt_original (bef):", t_original)
+                current_theta = theta_resc
+                # print("\tt_original (bef):", t_original)
                 t_original = PolarAngle._get_off_duration(t2, t_original, current_theta, detuning, chirp)
-                print("\tt_original:", t_original)
+                # print("\tt_original:", t_original)
                 if t <= t_original:
                     return theta_resc
                 if j == k - 1:
                     t_rescaled += t2 + t1
                 else:
                     t_rescaled += t2 + t3
-                print("\tt_rescaled:", t_rescaled)
+                # print("\tt_rescaled:", t_rescaled)
                 j += 1
         return theta
 
     @staticmethod
     def _get_on_duration(t_start: float, theta_resc: float, theta_loc: Callable[float, float], step: float=0.001) -> float:
         t = t_start
-        while theta_loc(t) > theta_resc:
-            t -= step
+        th = None
+        try:
+            th = theta_loc(t)
+        except ValueError:
+            pass
+        while th != None and th > theta_resc:
+            t += step
+            try:
+                th = theta_loc(t)
+            except ValueError:
+                th = None
+        if th == None:
+            return t - step
         return t
 
     @staticmethod
     def _get_off_duration(t2: float, t_i: float, theta_i: float, detuning: float, chirp: Callable[float, float]) -> float:
-        f = lambda t_f: detuning * t_f + chirp(t_f) - detuning * t_i - chirp(t_i) - t2 * np.cos(theta_i)
-        sol = sp.optimize.fsolve(f, t_i)
+        f = lambda t_f: detuning * t_f + chirp(t_f) - detuning * t_i - chirp(t_i) + t2 * np.cos(theta_i)
+        """
+        print(t2, t_i, theta_i, detuning)
+        ts = np.arange(7.4)
+        ys = [f(t) for t in ts]
+        plt.plot(ts, ys)
+        plt.show()
+        """
+        # TODO: Check to '+' sign before the cos(theta) term above
+        sol = sp.optimize.fsolve(f, t_i+1)
         for s in sorted(sol):
             if s > t_i:
                 return s
+        # sol = sp.optimize.brentq(f, t_i, t_i + 10)
         raise ValueError(f"tf < t_i: {sol} < {t_i}.")
 
     @staticmethod
@@ -224,8 +246,9 @@ class PolarAngle(ControlFunction):
             if th >= interval[0] and th <= interval[1]:
                 return th
             th = np.pi - th
-            print(th, interval)
+            # print(th, interval)
             if th >= interval[0] and th <= interval[1]:
                 return th
+            # return None
             raise ValueError(f"Theta value '{th}' out of bounds: [{interval[0]}, {interval[1]}]")
         return theta

@@ -17,7 +17,7 @@ def main():
     RESULTS_DIR = os.path.join(CWD, "results")
     timings_file = "timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.json"
     v = 0.5
-    k = 2
+    k = 3
     theta_i = np.pi - np.atan(0.1)
     theta_f = np.atan(0.1)
     all_timings = load_timings(os.path.join(RESULTS_DIR, timings_file))
@@ -25,9 +25,10 @@ def main():
     detuning = 0.1
     chirp = lambda t: 0.0
     theta = PolarAngle.from_timings(timings[:3], theta_i, theta_f, k, detuning=detuning, chirp=chirp)
-    solver = DynamicsSolver(theta, detuning=10 ** -6) # everything else is default
+    solver = DynamicsSolver(theta, detuning=detuning) # everything else is default
     total_duration = PolarAngle._get_total_duration(timings, k)
     # total_duration = 2 * np.pi
+    total_duration = 47 
     t_span = (0.0, total_duration)
     samples = 200
     # solver.solve(t_span, t_eval=np.linspace(0, total_duration, samples))
