@@ -1,6 +1,7 @@
 # solve_dynamics.py
 
 import os
+import glob
 import json
 import numpy as np
 
@@ -15,14 +16,15 @@ def load_timings(path) -> dict:
 def main():
     CWD = os.path.abspath(os.path.dirname(__file__))
     RESULTS_DIR = os.path.join(CWD, "results")
-    timings_file = "timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.json"
-    v = 0.5
-    k = 3
+    v = 0.4
+    k = 2 
+    timings_files = glob.glob(os.path.join(RESULTS_DIR, f"timings_k{k}_*.json"))
+    timings_file = timings_files[0]
     theta_i = np.pi - np.atan(0.1)
     theta_f = np.atan(0.1)
     all_timings = load_timings(os.path.join(RESULTS_DIR, timings_file))
     timings = all_timings[v]
-    detuning = 0.1
+    detuning = 1
     chirp = lambda t: 0.0
     theta = PolarAngle(timings[:3], k, v, timings[3], theta_i, theta_f, detuning, chirp)
     # theta = PolarAngle.from_timings(timings[:3], theta_i, theta_f, k, detuning=detuning, chirp=chirp)
@@ -30,7 +32,7 @@ def main():
     total_duration = timings[3]
     # total_duration = 2 * np.pi
     # total_duration = 47 
-    t_span = (0.0, total_duration)
+    t_span = (0.0, 11.20)
     samples = 200
     # solver.solve(t_span, t_eval=np.linspace(0, total_duration, samples))
     # solver.write(os.path.join(RESULTS_DIR, "test_sol.json"))
