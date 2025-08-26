@@ -32,7 +32,7 @@ def main():
     total_duration = timings[3]
     # total_duration = 2 * np.pi
     # total_duration = 47 
-    t_span = (0.0, 11.20)
+    t_span = (0.0, 100.0)
     samples = 200
     # solver.solve(t_span, t_eval=np.linspace(0, total_duration, samples))
     # solver.write(os.path.join(RESULTS_DIR, "test_sol.json"))
