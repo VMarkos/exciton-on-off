@@ -28,7 +28,7 @@ class PolarAngle:
         
         # Sanitise t boundaries
         t_min = max(0, t_min)
-        t_max = min(self._cache[-1]['ts'].right, t_max)
+        t_max = min(self._T, t_max)
         # Prepare subplots
         fig, (ax1, ax2) = plt.subplots(1, 2, sharey=True)
         ts = np.linspace(t_min, t_max, samples)
@@ -43,11 +43,12 @@ class PolarAngle:
         ax2.plot(taus, zs, label="$\\theta(\\tau)$")
         ax2.legend()
         ax2.set_title("Polar angle, $\\theta(\\tau)$, against $\\tau$")
-
+        # Show plot
         plt.show()
 
     def _set_rescaled_theta(self) -> None:
         def theta(t: float) -> float:
+            # FIXME: This seems a step lowered in some cases (k=4)
             if t < 0.0 or t > self.T:
                 raise ValueError(f"Time parameter 'tau' should be in [0.0, {self.T}], not '{t}'.")
             if t < self.t1:
@@ -58,9 +59,9 @@ class PolarAngle:
                 return self.theta_f - self.v * (-self.t1)
             j = self._get_timings_bin(t)
             # print('\t\t===', t, j)
-            start_x = self.t1 + j * self.t2 + max(0, (j - 1) * self.t3)
+            start_x = self.t1 + j * self.t2 + max(0, (j - 1)) * self.t3
             # start_y = self.theta_i - self.v * (self.t1 + max(0, (j - 1) * self.t3))
-            start_y = self.theta_i - self.v * (self.t1 + j * self.t3)
+            start_y = self.theta_i - self.v * (self.t1 + max(0, j - 1) * self.t3)
             # print('\t\t<<<', start_y)
             # print('\t\t+++', self.t1 + j * (self.t2 + self.t3) + self.t2)
             if t < self.t1 + j * (self.t2 + self.t3) + self.t2:
@@ -68,23 +69,12 @@ class PolarAngle:
             return start_y - self.v * (t - start_x - self.t2)
         self._theta_rescaled = theta
 
-    def _set_original_theta(self) -> None:
-        timings = self._get_timings()
-        self._cache = self._get_cache(timings)
-        # print('\n\t'.join( f"{k}: {v}" for e in self._cache for k, v in e.items()))
-        def theta(t: float) -> float:
-            for c in self._cache:
-                if t in c['ts']:
-                    return self._get_restricted_theta(t, c)
-            raise ValueError('You know what') 
-        self._theta = theta
-
     def _get_cache(self, ts: list[float]) -> object:
         is_on = True
         cache = []
         t_prev = None
         t_0 = 0.0
-        for t_i, t_f in zip(ts[:-1], ts[1:]):
+        for t_i, t_f in filter(lambda tup: not Interval(*tup).is_right_of(0.5 * self.T) , zip(ts[:-1], ts[1:])):
             print(f'\--- is_on? {is_on}', t_i, t_f)
             taus = Interval(t_i, t_f)
             theta_i = self._theta_rescaled(t_i)
@@ -112,21 +102,40 @@ class PolarAngle:
         ts.append(self.T)
         return ts            
 
-    def _get_restricted_theta(self, t: float, c: dict) -> float:
-        t_i = c['ts'].left
-        theta_i = c['thetas'].right
-        if not c['is_on']:
-            return theta_i
-        argsin = np.sin(theta_i) + self.v * (self._hatD(t) - self._hatD(t_i))
-        if argsin not in Interval(-1.0, 1.0):
-            argsin = np.sin(theta_i) - self.v * (self._hatD(t) - self._hatD(t_i))
-        # print('\targsin', argsin)
-        val = np.asin(argsin)
-        val = np.asin(np.sin(theta_i) + self.v * (self._hatD(t) - self._hatD(t_i)))
-        for th in (val, np.pi - val):
-            if th in c['thetas']:
-                return th
-        return None # TODO: Or maybe an error?
+    def _get_original_T(self) -> float:
+        t_i, t_f = self._cache[-1]['ts']
+        if self.k & 1 == 0:
+            return 2 * t_f
+            # return t_f + t_i
+        return 2 * t_f # FIXME: Add half duration of middle off pulse here! 
+
+    def _set_original_theta(self) -> None:
+        timings = self._get_timings()
+        self._cache = self._get_cache(timings)
+        self._T = self._get_original_T()
+        def theta(t: float) -> float:
+            domain = Interval(0.0, self._T)
+            if t not in domain:
+                raise ValueError(f"Argument t out of range: t={t}, {domain}.")
+            if t <= 0.5 * self._T:
+                return self._get_left_half(t)
+            return np.pi - self._get_left_half(self._T - t)
+        self._theta = theta
+
+    def _get_left_half(self, t: float) -> float:
+        is_on = True
+        for c in self._cache:
+            theta_i = c['thetas'].right
+            theta_f = c['thetas'].left
+            if t in c['ts'] and c['is_on']:
+                t_i = c['ts'].left
+                s_val = np.sin(theta_i) + self.v * (self._hatD(t) - self._hatD(t_i))
+                val = np.pi - np.asin(s_val)
+                return val
+                # return np.pi - np.asin(np.sin(theta_i) + self.v * (self._hatD(t) - self._hatD(t_i)))
+            elif t in c['ts']:
+                return theta_i 
+        return None
 
     def _get_timings_bin(self, t: float) -> int:
        return int((t - self.t1) / (self.t2 + self.t3)) 
@@ -137,23 +146,19 @@ class PolarAngle:
         return self._get_off_timing(t_i, theta_i)
 
     def _get_off_timing(self, t_i: float, theta_i: float) -> float:
-
         f = lambda t_f: self._hatD(t_f) - self._hatD(t_i) - self.t2 * abs(np.cos(theta_i))
         return self._get_time_ordered_solution(f, t_i)
 
-    def _get_on_timing(self, t_i, theta_i: float, theta_f: float) -> None:
-        f_m = lambda t_f: self._hatD(t_f) - self._hatD(t_i) - (np.sin(theta_f) - np.sin(theta_i)) / self.v
-        f_p = lambda t_f: self._hatD(t_f) - self._hatD(t_i) - (np.sin(theta_f) + np.sin(theta_i)) / self.v
-        thetas = Interval(0.0, abs(np.sin(theta_f) - np.sin(theta_i)), tol=10 ** -6)
-        f = lambda t: f_p(t) if 0 in thetas else f_m(t)
+    def _get_on_timing(self, t_i: float, theta_i: float, theta_f: float) -> None:
+        f = lambda t_f: self._hatD(t_f) - self._hatD(t_i) - (np.sin(theta_f) - np.sin(theta_i)) / self.v
+        if 0.5 * np.pi in Interval(theta_f, theta_i):
+            f = lambda t_f: self._hatD(t_f) - self._hatD(t_i) - (1 - np.sin(theta_i)) / self.v
         return self._get_time_ordered_solution(f, t_i)
 
     def _get_time_ordered_solution(self, f, t_i) -> float:
         # sol = sp.optimize.brentq(f, t_i, t_i + 20)
         sol = sp.optimize.fsolve(f, t_i)
-        return sol[0]
         # return sol
-        print(sol)
         for s in sorted(sol):
             if s > t_i:
                 return s
