@@ -7,6 +7,7 @@ from matplotlib import pyplot as plt
 from typing import Callable
 
 from api.PolarAngle import PolarAngle
+from tqdm import tqdm
 
 class DynamicsSolver:
     """Class that represents a numerical solver for the SQD-MNP system dynamics
@@ -23,15 +24,15 @@ class DynamicsSolver:
                  detuning: float=0.001,
                  T_1: float=np.inf,
                  T_2: float=np.inf,
-                 G_N: complex=0.0 + 0.0j,
+                 N: int=20
             ) -> None:
         self.theta = theta
         self.phase = phase
         self.chirp = (lambda _: 0.0) if chirp == None else chirp
         self.detuning: Callable[float, float] = lambda t: detuning + self.chirp(t)
-        self.T_1_inv: float = 1 / T_1
-        self.T_2_inv: float = 1 / T_2
-        self.G_N = G_N
+        self.T_1: float = T_1
+        self.T_2: float = T_2
+        self.G_N = self._compute_G_N(N)
         self.rabi_frequency = lambda _: 10 ** -2
         # self.rabi_frequency = self._get_rabi_frequency()
         self.sol: object | None = None
@@ -40,13 +41,20 @@ class DynamicsSolver:
         omega = lambda t: self.detuning(t) * np.tan(self.theta(t))
         return omega
 
-    def _get_dynamics(self, t, y) -> None:
+    def _get_dynamics(self, t, y, pbar, state) -> None:
+        # Just for the progress bar
+        last_t, dt = state
+        n = int((t - last_t) / dt)
+        pbar.update(n)
+        state[0] = last_t + dt * n
+
+        # Actual system dynamics
         delta, sigma = y
         omega = self.rabi_frequency(t)
         delta = self.detuning(t)
         gni = np.imag(self.G_N)
-        dddt = 1j * np.conj(omega) * sigma - 1j * omega * np.conj(sigma) + 4j * gni * np.conj(sigma) * sigma + self.T_1_inv * (1 - delta)
-        dsdt = -self.T_2_inv * sigma + 1j * delta * np.conj(sigma) + 0.5j * omega * delta + 1j * self.G_N * sigma * delta
+        dddt = 1j * np.conj(omega) * sigma - 1j * omega * np.conj(sigma) + 4j * gni * np.conj(sigma) * sigma + (1 - delta) / self.T_1
+        dsdt = -sigma / self.T_2 + 1j * delta * np.conj(sigma) + 0.5j * omega * delta + 1j * self.G_N * sigma * delta
         return [dddt, dsdt]
 
     def solve(self,
@@ -63,7 +71,17 @@ class DynamicsSolver:
         
         DynamicsSolver._check_tspan(t_span)
         y0 = DynamicsSolver._ensure_complex(y0)
-        self.sol = sp.integrate.solve_ivp(self._get_dynamics, t_span, y0, **kwargs)
+        with tqdm(total=1000) as pbar:
+            self.sol = sp.integrate.solve_ivp(
+                self._get_dynamics,
+                t_span,
+                y0,
+                args=[pbar, [t_span[0], (t_span[1] - t_span[0]) / 1000]],
+                **kwargs
+            )
+
+    def _compute_G_N(self, N: int=20) -> complex:
+        return 0.0 # FIXME: Implement this
 
     @staticmethod
     def _check_tspan(t_span) -> None:
