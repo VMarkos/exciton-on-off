@@ -16,8 +16,8 @@ def load_timings(path) -> dict:
 def main():
     CWD = os.path.abspath(os.path.dirname(__file__))
     RESULTS_DIR = os.path.join(CWD, "results")
-    v = 0.15
-    k = 4 
+    v = 0.204
+    k = 3 
     timings_files = glob.glob(os.path.join(RESULTS_DIR, f"timings_k{k}_*.json"))
     timings_file = timings_files[0]
     theta_i = np.pi - np.atan(0.1)
@@ -29,12 +29,12 @@ def main():
     theta = PolarAngle(timings[:3], k, v, timings[3], theta_i, theta_f, detuning, chirp)
     # theta = PolarAngle.from_timings(timings[:3], theta_i, theta_f, k, detuning=detuning, chirp=chirp)
     solver = DynamicsSolver(theta, detuning=detuning) # everything else is default
-    total_duration = timings[3]
+    total_duration = theta._T
     # total_duration = 2 * np.pi
     # total_duration = 47 
     t_span = (0.0, total_duration)
     samples = 200
-    # solver.solve(t_span, t_eval=np.linspace(0, total_duration, samples))
+    solver.solve(t_span, t_eval=np.linspace(0, total_duration, samples))
     # solver.write(os.path.join(RESULTS_DIR, "test_sol.json"))
     solver.plot(t_span)
 

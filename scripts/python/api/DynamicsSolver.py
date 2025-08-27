@@ -28,22 +28,25 @@ class DynamicsSolver:
         self.theta = theta
         self.phase = phase
         self.chirp = (lambda _: 0.0) if chirp == None else chirp
-        self.hatd: Callable[float, float] = lambda t: detuning + self.chirp(t)
+        self.detuning: Callable[float, float] = lambda t: detuning + self.chirp(t)
         self.T_1_inv: float = 1 / T_1
         self.T_2_inv: float = 1 / T_2
         self.G_N = G_N
+        self.rabi_frequency = lambda _: 10 ** -2
+        # self.rabi_frequency = self._get_rabi_frequency()
         self.sol: object | None = None
+
+    def _get_rabi_frequency(self) -> Callable[float, float]:
+        omega = lambda t: self.detuning(t) * np.tan(self.theta(t))
+        return omega
 
     def _get_dynamics(self, t, y) -> None:
         delta, sigma = y
-        sinth = np.sin(self.theta(t))
-        costh = np.cos(self.theta(t))
-        ieiph = 1j * np.exp(1j * self.phase)
-        iemiph = 1j * np.exp(-1j * self.phase)
+        omega = self.rabi_frequency(t)
+        delta = self.detuning(t)
         gni = np.imag(self.G_N)
-        hatd = self.hatd(t)
-        dddt = iemiph * sinth * sigma - ieiph * sinth * np.conj(sigma) + 4j * gni * costh * np.conj(sigma) * sigma / hatd + self.T_1_inv * costh * (1 - delta) / hatd
-        dsdt = -self.T_2_inv * costh * sigma / hatd + ieiph * costh * np.conj(sigma) + 0.5 * ieiph * sinth * delta + 1j * self.G_N * costh * sigma * delta / hatd
+        dddt = 1j * np.conj(omega) * sigma - 1j * omega * np.conj(sigma) + 4j * gni * np.conj(sigma) * sigma + self.T_1_inv * (1 - delta)
+        dsdt = -self.T_2_inv * sigma + 1j * delta * np.conj(sigma) + 0.5j * omega * delta + 1j * self.G_N * sigma * delta
         return [dddt, dsdt]
 
     def solve(self,
@@ -88,8 +91,7 @@ class DynamicsSolver:
     def plot(self, t_span, n_t: int=200) -> None:
         # FIXME: What if dense_output=False?
         # print("t_span:", t_span)
-        self.theta.plot(*t_span)
-        """
+        # self.theta.plot(*t_span)
         self._check_tspan(t_span)
         t = np.linspace(*t_span, n_t)
         t = self.sol.t
@@ -101,4 +103,3 @@ class DynamicsSolver:
         plt.legend()
         plt.title("SQD-MNP Dynamics Evolution")
         plt.show()
-        """
