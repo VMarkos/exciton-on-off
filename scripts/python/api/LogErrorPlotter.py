@@ -9,12 +9,13 @@ from tqdm import tqdm
 
 plt.rcParams["text.usetex"] = True
 
+
 class LogErrorPlotter:
-    def __init__(self, log_path, k: int=2) -> None:
+    def __init__(self, log_path, k: int = 2) -> None:
         self.logs = Logs(log_path)
         self.k = k
         self.fig = None
-        self.t3 = sp.Symbol('t3')
+        self.t3 = sp.Symbol("t3")
         self.dtheta = np.pi - 2 * np.atan(0.1)
         self.save_path = ""
 
@@ -39,19 +40,20 @@ class LogErrorPlotter:
         x_ticks_locs = np.arange(0, max_tick, np.pi)
         x_ticks_labels = [x for x in range(len(x_ticks_locs))]
         plt.xticks(x_ticks_locs, x_ticks_labels)
-        self.fig.colorbar(mappable=plt.cm.ScalarMappable(
-                cmap=cmap,
-                norm=plt.Normalize(vmin, vmax)),
+        self.fig.colorbar(
+            mappable=plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(vmin, vmax)),
             ax=ax,
-            orientation='vertical',
-            format='%.2f',
+            orientation="vertical",
+            format="%.2f",
             label="$v$",
         )
-        ax.grid(axis='x')
+        ax.grid(axis="x")
         ax.set_xlabel("$\\tau_3/\\pi$")
         ax.set_ylabel("$\\log_{10}(1-F)=\\log_{10}|a_{y,2}|^2$")
-        ax.set_title(f"Logarithmic Error ($k={self.k}$, $v\\in[{vmin},{round(vmax, 3)}]$)")
-    
+        ax.set_title(
+            f"Logarithmic Error ($k={self.k}$, $v\\in[{vmin},{round(vmax, 3)}]$)"
+        )
+
     def save(self, filename: str) -> None:
         CWD = os.path.abspath(os.path.dirname(__file__))
         PLOTS_PATH = os.path.join(CWD, "..", "plots")

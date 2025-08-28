@@ -5,6 +5,7 @@ import scipy as sp
 import numpy as np
 from matplotlib import pyplot as plt
 
+
 class ControlFunction:
     def __init__(self, control_function: Callable[float, float]) -> None:
         self.control_function = control_function
@@ -13,17 +14,22 @@ class ControlFunction:
         return self.control_function(t)
 
     @classmethod
-    def from_timings(cls, timings: tuple[float, float, float], k: int, v: float) -> "Pulse":
-        """ Function constructing a `ControlFunction` from timings values and k
+    def from_timings(
+        cls, timings: tuple[float, float, float], k: int, v: float
+    ) -> "Pulse":
+        """Function constructing a `ControlFunction` from timings values and k
 
         * `timings`: Corresponds to optimal timings, t1, t2, and t3.
         * `k`: corresponds to the number of intermediate 'off' pulses (at least 1)."""
 
         ControlFunction._check_input(timings, k, v)
         total_duration = ControlFunction._get_total_duration(timings, k)
+
         def control_function(t: float) -> float:
             if t < 0.0 or t > total_duration:
-                raise ValueError(f"Time parameter 't' should be in [0, {total_duration}], not '{t}'.")
+                raise ValueError(
+                    f"Time parameter 't' should be in [0, {total_duration}], not '{t}'."
+                )
             if t <= timings[0] or t > total_duration - timings[0]:
                 return v
             if t > total_duration - timings[0] - timings[1]:
@@ -32,6 +38,7 @@ class ControlFunction:
             if t <= timings[0] + j * (timings[1] + timings[2]) + timings[1]:
                 return 0.0
             return v
+
         return cls(control_function)
 
     @staticmethod
@@ -58,25 +65,36 @@ class ControlFunction:
     @staticmethod
     def _check_timing(t: float, name: str) -> None:
         if t <= 0.0:
-            raise ValueError(f"Timing parameter {name} should be positive and not '{t}'.")
+            raise ValueError(
+                f"Timing parameter {name} should be positive and not '{t}'."
+            )
 
     @staticmethod
     def _check_v(v: float) -> None:
         if v <= 0.0:
-            raise ValueError(f"Maximum control function amplitude, v, should be positive, not '{v}'.")
+            raise ValueError(
+                f"Maximum control function amplitude, v, should be positive, not '{v}'."
+            )
 
-    def plot(self, t_min: float, t_max: float, samples: int=200) -> None:
+    def plot(self, t_min: float, t_max: float, samples: int = 200) -> None:
         """Ploting method, mostly useful for debugging"""
         ts = np.linspace(t_min, t_max, samples)
-        ys = [ self(t) for t in ts ]
+        ys = [self(t) for t in ts]
         # print(',\n'.join(f"{t}: {y}" for t, y in zip(ts, ys)))
         plt.plot(ts, ys, label="Control Function")
         plt.legend()
         plt.title("Control Function against $\\tau$")
         plt.show()
 
+
 class PolarAngle(ControlFunction):
-    def __init__(self, control_function: Callable[float, float], theta_i: float, theta_f: float, integrate: bool=True) -> None:
+    def __init__(
+        self,
+        control_function: Callable[float, float],
+        theta_i: float,
+        theta_f: float,
+        integrate: bool = True,
+    ) -> None:
         super().__init__(control_function)
         self.theta_i = theta_i
         self.theta_f = theta_f
@@ -85,11 +103,15 @@ class PolarAngle(ControlFunction):
     def _get_theta(self, integrate: bool) -> Callable[float, float]:
         if not integrate:
             return self.control_function
+
         def theta(t: float) -> float:
             theta_val = self.theta_i - sp.integrate.quad(self.control_function, 0, t)
             if theta_val < self.theta_f or theta_val > self.theta_i:
-                raise ValueError(f"Polar angle value '{theta_val}' out of bounds: [{self.theta_i}, {self.theta_f}].")
+                raise ValueError(
+                    f"Polar angle value '{theta_val}' out of bounds: [{self.theta_i}, {self.theta_f}]."
+                )
             return theta_val
+
         return theta
 
     def __call__(self, t: float) -> float:
@@ -102,25 +124,41 @@ class PolarAngle(ControlFunction):
             PolarAngle._check_timing(t, f"t{i}")
 
     @classmethod
-    def from_timings(cls, timings: tuple[float, float, float], theta_i: float, theta_f: float, k: int, original_time: bool=True, **kwargs) -> "PolarAngle":
+    def from_timings(
+        cls,
+        timings: tuple[float, float, float],
+        theta_i: float,
+        theta_f: float,
+        k: int,
+        original_time: bool = True,
+        **kwargs,
+    ) -> "PolarAngle":
         """Construct a `PolarAngle` instance from optimal timings and k
-        
-        Same structure as with its parent class `ControlFunction`, just computes the integral of u(t)"""
-        theta = lambda _: 0 # Dummy initialisation
+
+        Same structure as with its parent class `ControlFunction`, just computes the integral of u(t)
+        """
+        theta = lambda _: 0  # Dummy initialisation
         if original_time:
-            theta = PolarAngle._get_theta_original(timings, theta_i, theta_f, k, **kwargs)
+            theta = PolarAngle._get_theta_original(
+                timings, theta_i, theta_f, k, **kwargs
+            )
         else:
             theta = PolarAngle._get_theta_rescaled(timings, theta_i, theta_f, k)
         return cls(theta, theta_i, theta_f, False)
 
     @staticmethod
-    def _get_theta_rescaled(timings: tuple[float, float, float], theta_i: float, theta_f: float, k: int) -> Callable[float, float]:
+    def _get_theta_rescaled(
+        timings: tuple[float, float, float], theta_i: float, theta_f: float, k: int
+    ) -> Callable[float, float]:
         PolarAngle._check_input(timings, k)
         total_duration = PolarAngle._get_total_duration(timings, k)
         slope = PolarAngle._get_slope(timings, theta_i, theta_f, k, total_duration)
+
         def theta(t: float) -> float:
             if t < 0.0 or t > total_duration:
-                raise ValueError(f"Time parameter 't' should be in [0, {total_duration}], not '{t}'.")
+                raise ValueError(
+                    f"Time parameter 't' should be in [0, {total_duration}], not '{t}'."
+                )
             if t <= timings[0]:
                 return theta_i + slope * t
             if t > total_duration - timings[0]:
@@ -133,24 +171,26 @@ class PolarAngle(ControlFunction):
             if t <= timings[0] + j * (timings[1] + timings[2]) + timings[1]:
                 return start_y
             return start_y + slope * (t - start_x - timings[1])
+
         return theta
 
     @staticmethod
     def _get_theta_original(
-            timings: tuple[float, float, float],
-            theta_i: float,
-            theta_f: float,
-            k: int,
-            detuning: float,
-            chirp: Callable[float, float]
-        ) -> Callable[float, float]:
+        timings: tuple[float, float, float],
+        theta_i: float,
+        theta_f: float,
+        k: int,
+        detuning: float,
+        chirp: Callable[float, float],
+    ) -> Callable[float, float]:
         theta_rescaled = PolarAngle._get_theta_rescaled(timings, theta_i, theta_f, k)
         total_duration = PolarAngle._get_total_duration(timings, k)
         slope = PolarAngle._get_slope(timings, theta_i, theta_f, k, total_duration)
         print("slope:", slope)
         t1, t2, t3 = timings
         print(timings)
-        print([ theta_rescaled(t1 + j * t2 + (j - 1) * t3) for j in range(1, k + 1) ])
+        print([theta_rescaled(t1 + j * t2 + (j - 1) * t3) for j in range(1, k + 1)])
+
         def theta(t: float) -> float:
             # FIXME: This plots a straight line
             current_theta = theta_i
@@ -161,13 +201,13 @@ class PolarAngle(ControlFunction):
             while current_theta >= theta_f:
                 theta_resc = theta_rescaled(t_rescaled)
                 theta_loc = PolarAngle._get_theta_rescaled_interval(
-                        (theta_resc, current_theta),
-                        current_theta,
-                        t_original,
-                        slope,
-                        detuning,
-                        chirp
-                    )
+                    (theta_resc, current_theta),
+                    current_theta,
+                    t_original,
+                    slope,
+                    detuning,
+                    chirp,
+                )
                 try:
                     theta_or = theta_loc(t)
                 except ValueError:
@@ -175,10 +215,14 @@ class PolarAngle(ControlFunction):
                 # print(t, theta_or, theta_resc)
                 if theta_or != None and theta_or >= theta_resc:
                     return theta_or
-                t_original = PolarAngle._get_on_duration(t_original, theta_resc, theta_loc)
+                t_original = PolarAngle._get_on_duration(
+                    t_original, theta_resc, theta_loc
+                )
                 current_theta = theta_resc
                 # print("\tt_original (bef):", t_original)
-                t_original = PolarAngle._get_off_duration(t2, t_original, current_theta, detuning, chirp)
+                t_original = PolarAngle._get_off_duration(
+                    t2, t_original, current_theta, detuning, chirp
+                )
                 # print("\tt_original:", t_original)
                 if t <= t_original:
                     return theta_resc
@@ -188,10 +232,16 @@ class PolarAngle(ControlFunction):
                     t_rescaled += t2 + t3
                 # print("\tt_rescaled:", t_rescaled)
                 j += 1
+
         return theta
 
     @staticmethod
-    def _get_on_duration(t_start: float, theta_resc: float, theta_loc: Callable[float, float], step: float=0.001) -> float:
+    def _get_on_duration(
+        t_start: float,
+        theta_resc: float,
+        theta_loc: Callable[float, float],
+        step: float = 0.001,
+    ) -> float:
         t = t_start
         th = None
         try:
@@ -209,14 +259,32 @@ class PolarAngle(ControlFunction):
         return t
 
     @staticmethod
-    def _get_next_bang(t_i: float, theta_i: float, theta_f: float, hatD: Callable[float, float], is_on: bool=True) -> float:
+    def _get_next_bang(
+        t_i: float,
+        theta_i: float,
+        theta_f: float,
+        hatD: Callable[float, float],
+        is_on: bool = True,
+    ) -> float:
         if is_on:
             return PolarAngle._get_on_duration(t_i, theta_i, theta_f, v, hatD)
         return None
 
     @staticmethod
-    def _get_off_duration(t2: float, t_i: float, theta_i: float, detuning: float, chirp: Callable[float, float]) -> float:
-        f = lambda t_f: detuning * t_f + chirp(t_f) - detuning * t_i - chirp(t_i) + t2 * np.cos(theta_i)
+    def _get_off_duration(
+        t2: float,
+        t_i: float,
+        theta_i: float,
+        detuning: float,
+        chirp: Callable[float, float],
+    ) -> float:
+        f = (
+            lambda t_f: detuning * t_f
+            + chirp(t_f)
+            - detuning * t_i
+            - chirp(t_i)
+            + t2 * np.cos(theta_i)
+        )
         """
         print(t2, t_i, theta_i, detuning)
         ts = np.arange(7.4)
@@ -233,20 +301,28 @@ class PolarAngle(ControlFunction):
         raise ValueError(f"tf < t_i: {sol} < {t_i}.")
 
     @staticmethod
-    def _get_slope(timings: tuple[float, float, float], theta_i: float, theta_f: float, k: int, total_duration: float) -> float:
+    def _get_slope(
+        timings: tuple[float, float, float],
+        theta_i: float,
+        theta_f: float,
+        k: int,
+        total_duration: float,
+    ) -> float:
         return (theta_f - theta_i) / (total_duration - k * timings[1])
 
     @staticmethod
     def _get_theta_rescaled_interval(
-            interval: tuple[float, float],
-            theta_i: float,
-            t_i: float,
-            slope: float,
-            detuning: float,
-            chirp: Callable[float, float],
-        ) -> Callable[float, float]:
+        interval: tuple[float, float],
+        theta_i: float,
+        t_i: float,
+        slope: float,
+        detuning: float,
+        chirp: Callable[float, float],
+    ) -> Callable[float, float]:
         def theta(t: float) -> float:
-            th = np.asin(np.sin(theta_i) - slope * (detuning * (t - t_i) + chirp(t) - chirp(t_i)))
+            th = np.asin(
+                np.sin(theta_i) - slope * (detuning * (t - t_i) + chirp(t) - chirp(t_i))
+            )
             # TODO: Check that the '-' above is actually correct
             # TODO: Handle exceptions appropriately!
             if th >= interval[0] and th <= interval[1]:
@@ -256,5 +332,8 @@ class PolarAngle(ControlFunction):
             if th >= interval[0] and th <= interval[1]:
                 return th
             # return None
-            raise ValueError(f"Theta value '{th}' out of bounds: [{interval[0]}, {interval[1]}]")
+            raise ValueError(
+                f"Theta value '{th}' out of bounds: [{interval[0]}, {interval[1]}]"
+            )
+
         return theta

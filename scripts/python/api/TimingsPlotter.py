@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 
 plt.rcParams["text.usetex"] = True
 
+
 class TimingsPlotter:
     def __init__(self, timings_path: str, k: int, vmin: float, vmax: float) -> None:
         with open(timings_path, "r") as file:
@@ -21,7 +22,18 @@ class TimingsPlotter:
 
     def generate_plot(self) -> None:
         self.fig, ax = plt.subplots()
-        vs, t1, t2, t3, tk = zip(*[ [k, *v] for k, v in filter(lambda t : t[0] <= self.vmax and t[0] >= self.vmin, map(lambda t: (float(t[0]), [float(x) for x in t[1]]), sorted(self.timings.items(), key=lambda i: i[0]))) ])
+        vs, t1, t2, t3, tk = zip(
+            *[
+                [k, *v]
+                for k, v in filter(
+                    lambda t: t[0] <= self.vmax and t[0] >= self.vmin,
+                    map(
+                        lambda t: (float(t[0]), [float(x) for x in t[1]]),
+                        sorted(self.timings.items(), key=lambda i: i[0]),
+                    ),
+                )
+            ]
+        )
         # Normalize time values by dividing by pi
         t1, t2, t3, tk = tuple([x / np.pi for x in t] for t in (t1, t2, t3, tk))
         # vs = np.fromiter([ round(v, 3) for v in vs ], float)
@@ -37,7 +49,15 @@ class TimingsPlotter:
         y_bot, y_top = ax.get_ylim()
         if neg_times:
             ax.set_xlim(0, max(nvs[-1], vs[-1]) + 0.01)
-            ax.add_patch(plt.Rectangle((nvs[0], y_bot), nvs[-1] - nvs[0], y_top - y_bot, fc=(1,0,0,0.1), lw=0))
+            ax.add_patch(
+                plt.Rectangle(
+                    (nvs[0], y_bot),
+                    nvs[-1] - nvs[0],
+                    y_top - y_bot,
+                    fc=(1, 0, 0, 0.1),
+                    lw=0,
+                )
+            )
         ax.grid()
         ax.set_xlabel("$v$", fontsize=16)
         ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
@@ -61,22 +81,34 @@ class TimingsPlotter:
 
 
 class MinTimingsPlotter(TimingsPlotter):
-    def __init__(self, timings_paths, ks: list[int], acc: int=3, ymin: float=-0.1, ymax: float=20.0, aggr: bool=True, log: bool=True) -> None:
+    def __init__(
+        self,
+        timings_paths,
+        ks: list[int],
+        acc: int = 3,
+        ymin: float = -0.1,
+        ymax: float = 20.0,
+        aggr: bool = True,
+        log: bool = True,
+    ) -> None:
         self.ks = ks
         self._acc = acc
         self._ymin = ymin
         self._ymax = ymax
         self._aggr = aggr
-        all_timings = dict() 
+        all_timings = dict()
         for path in timings_paths:
-            with open(path, 'r') as file:
+            with open(path, "r") as file:
                 for v, ts in json.load(file).items():
-                    fv = round(float(v), self._acc) 
+                    fv = round(float(v), self._acc)
                     if fv not in all_timings.keys():
                         all_timings[fv] = [ts[-1]]
                     else:
                         all_timings[fv].append(ts[-1])
-        self.timings = { v: self._get_min_timing(ts) for v, ts in sorted(all_timings.items(), key=lambda t: t[0]) }
+        self.timings = {
+            v: self._get_min_timing(ts)
+            for v, ts in sorted(all_timings.items(), key=lambda t: t[0])
+        }
         if log:
             self._save_logs()
 
@@ -87,7 +119,7 @@ class MinTimingsPlotter(TimingsPlotter):
             os.mkdir(LOGS_PATH)
         log_name = f"ks{'-'.join(map(str, self.ks))}_acc{self._acc}_ymin{self._ymin}_ymax{self._ymax}_aggr{self._aggr}_logs.json"
         SAVE_PATH = os.path.join(LOGS_PATH, log_name)
-        with open(SAVE_PATH, 'w') as logfile:
+        with open(SAVE_PATH, "w") as logfile:
             json.dump(self.timings, logfile)
 
     def _get_min_timing(self, ts) -> tuple[float, float]:
@@ -105,10 +137,11 @@ class MinTimingsPlotter(TimingsPlotter):
         ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
         lbrace = "\\{"
         rbrace = "\\}"
-        ax.set_title(f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$")
+        ax.set_title(
+            f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$"
+        )
         ax.legend()
         plt.ylim([self._ymin, self._ymax])
-        
 
     def generate_plot(self) -> None:
         if self._aggr:
@@ -120,17 +153,19 @@ class MinTimingsPlotter(TimingsPlotter):
         min_is, tk = zip(*tks)
         tk = [x / np.pi for x in tk]
         ds = it.groupby(zip(vs, min_is, tk), lambda x: x[1])
-        colors = plt.rcParams['axes.prop_cycle'].by_key()['color']
+        colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
         # pv, pt = [], []
         for i, d in ds:
             ivs, imin, itk = zip(*d)
             ivs = list(ivs)
             itk = list(itk)
-            ax.plot(ivs, itk, '.', color=colors[i], label=f"argmin$T_k=\\tau_{self.ks[i]}$")
+            ax.plot(
+                ivs, itk, ".", color=colors[i], label=f"argmin$T_k=\\tau_{self.ks[i]}$"
+            )
             # pv = [ivs[-1]]
             # pt = [itk[-1]]
         handles, labels = plt.gca().get_legend_handles_labels()
-        by_label = dict(sorted(zip(labels, handles), key=lambda x:x[0]))
+        by_label = dict(sorted(zip(labels, handles), key=lambda x: x[0]))
         """
         ax.plot(vs, tk, label="$\min T_k$", color=colors[min_is])
         """
@@ -139,6 +174,8 @@ class MinTimingsPlotter(TimingsPlotter):
         ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
         lbrace = "\\{"
         rbrace = "\\}"
-        ax.set_title(f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$")
+        ax.set_title(
+            f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$"
+        )
         ax.legend(by_label.values(), by_label.keys())
         plt.ylim([self._ymin, self._ymax])

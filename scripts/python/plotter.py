@@ -3,6 +3,7 @@
 from matplotlib import pyplot as plt
 import numpy as np
 
+
 def plot_total_durations() -> None:
     fig, ax = plt.subplots()
     xs = np.arange(0.0, 2.0, 0.00001)
@@ -16,8 +17,10 @@ def plot_total_durations() -> None:
     plt.plot(xs, tau2(xs))
     plt.show()
 
+
 def main():
     plot_total_durations()
+
 
 if __name__ == "__main__":
     main()
