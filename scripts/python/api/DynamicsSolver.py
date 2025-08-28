@@ -21,28 +21,68 @@ class DynamicsSolver:
     def __init__(
         self,
         theta: PolarAngle,
-        phase: float = 0.0,
         chirp: Callable[float, float] | None = None,
         detuning: float = 0.001,
         T_1: float = np.inf,
         T_2: float = np.inf,
-        N: int = 20,
+        N: int = 10,
+        R: float = 80,
     ) -> None:
         self.theta = theta
-        self.phase = phase
+        self.detuning = detuning
         self.chirp = (lambda _: 0.0) if chirp == None else chirp
-        self.detuning: Callable[float, float] = lambda t: detuning + self.chirp(t)
-        self.T_1: float = T_1
-        self.T_2: float = T_2
-        self.G_N = self._compute_G_N(N)
-        self.hbar = 6.582119569e-16
-        self.rabi_frequency = lambda t: 1e-2 * np.sin(0.5 / self.hbar * t)
-        # self.rabi_frequency = self._get_rabi_frequency()
+        self.d: Callable[float, float] = lambda t: detuning + self.chirp(t)
+        self.T_1 = T_1
+        self.T_2 = T_2
+        self.g_1: float = 1 / T_1
+        self.g_2: float = 1 / T_2
+        self.N = N
+        self.R = R
+        self._init_params()
         self.sol: object | None = None
 
-    def _get_rabi_frequency(self) -> Callable[float, float]:
-        omega = lambda t: self.detuning(t) * np.tan(self.theta(t))
-        return omega
+    def _init_params(self) -> None:
+        """ All constants and any system specific parameters
+
+        Units:
+        * Energy in eV
+        * Length in nm
+        * Time in ps
+        * Charge in e(lementary charge)
+
+        Note: In the definition of all relevant constants we assume simplified Planck(ish) units we change back to SI accordingly.
+        """
+
+        self.hbar = 6.582119569e-16
+        self.s_a = 2
+        self.omega_0 = 2.5
+        self.omega = self.omega_0 + self.detuning
+        self.alpha = 7.5
+        self.eps_0 = 1
+        self.mu = 0.65
+        self.eps_s = 6 * self.eps_0
+        self.eps_env = self.eps_0
+        self.eps_m_omega = -2.278289 + 3.81264j
+        self.gamma = lambda n: (self.eps_m_omega - self.eps_env) / (self.eps_m_omega + (n + 1) * self.eps_env / n)
+        self.eps_effS = (2 * self.eps_env + self.eps_s) / (3 * self.eps_env)
+        # G_N in Planck(ish) units
+        _G_N = self.mu ** 2  / (self.eps_effS ** 2 * self.eps_env) * sum( ((n + 1) ** 2 * self.gamma(n) * self.alpha ** (2*n + 1)) / (self.R ** (2*n + 4)) for n in range(1, self.N + 1) )
+        # G_N in SI
+        self.G_N = _G_N * 1e9 * 1e-12 * 1.44e-9 / self.hbar
+        self.G_R = np.real(self.G_N)
+        self.G_I = np.imag(self.G_N)
+        self.G_tot = self.G_R + self.G_I * 1j
+        print("G:", self.G_tot)
+        # The complex component of Omega_0 (Rabi frequency amplitude)
+        self.c_0 = self.gamma(1) * self.alpha ** 3 * self.s_a / (self.eps_effS * self.R ** 3)
+        self.t_0 = 11.5
+        self.t_p = 1.5
+        self.f = lambda t: 1.0 / np.cosh((t - self.t_0) / self.t_p)
+        self.rabi_0 = 1 / self.eps_effS + self.c_0
+        self.Omega_0 = self.rabi_0 / (self.t_p * abs(self.rabi_0))
+        self.Omega = lambda t: self.Omega_0 * self.f(t)
+        self.Omega_r = lambda t: np.real(self.Omega_0) * self.f(t)
+        self.Omega_i = lambda t: np.imag(self.Omega_0) * self.f(t)
 
     def _get_dynamics(self, t, y, pbar, state) -> None:
         # Just for the progress bar
@@ -53,20 +93,14 @@ class DynamicsSolver:
 
         # Actual system dynamics
         delta, sigma = y
-        omega = self.rabi_frequency(t)
-        delta = self.detuning(t)
-        gni = np.imag(self.G_N)
         dddt = (
-            1j * np.conj(omega) * sigma
-            - 1j * omega * np.conj(sigma)
-            + 4j * gni * np.conj(sigma) * sigma
-            + (1 - delta) / self.T_1
+            self.g_1 * (1 - delta) + 1j * (self.Omega_r(t) - 1j * self.Omega_i(t)) * sigma
+            - 1j * (self.Omega_r(t) + 1j * self.Omega_i(t)) * np.conj(sigma)
+            + 4 * self.G_I * sigma * np.conj(sigma)
         )
         dsdt = (
-            -sigma / self.T_2
-            + 1j * delta * np.conj(sigma)
-            + 0.5j * omega * delta
-            + 1j * self.G_N * sigma * delta
+            -self.g_2 * sigma + 1j * self.detuning * sigma + 0.5j * (self.Omega_r(t) + 1j * self.Omega_i(t)) * delta
+            + 1j * (self.G_R + 1j * self.G_I) * sigma * delta
         )
         return [dddt, dsdt]
 
@@ -94,9 +128,6 @@ class DynamicsSolver:
                 args=[pbar, [t_span[0], (t_span[1] - t_span[0]) / 1000]],
                 **kwargs,
             )
-
-    def _compute_G_N(self, N: int = 20) -> complex:
-        return 0.0  # FIXME: Implement this
 
     @staticmethod
     def _check_tspan(t_span) -> None:
@@ -133,22 +164,9 @@ class DynamicsSolver:
         t = np.linspace(*t_span, n_t)
         t = self.sol.t
         y = self.sol.y
-        plt.plot(t, y[0], label="$\\Delta(\\tau)$")
-        plt.plot(
-            t,
-            np.real(y[1]),
-            alpha=0.5,
-            linestyle="dashed",
-            label="${\\rm Re}\\sigma(\\tau)$",
-        )
-        plt.plot(
-            t,
-            np.imag(y[1]),
-            alpha=0.5,
-            linestyle="dashed",
-            label="${\\rm Im}\\sigma(\\tau)$",
-        )
-        plt.plot(t, abs(y[1]), alpha=0.5, label="$|\\sigma(\\tau)|$")
+        plt.plot(t, 0.5 * (1 + np.real(y[0])), label="$\\rho_{00}(\\tau)$")
+        plt.plot(t, 0.5 * (1 - np.real(y[0])), label="$\\rho_{11}(\\tau)$")
+        plt.grid()
         plt.legend()
         plt.title("SQD-MNP Dynamics Evolution")
         plt.show()
