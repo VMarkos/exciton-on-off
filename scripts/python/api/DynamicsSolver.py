@@ -9,7 +9,6 @@ from typing import Callable
 from api.PolarAngle import PolarAngle
 from tqdm import tqdm
 
-
 class DynamicsSolver:
     """Class that represents a numerical solver for the SQD-MNP system dynamics
 
@@ -77,8 +76,10 @@ class DynamicsSolver:
         print("G:", self.G_tot)
         # The complex component of Omega_0 (Rabi frequency amplitude)
         self.c_0 = self.gamma(1) * self.alpha ** 3 * self.s_a / (self.eps_effS * self.R ** 3)
+        # self.t_0 = 11.5
+        # self.t_p = 1.5
         self.t_0 = 11.5
-        self.t_p = 1.5
+        self.t_p = 0.1
         self.rabi_0 = 1.0 / self.eps_effS + self.c_0
         self.Omega_0 = self.rabi_0 / (self.t_p * abs(self.rabi_0))
         if self.envelope != None:
@@ -90,7 +91,7 @@ class DynamicsSolver:
         self.Omega_i = lambda t: np.imag(self.Omega_0) * self.f(t)
 
     def _get_envelope(self) -> Callable[float, float]:
-        pass
+        return lambda t: self.d(t) + np.tan(self.theta( 0.3 * t / self.detuning))
 
     def _get_dynamics(self, t, y, pbar, state) -> None:
         # Just for the progress bar
@@ -155,11 +156,10 @@ class DynamicsSolver:
             raise TypeError(
                 f"Solution of type 'None' cannot be written to file. Maybe you forgot to call 'solve()'?"
             )
-        # FIXME: We should store complex values!
         sol_dict = {
             "t": [float(t) for t in self.sol.t],
-            "delta": [float(d) for d in self.sol.y[0]],
-            "sigma": [float(s) for s in self.sol.y[1]],
+            "delta": [np.real(d) for d in self.sol.y[0]],
+            "sigma": [[np.real(s), np.imag(s)] for s in self.sol.y[1]],
         }
         with open(path, "w") as file:
             json.dump(sol_dict, file)
