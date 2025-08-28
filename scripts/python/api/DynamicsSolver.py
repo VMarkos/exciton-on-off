@@ -20,7 +20,8 @@ class DynamicsSolver:
 
     def __init__(
         self,
-        theta: PolarAngle,
+        theta: PolarAngle | None=None,
+        envelope: Callable[float, float] | None=None,
         chirp: Callable[float, float] | None = None,
         detuning: float = 0.001,
         T_1: float = np.inf,
@@ -28,6 +29,7 @@ class DynamicsSolver:
         N: int = 10,
         R: float = 80,
     ) -> None:
+        self.envelope = envelope
         self.theta = theta
         self.detuning = detuning
         self.chirp = (lambda _: 0.0) if chirp == None else chirp
@@ -77,12 +79,18 @@ class DynamicsSolver:
         self.c_0 = self.gamma(1) * self.alpha ** 3 * self.s_a / (self.eps_effS * self.R ** 3)
         self.t_0 = 11.5
         self.t_p = 1.5
-        self.f = lambda t: 1.0 / np.cosh((t - self.t_0) / self.t_p)
-        self.rabi_0 = 1 / self.eps_effS + self.c_0
+        self.rabi_0 = 1.0 / self.eps_effS + self.c_0
         self.Omega_0 = self.rabi_0 / (self.t_p * abs(self.rabi_0))
+        if self.envelope != None:
+            self.f = self.envelope
+        else:
+            self.f = self._get_envelope()
         self.Omega = lambda t: self.Omega_0 * self.f(t)
         self.Omega_r = lambda t: np.real(self.Omega_0) * self.f(t)
         self.Omega_i = lambda t: np.imag(self.Omega_0) * self.f(t)
+
+    def _get_envelope(self) -> Callable[float, float]:
+        pass
 
     def _get_dynamics(self, t, y, pbar, state) -> None:
         # Just for the progress bar

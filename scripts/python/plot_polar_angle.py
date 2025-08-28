@@ -17,8 +17,8 @@ def load_timings(path) -> dict:
 def main():
     CWD = os.path.abspath(os.path.dirname(__file__))
     RESULTS_DIR = os.path.join(CWD, "results")
-    v = 0.35
-    k = 2
+    v = 0.2
+    k = 3
     timings_files = glob.glob(os.path.join(RESULTS_DIR, f"timings_k{k}_*.json"))
     timings_file = timings_files[0]
     theta_i = np.pi - np.atan(0.1)

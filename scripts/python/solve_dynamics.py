@@ -5,6 +5,8 @@ import glob
 import json
 import numpy as np
 
+from typing import Callable
+
 from api.DynamicsSolver import DynamicsSolver
 from api.PolarAngle import PolarAngle
 
@@ -14,6 +16,8 @@ def load_timings(path) -> dict:
         timings = {float(k[:5]): v for k, v in json.load(file).items()}
     return timings
 
+def polar_to_envelope(theta: PolarAngle) -> Callable[float, float]:
+    pass
 
 def main():
     CWD = os.path.abspath(os.path.dirname(__file__))
@@ -26,11 +30,13 @@ def main():
     theta_f = np.atan(0.1)
     all_timings = load_timings(os.path.join(RESULTS_DIR, timings_file))
     timings = all_timings[v]
-    detuning = 0.0
+    detuning = 0.001
     chirp = lambda _: 0.0
     theta = lambda _: 0.0
     # theta = PolarAngle(timings[:3], k, v, timings[3], theta_i, theta_f, detuning, chirp)
-    solver = DynamicsSolver(theta,
+    envelope = lambda t: 1.0 / np.cosh((t - 11.5) / 1.5)
+    solver = DynamicsSolver(
+        envelope=envelope,
         detuning=detuning,
         T_1=0.8e3,
         T_2=0.3e3,
