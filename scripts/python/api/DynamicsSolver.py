@@ -79,7 +79,6 @@ class DynamicsSolver:
         self.G_R = np.real(self.G_N)
         self.G_I = np.imag(self.G_N)
         self.G_tot = self.G_R + self.G_I * 1j
-        print("G:", self.G_tot)
         # The complex component of Omega_0 (Rabi frequency amplitude)
         self.c_0 = self.gamma(1) * self.alpha ** 3 * self.s_a / (self.eps_effS * self.R ** 3)
         self.rabi_0 = 1.0 / self.eps_effS + self.c_0
@@ -123,19 +122,20 @@ class DynamicsSolver:
         # Default t_span == entire range.
         if t_span == None:
             t_span = (0.0, self.theta._T)
-        result = sp.integrate.quad(self.f, *t_span, limit=100)
+        result = sp.integrate.quad(self.f, *t_span, limit=200)
         return result
 
     def _envelope_area(self) -> tuple[float, float]:
-        area = sp.integrate.quad(self._f, 0.0, self.theta._T, limit=100)
+        area = sp.integrate.quad(self._f, 0.0, self.theta._T, limit=600)
         return area
 
-    def _get_dynamics(self, t, y, pbar, state) -> None:
+    def _get_dynamics(self, t, y, pbar=None, state=None) -> None:
         # Just for the progress bar
-        last_t, dt = state
-        n = int((t - last_t) / dt)
-        pbar.update(n)
-        state[0] = last_t + dt * n
+        if pbar != None and state != None:
+            last_t, dt = state
+            n = int((t - last_t) / dt)
+            pbar.update(n)
+            state[0] = last_t + dt * n
 
         # Actual system dynamics
         delta, sigma = y
@@ -152,8 +152,9 @@ class DynamicsSolver:
 
     def solve(
         self,
-        t_span: tuple[float, float],
+        t_span: tuple[float, float] | None=None,
         y0: tuple[complex, complex] = (1.0 + 0.0j, 0.0 + 0.0j),  # (delta(0), sigma(0))
+        no_bar: bool=True,
         **kwargs,
     ) -> None:
         """Thin wrapper around scipy's integrate.solve_ivp().
@@ -164,16 +165,28 @@ class DynamicsSolver:
         For more on kwargs see https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html.
         """
 
+        if t_span == None:
+            t_span = (0.0, 2 * self.t_0)
+        if 't_eval' not in kwargs.keys():
+            kwargs['t_eval'] = np.linspace(0.0, t_span[1], 200)
         DynamicsSolver._check_tspan(t_span)
         y0 = DynamicsSolver._ensure_complex(y0)
-        with tqdm(total=1000, unit="‰") as pbar:
+        if no_bar:
             self.sol = sp.integrate.solve_ivp(
                 self._get_dynamics,
                 t_span,
                 y0,
-                args=[pbar, [t_span[0], (t_span[1] - t_span[0]) / 1000]],
                 **kwargs,
             )
+        else:
+            with tqdm(total=1000, unit="‰") as pbar:
+                self.sol = sp.integrate.solve_ivp(
+                    self._get_dynamics,
+                    t_span,
+                    y0,
+                    args=[pbar, [t_span[0], (t_span[1] - t_span[0]) / 1000]],
+                    **kwargs,
+                )
 
     @staticmethod
     def _check_tspan(t_span) -> None:
@@ -201,12 +214,7 @@ class DynamicsSolver:
         with open(path, "w") as file:
             json.dump(sol_dict, file)
 
-    def plot(self, t_span, n_t: int = 200) -> None:
-        # FIXME: What if dense_output=False?
-        # print("t_span:", t_span)
-        # self.theta.plot(*t_span)
-        self._check_tspan(t_span)
-        t = np.linspace(*t_span, n_t)
+    def plot(self, n_t: int = 200) -> None:
         t = self.sol.t
         y = self.sol.y
         plt.plot(t, 0.5 * (1 + np.real(y[0])), label="$\\rho_{00}(\\tau)$")
