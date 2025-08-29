@@ -13,4 +13,4 @@ lines.solid_capstyle : round
 xtick.labelsize : 16
 ytick.labelsize : 16
 
-legend.fontsize : x-large
+legend.fontsize : large

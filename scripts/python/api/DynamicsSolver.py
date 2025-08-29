@@ -28,6 +28,8 @@ class DynamicsSolver:
         T_2: float = np.inf,
         N: int = 10,
         R: float = 80,
+        t_0: float = 11.5,
+        t_p: float = 1.5,
     ) -> None:
         self.envelope = envelope
         self.theta = theta
@@ -40,6 +42,8 @@ class DynamicsSolver:
         self.g_2: float = 1 / T_2
         self.N = N
         self.R = R
+        self.t_0 = t_0
+        self.t_p = t_p
         self._env_thresh = np.tan(0.499 * np.pi)
         self._init_params()
         self.sol: object | None = None
@@ -78,17 +82,15 @@ class DynamicsSolver:
         print("G:", self.G_tot)
         # The complex component of Omega_0 (Rabi frequency amplitude)
         self.c_0 = self.gamma(1) * self.alpha ** 3 * self.s_a / (self.eps_effS * self.R ** 3)
-        # self.t_0 = 11.5
-        # self.t_p = 1.5
-        self.t_0 = 11.5
-        self.t_p = 0.1
         self.rabi_0 = 1.0 / self.eps_effS + self.c_0
-        self.Omega_0 = self.rabi_0 / (self.t_p * abs(self.rabi_0))
         if self.envelope != None:
             self._f = self.envelope
         else:
             self._f = self._get_envelope()
+            self._t_p = self.t_p / self.theta._T
+            self._t_0 = self.t_0 - 0.5 * self.t_p
         self._normalize_envelope()
+        self.Omega_0 = self.rabi_0 / (self._t_p * abs(self.rabi_0))
         self.Omega = lambda t: self.Omega_0 * self.f(t)
         self.Omega_r = lambda t: np.real(self.Omega_0) * self.f(t)
         self.Omega_i = lambda t: np.imag(self.Omega_0) * self.f(t)
@@ -97,7 +99,8 @@ class DynamicsSolver:
         area = self._envelope_area()
         if area[1] > 1e-2:
             raise ValueError("Integration error too large during envelope area computation: {area[1]}.")
-        self.f = lambda t: self._f(t) / area[0]
+        domain = Interval(self._t_0, self._t_0 + self.t_p)
+        self.f = lambda t: self._f((t - self._t_0) / self._t_p) * np.pi / area[0] if t in domain else 0.0
 
     def _get_envelope(self) -> Callable[float, float]:
         g = lambda t: min(np.absolute(self.d(t) + np.tan(self.theta( t ))), self._env_thresh)
@@ -107,7 +110,7 @@ class DynamicsSolver:
         """ Plotting function, mostly useful for debugging, useful when envelope is computed using a Polar angle as well. """
 
         if t_span == None:
-            t_span = (0.0, self.theta._T)
+            t_span = (0.0, 2 * self.t_0)
         ts = np.linspace(*t_span, samples)
         ys = [self.f(t) for t in ts]
         plt.plot(ts, ys, label="Pulse envelope")
