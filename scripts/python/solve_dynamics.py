@@ -42,9 +42,13 @@ def main():
     total_duration = 2 * solver.t_0
     t_span = (0.0, total_duration)
     samples = 200
+    f_int = solver._integrate_envelope()
+    print(f_int)
+    solver._plot_envelope()
+    """
     solver.solve(t_span, t_eval=np.linspace(0, total_duration, samples))
     # solver.write(os.path.join(RESULTS_DIR, "test_sol.json"))
-    solver.plot(t_span)
+    solver.plot(t_span)"""
 
 
 if __name__ == "__main__":

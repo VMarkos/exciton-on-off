@@ -5,9 +5,10 @@ import scipy as sp
 import numpy as np
 from matplotlib import pyplot as plt
 from typing import Callable
+from tqdm import tqdm
 
 from api.PolarAngle import PolarAngle
-from tqdm import tqdm
+from utils import Interval
 
 class DynamicsSolver:
     """Class that represents a numerical solver for the SQD-MNP system dynamics
@@ -39,6 +40,7 @@ class DynamicsSolver:
         self.g_2: float = 1 / T_2
         self.N = N
         self.R = R
+        self._env_thresh = np.tan(0.499 * np.pi)
         self._init_params()
         self.sol: object | None = None
 
@@ -83,15 +85,47 @@ class DynamicsSolver:
         self.rabi_0 = 1.0 / self.eps_effS + self.c_0
         self.Omega_0 = self.rabi_0 / (self.t_p * abs(self.rabi_0))
         if self.envelope != None:
-            self.f = self.envelope
+            self._f = self.envelope
         else:
-            self.f = self._get_envelope()
+            self._f = self._get_envelope()
+        self._normalize_envelope()
         self.Omega = lambda t: self.Omega_0 * self.f(t)
         self.Omega_r = lambda t: np.real(self.Omega_0) * self.f(t)
         self.Omega_i = lambda t: np.imag(self.Omega_0) * self.f(t)
 
+    def _normalize_envelope(self) -> None:
+        area = self._envelope_area()
+        if area[1] > 1e-2:
+            raise ValueError("Integration error too large during envelope area computation: {area[1]}.")
+        self.f = lambda t: self._f(t) / area[0]
+
     def _get_envelope(self) -> Callable[float, float]:
-        return lambda t: self.d(t) + np.tan(self.theta( 0.3 * t / self.detuning))
+        g = lambda t: min(np.absolute(self.d(t) + np.tan(self.theta( t ))), self._env_thresh)
+        return g
+
+    def _plot_envelope(self, t_span: tuple[float, float] | None=None, samples=200) -> None:
+        """ Plotting function, mostly useful for debugging, useful when envelope is computed using a Polar angle as well. """
+
+        if t_span == None:
+            t_span = (0.0, self.theta._T)
+        ts = np.linspace(*t_span, samples)
+        ys = [self.f(t) for t in ts]
+        plt.plot(ts, ys, label="Pulse envelope")
+        plt.grid()
+        plt.show()
+
+    def _integrate_envelope(self, t_span: tuple[float, float] | None=None) -> tuple[float, float]:
+        """ Compute the integral of `self.f` over [*t_span] (again, mostly for debugging) """
+        
+        # Default t_span == entire range.
+        if t_span == None:
+            t_span = (0.0, self.theta._T)
+        result = sp.integrate.quad(self.f, *t_span, limit=100)
+        return result
+
+    def _envelope_area(self) -> tuple[float, float]:
+        area = sp.integrate.quad(self._f, 0.0, self.theta._T, limit=100)
+        return area
 
     def _get_dynamics(self, t, y, pbar, state) -> None:
         # Just for the progress bar
