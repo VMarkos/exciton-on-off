@@ -883,32 +883,14 @@
 		\label{fig:sys theta as a step function}
 	\end{figure}
 	%
+	\ednote{Add figures about the time evolution of the polar angle in both rescaled and original time frames.}
+	Before we close this section, we shall explore the effect of the Rabi frequency's complex phase, $\varphi$, to the shape of the optimal timings. In Figure~\ref{fig:sqd optimal timings phase dependence} we present optimal timings for $k=\in\{1,2,3,4,5\}$ and $\varphi\in\mn{0,\frac{\pi}{4},\frac{\pi}{2}}$ \denote{check which other values to inculde for the Rabi phase!}.
+	%
 	%
 	%
 	\section{Optimal Control Of The SQD--MNP System}\label{sec:Optimal Control Of The SQD--MNP System}
 	%
-	Having derived analytically the equations required to determine the optimal timings, we proceed to apply the derived pulses to the SQD--MNP system. To that end, we shall also move to the rescaled time frame since the shape of the optimal control function, $u(\tau)$ is more convenient to work with in this frame. So, using the substitution:
-	\begin{equation}
-		d\tau=\frac{\abs{\Omega}}{\sin\theta}dt,
-	\end{equation}
-	Eqs.~\eqref{eq:sys system dynamics final}, read:
-	\begin{subequations}\label{eq:sys system dynamics dtau}
-		\begin{align}
-			\Delta^\prime(\tau)&=i\frac{\Omega^*(\tau)}{\abs{\Omega(\tau)}}\sin\theta\sigma(\tau)-i\frac{\Omega(\tau)}{\abs{\Omega(\tau)}}\sin\theta\sigma^*(\tau)+4iG_{N,I}\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma^*(\tau)\sigma(\tau)+\frac{1-\Delta(\tau)}{T_1}\frac{\sin\theta}{\abs{\Omega(\tau)}},\\\notag
-			\sigma^\prime(\tau)&=-\frac{1}{T_2}\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma(\tau)+i\pn{\delta+\dot{\phi}(\tau)}\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma^*(\tau)+i\frac{\Omega(\tau)}{2\abs{\Omega(\tau)}}\sin\theta\Delta(\tau)+\\\notag&\eqpad+iG_N\frac{\sin\theta}{\abs{\Omega(\tau)}}\sigma(\tau)\Delta(\tau).
-		\end{align}
-	\end{subequations}
-	The above can be expressed more compactly, utilizing the fact that $\Omega=\abs{\Omega}e^{i\varphi}$ and observing that, by the definition of the polar angle $\theta$, we have:
-	\begin{equation}
-		\frac{\abs{\Omega}}{\sin\theta}=\frac{\hatd}{\cos\theta},
-	\end{equation}
-	where $\hatd=\delta+\dot\phi(t)$. Then, Eqs.~\eqref{eq:sys system dynamics dtau} read:
-	\begin{subequations}\label{eq:sys system dynamics rescaled}
-		\begin{align}
-			\Delta^\prime&=ie^{-i\varphi}\sin\theta\sigma-ie^{i\varphi}\sin\theta\sigma^*+4iG_{N,I}\frac{\cos\theta}{\hatd}\sigma^*\sigma+\frac{\cos\theta}{\hatd}\frac{1-\Delta}{T_1},\\
-			\sigma^\prime&=-\frac{1}{T_2}\frac{\cos\theta}{\hatd}\sigma+ie^{i\varphi}\cos\theta\sigma^*+i\frac{e^{i\varphi}}{2}\sin\theta\Delta+iG_N\frac{\cos\theta}{\hatd}\sigma\Delta.
-		\end{align}
-	\end{subequations}
+	Having derived analytically the equations required to determine the optimal timings, we proceed to apply the derived pulses to the SQD--MNP system. \ednote{We should disucss hre about which cases we are going to explore and a brief structure of our subsequent analysis.}
 	%
 	%
 	%
@@ -932,15 +914,38 @@
 			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t).
 		\end{align}
 	\end{subequations}
-	Recall that by Eq.~\eqref{eq:sys u original t} we have, in the original time frame:
-	\begin{equation}
-		u(t)=-\frac{\sin\theta(t)}{\abs{\Omega(t)}}\dot{\theta}(t).
+	Now, recall that from Eq~\eqref{eq:}\ednote{Fix this reference} we can express $\Omega(t)$ in terms of the polar angle $\theta(t)$ and the chirped detuning which, in our case, reads:
+	\begin{equation}\label{eq:sqd chirped detuning}
+		\delta_0(t)=\delta+\dot{\varphi}(t),
 	\end{equation}
-	Ignoring the complex absolute value, as $\Omega$ is real in this case and solving for $\Omega$, we obtain:
-	\begin{equation}
-		\Omega(t)=-\frac{\sin\theta(t)}{u(t)}\dot{\theta}(t).
+	as follows:
+	\begin{equation}\label{eq:sqd chirped omega}
+		\Omega(t)=\delta_0(t)\tan\theta(t).
 	\end{equation}
-	Then, substituting 
+	In particular, we can define the pulse envelope, $f(t)$, as follows:
+	\begin{equation}\label{eq:sqd chirped evelope}
+		f(t)=
+	\end{equation}
+	in order to have a pulse envelope ``area'' of $\pi$, while the pulse being non--vanishing for $t\in[0,1]$, i.e.:
+	\begin{equation}\label{eq:sqd envelope normalised area}
+		\int_0^{1}f(t)dt=\pi.
+	\end{equation}
+	Then, for a pulse of duration $2t_0$, the pulse area is given by:
+	\begin{align}\notag
+		\Theta&:=\int_0^{2t_0}\Omega(t)dt=\\\notag
+		&=\abs{\Omega_0}\int_0^{2t_0}f\pn{\frac{t}{2t_0}}dt\xlongequal{t'=t/2t_0}\\\notag
+		&=2t_0\abs{\Omega_0}\int_0^{1}\frac{1}{2t_0}f(t')dt'=\\
+		&=2\pi\abs\Omega_0}.\label{eq:sqd pulse area no R}
+	\end{align}
+	Then, following the same approach as in \cite{}\ednote{Fix this!}, we pick an external electric field amplitude $E_0$ such that we obtain a $\pi$ pulse, which, for $R\to\infty$, can be achieved by setting:
+	\begin{equation}\label{eq:sqd E_0 pi pulse no R}
+		E_0=\frac{\hbar\epseffs}{2t_0\mu},
+	\end{equation}
+	which results to:\ednote{Check those again!}
+	\begin{equation}\label{eq:sqd Omega_0 pulse no R}
+		\Omega_0=\frac{1}{2t_0}.
+	\end{equation}
+	
 	%
 	%
 	%
