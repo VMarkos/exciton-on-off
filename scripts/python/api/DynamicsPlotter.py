@@ -28,7 +28,7 @@ class DynamicsPlotter:
 
     def plot_dynamics(self, filename: str='') -> None:
         if filename == '':
-            keys = ['t_0', 't_p', 'R']
+            keys = ['t_0', 't_p', 'R', 'T_1', 'T_2']
             sk = '_'.join(f"{k}{self.solver_kwargs[k]}" for k in keys)
             filename = f"evolution_over_k{'-'.join(map(str, self.kvs.keys()))}_{sk}.pdf"
         self.fig, self.ax = plt.subplots()
@@ -40,7 +40,9 @@ class DynamicsPlotter:
         self.ax.set_ylabel('$\\Delta(t)$')
         self.ax.grid()
         self.ax.legend()
-        self.fig.savefig(os.path.join(self.PLOTS_DIR, filename))
+        save_path = os.path.join(self.PLOTS_DIR, filename)
+        self.fig.savefig(save_path)
+        print(f"Figure saved at {save_path}")
 
     def _add_sol_plot(self, k: int, v: float, i: int, j: int) -> None:
         sol = self._sols[(k, v)]

@@ -4,6 +4,7 @@ import numpy as np
 from argparse import ArgumentParser
 
 from api.DynamicsPlotter import DynamicsPlotter
+from utils import extended_float
 
 def _init() -> tuple[dict, dict]:
     detuning = 0.001
@@ -55,10 +56,38 @@ def prepare_parser() -> ArgumentParser:
     )
     parser.add_argument(
         "-R",
-        "-R",
+        "--R",
         type=float,
         default=80,
         help="Interparticle distance, R, between the SQD and the MNP in nm. Default value: 80 nm."
+    )
+    parser.add_argument(
+        "-T1",
+        "--T_1",
+        type=extended_float,
+        default=0.8e3,
+        help="Spontaneous emmission time for a two level system. Default value: 0.8 ns.",
+    )
+    parser.add_argument(
+        "-T2",
+        "--T_2",
+        type=extended_float,
+        default=0.3e3,
+        help="Dephasing time for a two level system. Default value: 0.3 ns.",
+    )
+    parser.add_argument(
+        "-t0",
+        "--t_0",
+        type=float,
+        default=11.5,
+        help="Half pulse duration in ps. Default value: 11.5 ps.",
+    )
+    parser.add_argument(
+        "-tp",
+        "--t_p",
+        type=float,
+        default=11.5,
+        help="Pulse width in ps. Irrelevant for studied optimal pulses, in which case it should be equal to t_0 but useful for the parametrisation of generic envelopes, e.g., Gaussian, sech etc. Default value: 11.5 ps.",
     )
     return parser
 
@@ -66,9 +95,10 @@ def main():
     parser = prepare_parser()
     args = vars(parser.parse_args())
     ks = args["ks"]
+    s_args = { a: v for a, v in args.items() if a != 'ks' }
     kvs = _get_kvs(ks)
     theta_kwargs, solver_kwargs = _init()
-    solver_kwargs['R'] = args['R']
+    solver_kwargs.update(s_args)
     plotter = DynamicsPlotter(kvs, theta_kwargs, solver_kwargs)
     plotter.plot_dynamics()
 

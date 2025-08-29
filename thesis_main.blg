@@ -1,18 +1,18 @@
-[0] Config.pm:306> INFO - This is Biber 2.18
-[0] Config.pm:309> INFO - Logfile is 'thesis_main.blg'
-[47] biber:340> INFO - === Fri Aug 29, 2025, 08:05:34
-[56] Biber.pm:418> INFO - Reading 'thesis_main.bcf'
-[97] Biber.pm:978> INFO - Found 13 citekeys in bib section 0
-[105] Biber.pm:4401> INFO - Processing section 0
-[112] Biber.pm:4592> INFO - Looking for bibtex file 'references.bib' for section 0
-[112] bibtex.pm:1713> INFO - LaTeX decoding ...
-[125] bibtex.pm:1518> INFO - Found BibTeX data source 'references.bib'
-[197] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[197] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[197] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
-[197] Biber.pm:4227> INFO - No sort tailoring available for locale 'en-US'
-[204] bbl.pm:654> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
-[209] bbl.pm:757> INFO - Output to thesis_main.bbl
-[209] Biber.pm:130> WARN - legacy month field 'Feb' in entry 'Pu2007AdiabaticCF' is not an integer - this will probably not sort properly.
-[209] Biber.pm:130> WARN - ISBN '9783319134673; 3319134671' in entry 'Hall2015' is invalid - run biber with '--validate_datamodel' for details.
-[209] Biber.pm:132> INFO - WARNINGS: 2
+[0] Config.pm:308> INFO - This is Biber 2.20
+[1] Config.pm:311> INFO - Logfile is 'thesis_main.blg'
+[130] biber:340> INFO - === Fri Aug 29, 2025, 21:44:28
+[160] Biber.pm:420> INFO - Reading 'thesis_main.bcf'
+[299] Biber.pm:994> INFO - Found 13 citekeys in bib section 0
+[324] Biber.pm:4463> INFO - Processing section 0
+[344] Biber.pm:4654> INFO - Looking for bibtex file 'references.bib' for section 0
+[347] bibtex.pm:1713> INFO - LaTeX decoding ...
+[389] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[652] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[652] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[653] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[653] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[675] bbl.pm:676> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
+[687] bbl.pm:779> INFO - Output to thesis_main.bbl
+[688] Biber.pm:131> WARN - legacy month field 'Feb' in entry 'Pu2007AdiabaticCF' is not an integer - this will probably not sort properly.
+[688] Biber.pm:131> WARN - ISBN '9783319134673; 3319134671' in entry 'Hall2015' is invalid - run biber with '--validate_datamodel' for details.
+[688] Biber.pm:133> INFO - WARNINGS: 2

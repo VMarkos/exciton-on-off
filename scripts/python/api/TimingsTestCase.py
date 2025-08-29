@@ -180,7 +180,7 @@ class TimingsTestCase:
             )
         return ax, ay
 
-    def _trivial_run(self, v: float, lock) -> None:
+    def _trivial_run(self, v: float) -> None:
         """Special case for k=1, when t3 == 0 and the system can be solved faster"""
         ft2 = sp.sin(self.omega * self.t1) * sp.cos(
             self.t2 / (2 * self.hbar)
@@ -196,8 +196,7 @@ class TimingsTestCase:
         t3_sol = 0
         tk_sol = 2 * t1_sol + self.k * t2_sol + (self.k - 1) * t3_sol
         total_durations = (t1_sol, t2_sol, t3_sol, tk_sol)
-        with lock:
-            self.timings[v] = [float(t) for t in total_durations]
+        return [float(t) for t in total_durations]
 
     def _get_values(self, v: float | sp.Symbol) -> dict:
         hbar_val = 1

@@ -102,7 +102,7 @@ class DynamicsSolver:
         self.f = lambda t: self._f((t - self._t_0) / self._t_p) * np.pi / area[0] if t in domain else 0.0
 
     def _get_envelope(self) -> Callable[float, float]:
-        g = lambda t: min(np.absolute(self.d(t) + np.tan(self.theta( t ))), self._env_thresh)
+        g = lambda t: min(np.absolute(self.d(t) * np.tan(self.theta( t ))), self._env_thresh)
         return g
 
     def _plot_envelope(self, t_span: tuple[float, float] | None=None, samples=200) -> None:

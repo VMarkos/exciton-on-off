@@ -4,32 +4,32 @@
 \contentsline {section}{\numberline {1.3}Initializing Qubits}{3}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Quantum Computer Scalability}{3}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Quantum Error Correction}{3}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Quantum Algorithm Optimization}{4}{section.1.6}%
-\contentsline {chapter}{\numberline {2}Literature Review}{5}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Controlling the Two--Level Quantum System}{5}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Adiabatic Passage and Shortcuts to Adiabaticity}{5}{section.2.2}%
-\contentsline {section}{\numberline {2.3}The Pontryagin Maximum Principle}{5}{section.2.3}%
-\contentsline {chapter}{\numberline {3}Modified Roland--Cerf Protocol}{6}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{6}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{12}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{12}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{13}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{16}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{25}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{33}{subsection.3.2.5}%
-\contentsline {section}{\numberline {3.3}Summarizing}{37}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{40}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{40}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{48}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{49}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{52}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{57}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{59}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And Decays}{60}{subsection.4.3.1}%
-\contentsline {chapter}{\numberline {5}Conclusions}{62}{chapter.5}%
-\contentsline {chapter}{Appendix}{65}{section*.15}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{66}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Python Scripts}{88}{appendix.a.B}%
-\contentsline {section}{\numberline {B.1}Utility Scripts}{88}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{98}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{102}{appendix.a.C}%
+\contentsline {section}{\numberline {1.6}Quantum Algorithm Optimization}{3}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Literature Review}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Controlling the Two--Level Quantum System}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Adiabatic Passage and Shortcuts to Adiabaticity}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}The Pontryagin Maximum Principle}{4}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Modified Roland--Cerf Protocol}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{5}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{10}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{10}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{11}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{14}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{22}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{30}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Summarizing}{31}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{38}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{38}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{46}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{47}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{49}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{53}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{56}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And Decays}{57}{subsection.4.3.1}%
+\contentsline {chapter}{\numberline {5}Conclusions}{58}{chapter.5}%
+\contentsline {chapter}{Appendix}{60}{section*.15}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{61}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{82}{appendix.a.B}%
+\contentsline {section}{\numberline {B.1}Utility Scripts}{82}{section.a.B.1}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{91}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{95}{appendix.a.C}%

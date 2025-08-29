@@ -2,8 +2,19 @@
 
 import json
 import os
-from argparse import ArgumentParser
+import numpy as np
+from argparse import ArgumentParser, ArgumentTypeError
 
+def extended_float(x):
+    if x == "inf":
+        return np.inf
+    if x == "-inf":
+        return -np.inf
+    try:
+        x = float(x)
+    except ValueError:
+        raise ArgumentTypeError(f"{x} is not a floating point literal!")
+    return x
 
 def prepare_timings_parser() -> ArgumentParser:
     """Terminal argument parser for timings-related scripts."""
