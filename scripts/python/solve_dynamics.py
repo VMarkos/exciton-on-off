@@ -26,10 +26,13 @@ def main():
     theta_f = np.atan(0.1)
     all_timings = load_timings(os.path.join(RESULTS_DIR, timings_file))
     timings = all_timings[v]
-    detuning = 0.001
+    detuning = 0.01
+    # chirp = lambda t: -2.4 * (t - 11.5)
+    # int_chirp = lambda t: -1.2 * (t - 11.5) ** 2
     chirp = lambda _: 0.0
+    int_chirp = lambda _: 0.0
     # theta = lambda _: 0.0
-    theta = PolarAngle(timings[:3], k, v, timings[3], theta_i, theta_f, detuning, chirp)
+    theta = PolarAngle(timings[:3], k, v, timings[3], theta_i, theta_f, detuning, int_chirp)
     # envelope = lambda t: 1.0 / np.cosh((t - 11.5) / 1.5)
     solver = DynamicsSolver(
         theta=theta,

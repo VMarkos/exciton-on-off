@@ -7,7 +7,7 @@ from api.DynamicsPlotter import DynamicsPlotter
 from utils import extended_float
 
 def _init() -> tuple[dict, dict]:
-    detuning = 0.001
+    detuning = 0.01
     chirp = lambda _: 0.0
     int_chirp = lambda _: 0.0
     theta_f = np.atan(0.1)
@@ -88,6 +88,13 @@ def prepare_parser() -> ArgumentParser:
         type=float,
         default=11.5,
         help="Pulse width in ps. Irrelevant for studied optimal pulses, in which case it should be equal to t_0 but useful for the parametrisation of generic envelopes, e.g., Gaussian, sech etc. Default value: 11.5 ps.",
+    )
+    parser.add_argument(
+        "-d",
+        "--detuning",
+        type=float,
+        default=0.01,
+        help="Detuning of the external field with the SQD-MNP system in ps^(-1). Default value: 0.01",
     )
     return parser
 
