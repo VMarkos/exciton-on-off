@@ -7,13 +7,9 @@ import numpy as np
 
 from typing import Callable
 
+from utils import load_timings
 from api.DynamicsSolver import DynamicsSolver
 from api.PolarAngle import PolarAngle
-
-def load_timings(path) -> dict:
-    with open(path, "r") as file:
-        timings = {float(k[:5]): v for k, v in json.load(file).items()}
-    return timings
 
 def main():
     CWD = os.path.abspath(os.path.dirname(__file__))

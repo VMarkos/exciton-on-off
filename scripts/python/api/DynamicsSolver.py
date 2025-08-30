@@ -46,6 +46,9 @@ class DynamicsSolver:
         self.t_p = t_p
         self._env_thresh = np.tan(0.499 * np.pi)
         self._init_params()
+        _argnames = ('d', 'T_1', 'T_2', 'N', 'R', 't_0', 't_p')
+        _args = (detuning, T_1, T_2, N, R, t_0, t_p)
+        self.id = '_'.join(map(lambda x, y: f'{x}{y}', _argnames, _args))
         self.sol: object | None = None
 
     def _init_params(self) -> None:
@@ -200,6 +203,16 @@ class DynamicsSolver:
     @staticmethod
     def _ensure_complex(ys: tuple) -> tuple[complex]:
         return tuple(complex(y) for y in ys)
+
+    def sol_as_dict(self) -> dict:
+        if self.sol == None:
+            raise TypeError(
+                f"Solution of type 'None' cannot be written to file. Maybe you forgot to call 'solve()'?"
+            )
+        return {
+            't': [float(t) for t in self.sol.t],
+            'delta': [np.real(d) for d in self.sol.y[0]],
+        }
 
     def write(self, path: str) -> None:
         if self.sol == None:

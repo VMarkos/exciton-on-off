@@ -16,6 +16,11 @@ def extended_float(x):
         raise ArgumentTypeError(f"{x} is not a floating point literal!")
     return x
 
+def load_timings(path) -> dict:
+    with open(path, "r") as file:
+        timings = {float(k[:5]): v for k, v in json.load(file).items()}
+    return timings
+
 def prepare_timings_parser() -> ArgumentParser:
     """Terminal argument parser for timings-related scripts."""
     parser = ArgumentParser()
