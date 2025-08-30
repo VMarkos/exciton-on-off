@@ -1,0 +1,2 @@
+ax | I*m_x*m_y**2*(1 - cos(omega*t1))*sin(omega*t3/2) - I*m_z*(-m_x*m_z*(1 - cos(omega*t1))*cos(omega*t2) - m_x*sin(omega*t1)*sin(omega*t2))*sin(omega*t3/2) + (I*m_x*m_z*(1 - cos(omega*t1))*sin(omega*t2) - I*m_x*sin(omega*t1)*cos(omega*t2))*cos(omega*t3/2)
+ay | -I*m_y*(-m_y**2*(1 - cos(omega*t1)) + 1)*sin(omega*t3/2) - I*m_z*(-m_y*m_z*(1 - cos(omega*t1))*cos(omega*t2) - m_y*sin(omega*t1)*sin(omega*t2))*sin(omega*t3/2) + (I*m_y*m_z*(1 - cos(omega*t1))*sin(omega*t2) - I*m_y*sin(omega*t1)*cos(omega*t2))*cos(omega*t3/2)
