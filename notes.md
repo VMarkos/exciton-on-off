@@ -28,6 +28,6 @@
 - [x] Then, introduce decays, one by one, to show that things actually are not essentially affected by decays.
 - [ ] Then, play around with G by modifying R to show any interference occuring.
 - [ ] Also, when presenting things, repeat for various combinations of k and v (the ones hardcoded, to begin with), to explore any differences among the various optimal pulses.
-- [ ] Also, for G try different distances and different time durations.
+- [x] Also, for G try different distances and different time durations.
 - [ ] At some point, introduce a linear chirp (maybe?) or at least try it off the record?
 - [ ] NOTE: Maybe create a heatmap with the final excitonic population as a function of both v and detuning (which you should find where to vary?)  

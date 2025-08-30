@@ -2,7 +2,7 @@
 
 import os
 from argparse import ArgumentParser
-from api.TimingsPlotter import TimingsPlotter, MinTimingsPlotter
+from api.TimingsPlotter import TimingsPlotter, MinTimingsPlotter, BulkMinTimingsPlotter
 from utils import prepare_timings_parser
 
 
@@ -24,6 +24,14 @@ def init_parser() -> ArgumentParser:
         default=[],
         help="Filenames corresponding to timing results to be used as data sources. Default: [].",
     )
+    parser.add_argument(
+        "-phs",
+        "--phases",
+        type=float,
+        nargs="*",
+        default=[],
+        help="Phases to plot bulk min timings. Default: [].",
+    )
     return parser
 
 
@@ -35,7 +43,10 @@ def main():
     filename = ""
     timings_path = ""
     target_fname = ""
-    if args["ks"]:
+    if args["ks"] and args["phases"]:
+        p = BulkMinTimingsPlotter(args["ks"], args["phases"])
+        target_fname = f"bulk_timings_plot_k{'-'.join(map(str, args['ks']))}_ph{'-'.join(map(str, args['phases']))}.pdf"
+    elif args["ks"]:
         tp = MinTimingsPlotter
         filename = (
             args["filename"]

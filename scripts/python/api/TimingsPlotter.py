@@ -2,13 +2,13 @@
 
 import json
 import os
+import glob
 import numpy as np
 import itertools as it
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
 plt.rcParams["text.usetex"] = True
-
 
 class TimingsPlotter:
     def __init__(self, timings_path: str, k: int, vmin: float, vmax: float) -> None:
@@ -179,3 +179,47 @@ class MinTimingsPlotter(TimingsPlotter):
         )
         ax.legend(by_label.values(), by_label.keys())
         plt.ylim([self._ymin, self._ymax])
+
+class BulkMinTimingsPlotter(TimingsPlotter):
+    def __init__(self, ks: list[int], phases: list[float]) -> None:
+        self.ks = ks
+        self.phases = phases
+        self._ymin = -0.1
+        self._ymax = 20.0
+        # Globals
+        self.CWD = os.path.abspath(os.path.dirname(__file__))
+        self.RESULTS_DIR = os.path.join(self.CWD, 'results')
+        # Compute min timings
+        self._load_results()
+
+    def _load_results(self) -> None:
+        self.ph_paths = dict()
+        for ph in self.phases:
+            print(ph)
+            pp = glob.glob(os.path.join(self.RESULTS_DIR, f"timings*ph{ph}_t3min0.01.json"))
+            print(pp)
+            paths = [p for p in glob.glob(os.path.join(self.RESULTS_DIR, f"timings*ph{ph}_t3min0.01.json")) if float(p[9]) in self.ks ]
+            self.ph_paths[ph] = paths
+
+    def _add_lineplot(self, plotter: MinTimingsPlotter, ph: float) -> None:
+        vs, tks = zip(*plotter.timings.items())
+        min_is, tk = zip(*tks)
+        tk = [x / np.pi for x in tk]
+        self.ax.plot(vs, tk, label="$\\phi={ph\\pi}$")
+
+    def generate_plot(self) -> None:
+        self.fig, self.ax = plt.subplots()
+        plotters = { ph: MinTimingsPlotter(ps, self.ks) for ph, ps in self.ph_paths.items() }
+        for ph, plotter in plotters.items():
+            self._add_lineplot(plotter, ph)
+        self.ax.set_xlabel("$v$", fontsize=16)
+        self.ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
+        self.ax.grid()
+        lbrace = "\\{"
+        rbrace = "\\}"
+        self.ax.set_title(
+            f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$"
+        )
+        self.ax.legend()
+        plt.ylim([self._ymin, self._ymax])
+
