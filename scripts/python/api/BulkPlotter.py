@@ -20,7 +20,7 @@ class BulkPlotter:
         self.CWD = os.path.abspath(os.path.dirname(__file__))
         self.PLOTS_DIR = os.path.join(self.CWD, '..', 'plots')
     
-    def plot(self, x_dim: str, y_dim: str, z_dim: Callable, filename: str='') -> None:
+    def plot(self, x_dim: str, y_dim: str, z_dim: Callable, filename: str='', tight_bar: bool=False) -> None:
         if filename == '':
             filename = f'bulk_plot_{x_dim}_{y_dim}.pdf'
         self.fig, self.ax = plt.subplots()
@@ -28,7 +28,9 @@ class BulkPlotter:
         xs = np.array(list(dict.fromkeys(xs)), dtype=np.float64)
         ys = np.array(list(dict.fromkeys(ys)), dtype=np.float64)
         zs = np.reshape(np.array(zs), shape=(len(ys), len(xs)))
-        z_min, z_max = zs.min(), zs.max() # Inefficient, inline reduction would be better
+        z_min, z_max = -1.0, 1.01
+        if tight_bar:
+            z_min, z_max = zs.min(), zs.max()
         c = self.ax.pcolormesh(xs, ys, zs, cmap='viridis', vmin=z_min, vmax=z_max, shading='nearest')
         self.ax.axis([min(xs), max(xs), min(ys), max(ys)])
         self.ax.set_xlabel(f"${x_dim}$")
