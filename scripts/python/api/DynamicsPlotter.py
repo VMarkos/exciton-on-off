@@ -28,7 +28,7 @@ class DynamicsPlotter:
 
     def plot_dynamics(self, filename: str='') -> None:
         if filename == '':
-            keys = ['t_0', 't_p', 'R', 'T_1', 'T_2']
+            keys = ['t_0', 't_p', 'R', 'T_1', 'T_2', 'detuning']
             sk = '_'.join(f"{k}{self.solver_kwargs[k]}" for k in keys)
             filename = f"evolution_over_k{'-'.join(map(str, self.kvs.keys()))}_{sk}.pdf"
         self.fig, self.ax = plt.subplots()
