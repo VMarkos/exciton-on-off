@@ -1139,27 +1139,292 @@
 		\label{fig:small times small R}
 	\end{figure}
 
+	In a similar fashion, in Figures~\ref{fig:R vs t_0 heatmaps} we observe that the same trend persists across all pulse sequences under consideration, i.e., population inversion is not possible only in the case of high proximity between the SQD and the MNP, with the exception of too short pulses, in which case population inversion actually takes place. In the same spirit as above, the intuition behind this is that for too brief pulses, the MNP induced field does not interfere with the population transfer process in the SQD.
+
 	\begin{figure}[!tb]
 		\centering\hfill
 		\begin{subfigure}[t]{0.48\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
-			\caption{}
+			\caption{$R\in[10,20]$ with a step of $\SI{0.5}{\nano\metre}$, and $t_0\in[0.7,12]$, with a step of $\SI{0.05}{\pico\second}$.}
 			\label{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 12}
 		\end{subfigure}\hfill
 		%
 		\begin{subfigure}[t]{0.48\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf}
-			\caption{}
+			\caption{$R\in[10,20]$ with a step of $\SI{0.05}{\nano\metre}$, and $t_0\in[0.7,6]$, with a step of $\SI{0.05}{\pico\second}$.}
 			\label{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 6}
 		\end{subfigure}\hfill
 		%%%%
-		\caption{}
+		\caption{Population difference at pulse end, $\Delta(2t_0)$ as a function of both interparticle distance, $R$, and pulse half--duration, $t_0$ for $k=2$, $v=0.35$ pulses. It is clear that, as expected, population inversion is possible so long as the MNP is not close to the SQD, as well as in very small time scales, as the MNP interference is not ``sensed'' by the SQD, confirming previous work \cite{Paspalakis2013ControlgEP}.}
 		\label{fig:heatmaps k 2 v 0.35}
 	\end{figure}
 
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v1.0_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=1$, $v=1.0$}
+			\label{fig:r t0 k 1 v 1.0}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.8_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=1$, $v=0.8$}
+			\label{fig:r t0 k 1 v 0.8}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.6_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=1$, $v=0.6$}
+			\label{fig:r t0 k 1 v 0.6}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.45_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=2$, $v=0.45$}
+			\label{fig:r t0 k 2 v 1.0}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.3_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=2$, $v=0.30$}
+			\label{fig:r t0 k 2 v 0.30}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.25_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=2$, $v=.25$}
+			\label{fig:r t0 k 2 v 0.25}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.22_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=3$, $v=0.22$}
+			\label{fig:r t0 k 3 v 0.22}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk\_plot\_t\_0\_R\_bulk\_sol\_k3\_v0.2\_d[0.001]\_T\_1[800.0]\_T\_2[300.0]\_N[20]\_R[10.0, 20.5, 0.5]\_t\_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=3$, $v=0.20$}
+			\label{fig:r t0 k 3 v 0.20}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.18_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=3$, $v=0.18$}
+			\label{fig:r t0 k 3 v 0.18}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.151_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=4$, $v=0.151$}
+			\label{fig:r t0 k 4 v 0.151}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.145_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=4$, $v=0.145$}
+			\label{fig:r t0 k 4 v 0.145}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.139_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=4$, $v=0.139$}
+			\label{fig:r t0 k 4 v 0.139}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk\_plot\_t\_0\_R\_bulk\_sol\_k5\_v0.115\_d[0.001]\_T\_1[800.0]\_T\_2[300.0]\_N[20]\_R[10.0, 20.5, 0.5]\_t\_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=5$, $v=0.115$}
+			\label{fig:r t0 k 5 v 0.115}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.11_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf}
+			\caption{$k=5$, $v=0.110$}
+			\label{fig:r t0 k 5 v 0.110}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.32\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk\_plot\_t\_0\_R\_bulk\_sol\_k5\_v0.105\_d[0.001]\_T\_1[800.0]\_T\_2[300.0]\_N[20]\_R[10.0, 20.5, 0.5]\_t\_0[0.7, 12.05, 0.05].pdf}
+			\caption{$k=5$, $v=0.105$}
+			\label{fig:r t0 k 5 v 0.105}
+		\end{subfigure}\hfill
+		%%%%%%%%%%%%%%%%%%%%%%%%
+		\caption{Population difference at the end of the pulse, $\Delta(2t_0)$, as a function of both $R$ and $t_0$. In all cases results are essentially identical, verifying the same trend of population inversion being possible whenever the two particles are away or the pulse is short enough to ``hide'' the MNP from the SQD.}
+		\label{fig:R vs t_0 heatmaps}
+	\end{figure}
+	%
+	%
+	%
+	\subsection{Varying Detuning}\label{subsec:Varying-Detuning}
+	%
+	So far, we have explored the case of no higher order interference between the SQD and the MNP, which coincides with a simple two--level system, in which case we obtain the expected results and have gradually proceeded to introduce decays in the form of spontaneous emission and dephasing, and then take into account any interference of the MNP induced field with the SQD. In all that, detuning has been kept constant and null, so now we proceed to investigate how detuning affects the generation of the exciton state in the SQD in the presence of the MNP.
 	
+	At first, we explore some specific cases for detuning, as shown in Figures~\ref{fig:some detuning values}. There, for $R=\SI{80}{\nano\metre}$, i.e., $G\approx0$, we observe a typical behavior for a two level system (with or without decays, since we are at a significantly lower time scale), where larger detuning makes population inversion impossible, while smaller values of detuning do not affect it. Also, compared to Figures~\ref{fig:with g with decays}, \ref{fig:no g no decays}, \ref{fig:no g with decays}, and \ref{fig:no g}, we observe here that the corresponding curves' order with respect to the pulse configuration in terms of $k$ and $v$ is more persistent across various values of detuning. This should be expected up to some extent, since the polar angle is directly proportional (modulo a cotangent) to the detuning, $\delta$, and, hence, the corresponding pulse envelope is also directly affected by changes in detuning in the same way.
+	
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+			\label{fig:delta 0.01}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.05.pdf}
+			\caption{$\delta=\SI{0.05}{\per\pico\second}$}
+			\label{fig:delta 0.05}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.1.pdf}
+			\caption{$\delta=\SI{0.1}{\per\pico\second}$}
+			\label{fig:delta 0.1}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.5.pdf}
+			\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+			\label{fig:delta 0.5}
+		\end{subfigure}\hfill
+		%%%%%%%%%%%%%%%
+		\caption{Population difference for $R=\SI{80}{\nano\metre}$ and $t_0=\SI{11.5}{\pico\second}$ for various values of detuning. As expected, in the absence of any interference from the MNP induced field, larger values of detuning result to no population inversion at the end of the pulse.}
+		\label{fig:some detuning values}
+	\end{figure}
+
+	Next, we explore how moving the MNP closer the SQD affects population inversion. In Figures~\ref{fig:some detuning values R 20} we present the effect of detuning in population inversion for $R=\SI{20}{\nano\metre}$ and $R=\SI{15}{\nano\metre}$ which appears to be insignificant compared to $R\to\infty$. This is expected, base on Figures~\ref{fig:R vs t_0 heatmaps}, since for values of $R$ beyond $\SI{13}{\nano\metre}$ population inversion is not affected by interparticle distance. For smaller values of $R$, e.g., $R=\SI{11}{\nano\metre}$ (Figs.~\ref{fig:some detuning values R 11}) we observe that population inversion is unattainable in all cases, regardless of the value of detuning. Also, as discussed above, we observe the same ``ordering'' pattern with respect to the configuration of the optimal pulse sequences, which, as discussed above, is induced by the direct dependence of the pulse shape to detuning.
+	
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+			\label{fig:delta 0.01 r 20}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.05.pdf}
+			\caption{$\delta=\SI{0.05}{\per\pico\second}$}
+			\label{fig:delta 0.05 r 20}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.1.pdf}
+			\caption{$\delta=\SI{0.1}{\per\pico\second}$}
+			\label{fig:delta 0.1 r 20}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.5.pdf}
+			\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+			\label{fig:delta 0.5 r 20}
+		\end{subfigure}\hfill
+		%%%%%%%%%%%%%%%
+		\caption{Population difference for $R=\SI{20}{\nano\metre}$ and $t_0=\SI{11.5}{\pico\second}$ for various values of detuning. As expected, in the absence of any interference from the MNP induced field, larger values of detuning result to no population inversion at the end of the pulse. Compared to Figures~\ref{fig:some detuning values}, no significant difference is observed regarding population inversion at the end of the pulse.}
+		\label{fig:some detuning values R 20}
+	\end{figure}
+
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+			\label{fig:delta 0.01 r 15}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.05.pdf}
+			\caption{$\delta=\SI{0.05}{\per\pico\second}$}
+			\label{fig:delta 0.05 r 15}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.1.pdf}
+			\caption{$\delta=\SI{0.1}{\per\pico\second}$}
+			\label{fig:delta 0.1 r 215}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.5.pdf}
+			\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+			\label{fig:delta 0.5 r 15}
+		\end{subfigure}\hfill
+		%%%%%%%%%%%%%%%
+		\caption{Population difference for $R=\SI{15}{\nano\metre}$ and $t_0=\SI{11.5}{\pico\second}$ for various values of detuning. As expected, in the absence of any interference from the MNP induced field, larger values of detuning result to no population inversion at the end of the pulse. Compared to Figures~\ref{fig:some detuning values}, there are observable differences, as for larger values of detuning population inversion appears to be impossible.}
+		\label{fig:some detuning values R 15}
+	\end{figure}
+
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+			\label{fig:delta 0.01 r 11}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.05.pdf}
+			\caption{$\delta=\SI{0.05}{\per\pico\second}$}
+			\label{fig:delta 0.05 r 11}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.1.pdf}
+			\caption{$\delta=\SI{0.1}{\per\pico\second}$}
+			\label{fig:delta 0.1 r 11}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf}
+			\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+			\label{fig:delta 0.5 r 11}
+		\end{subfigure}\hfill
+		%%%%%%%%%%%%%%%
+		\caption{Population difference for $R=\SI{11}{\nano\metre}$ and $t_0=\SI{11.5}{\pico\second}$ for various values of detuning. As expected, in the absence of any interference from the MNP induced field, larger values of detuning result to no population inversion at the end of the pulse. Compared to Figures~\ref{fig:some detuning values}, population inversion is not possible in no case, given the high proximity between the MNP and the SQD.}
+		\label{fig:some detuning values R 11}
+	\end{figure}
 	%
 	%
 	%
