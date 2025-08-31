@@ -11,9 +11,10 @@ from matplotlib import pyplot as plt
 plt.style.use("thesis.mplstyle")
 
 class BulkPlotter:
-    def __init__(self, bulk_path: str) -> None:
+    def __init__(self, bulk_path: str, units: list[str]) -> None:
         with open(bulk_path, 'r') as file:
             self.bulk_res = json.load(file)
+        self.units = units
         self._id: str = os.path.basename(bulk_path)[:-5]
         self.fig = None
         # Globals
@@ -22,7 +23,7 @@ class BulkPlotter:
     
     def plot(self, x_dim: str, y_dim: str, z_dim: Callable, filename: str='', tight_bar: bool=False) -> None:
         if filename == '':
-            filename = f'bulk_plot_{x_dim}_{y_dim}.pdf'
+            filename = f'bulk_plot_{x_dim}_{y_dim}_{self._id}.pdf'
         self.fig, self.ax = plt.subplots()
         xs, ys, zs = zip(*((*self._extract_dims(k, x_dim, y_dim), z_dim(v)) for k, v in self.bulk_res.items() ))
         xs = np.array(list(dict.fromkeys(xs)), dtype=np.float64)
@@ -31,10 +32,10 @@ class BulkPlotter:
         z_min, z_max = -1.0, 1.01
         if tight_bar:
             z_min, z_max = zs.min(), zs.max()
-        c = self.ax.pcolormesh(xs, ys, zs, cmap='viridis', vmin=z_min, vmax=z_max, shading='nearest')
-        self.ax.axis([min(xs), max(xs), min(ys), max(ys)])
-        self.ax.set_xlabel(f"${x_dim}$")
-        self.ax.set_ylabel(f"${y_dim}$")
+        c = self.ax.pcolormesh(xs, ys, zs, cmap='viridis', vmin=z_min, vmax=z_max, shading='nearest', edgecolor='face')
+        self.ax.axis([min(xs), max(xs),  min(ys), max(ys)])
+        self.ax.set_xlabel(f"${x_dim}\ ({self.units[0]})$")
+        self.ax.set_ylabel(f"${y_dim}\ ({self.units[1]})$")
         self.fig.colorbar(c, ax=self.ax)
         save_path = os.path.join(self.PLOTS_DIR, filename)
         self.fig.savefig(save_path)
@@ -42,7 +43,8 @@ class BulkPlotter:
 
     def _extract_dims(self, b_id: str, *dims) -> tuple[float]:
         args = self._id_to_args(b_id)
-        return tuple(v for k, v in args.items() if k in dims)
+        return tuple(args[d] for d in dims)
+        # return tuple(v for k, v in args.items() if k in dims)
 
     def _id_to_args(self, b_id: str) -> dict[str, float]:
         args_str = b_id.split('_')

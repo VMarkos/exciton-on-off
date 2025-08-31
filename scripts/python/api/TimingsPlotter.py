@@ -8,6 +8,8 @@ import itertools as it
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
+from fractions import Fraction
+
 plt.rcParams["text.usetex"] = True
 
 class TimingsPlotter:
@@ -60,7 +62,7 @@ class TimingsPlotter:
             )
         ax.grid()
         ax.set_xlabel("$v$", fontsize=16)
-        ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
+        ax.set_ylabel("$\\tau/\\pi$", fontsize=16)
         ax.set_title(f"Candidate Optimal Timings for $k={self.k}$")
         ax.legend()
 
@@ -134,7 +136,7 @@ class MinTimingsPlotter(TimingsPlotter):
         ax.grid()
         ax.plot(vs, tk, label="$\\min T_k$")
         ax.set_xlabel("$v$", fontsize=16)
-        ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
+        ax.set_ylabel("$\\tau/\\pi$", fontsize=16)
         lbrace = "\\{"
         rbrace = "\\}"
         ax.set_title(
@@ -171,7 +173,7 @@ class MinTimingsPlotter(TimingsPlotter):
         """
         ax.grid()
         ax.set_xlabel("$v$", fontsize=16)
-        ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
+        ax.set_ylabel("$\\tau/\\pi$", fontsize=16)
         lbrace = "\\{"
         rbrace = "\\}"
         ax.set_title(
@@ -185,41 +187,47 @@ class BulkMinTimingsPlotter(TimingsPlotter):
         self.ks = ks
         self.phases = phases
         self._ymin = -0.1
-        self._ymax = 20.0
+        self._ymax = 10.0
         # Globals
         self.CWD = os.path.abspath(os.path.dirname(__file__))
-        self.RESULTS_DIR = os.path.join(self.CWD, 'results')
+        self.RESULTS_DIR = os.path.join(self.CWD, '..', 'results')
         # Compute min timings
         self._load_results()
 
     def _load_results(self) -> None:
         self.ph_paths = dict()
         for ph in self.phases:
-            print(ph)
             pp = glob.glob(os.path.join(self.RESULTS_DIR, f"timings*ph{ph}_t3min0.01.json"))
-            print(pp)
-            paths = [p for p in glob.glob(os.path.join(self.RESULTS_DIR, f"timings*ph{ph}_t3min0.01.json")) if float(p[9]) in self.ks ]
+            paths = sorted([p for p in glob.glob(os.path.join(self.RESULTS_DIR, f"timings*ph{ph}_t3min0.01.json")) if float(os.path.basename(p)[9]) in self.ks ])
+            print(ph, paths)
             self.ph_paths[ph] = paths
 
-    def _add_lineplot(self, plotter: MinTimingsPlotter, ph: float) -> None:
+    def _add_lineplot(self, plotter: MinTimingsPlotter, ph: float, linestyle: tuple[int, tuple[int, int]]) -> None:
         vs, tks = zip(*plotter.timings.items())
         min_is, tk = zip(*tks)
         tk = [x / np.pi for x in tk]
-        self.ax.plot(vs, tk, label="$\\phi={ph\\pi}$")
+        enum, denom = Fraction(ph).as_integer_ratio()
+        pi_frac = f"\\pi/{denom}" if enum == 1 else f"{enum}\\pi/{denom}"
+        label = "0.0" if ph == 0.0 else "\pi" if ph == 1.0 else pi_frac
+        self.ax.plot(vs, tk, label=f"$\\phi={label}$", linestyle=linestyle)
 
     def generate_plot(self) -> None:
         self.fig, self.ax = plt.subplots()
         plotters = { ph: MinTimingsPlotter(ps, self.ks) for ph, ps in self.ph_paths.items() }
-        for ph, plotter in plotters.items():
-            self._add_lineplot(plotter, ph)
+        n_phases = len(self.phases)
+        linestyles = [ (3 * i, (3, (n_phases - 1) *  3)) for i in range(n_phases) ]
+        for (ph, plotter), ls in zip(plotters.items(), linestyles):
+            self._add_lineplot(plotter, ph, ls)
         self.ax.set_xlabel("$v$", fontsize=16)
-        self.ax.set_ylabel("$\\tau/\\hbar\\pi$", fontsize=16)
+        self.ax.set_ylabel("$\\tau/\\pi$", fontsize=16)
         self.ax.grid()
         lbrace = "\\{"
         rbrace = "\\}"
         self.ax.set_title(
             f"Optimal Timings for $k\\in {lbrace}{','.join(map(str, self.ks))}{rbrace}$"
         )
-        self.ax.legend()
+        leg = self.ax.legend()
+        for l in leg.get_lines():
+            l.set_linestyle('--')
         plt.ylim([self._ymin, self._ymax])
 

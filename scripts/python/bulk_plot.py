@@ -19,8 +19,16 @@ def prepare_parser() -> ArgumentParser:
         "--dimensions",
         nargs=2,
         type=str,
-        default=['R', 't_0'],
-        help="Dimensions for the 'x' and 'y' axes of the bulk plot. Default value: ['R', 't_0']."
+        default=['t_0', 'R'],
+        help="Dimensions for the 'x' and 'y' axes of the bulk plot. Default value: ['t_0', 'R']."
+    )
+    parser.add_argument(
+        "-us",
+        "--units",
+        nargs=2,
+        type=str,
+        default=['ps', 'nm'],
+        help="Units to be used for the x and y dimensions - utilised in axes labels. Default value: ['ps', 'nm']."
     )
     return parser
 
@@ -33,7 +41,7 @@ def main():
     RESULTS_DIR = os.path.join(CWD, 'results')
     bulk_path = os.path.join(RESULTS_DIR, fname)
     z = lambda b: b['delta'][-1]
-    plotter = BulkPlotter(bulk_path)
+    plotter = BulkPlotter(bulk_path, args['units'])
     plotter.plot(x, y, z)
 
 if __name__ == "__main__":

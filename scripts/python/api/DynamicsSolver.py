@@ -230,8 +230,9 @@ class DynamicsSolver:
     def plot(self, n_t: int = 200) -> None:
         t = self.sol.t
         y = self.sol.y
-        plt.plot(t, 0.5 * (1 + np.real(y[0])), label="$\\rho_{00}(\\tau)$")
-        plt.plot(t, 0.5 * (1 - np.real(y[0])), label="$\\rho_{11}(\\tau)$")
+        plt.plot(t, np.real(y[0]), label="$\\Delta(t)$")
+        # plt.plot(t, 0.5 * (1 + np.real(y[0])), label="$\\rho_{00}(\\tau)$")
+        # plt.plot(t, 0.5 * (1 - np.real(y[0])), label="$\\rho_{11}(\\tau)$")
         plt.grid()
         plt.legend()
         plt.title("SQD-MNP Dynamics Evolution")
