@@ -1,0 +1,44 @@
+% !TeX spellcheck = en_US
+\documentclass[a4paper, 10pt]{report}
+
+\input{local_definitions.tex}
+
+\begin{document}
+	%
+	\chapter{Conclusions}\label{chap:Conclusions}
+	%
+	In this final chapter we summarize our findings and point towards possible future directions based on work conducted throughout this thesis.
+	%
+	%
+	%
+	\section{Discussion}\label{sec:Discussion}
+	%
+	This thesis explored a new technique for the efficient generation of the exciton state in a coupled semiconductor quantum dot--metal nanoparticle system, using specifically designed ``on--off'' electromagnetic pulses \cite{Stefanatos2019SpeedingUA}. The work followed and expanded upon an approach previously presented in \cite{Stefanatos2019SpeedingUA} for a two--level system with detuning control, serving as a tutorial for the core methodology before applying it to the more complex quantum dot-nanoparticle system.
+	
+	The primary goal was to achieve efficient, controlled population transfer from the ground state to the exciton state of the quantum dot in the presence of the nanoparticle. The efficiency of the proposed scheme was investigated for different pulse sequences and varying distances between the quantum dot and the metal nanoparticle.
+	
+	A modified version of the Roland-Cerf protocol was formalized as an optimal control problem to achieve minimum duration. Through the application of the Pontryagin Maximum Principle proved that the optimal control function takes on a ``bang-bang'' shape, where the pulses are either at their maximum or minimum values (``on'' or ``off''), confirming previous work \cite{Stefanatos2019SpeedingUA}. This led to a set of transcendental equations for the optimal timing of the pulses.
+	
+	The methodology was then applied to the SQD--MNP (semiconductor quantum dot--metal nanoparticle) system. The thesis derived the system's dynamics and the optimal timings for the ``on-off'' pulses, dropping non--linearities and decays at first to verify the validity o the derived pulses and then proceeded to apply the derived optimal pulses to the original system dynamics. Numerical results were included to support the theoretical derivations, showing the optimal timings for various parameter values, such as different maximum pulse values, interparticle distance and detuning.
+	
+	The successful application of the modified Roland-Cerf protocol to this specific physical system provides a additional method for efficiently generating the exciton state, which is crucial for quantum technology applications. In particular, we have proved that the presented methodology is relatively robust under strong interference from the MNP and, in particular, comparable with other similar methodologies presented in past work \cite{Paspalakis2013ControlgEP}.
+	%
+	%
+	%
+	\section{Future Work}\label{sec:Future-Work}
+	%
+	Future work could consider several directions, some of which are discussed below.
+	
+	\paragraph{Experimental Implementation.} The current work is primarily theoretical and numerical. A crucial next step would be to experimentally realize the proposed SQD-MNP system and the ``bang-bang'' pulse sequences. This would involve fabricating the coupled quantum dot-metal nanoparticle structure with precise control over the inter-particle distance, generating the ``on-off'' electromagnetic pulses with the exact timings and amplitudes predicted by the theory, and using spectroscopic methods to measure the population transfer efficiency. The comparison of experimental results with numerical simulations would validate the theoretical model and provide insights into real-world complexities.
+	
+	\paragraph{Additional Complexity.} The thesis considered a specific system and certain interactions. Future work could extend the methodology to more complex scenarios, such as multi-level systems to explore population transfer to higher excited states or to a superposition of states. It would also be valuable to investigate the effects of different metal nanoparticles (e.g., gold nanorods, silver nanocubes) or other plasmonic structures that might offer different interaction strengths. A more in-depth study could also include other sources of decoherence, such as dephasing due to environmental noise, and devise control strategies to mitigate these effects.
+	
+	\paragraph{Applications to Quantum Computing.} The methodology presented could be generalized to other quantum control problems beyond population transfer. For instance, a similar optimal control approach could be used to design and implement elementary quantum logic gates within the SQD-MNP system, which is a fundamental requirement for quantum computing. Furthermore, it would be interesting to explore the ``bang-bang'' control in the strong coupling regime where the exciton and plasmon states hybridize, forming new quasiparticles known as exciton-polaritons.
+	
+	\paragraph{Further Exploration and Analysis.} While we have presented a thorough analysis of the design of the optimal pulse sequences for all cases of interest, there are still some theoretical aspects that can be further explored. To begin with, while present in the formulation of system dynamics, pulse chirp has been absent from any numerical solutions presented, mostly for simplicity. Nevertheless, previous work \cite{Stefanatos2022EfficientEG} has shown the symmetry breaking occurring due to the introduction of chirped pulses on the SQD--MNP system. Also, partial results for a simple linear chirp filter with negative chirp coefficient\footnote{Since the system is driven from $\theta_i\approx\pi$ to $\theta_f\approx0$, a linear chirp of the form $\dot\phi (t)=c(t-t_0)$ should have a negative coefficient $c$, hence a negative chirp coefficient, as it has been also discussed in \cite{Stefanatos2022EfficientEG}.} that have not been included in this report show similar behavior in our case too.
+	
+	Another interesting direction, would be to incorporate any non--linearities in the derivation of the optimal pulses. As discussed before, while we have derived optimal pulses for s (linear) two level system without decays, we have applied those directly onto a non--linear system with decays, hence the pulses might be theoretically sub--optimal. To further investigate that, one might follow an approach as in \cite{Hall2015} or \cite{Pu2007AdiabaticCF}, trying to incorporate the non--linearities induced by the presence of the metal nanoparticle directly into the derivation of the optimal pulse sequence.
+	%
+	%
+	%
+\end{document}

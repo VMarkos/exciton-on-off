@@ -6,7 +6,24 @@
 	%
 	\chapter{Introduction}\label{chap:Introduction}
 	%
-	\edcom{Some introductory comments about the importance of quantum control in quantum computing\ldots}
+	\section{Motivation}\label{Motivation}
+	The field of quantum technologies has seen rapid advancements, with significant focus on harnessing the unique properties of quantum systems for applications such as quantum computing, quantum communication, and quantum sensing. A promising platform for these technologies is the coupled **semiconductor quantum dot (SQD) and metal nanoparticle (MNP) system**. The SQD acts as a two-level system, or a quantum bit, whose exciton state can be manipulated, while the MNP provides a strong local electromagnetic field that can enhance and control the dynamics of the quantum dot.
+	
+	To fully exploit the advantages of this hybrid system, a crucial challenge lies in achieving an efficient and controlled population transfer from the ground state to the exciton state of the quantum dot. This process, often referred to as exciton state generation, is the fundamental building block for a wide range of quantum operations. Previous studies have explored various quantum control methods to address this problem, with particular emphasis on the role of the inter-particle distance between the quantum dot and the nanoparticle.
+	
+	This thesis presents a novel approach to this problem by exploring a new technique for exciton state generation using a sequence of specifically designed ``on-off'' electromagnetic pulses. The core methodology frames the problem as an \textit{optimal control problem} with the objective of minimizing the duration of the population transfer. By applying the \textit{Pontryagin Maximum Principle}, the thesis demonstrates that the optimal pulse sequence is of a "bang-bang" nature, where the pulses are either at their maximum or minimum values. This theoretical framework provides a clear path to deriving the optimal timing for these pulses, considering both the ideal case and the more realistic scenario with non-linearities and decay processes.
+	
+	The central contribution of this work is the successful application of this robust optimal control protocol to the specific physical system of a coupled SQD-MNP. The research provides theoretical derivations and numerical results for the optimal pulse timings, offering a valuable and practical method for achieving high-efficiency exciton state generation, which is essential for the future development of quantum information processing based on this platform.
+	%
+	%
+	%
+	\section{Research Questions}\label{sec:Research Questions}
+	%
+	\tbc
+	%
+	%
+	%
+	
 	Quantum control acts as the ``nervous system'' of a quantum computer, translating classical instructions into precise quantum manipulations and actively protecting the delicate quantum information from degradation. Indeed, quantum control plays a central role in several parts in quantum computing, which could be split into six broad categories as follows:
 	\begin{enumerate*}[label=(\roman*)]
 		\item maximizing coherence or, equivalently, minimizing decoherence of a quantum system;
