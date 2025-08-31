@@ -17,19 +17,20 @@
 \contentsline {subsection}{\numberline {3.2.3}Computing $u$}{14}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{22}{subsection.3.2.4}%
 \contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{30}{subsection.3.2.5}%
-\contentsline {section}{\numberline {3.3}Summarizing}{31}{section.3.3}%
+\contentsline {section}{\numberline {3.3}Summarizing}{36}{section.3.3}%
 \contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{38}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{38}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{46}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{47}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{46}{subsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{49}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{53}{subsection.4.2.3}%
 \contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{56}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And Decays}{57}{subsection.4.3.1}%
-\contentsline {chapter}{\numberline {5}Conclusions}{58}{chapter.5}%
-\contentsline {chapter}{Appendix}{60}{section*.15}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{61}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Python Scripts}{82}{appendix.a.B}%
-\contentsline {section}{\numberline {B.1}Utility Scripts}{82}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{91}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{95}{appendix.a.C}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{56}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{58}{subsection.4.3.2}%
+\contentsline {chapter}{\numberline {5}Conclusions}{61}{chapter.5}%
+\contentsline {chapter}{Appendix}{63}{section*.19}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{64}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{85}{appendix.a.B}%
+\contentsline {section}{\numberline {B.1}Utility Scripts}{85}{section.a.B.1}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{95}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{99}{appendix.a.C}%

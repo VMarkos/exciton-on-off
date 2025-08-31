@@ -5,6 +5,32 @@ import os
 import numpy as np
 from argparse import ArgumentParser, ArgumentTypeError
 
+
+def _init_d_plot_kwargs() -> tuple[dict, dict]:
+    detuning = 0.01
+    chirp = lambda _: 0.0
+    int_chirp = lambda _: 0.0
+    theta_f = np.atan(0.1)
+    theta_i = np.pi - theta_f
+    theta_kwargs = {
+        "detuning": detuning,
+        "chirp": int_chirp,
+        "theta_i": theta_i,
+        "theta_f": theta_f,
+    }
+    solver_kwargs = {
+        "detuning": detuning,
+        "chirp": chirp,
+        "T_1": 0.8e3,
+        "T_2": 0.3e3,
+        "N": 20,
+        "R": 80,
+        "t_0": 11.5,
+        "t_p": 11.5,
+    }
+    return theta_kwargs, solver_kwargs
+
+
 def extended_float(x):
     if x == "inf":
         return np.inf
@@ -16,10 +42,12 @@ def extended_float(x):
         raise ArgumentTypeError(f"{x} is not a floating point literal!")
     return x
 
+
 def load_timings(path) -> dict:
     with open(path, "r") as file:
         timings = {float(k[:5]): v for k, v in json.load(file).items()}
     return timings
+
 
 def prepare_timings_parser() -> ArgumentParser:
     """Terminal argument parser for timings-related scripts."""

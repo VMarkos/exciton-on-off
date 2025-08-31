@@ -1,4 +1,4 @@
-\usepackage{afterpage, amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, colortbl, csvsimple-l3, esvect, extarrows, listings, longtable, makecell, mathtools, pdflscape, siunitx, stackengine, subcaption, tabularx, tcolorbox, tikz, xcolor, xfrac}
+\usepackage{afterpage, amsmath, amsthm, amssymb, atbegshi, bm, booktabs, cancel, collcell, colortbl, csvsimple-l3, esvect, extarrows, intcalc, listings, longtable, makecell, mathtools, parskip, pdflscape, siunitx, stackengine, subcaption, tabularx, tcolorbox, tikz, xcolor, xfrac}
 \usepackage[toc, page]{appendix}
 \usepackage[inline]{enumitem}
 \usepackage{tcolorbox}
@@ -33,12 +33,15 @@
 \newcommand{\legendrule}[1]{{\color{#1}\rule[0.1ex]{1em}{1ex}}}
 
 \newcommand{\csvltbrtimings}[3]{%
-	\captionof{table}{#1}\label{#2}%
+	\captionof{table}{#1 Full results available at \url{#3}.}\label{#2}%
 	\csvreader[%
 	longtable=*{5}{l},%
 	table head=\toprule $v$ & $\tau_1$ & $\tau_2$ & $\tau_3$ & $T_k$ \\\midrule\endhead\multicolumn{5}{r}{{{\scriptsize \textit{ Continued on next page\ldots}}}} \\ \endfoot\bottomrule \endlastfoot,%
 	late after line=\csvifoddrow{\\}{\\\rowcolor{gray!15}},%
 	before reading={\catcode`\#=12},after reading={\catcode`\#=6},%
+	filter expr={%
+		test{\ifnumequal{\intcalcMod{\thecsvinputline}{10}}{1}}%
+		},%
 	]%
 	{#3}{1=\ColOne, 2=\ColTwo, 3=\ColThree, 4=\ColFour, 5=\ColFive}%
 	{\ColOne & \ColTwo & \ColThree & \ColFour & \ColFive}%
@@ -268,6 +271,13 @@
 \numberwithin{equation}{chapter}
 
 \tikzstyle{every picture}+=[remember picture,inner xsep=0,inner ysep=0.25ex]%
+
+%%%% Blank page command
+\newcommand\blankpage{%
+	\null
+	\thispagestyle{empty}%
+	\addtocounter{page}{-1}%
+	\newpage}
 
 %%%% Editor's commands %%%%
 \newcommand{\edcom}[1]{{\sf \par{\color{red}$>>>$ #1}}}

@@ -12,6 +12,7 @@ from utils import Interval
 
 plt.style.use("thesis.mplstyle")
 
+
 class PolarAngle:
     def __init__(
         self,

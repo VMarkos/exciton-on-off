@@ -12,30 +12,32 @@ from utils import load_timings
 from api.DynamicsSolver import DynamicsSolver
 from api.PolarAngle import PolarAngle
 
+
 def prepare_parser() -> ArgumentParser:
     parser = ArgumentParser()
     parser.add_argument(
-        '-d',
-        '--detuning',
+        "-d",
+        "--detuning",
         type=float,
         default=0.001,
         help="Detuning value in ps^(-1). Default value: 0.001 ps^(-1)",
     )
     parser.add_argument(
-        '-R',
-        '--R',
+        "-R",
+        "--R",
         type=float,
         default=80,
         help="Interparticle distance in nm. Default value: 80 nm.",
     )
     parser.add_argument(
-        '-t0',
-        '--t_0',
+        "-t0",
+        "--t_0",
         type=float,
         default=11.5,
         help="Pulse duration in ps. Default value: 11.5 ps",
     )
     return parser
+
 
 def main():
     CWD = os.path.abspath(os.path.dirname(__file__))
@@ -50,13 +52,15 @@ def main():
     timings = all_timings[v]
     parser = prepare_parser()
     args = vars(parser.parse_args())
-    detuning = args['detuning']
+    detuning = args["detuning"]
     # chirp = lambda t: -2.4 * (t - 11.5)
     # int_chirp = lambda t: -1.2 * (t - 11.5) ** 2
     chirp = lambda _: 0.0
     int_chirp = lambda _: 0.0
     # theta = lambda _: 0.0
-    theta = PolarAngle(timings[:3], k, v, timings[3], theta_i, theta_f, detuning, int_chirp)
+    theta = PolarAngle(
+        timings[:3], k, v, timings[3], theta_i, theta_f, detuning, int_chirp
+    )
     # envelope = lambda t: 1.0 / np.cosh((t - 11.5) / 1.5)
     solver = DynamicsSolver(
         theta=theta,
@@ -64,9 +68,9 @@ def main():
         detuning=detuning,
         T_1=0.8e3,
         T_2=0.3e3,
-        R=args['R'],
-        t_0=args['t_0'],
-        t_p=args['t_0'],
+        R=args["R"],
+        t_0=args["t_0"],
+        t_p=args["t_0"],
     )  # everything else is default
     total_duration = 2 * solver.t_0
     t_span = (0.0, total_duration)

@@ -4,31 +4,8 @@ import numpy as np
 from argparse import ArgumentParser
 
 from api.DynamicsPlotter import DynamicsPlotter
-from utils import extended_float
+from utils import extended_float, _init_d_plot_kwargs
 
-def _init() -> tuple[dict, dict]:
-    detuning = 0.01
-    chirp = lambda _: 0.0
-    int_chirp = lambda _: 0.0
-    theta_f = np.atan(0.1)
-    theta_i = np.pi - theta_f
-    theta_kwargs = {
-        'detuning': detuning,
-        'chirp': int_chirp,
-        'theta_i': theta_i,
-        'theta_f': theta_f,
-    }
-    solver_kwargs = {
-        'detuning': detuning,
-        'chirp': chirp,
-        'T_1': 0.8e3,
-        'T_2': 0.3e3,
-        'N': 20,
-        'R': 80,
-        't_0': 11.5,
-        't_p': 11.5,
-    }
-    return theta_kwargs, solver_kwargs
 
 def _get_kvs(ks: list[int]) -> dict[int, list[float]]:
     KVS = {
@@ -42,7 +19,8 @@ def _get_kvs(ks: list[int]) -> dict[int, list[float]]:
         # 7: [],
         # 8: [],
     }
-    return { k: KVS[k] for k in ks }
+    return {k: KVS[k] for k in ks}
+
 
 def prepare_parser() -> ArgumentParser:
     parser = ArgumentParser()
@@ -59,7 +37,7 @@ def prepare_parser() -> ArgumentParser:
         "--R",
         type=float,
         default=80,
-        help="Interparticle distance, R, between the SQD and the MNP in nm. Default value: 80 nm."
+        help="Interparticle distance, R, between the SQD and the MNP in nm. Default value: 80 nm.",
     )
     parser.add_argument(
         "-T1",
@@ -96,18 +74,30 @@ def prepare_parser() -> ArgumentParser:
         default=0.01,
         help="Detuning of the external field with the SQD-MNP system in ps^(-1). Default value: 0.01",
     )
+    parser.add_argument(
+        "-env",
+        "--envelopes",
+        type=bool,
+        default=False,
+        help="Boolean flag on whether to plot pulse envelopes or instead of time populations. Default value: False.",
+    )
     return parser
+
 
 def main():
     parser = prepare_parser()
     args = vars(parser.parse_args())
     ks = args["ks"]
-    s_args = { a: v for a, v in args.items() if a != 'ks' }
+    s_args = {a: v for a, v in args.items() if a not in {"ks", "envelopes"}}
     kvs = _get_kvs(ks)
-    theta_kwargs, solver_kwargs = _init()
+    theta_kwargs, solver_kwargs = _init_d_plot_kwargs()
     solver_kwargs.update(s_args)
     plotter = DynamicsPlotter(kvs, theta_kwargs, solver_kwargs)
-    plotter.plot_dynamics()
+    if args["envelopes"]:
+        plotter.plot_envelopes()
+    else:
+        plotter.plot_dynamics()
+
 
 if __name__ == "__main__":
     main()

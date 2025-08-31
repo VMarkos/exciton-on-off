@@ -879,22 +879,57 @@
 	\begin{figure}[!tb]
 		\centering
 		\input{assets/u_theta_shapes.tex}
-		\caption{The shape of the optimal pulse sequence, $u(\tau)$, (above) and the time evolution of the polar angle, $\theta(\tau)$, (below) in the rescaled time frame.}
+		\caption{The shape of the optimal pulse sequence, $u(\tau)$, (above) and the time evolution of the polar angle, $\theta(\tau)$, (below) in the rescaled time frame in the case of $k=7$ intermediate ``off'' pulses.}
 		\label{fig:sys theta as a step function}
 	\end{figure}
 	%
 	\ednote{Add figures about the time evolution of the polar angle in both rescaled and original time frames.}
-	Before we close this section, we shall explore the effect of the Rabi frequency's complex phase, $\varphi$, to the shape of the optimal timings. In Figure~\ref{fig:sqd optimal timings phase dependence} we present optimal timings for $k=\in\{1,2,3,4,5\}$ and $\varphi\in\mn{0,\frac{\pi}{4},\frac{\pi}{2}}$ \ednote{check which other values to include for the Rabi phase!}.
+	Before we close this section, we shall briefly explain the effect of the Rabi frequency's complex phase, $\varphi$, to the shape of the optimal timings in our case. In Figure~\ref{fig:sqd optimal timings phase dependence} we present indicative optimal timings for $k\in\{1,2,3\}$ and $\varphi\in\mn{0,\frac{\pi}{4},\frac{\pi}{2},\frac{3\pi}{4},\pi}$. The abrupt jumps for smaller values of $v$ are expected to vanish as we consider larger values of $k$, as shown in Section~\ref{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}, while, as we shall see in the sequel, in our case $\varphi$ is small and approximately zero, hence we shall use the optimal timings derived for $\varphi=0$ to construct our pulses\footnote{As it will be shown next, this makes no observable difference for the generation of the exciton state, where this is possible.}.
+	
+	\begin{figure}[!tb]
+		\centering
+		\includegraphics[width=0.7\textwidth]{./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.pdf}
+		\caption{Optimal timings (in rescaled time, $\tau$) for various values of $\phi$ and $k$. The abrupt bumps in the cases of $\varphi=\frac{\pi}{4}$ and $\varphi=\frac{3\pi}{4}$ are expected to vanish with the consideration of larger values of $k$.}
+		\label{fig:sqd optimal timings phase dependence}
+	\end{figure}
+	
 	%
 	%
 	%
 	\section{Optimal Control Of The SQD--MNP System}\label{sec:Optimal Control Of The SQD--MNP System}
 	%
-	Having derived analytically the equations required to determine the optimal timings, we proceed to apply the derived pulses to the SQD--MNP system. \ednote{We should disucss hre about which cases we are going to explore and a brief structure of our subsequent analysis.}
+	Having derived analytically the equations required to determine the optimal timings, we proceed to apply the derived pulses to the SQD--MNP system. In all subsequent numerical examples, we will be assuming a CdSe-based SQD as in \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}, which correspond to the following numerical values:
+	\begin{enumerate*}[label=(\roman*)]
+		\item $T_1=\SI{0.8}{\nano\second}$;
+		\item $T_2=\SI{0.3}{\nano\second}$;
+		\item $\epsenv=\varepsilon_0$;
+		\item $\epseffs=6\varepsilon_0$;
+		\item $\hbar\omega_0=\SI{2.5}{\electronvolt}$;
+		\item $\mu=\SI{0.65}{\elementarycharge\nano\metre}$;
+		\item $\alpha=\SI{7.5}{\nano\metre}$;
+	\end{enumerate*}
+	with $\varepsilon_0$ denoting the vacuum dielectric constant. We also consider the experimental value for gold for $\varepsilon(\omega)$, which is $\varepsilon(\omega)=-2.27829+3.81264i$ \cite{Johnson1972OptimalCNM}. Also, a common choice for the values of the optimal $(k,v)$ pairs are shown in Table~\ref{tab:optimal k v choices}.
+	
+	\begin{table}[!tb]
+		\centering
+		\begin{tabular}{cl}
+			\toprule
+			$k$ & Optimal values for $v$ \\\midrule
+			$1$ & $\mn{1, 0.8, 0.6}$\\
+			$2$ & $\mn{0.45, 0.30, 0.25}$\\
+			$3$ & $\mn{0.22, 0.20, 0.18}$\\
+			$4$ & $\mn{0.151, 0.145, 0.139}$\\
+			$5$ & $\mn{0.115, 0.110, 0.105}$\\\bottomrule
+		\end{tabular}
+		\caption{Optimal choices for $(k,v)$ pairs that are used in various parts of our analysis as indicative pulse cases. While we have also computed numerical solutions for pulses with $k=\mn{6,7,8}$ ``off'' pulses, they have proven to yield optimal pulses for $v\approx 0$ and in an inconsistent pattern, thus we have restricted ourselves to $k\in\mn{1,\ldots,5}$. The corresponding values for $v$ have been chosen to uniformly cover the interval for which each pulse yields optimal timings.}
+		\label{tab:optimal k v choices}
+	\end{table}
+	
+	\ednote{We should disucss hre about which cases we are going to explore and a brief structure of our subsequent analysis.}
 	%
 	%
 	%
-	\subsection{Ignoring Non--linearities And Decays}\label{subsec:Ignoring Non--linearities And Decays}
+	\subsection{Ignoring Non--linearities And / Or Decays}\label{subsec:Ignoring Non--linearities And Decays}
 	%
 	We shall start by verifying that the results obtained in Section~\ref{sec:Derivation-Of-Optimal-Timings-For-The-SQD--MNP-System} are similar to the ones obtained for the simple two--level system with detuning control in the case of Chapter~\ref{chap:Modified Roland Cerf Protocol}. To that end, the SQD--MNP dynamics for $G=0$ (i.e., $R\to\infty$) and no decays, i.e., $T_1,T_2\to\infty$, read:
 	\begin{subequations}\label{eq:sqd mnp dynamics linear no decays}
@@ -914,37 +949,92 @@
 			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t).
 		\end{align}
 	\end{subequations}
-	Now, recall that from Eq~\eqref{eq:}\ednote{Fix this reference} we can express $\Omega(t)$ in terms of the polar angle $\theta(t)$ and the chirped detuning which, in our case, reads:
+	Now, recall that from Eq~\eqref{eq:} we can express $\Omega(t)$ in terms of the polar angle $\theta(t)$ and the chirped detuning which, in our case, reads:
 	\begin{equation}\label{eq:sqd chirped detuning}
-		\delta_0(t)=\delta+\dot{\varphi}(t),
+		\delta_0(t)=\delta+\dot{\phi}(t),
 	\end{equation}
 	as follows:
 	\begin{equation}\label{eq:sqd chirped omega}
-		\Omega(t)=\delta_0(t)\tan\theta(t).
+		\Omega(t)=\delta_0(t)\tan\theta(t)=\abs{\Omega_0}f(t).
 	\end{equation}
-	In particular, we can define the pulse envelope, $f(t)$, as follows:
-	\begin{equation}\label{eq:sqd chirped evelope}
-		f(t)=
-	\end{equation}
-	in order to have a pulse envelope ``area'' of $\pi$, while the pulse being non--vanishing for $t\in[0,1]$, i.e.:
+	Recall that $\theta(t)$ is defined in a closed interval $[0,T]$ for which it decreases monotonically from $\theta_i\approx\pi$ to $\theta_f\approx0$. Hence, by a proper time rescaling we can define the corresponding pulse envelope $f(t)$ to be non--zero on $[0,1]$ and furthermore, we can normalize its ``area'' to $\pi$, to facilitate computations, i.e.\footnote{This can be done by defining $\hat{f}(t):=\frac{\pi}{\alpha}f(Tt)$, where $T$ is the final time for the corresponding pulse sequence and $\alpha:=\int_0^Tf(t)dt$.}:
 	\begin{equation}\label{eq:sqd envelope normalised area}
 		\int_0^{1}f(t)dt=\pi.
 	\end{equation}
-	Then, for a pulse of duration $2t_0$, the pulse area is given by:
+	Then, for a pulse of duration $2t_0$, the pulse area, $\Theta$, is given by:
 	\begin{align}\notag
 		\Theta&:=\int_0^{2t_0}\Omega(t)dt=\\\notag
 		&=\abs{\Omega_0}\int_0^{2t_0}f\pn{\frac{t}{2t_0}}dt\xlongequal{t'=t/2t_0}\\\notag
 		&=2t_0\abs{\Omega_0}\int_0^{1}\frac{1}{2t_0}f(t')dt'=\\
 		&=2\pi\abs{\Omega_0}.\label{eq:sqd pulse area no R}
 	\end{align}
-	Then, following the same approach as in \cite{}\ednote{Fix this!}, we pick an external electric field amplitude $E_0$ such that we obtain a $\pi$ pulse, which, for $R\to\infty$, can be achieved by setting:
+	Then, following the same approach as in \cite{Paspalakis2013ControlgEP,Stefanatos2022EfficientEG}, we pick an external electric field amplitude $E_0$ such that we obtain a $\pi$ pulse, which, for $R\to\infty$, can be achieved by setting:
 	\begin{equation}\label{eq:sqd E_0 pi pulse no R}
-		E_0=\frac{\hbar\epseffs}{2t_0\mu},
+		E_0=\frac{\hbar\epseffs}{2t_0\mu}.
 	\end{equation}
-	which results to:\ednote{Check those again!}
-	\begin{equation}\label{eq:sqd Omega_0 pulse no R}
-		\Omega_0=\frac{1}{2t_0}.
+	Indicative pulse envelopes for the $(k,v$) pairs of Table~\ref{tab:optimal k v choices} are shown in Figure~\ref{fig:some optimal pulse envelopes}. As one might observe, the general envelope shape remains the same across the different values for $k$ and $v$, respectively, indicating that the actual pulse choice should not be expected to have a significant difference regarding the feasibility of the population transfer, a speculation which is yet to be verified in the sequel.
+	
+	\begin{figure}[!tb]
+		\centering
+		\includegraphics[width=0.7\textwidth]{./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{Normalized pulse envelopes for the optimal $(k,v)$ pairs of Table~\ref{tab:optimal k v choices}. All envelopes share the same characteristics, gradually increasing around the middle of the pulse and then vanishing again. Outside $[0,1]$ we consider the envelope to vanish, too.}
+		\label{fig:some optimal pulse envelopes}
+	\end{figure}
+
+	In Figure~\ref{fig:no g no decays} we present the time evolution of the population difference, $\Delta(t)$ for a pulse with half--duration of $t_0=\SI{11.5}{\pico\second}$ for the various values of $k,v$ in Table~\ref{tab:optimal k v choices}. As with previous works \cite{Paspalakis2013ControlgEP}, we verify that the exciton state generation is achieved within the desired duration, which is much sorter than the corresponding spontaneous emission and dephasing times in such cases. Indeed, as shown in Figure~\ref{fig:no g with decays}, population inversion is achieved in the same manner even in the presence of spontaneous emission and dephasing. Similar results are obtained in smaller time scales, as we observe in Figures~\ref{fig:no g no decays t0 5}, \ref{fig:no g with decays t0 5}, \ref{fig:no g no decays t0 0.75}, and \ref{fig:no g with decays t0 0.75}, where again, regardless of the introduction of decays or not, population inversion is achieved within the desired time span in each separate case.
+	
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1inf_T_2inf.pdf}
+			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g no decays}
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf}
+			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g with decays}
+		\end{subfigure}\hfill\\
+		\begin{subfigure}[t]{0.48\textwidth}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf_T_2inf.pdf}
+			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g no decays t0 5}
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800.0_T_2300.0.pdf}
+			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g with decays t0 5}
+		\end{subfigure}\hfill\\
+		\begin{subfigure}[t]{0.48\textwidth}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1inf_T_2inf.pdf}
+			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g no decays t0 0.75}
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_T_2300.0.pdf}
+			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g with decays t0 0.75}
+		\end{subfigure}\hfill
+		\caption{Population difference evolution in the absence of interference between the SQD and the MNP without (left) and with (right) decays for various pulse durations (top to bottom). In both cases, population inversion is achievable within the desired time span. As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, we observe that population inversion is achieved within the duration of the pulse in all cases.}
+		\label{fig:no g}
+	\end{figure}
+	%
+	%
+	%
+	\subsection{Introducing Non--linearities}\label{subsec:Introducing-Non-linearities}
+	
+	Having studied the behavior of the system in the absence of the MNP, we now proceed to explore its effect on the system dynamics. Recall that, as per Eqs.~\eqref{eq:sys system dynamics final}, the presence of the MNP leads to and induced field which introduces a non--linear dependence on both equations between population difference, $\Delta$ and the off--diagonal element of the corresponding density matrix, $\sigma(:=\sigma_{10})$. In previous works \cite{Paspalakis2013ControlgEP}, it has been shown that the closer the SQD with the MNP are placed, the more significant the interference between the two and, hence, the effect of the MNP's presence on the population inversion. At first, as in \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG} and in Section~\ref{subsec:Ignoring Non--linearities And Decays}, we can choose an appropriate external field amplitude, $E_0$, such that the total pulse area $\Theta$, is $\pi$ (i.e., to obtain a $\pi$--pulse), as follows:
+	\begin{equation}\label{eq:sqd optimal R dependent E_0}
+		E_0=\frac{\hbar\epseffs}{2t_0\mu\abs{1+\frac{\gamma_1\alpha^3s_a}{R^3}}}.
 	\end{equation}
+	Thus, the corresponding Rabi frequency takes the form\footnote{In all subsequent cases, the value of the Rabi frequency amplitude phase, $\varphi$, is either close to $0$ or such that the optimal timings coincide with those in the case of $\varphi=0$, thus we always compute the corresponding envelopes with optimal timings corresponding to $\varphi0$.}:
+	\begin{equation}\label{eq:sqd optimal R dependent Omega}
+		\Omega(t)=\abs{\Omega_0}e^{i\varphi}f(t)=\frac{e^{i\varphi}}{2t_0}f(t),
+	\end{equation}
+	where, in general, $f(t)$ is computed by the corresponding optimal timings (for more on the exact numerical computation, see Appendix~\ref{app:Python Scripts}), having a shape similar to those shown in Figure~\ref{fig:some optimal pulse envelopes}.
 	
 	%
 	%

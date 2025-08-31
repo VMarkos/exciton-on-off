@@ -10,6 +10,7 @@ from tqdm import tqdm
 from api.PolarAngle import PolarAngle
 from utils import Interval
 
+
 class DynamicsSolver:
     """Class that represents a numerical solver for the SQD-MNP system dynamics
 
@@ -20,8 +21,8 @@ class DynamicsSolver:
 
     def __init__(
         self,
-        theta: PolarAngle | None=None,
-        envelope: Callable[float, float] | None=None,
+        theta: PolarAngle | None = None,
+        envelope: Callable[float, float] | None = None,
         chirp: Callable[float, float] | None = None,
         detuning: float = 0.001,
         T_1: float = np.inf,
@@ -46,13 +47,13 @@ class DynamicsSolver:
         self.t_p = t_p
         self._env_thresh = np.tan(0.499 * np.pi)
         self._init_params()
-        _argnames = ('d', 'T_1', 'T_2', 'N', 'R', 't_0', 't_p')
+        _argnames = ("d", "T_1", "T_2", "N", "R", "t_0", "t_p")
         _args = (detuning, T_1, T_2, N, R, t_0, t_p)
-        self.id = '_'.join(map(lambda x, y: f'{x}{y}', _argnames, _args))
+        self.id = "_".join(map(lambda x, y: f"{x}{y}", _argnames, _args))
         self.sol: object | None = None
 
     def _init_params(self) -> None:
-        """ All constants and any system specific parameters
+        """All constants and any system specific parameters
 
         Units:
         * Energy in eV
@@ -73,17 +74,29 @@ class DynamicsSolver:
         self.eps_s = 6 * self.eps_0
         self.eps_env = self.eps_0
         self.eps_m_omega = -2.278289 + 3.81264j
-        self.gamma = lambda n: (self.eps_m_omega - self.eps_env) / (self.eps_m_omega + (n + 1) * self.eps_env / n)
+        self.gamma = lambda n: (self.eps_m_omega - self.eps_env) / (
+            self.eps_m_omega + (n + 1) * self.eps_env / n
+        )
         self.eps_effS = (2 * self.eps_env + self.eps_s) / (3 * self.eps_env)
         # G_N in Planck(ish) units
-        _G_N = self.mu ** 2  / (self.eps_effS ** 2 * self.eps_env) * sum( ((n + 1) ** 2 * self.gamma(n) * self.alpha ** (2*n + 1)) / (self.R ** (2*n + 4)) for n in range(1, self.N + 1) )
+        _G_N = (
+            self.mu**2
+            / (self.eps_effS**2 * self.eps_env)
+            * sum(
+                ((n + 1) ** 2 * self.gamma(n) * self.alpha ** (2 * n + 1))
+                / (self.R ** (2 * n + 4))
+                for n in range(1, self.N + 1)
+            )
+        )
         # G_N in SI
         self.G_N = _G_N * 1e9 * 1e-12 * 1.44e-9 / self.hbar
         self.G_R = np.real(self.G_N)
         self.G_I = np.imag(self.G_N)
         self.G_tot = self.G_R + self.G_I * 1j
         # The complex component of Omega_0 (Rabi frequency amplitude)
-        self.c_0 = self.gamma(1) * self.alpha ** 3 * self.s_a / (self.eps_effS * self.R ** 3)
+        self.c_0 = (
+            self.gamma(1) * self.alpha**3 * self.s_a / (self.eps_effS * self.R**3)
+        )
         self.rabi_0 = 1.0 / self.eps_effS + self.c_0
         if self.envelope != None:
             self._f = self.envelope
@@ -100,16 +113,26 @@ class DynamicsSolver:
     def _normalize_envelope(self) -> None:
         area = self._envelope_area()
         if area[1] > 1e-2:
-            raise ValueError("Integration error too large during envelope area computation: {area[1]}.")
+            raise ValueError(
+                "Integration error too large during envelope area computation: {area[1]}."
+            )
         domain = Interval(self._t_0, self._t_0 + self.t_p)
-        self.f = lambda t: self._f((t - self._t_0) / self._t_p) * np.pi / area[0] if t in domain else 0.0
+        self.f = lambda t: (
+            self._f((t - self._t_0) / self._t_p) * np.pi / area[0]
+            if t in domain
+            else 0.0
+        )
 
     def _get_envelope(self) -> Callable[float, float]:
-        g = lambda t: min(np.absolute(self.d(t) * np.tan(self.theta( t ))), self._env_thresh)
+        g = lambda t: min(
+            np.absolute(self.d(t) * np.tan(self.theta(t))), self._env_thresh
+        )
         return g
 
-    def _plot_envelope(self, t_span: tuple[float, float] | None=None, samples=200) -> None:
-        """ Plotting function, mostly useful for debugging, useful when envelope is computed using a Polar angle as well. """
+    def _plot_envelope(
+        self, t_span: tuple[float, float] | None = None, samples=200
+    ) -> None:
+        """Plotting function, mostly useful for debugging, useful when envelope is computed using a Polar angle as well."""
 
         if t_span == None:
             t_span = (0.0, 2 * self.t_0)
@@ -119,9 +142,11 @@ class DynamicsSolver:
         plt.grid()
         plt.show()
 
-    def _integrate_envelope(self, t_span: tuple[float, float] | None=None) -> tuple[float, float]:
-        """ Compute the integral of `self.f` over [*t_span] (again, mostly for debugging) """
-        
+    def _integrate_envelope(
+        self, t_span: tuple[float, float] | None = None
+    ) -> tuple[float, float]:
+        """Compute the integral of `self.f` over [*t_span] (again, mostly for debugging)"""
+
         # Default t_span == entire range.
         if t_span == None:
             t_span = (0.0, self.theta._T)
@@ -143,21 +168,24 @@ class DynamicsSolver:
         # Actual system dynamics
         delta, sigma = y
         dddt = (
-            self.g_1 * (1 - delta) + 1j * (self.Omega_r(t) - 1j * self.Omega_i(t)) * sigma
+            self.g_1 * (1 - delta)
+            + 1j * (self.Omega_r(t) - 1j * self.Omega_i(t)) * sigma
             - 1j * (self.Omega_r(t) + 1j * self.Omega_i(t)) * np.conj(sigma)
             + 4 * self.G_I * sigma * np.conj(sigma)
         )
         dsdt = (
-            -self.g_2 * sigma + 1j * self.detuning * sigma + 0.5j * (self.Omega_r(t) + 1j * self.Omega_i(t)) * delta
+            -self.g_2 * sigma
+            + 1j * self.detuning * sigma
+            + 0.5j * (self.Omega_r(t) + 1j * self.Omega_i(t)) * delta
             + 1j * (self.G_R + 1j * self.G_I) * sigma * delta
         )
         return [dddt, dsdt]
 
     def solve(
         self,
-        t_span: tuple[float, float] | None=None,
+        t_span: tuple[float, float] | None = None,
         y0: tuple[complex, complex] = (1.0 + 0.0j, 0.0 + 0.0j),  # (delta(0), sigma(0))
-        no_bar: bool=True,
+        no_bar: bool = True,
         **kwargs,
     ) -> None:
         """Thin wrapper around scipy's integrate.solve_ivp().
@@ -170,8 +198,8 @@ class DynamicsSolver:
 
         if t_span == None:
             t_span = (0.0, 2 * self.t_0)
-        if 't_eval' not in kwargs.keys():
-            kwargs['t_eval'] = np.linspace(0.0, t_span[1], 200)
+        if "t_eval" not in kwargs.keys():
+            kwargs["t_eval"] = np.linspace(0.0, t_span[1], 200)
         DynamicsSolver._check_tspan(t_span)
         y0 = DynamicsSolver._ensure_complex(y0)
         if no_bar:
@@ -210,8 +238,8 @@ class DynamicsSolver:
                 f"Solution of type 'None' cannot be written to file. Maybe you forgot to call 'solve()'?"
             )
         return {
-            't': [float(t) for t in self.sol.t],
-            'delta': [np.real(d) for d in self.sol.y[0]],
+            "t": [float(t) for t in self.sol.t],
+            "delta": [np.real(d) for d in self.sol.y[0]],
         }
 
     def write(self, path: str) -> None:
