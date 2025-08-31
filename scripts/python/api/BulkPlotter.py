@@ -56,8 +56,9 @@ class BulkPlotter:
             edgecolor="face",
         )
         self.ax.axis([min(xs), max(xs), min(ys), max(ys)])
-        self.ax.set_xlabel(f"${x_dim}\ ({self.units[0]})$")
-        self.ax.set_ylabel(f"${y_dim}\ ({self.units[1]})$")
+        dim_map = lambda d: '\\delta' if d == 'd' else d
+        self.ax.set_xlabel(f"${dim_map(x_dim)}\ ({self.units[0]})$")
+        self.ax.set_ylabel(f"${dim_map(y_dim)}\ ({self.units[1]})$")
         self.fig.colorbar(c, ax=self.ax)
         save_path = os.path.join(self.PLOTS_DIR, filename)
         self.fig.savefig(save_path)

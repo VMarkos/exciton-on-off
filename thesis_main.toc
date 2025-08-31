@@ -28,10 +28,11 @@
 \contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{57}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{58}{subsection.4.3.2}%
 \contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{61}{subsection.4.3.3}%
-\contentsline {chapter}{\numberline {5}Conclusions}{69}{chapter.5}%
-\contentsline {chapter}{Appendix}{71}{section*.27}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{72}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Python Scripts}{93}{appendix.a.B}%
-\contentsline {section}{\numberline {B.1}Utility Scripts}{93}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{103}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{108}{appendix.a.C}%
+\contentsline {section}{\numberline {4.4}Summary}{63}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusions}{70}{chapter.5}%
+\contentsline {chapter}{Appendix}{72}{section*.29}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{73}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{94}{appendix.a.B}%
+\contentsline {section}{\numberline {B.1}Utility Scripts}{94}{section.a.B.1}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{104}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{109}{appendix.a.C}%
