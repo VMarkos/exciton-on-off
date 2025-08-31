@@ -1018,7 +1018,7 @@
 			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
 			\label{fig:no g with decays t0 0.75}
 		\end{subfigure}\hfill
-		\caption{Population difference evolution in the absence of interference between the SQD and the MNP without (left) and with (right) decays for various pulse durations (top to bottom). In both cases, population inversion is achievable within the desired time span. As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, we observe that population inversion is achieved within the duration of the pulse in all cases.}
+		\caption{Population difference evolution in the absence of interference between the SQD and the MNP without (left) and with (right) decays for various pulse durations (top to bottom). In all cases, $\delta_0(t)=0$ (i.e., no detuning and no chirp). As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, we observe that population inversion is achieved within the duration of the pulse in all cases.}
 		\label{fig:no g}
 	\end{figure}
 	%
@@ -1034,7 +1034,131 @@
 	\begin{equation}\label{eq:sqd optimal R dependent Omega}
 		\Omega(t)=\abs{\Omega_0}e^{i\varphi}f(t)=\frac{e^{i\varphi}}{2t_0}f(t),
 	\end{equation}
-	where, in general, $f(t)$ is computed by the corresponding optimal timings (for more on the exact numerical computation, see Appendix~\ref{app:Python Scripts}), having a shape similar to those shown in Figure~\ref{fig:some optimal pulse envelopes}.
+	where, in general, $f(t)$ is computed by the corresponding optimal timings (for more on the exact numerical computation, see Appendix~\ref{app:Python Scripts}), having a shape similar to those shown in Figure~\ref{fig:some optimal pulse envelopes}. In Figures~\ref{fig:with g with decays} we present the time evolution of the system for various values of $R$ that result to non--zero values of $G$. Recall from Eq.~\eqref{eq:sys gn definition} that the (approximate) value of\footnote{As with previous works, e.g. \cite{Stefanatos2022EfficientEG}, we have used $N=20$ terms to compute $G$, since this gives convergent results.} $G$ capturing the interference between the SQD and the MNP increases as $R$ decreases, so, for smaller values of $R$, we expect a more significant interference between the two. This is evident, as in Figures~\ref{fig:with g with decays R 20}, \ref{fig:with g with decays R 17}, and \ref{fig:with g with decays R 15} population inversion is still possible, even in the presence of the MNP. However, as the MNP approaches at a closer distance, population inversion is deemed virtually impossible, as shown in Figures~\ref{fig:with g with decays R 13}, \ref{fig:with g with decays R 12}, and \ref{fig:with g with decays R 11}. Interestingly enough, the specific pulse shape, in terms of $k$ and $v$ appears to be irrelevant for the final outcome, with no clear relation to $R$.
+	
+	In Figures~\ref{fig:small times small R} we observe, as in previous works \cite{Paspalakis2013ControlgEP}, that very short pulses allow for population inversion, even for very small values of $R$. Intuitively, this is plausible, since for very short pulses, the MNP cannot be ``sensed'' in time by the SQD, with any interference taking place at a greater time scale, thus not affecting population inversion. This is validated by the fact that for extremely shorter pulses, with half--duration $t_0=\SI{0.75}{\pico\second}$ population is virtually totally inversed (Figs.~\ref{fig:R 13 t0 0.75}, \ref{fig:R 12 t0 0.75}, and \ref{fig:R 11 t0 0.75}), while, even for notably longer pulses with $t_0=\SI{5}{\pico\second}$ population inversion is entirely feasible, e.g, for $R=\SI{13}{\nano\metre}$ (Fig.~\ref{fig:R 13 t0 5}).
+	
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.0_T_2300.0.pdf}
+			\caption{$R=\SI{20}{\nano\metre}$, population inversion possible.}
+			\label{fig:with g with decays R 20}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_1800.0_T_2300.0.pdf}
+			\caption{$R=\SI{17}{\nano\metre}$, population inversion possible with lower fidelity.}
+			\label{fig:with g with decays R 17}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.0_T_2300.0.pdf}
+			\caption{$R=\SI{15}{\nano\metre}$, population inversion possible with lower fidelity.}
+			\label{fig:with g with decays R 15}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_1800.0_T_2300.0.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, population inversion impossible.}
+			\label{fig:with g with decays R 13}
+		\end{subfigure}\hfill\\
+		%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1800.0_T_2300.0.pdf}
+			\caption{$R=\SI{12}{\nano\metre}$, population inversion impossible.}
+			\label{fig:with g with decays R 12}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0.pdf}
+			\caption{$R=\SI{11}{\nano\metre}$, population inversion impossible.}
+			\label{fig:with g with decays R 11}
+		\end{subfigure}\hfill
+		%%%%%%%%%%
+		\caption{Population difference evolution for $(k,v)$ configurations as in Table~\ref{tab:optimal k v choices} and various values of interparticle distance $R$ (in \unit{\nano\metre}). As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, the closer the MNP is located to the SQD, the less feasible population inversion is. In all cases, $t_0=\SI{11.5}{\pico\second}$. In all cases, $N=20$ terms have been used to evaluate $G$, as in Eq.~\eqref{eq:sys gn definition}, and $\delta_0(t)=0$ (no detuning and no chirp).}
+		\label{fig:with g with decays}
+	\end{figure}
+
+	We now proceed to further examine the relationship between the interparticle distance, $R$, and pulse half--duration, $t_0$. We start by exploring for a specific pulse with $k=2$ and $v=0.35$, how the final population difference, i.e., $\Delta(2t_0)$, changes for various values of $R$ and $t_0$. In Figure~\ref{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 12} we present contour plots for $\Delta(2t_0)$ as a function of both $R$ and $t_0$. As one might observe, as the MNP moves away from the SQD, population is totally inversed while for smaller values of $R$ and not so small values of $t_0$, population inversion is impossible. Also, as noted above, for really short pulses, population inversion is possible even in the realm of small values of $R$.
+
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
+			\label{fig:R 13 t0 5}
+		\end{subfigure}\hfill%
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
+			\label{fig:R 13 t0 0.75}
+		\end{subfigure}\hfill\\%
+		%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
+			\label{fig:R 12 t0 5}
+		\end{subfigure}\hfill%
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
+			\label{fig:R 12 t0 0.75}
+		\end{subfigure}\hfill\\%
+		%%%%%%%%%%%%
+		\hfill
+		\begin{subfigure}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
+			\label{fig:R 11 t0 5}
+		\end{subfigure}\hfill%
+		%
+		\begin{subfigure}{0.48\textwidth}
+			\centering		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
+			\label{fig:R 11 t0 0.75}
+		\end{subfigure}\hfill%
+		%%%%%%%%%%%%
+		\caption{Population difference evolution for $(k,v)$ configurations as in Table~\ref{tab:optimal k v choices} for $t_0=\SI{5}{\pico\second}$ (left) and $t_0=\SI{0.75}{\pico\second}$ (right), and $R=\SI{13}{\nano\metre}$ (top), $R=\SI{12}{\nano\metre}$ (middle), and $R=\SI{11}{\nano\metre}$ (bottom). As pulse duration reduces, the presence of the MNP appears to make no significant difference, confirming results for other similar pulse shapes in other works \cite{Paspalakis2013ControlgEP}.}
+		\label{fig:small times small R}
+	\end{figure}
+
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{}
+			\label{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 12}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf}
+			\caption{}
+			\label{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 6}
+		\end{subfigure}\hfill
+		%%%%
+		\caption{}
+		\label{fig:heatmaps k 2 v 0.35}
+	\end{figure}
+
 	
 	%
 	%
