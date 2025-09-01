@@ -1,46 +1,52 @@
 \contentsline {chapter}{\numberline {1}Introduction}{3}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Motivation}{3}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Research Questions}{3}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Coherence Maximization}{4}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Constructing High--Fidelity Quantum Gates}{5}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Initializing Qubits}{5}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Quantum Computer Scalability}{5}{section.1.6}%
-\contentsline {section}{\numberline {1.7}Quantum Error Correction}{5}{section.1.7}%
-\contentsline {section}{\numberline {1.8}Quantum Algorithm Optimization}{5}{section.1.8}%
-\contentsline {chapter}{\numberline {2}Literature Review}{6}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Quantum Control}{6}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Adiabatic Passage and Shortcuts to Adiabaticity}{6}{section.2.2}%
-\contentsline {section}{\numberline {2.3}The Pontryagin Maximum Principle}{6}{section.2.3}%
-\contentsline {chapter}{\numberline {3}Modified Roland--Cerf Protocol}{7}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{7}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{12}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{12}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{13}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{16}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{24}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{32}{subsection.3.2.5}%
-\contentsline {section}{\numberline {3.3}Summarizing}{38}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{40}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{40}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{48}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{48}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{51}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{55}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{58}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{59}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{60}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{63}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Summary}{65}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Conclusions}{72}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Discussion}{72}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Future Work}{72}{section.5.2}%
-\contentsline {paragraph}{Experimental Implementation.}{72}{section*.28}%
-\contentsline {paragraph}{Additional Complexity.}{73}{section*.29}%
-\contentsline {paragraph}{Applications to Quantum Computing.}{73}{section*.30}%
-\contentsline {paragraph}{Further Exploration and Analysis.}{73}{section*.31}%
-\contentsline {chapter}{Appendix}{75}{section*.33}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{76}{appendix.a.A}%
-\contentsline {chapter}{\numberline {B}Python Scripts}{97}{appendix.a.B}%
-\contentsline {section}{\numberline {B.1}Utility Scripts}{97}{section.a.B.1}%
-\contentsline {section}{\numberline {B.2}End--User Scripts}{107}{section.a.B.2}%
-\contentsline {chapter}{\numberline {C}Numerical Results}{112}{appendix.a.C}%
+\contentsline {section}{\numberline {1.2}Research Goals}{3}{section.1.2}%
+\contentsline {paragraph}{Extensibility.}{3}{section*.2}%
+\contentsline {paragraph}{Applicability.}{4}{section*.3}%
+\contentsline {paragraph}{Fine Tuning.}{4}{section*.4}%
+\contentsline {chapter}{\numberline {2}Literature Review}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Quantum Control}{5}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Coherence Maximization}{5}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Constructing High--Fidelity Quantum Gates}{6}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Initializing Qubits}{7}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Theoretical Underpinnings}{7}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Quantum Dots}{7}{subsection.2.2.1}%
+\contentsline {subsubsection}{Definition}{7}{section*.5}%
+\contentsline {subsubsection}{Interaction With Light}{8}{section*.6}%
+\contentsline {subsubsection}{Rabi Oscillations}{9}{section*.7}%
+\contentsline {subsection}{\numberline {2.2.2}The Denstity Matrix}{10}{subsection.2.2.2}%
+\contentsline {subsubsection}{Definition}{10}{section*.8}%
+\contentsline {subsubsection}{The Lindblad Equation}{11}{section*.9}%
+\contentsline {chapter}{\numberline {3}Modified Roland--Cerf Protocol}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{12}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{17}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{17}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{18}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{22}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{29}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{37}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Summary}{39}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{44}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{44}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{52}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{52}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{55}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{59}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{62}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{63}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{64}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{67}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Summary}{69}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusions}{76}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Discussion}{76}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Future Work}{76}{section.5.2}%
+\contentsline {paragraph}{Experimental Implementation.}{76}{section*.34}%
+\contentsline {paragraph}{Additional Complexity.}{77}{section*.35}%
+\contentsline {paragraph}{Applications to Quantum Computing.}{77}{section*.36}%
+\contentsline {paragraph}{Further Exploration and Analysis.}{77}{section*.37}%
+\contentsline {chapter}{Appendix}{78}{section*.38}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{79}{appendix.a.A}%
+\contentsline {chapter}{\numberline {B}Python Scripts}{100}{appendix.a.B}%
+\contentsline {section}{\numberline {B.1}Utility Scripts}{100}{section.a.B.1}%
+\contentsline {section}{\numberline {B.2}End--User Scripts}{110}{section.a.B.2}%
+\contentsline {chapter}{\numberline {C}Numerical Results}{115}{appendix.a.C}%

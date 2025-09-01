@@ -101,7 +101,7 @@
 	\begin{equation}\label{eq:sys esqd n=1 compact}
 		\esqd(t)=\frac{\hbar}{\mu}\pn{\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\pn{\frac{\Omega_0^*}{2}+G_1^*\sigma_{01}(t)}e^{i(\omega t+\phi(t))}},
 	\end{equation}
-	which matches the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, we can consider a more general expression instead of $G_1$, capturing higher level interactions other than the dipole interaction, such as quadrupole, octapole and so on \cite{Mie1908BeitrageOM, Yan2008OpticalPC}:\ednote{Maybe include a derivation starting from the expression for the $\emnp$, as the one omitted by \cite{Yan2008OpticalPC}.}
+	which matches the result derived in previous works \cite{Artuso2010StronglyCQ, Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Observe that in the above setting the (complex) Rabi frequency $\Omega_0$ is constant with time while the complex constant $G_1$ captures the interactions between the SQD and the SQD--induced polarization field of the MNP \cite{Artuso2010StronglyCQ}. So, as commented in \cite{Yan2008OpticalPC}, $G_1$ captures only interactions stemming from the SQD--induced dipole onto the MNP, however, higher order moments also appear to play a critical role in relevant works \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}. Thus, we can consider a more general expression instead of $G_1$, capturing higher level interactions other than the dipole interaction, such as quadrupole, octapole and so on \cite{Mie1908BeitrageOM, Yan2008OpticalPC}:
 	\begin{equation}\label{eq:sys ginfty definition}
 		G=\sum_{k=1}^\infty\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_ka^{2k+1}\mu^2}{\hbar\epseffs^2R^{2k+4}}.
 	\end{equation}
@@ -123,7 +123,7 @@
 	\begin{equation}\label{eq:sys liouville von neumann eqn}
 		i\hbar\dot{\rho}=\qn{H,\rho}+i\hbar\lcal(\rho),
 	\end{equation}
-	where $[A,B]=AB-BA$ is the commutator of two operators\ednote{Move the commutator definition somewhere in the beginning of the thesis.} and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. We shall start by expressing the system dynamics ignoring any decays, i.e., through:
+	where $[A,B]=AB-BA$ is the commutator of two operators and $\lcal(\rho)$ is the Lindblad (super)operator corresponding to any relevant decays. We shall start by expressing the system dynamics ignoring any decays, i.e., through:
 	\begin{equation}\label{eq:sys von neumann eqn}
 		i\hbar\dot{\rho}=\qn{H,\rho}.
 	\end{equation}
@@ -883,7 +883,6 @@
 		\label{fig:sys theta as a step function}
 	\end{figure}
 	%
-	\ednote{Add figures about the time evolution of the polar angle in both rescaled and original time frames.}
 	Before we close this section, we shall briefly explain the effect of the Rabi frequency's complex phase, $\varphi$, to the shape of the optimal timings in our case. In Figure~\ref{fig:sqd optimal timings phase dependence} we present indicative optimal timings for $k\in\{1,2,3\}$ and $\varphi\in\mn{0,\frac{\pi}{4},\frac{\pi}{2},\frac{3\pi}{4},\pi}$. The abrupt jumps for smaller values of $v$ are expected to vanish as we consider larger values of $k$, as shown in Section~\ref{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}, while, as we shall see in the sequel, in our case $\varphi$ is small and approximately zero, hence we shall use the optimal timings derived for $\varphi=0$ to construct our pulses\footnote{As it will be shown next, this makes no observable difference for the generation of the exciton state, where this is possible.}.
 	
 	\begin{figure}[!tb]
@@ -924,8 +923,6 @@
 		\caption{Optimal choices for $(k,v)$ pairs that are used in various parts of our analysis as indicative pulse cases. While we have also computed numerical solutions for pulses with $k=\mn{6,7,8}$ ``off'' pulses, they have proven to yield optimal pulses for $v\approx 0$ and in an inconsistent pattern, thus we have restricted ourselves to $k\in\mn{1,\ldots,5}$. The corresponding values for $v$ have been chosen to uniformly cover the interval for which each pulse yields optimal timings.}
 		\label{tab:optimal k v choices}
 	\end{table}
-	
-	\ednote{We should disucss hre about which cases we are going to explore and a brief structure of our subsequent analysis.}
 	%
 	%
 	%

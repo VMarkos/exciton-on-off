@@ -7,22 +7,266 @@
 	%
 	\chapter{Literature Review}\label{chap:Literature Review}
 	%
+	We review relevant works to demonstrate the significance of quantum control, in particular in quantum computing, while we then focus on theoretical aspects that will be utilized in the rest ot this thesis.
+	%
+	%
+	%
 	\section{Quantum Control}\label{sec:Quantum Control}
 	%
-	\tbc
+	Quantum control acts as the ``nervous system'' of a quantum computer, translating classical instructions into precise quantum manipulations and actively protecting the delicate quantum information from degradation. Indeed, quantum control plays a central role in several parts in quantum computing, which could be split into six broad categories as follows:
+	\begin{enumerate*}[label=(\roman*)]
+		\item maximizing coherence or, equivalently, minimizing decoherence of a quantum system;
+		\item constructing high--fidelity quantum gates;
+		\item initializing qubits.
+	\end{enumerate*}
+	We shall delve into more details for each of those three categories in the sequel, exploring how quantum control helps resolve issues in each case as well as how it is affected by them.
 	%
 	%
 	%
-	\section{Adiabatic Passage and Shortcuts to Adiabaticity}\label{sec:Adiabatic Passage and Shortcuts to Adiabaticity}
+	\subsection{Coherence Maximization}\label{subsec:Coherence Maximization / Decoherence Minimization}
 	%
-	\edcom{Works related to AP, Shortcuts to Adiabaticity and, more specifically, the RC--protocol (and its variants).}
+	Coherence, at a higher level, is the ``ability'' of a quantum system (e.g., a qubit) to maintain its quantum state and,\ednote{Add the corresponding references in the \texttt{.bib} file!} consequently, its corresponding quantum properties (e.g., superposition and / or entanglement) \cite{bacon2003decoherencecontrolsymmetryquantum}.-+
+	Decoherence is the process by which a quantum system loses its coherence due to interactions with its environment. It is the ``death'' of a qubit's quantum state, causing it to collapse into a classical ($\ket{0}$ or $\ket{1}$) state. This loss of quantum information is one of the primary sources of errors in quantum computers while it is also important for a quantum computer to effectively operate \cite{bacon2003decoherencecontrolsymmetryquantum}. Indeed, most quantum algorithms take advantage of purely non--classical phenomena like quantum superposition or quantum entanglement to achieve systematically better performance than their classical counterparts. This quantum advantage can be effectively lost in the case of qubits decohering too frequently, deeming those algorithms virtually useless. Consequently, given that quantum systems have a characteristic \emph{coherence time}, i.e., a time duration within which quantum state can be reliably maintained, effectively and efficaciously controlling a system implies making the most out of this system's coherence time. Moreover, coherence time can be prolonged by quantum control methods, eventually allowing time for more complex computations to be executed. On top of the above, qubit ensembles also suffer from decoherence ``accumulation'', in the sense of partial single--qubit decoherence related errors adding up as the computation flows throughout the ensemble, resulting into typically larger errors \cite{bacon2003decoherencecontrolsymmetryquantum}.
+	
+	As it is clear for the above, short decoherence times pose an actual threat for quantum computations, thus, several strategies have been developed to address them, which might be split into four broad categories \cite{D'Alessandro:1251242}:
+	\begin{itemize}
+		\item \textbf{Passive Methods}, which are mostly related to having the system operate in an environment as ``friendly'' as possible to preserving coherence for as long as possible.
+		\item \textbf{Active Methods}, which concern approaches that aim to maximize coherence time by effectively interfering with the system in at least one way.
+		\item \textbf{Quantum Error Correction}, which is mostly a post hoc way of dealing with decoherence related (and other) errors.
+		\item \textbf{Advanced Qubit Architectures}, which refer to new and typically more complex qubit designs that aim to increase qubit fidelity and, consequently, improve coherence time.
+	\end{itemize}
+	
+	Passive coherence preservation methods, concerning mostly the design and proper preparation of the environment surrounding a quantum system, are not affected by quantum control per se, however they do affect its efficiency and efficacy.	One such coherence preservation approach is the utilization of \emph{cryogenic cooling}, which is also essential for the very existence of some qubit designs (e.g., superconducting qubits) \cite{jazaeri2019ReviewQC}. In that approach, the system is brought into a temperature typically in the range of a few Kelvins or even millikelvins to allow for the emergence of superconductivity, i.e., the abrupt vanishing of electrical resistance of some materials to absolute zero below a certain critical temperature, $T_c$. Thus, superconducting qubits come to existence as ``artificial atoms'' \cite{D'Alessandro:1251242,bacon2003decoherencecontrolsymmetryquantum} whose two lowest energy states are typically utilized in quantum computation to create the $\ket{0}$ and $\ket{1}$ quantum states. Apart from allowing such qubits to exist, bring a system to such low temperatures also allows for the extension of coherence times in a few ways, such as thermal noise minimization. Thermal noise can be thought of as the fluctuating electromagnetic fields that are created by the constant vibration of atoms and particles, in general, in a material (at typically higher temperatures). Such electromagnetic fields can cause spontaneous coupling of qubits that might cause unwanted dephasing or state flips. Below a material's critical temperature, such vibrations are minimized, effectively resulting to longer coherence times and, hence, more stable qubits. In the same spirit, at near absolute zero temperatures, blackbody radiation is reduced, resulting into fewer blackbody photons emitted, hence lower probability of stray photons interfering with a qubit and potentially altering its state \cite{jazaeri2019ReviewQC}.
+	
+	Another passive approach that helps reduce decoherence is the utilization of \emph{high vacuum chambers}, i.e., the construction of a sealed enclosure from which gases (e.g., air) are removed, resulting to a low--pressure environment (the ``vacuum'') \cite{davis2006review, cooper2021additively}. Pressures in such chambers might range from just below atmospheric pressure (\SI{100}{\pascal}) down to below \SI{e-8}{\pascal} (Extreme High Vacuum (XHV)). Proper utilization of vacuum chambers reduces the probability of background gas molecules to interact with qubits, hence prolonging their coherence times. Vacuum chambers can also prove useful in the case of \emph{outgassing}, i.e., the spontaneous release of any gases already absorbed by used materials, by properly cleaning them (e.g., high temperature baking). Reducing such noise induced by gas related impurities also affects the quality of any quantum control methodology applied onto a system, since the presence of such gas molecules might result to scattering or absorption of controlling light beams, thus effectively reducing the efficiency of the control \cite{chiggiato2020outgassing}.
 	%
 	%
 	%
-	\section{The Pontryagin Maximum Principle}\label{sec:The Pontryagin Maximum Principle}
+	\subsection{Constructing High--Fidelity Quantum Gates}\label{sec:Constructing High--Fidelity Quantum Gates}
 	%
-	\edcom{Some works related to the PMP.}
-	\edcom{At some point, a simple example of application of the PMP would be useful. This does not fit here, however it could be presented as a ``warm--up'' case in Section~\ref{sec:Optimal Control in the Absence of Decays}, where no decays are present and, essentially, the problem has already been solved in \cite{Stefanatos2019SpeedingUA}.}
+	Achieving high--fidelity quantum gates is absolutely critical for the practical realization of quantum computers, and it is intimately linked to the sophistication of quantum control. Think of quantum gates as the fundamental building blocks of any quantum computation --- analogous to logic gates (AND, OR, NOT) in classical computing. If these building blocks are faulty, the entire computation will be unreliable.
+	
+	A quantum gate is an operation that transforms the state of one or more qubits. For example, a single-qubit $X$ gate flips a qubit from $|0\rangle$ to $|1\rangle$ and vice versa, while a two-qubit ``CNOT'' (Controlled--NOT) gate flips the target qubit only if the control qubit is in the $|1\rangle$ state, creating entanglement. High fidelity quantum gates are important for a series of reasons, among others due to \textit{Error Accumulation}. Quantum computations often involve sequences of hundreds, thousands, or even millions of gates. If each gate has even a small error rate, these errors accumulate rapidly. For example, for a thousand gates each with $99\%$ fidelity ($1\%$ error rate), the probability of the entire sequence being correct is $(0.99)^{1000} \approx 0.00004$. This means the vast majority of the computations will be incorrect.
+	
+	Further more, most Quantum Error Correction schemes, as discussed above, while being capable of mitigating errors, comes with a ``fault-tolerance threshold'', meaning that the physical gate error rate must be *below* a certain value for QEC to work effectively. If the physical gate error rates are above this threshold, errors accumulate faster than QEC can correct them, making the system intractable. This threshold is typically in the range of $10^{-3}$ to $10^{-4}$ ($99.9\%$ to $99.99\%$ fidelity) for two-qubit gates, depending on the QEC code.
+		
+	Problems like the above can be effectively addressed by Quantum Control techniques, in particular by precise pulse generation and shaping. Quantum gates are typically executed by applying carefully designed microwave or laser pulses to the qubits. Quantum control systems generate these pulses with extremely high temporal resolution, amplitude accuracy, and phase stability. Also, typically, instead of simple square pulses, quantum control employs complex pulse shapes (e.g., Gaussian, DRAG (Derivative Removal by Adiabatic Gate), or other numerically optimized shapes, as we shall explore in our case). These shapes are designed to:
+	\begin{enumerate*}[label=(\roman*)]
+		\item minimize "leakage" errors (where the qubit state goes outside the computational subspace to higher energy levels);
+		\item compensate for non-linearities in the control hardware;
+		\item make the gate robust to small variations in qubit frequency or environmental noise;
+		\item achieve the desired unitary transformation in the shortest possible time, to minimize the impact of decoherence during the gate.
+	\end{enumerate*}
+	%
+	%
+	%
+	\subsection{Initializing Qubits}\label{sec:Initializing Qubits}
+	%
+	Before any quantum computation can begin, the qubits must be set to a known starting state. This process is called \textit{initialization} or \textit{state preparation}. The most common initial state is the ground state, denoted as $|0\rangle$. Think of it as "clearing the registers" in a classical computer before running a program. Evidently, accurate qubit initialization is of high importance for quantum computing since the entire computation relies on starting from a well-defined state. If the qubits are not properly initialized, the results will be unpredictable and meaningless. Moreover, errors in the initial state can propagate and amplify throughout the computation, leading to incorrect results, increasing the significance of proper initial state preparation. This, in turn, would also have, as discussed above, a deteriorating effect on any QEC scheme utilized, since, if the qubits are not reliably initialized, the error rate will be too high for QEC to function effectively.
+	
+	A common quantum control approach used to effectively prepare the initial state of a qubit is the deployment of carefully designed control pulses to actively drive the qubit to the ground state, as discussed above and as we shall also explore in this thesis. Also, the role of quantum control is apparent in other initialization techniques such as using trapped ions, where laser light is used to selectively excite an ion to a specific energy level, which then decays to the ground state through a series of spontaneous emissions. In such setups, quantum control systems precisely control the frequency, intensity, and polarization of the laser light to achieve high--fidelity initialization. Also relevant to our study are adiabatic approaches and shortcuts to adiabaticity, which involves slowly changing the control parameters to smoothly transition the qubit from an easily prepared state to the desired initial state. Provided that the change is slow enough, the qubit will remain in its instantaneous ground state throughout the process. In such cases, as we shall also demonstrate, quantum control can play a central role offering the necessary machinery to properly study, design and implement such adiabatic passages (or shortcuts of them).
+	
+	In general, quantum control is not just about manipulating qubits during a computation; it's also essential for setting the stage for the computation by reliably preparing the initial state. Just as a classical computer needs its memory cleared before running a program, a quantum computer needs its qubits initialized with high precision. The higher the initialization fidelity, the more reliable and accurate the subsequent quantum computation will be.
+	%
+	%
+	%
+	\section{Theoretical Underpinnings}\label{sec:Theoretical Underpinnnigs}
+	%
+	In this section we briefly discuss any theoretical concepts related to our work in the subsequent chapters.
+	%
+	%
+	%
+	\subsection{Quantum Dots}\label{subsec:Quantum Dots}
+	%
+	In this section we briefly discuss key facts about quantum dots, their interaction with light and a few reminders on related formalism.
+	\subsubsection{Definition}\label{subsubsec:Definition}
+	%
+	Semiconductors have a \textit{band gap}, which is the energy difference between the valence and conduction bands. When energy, like an electric field, is applied to a semiconductor, electrons in the valence band can absorb this energy and move into the conduction band, allowing them to flow through the material.
+	
+	Quantum dots (QDs) are very small three--dimensional semiconductor systems, with dimensions smaller than the de Broglie wavelength of slow electrons, which means they exhibit prominent \textit{quantum confinement effects}. Because of this confinement, the electronic energy levels of QDs are discrete, much like those of an atom. The conduction band of a QD can be modeled as an electron trapped in an ``infinite square well'' or ``particle in a box''.
+	
+	In this model, the electron's wave function ($\psi$) and its energy ($E$) are quantized and depend on the quantum numbers ($n_x, n_y, n_z$) and the dimensions of the quantum dot ($l_x, l_y, l_z$). This relationship is described by the following equations:
+	\begin{align}
+		\psi(n_{x},n_{y},n_{z})&=\sqrt{\frac{8}{l_{x}l_{y}l_{z}}}\sin(\frac{n_{x}\pi x}{l_{x}})\sin(\frac{n_{y}\pi y}{l_{y}})\sin(\frac{n_{z}\pi z}{l_{z}}),\\
+		E(n_{x},n_{y},n_{z})&=\frac{\pi^{2}\hbar^{2}}{2m}[(\frac{n_{x}}{l_{x}})^{2}+(\frac{n_{y}}{l_{y}})^{2}+(\frac{n_{z}}{l_{z}})^{2}],
+	\end{align}
+	where $\hbar$ is the reduced Planck constant and $m$ is the electronic mass.
+	
+	A key takeaway from the energy equation is that as a QD's dimensions decrease, the separation between its energy levels increases. This allows for the creation of quantum dots where only the lowest conduction band energy level is accessible to typical electrons, with higher energy levels being out of reach.
+	
+	When a quantum dot is illuminated by a monochromatic light source at or near a specific frequency, the first electron absorbs energy and moves to the conduction band. This process, in turn, prohibits another electron from moving to the conduction band by shifting the valence-conduction energy gap away from the incident frequency.	The electron that has moved to the conduction band leaves a ``hole'' in the valence band where it used to be. Due to the Coulombic attraction (the pull between opposite charges), this electron and the hole become a single, coupled quasi--particle called an \textit{exciton}. The formation of an exciton is a crucial concept that allows the QD to be modeled as a two--level atom. An analogy to this would be a simple light switch. When the switch is in the ``off'' position (ground state), there's no current flowing. When you apply a specific action (flipping the switch), the current turns ``on'' (excited state) and a new, coupled system is created: the switch and the flowing current. In the case of the quantum dot, the ground state is when no exciton is present, and the excited state is when an electron--hole pair (exciton) is created.
+	
+	As long as the energy of the light source is in near resonance with the excitonic band--gap, the QD can be simplified to an effective two-level atom with a ground state (no exciton) and an excited state (exciton present). This two-level atom model is particularly useful for studying phenomena like \textit{Rabi oscillations}, where the system can be driven back and forth between the ground and excited states.
+	%
+	%
+	%
+	\subsubsection{Interaction With Light}\label{subsubsec:Interaction with light}
+	%
+	The unperturbed atomic Hamiltonian, $\hat{\mathcal{H}}_{a}$, describes the energy states of an atom without any external influence, such as an electric field. For a two-level system, the two basic eigenstates are the ground state, $|g\rangle$, and the excited state, $|e\rangle$. These can be represented as column vectors in a matrix notation:
+	\begin{align}
+		|g\rangle &= \begin{pmatrix} 1 \\ 0 \end{pmatrix},\\
+		|e\rangle &= \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+	\end{align}
+	%
+	The ground and excited states have corresponding energies, $E_g$ and $E_e$ respectively. These eigenstates are orthonormal, meaning they are perpendicular to each other and have a length of one. This is expressed as $\langle e|g\rangle = \delta_{eg}$. They form a linearly independent basis for the atom's Hilbert space, allowing any state vector of the atom to be written as a linear combination of these two states in the absence of perturbations.
+	
+	The \textit{atomic transition frequency}, $\omega_{qd}$, is the frequency of a photon needed to excite the atom from the ground to the excited state. It is defined as $\omega_{qd} = (E_e - E_g) / \hbar$, where $\hbar$ is the reduced Planck constant.	A time-dependent state vector for the two-level system can be written in the Schr\"odinger picture as:
+	\begin{equation}
+		|\psi(t)\rangle_s = c_g|g\rangle e^{-iE_gt/\hbar} + c_e|e\rangle e^{-iE_et/\hbar},
+	\end{equation}
+	where $|c_g|^2$ and $|c_e|^2$ are the probabilities of finding the electron in the ground and excited states, respectively. The sum of these probabilities must equal one for normalization, i.e., $|c_g|^2 + |c_e|^2 = 1$.
+	
+	The eigenstates are related to the Hamiltonian by the following equations:
+	\begin{align}
+		\hat{\mathcal{H}}_{a}|g\rangle &= E_g|g\rangle,\\
+		\hat{\mathcal{H}}_{a}|e\rangle &= E_e|e\rangle
+	\end{align}
+	%
+	For example, imagine a simplified hydrogen atom model. Its ground state, $|g\rangle$, could be the electron in the lowest energy orbital ($n=1$), and the excited state, $|e\rangle$, could be the electron in the next energy orbital ($n=2$). The Hamiltonian, $\hat{\mathcal{H}}_{a}$, would describe the energies of these two states. When represented as a matrix, the Hamiltonian of the unperturbed two-level atom is diagonal, meaning its non-diagonal elements are zero. This gives it the form:
+	\begin{equation}
+		\hat{\mathcal{H}}_{a} = \begin{pmatrix} E_g & 0 \\ 0 & E_e \end{pmatrix}.
+	\end{equation}
+	%
+	For convenience, we can choose the ground state energy $E_g$ to be zero, as we are concerned with energy differences. This simplifies the Hamiltonian to $\hat{\mathcal{H}}_{a} \approx \hbar\omega_{qd}|e\rangle\langle e|$.
+	
+	Assume now that this system interacts with an oscillating coherent electric field, which is modeled classically. The total Hamiltonian for this system, $\hat{\mathcal{H}}$, is the sum of the unperturbed atomic Hamiltonian ($\hat{\mathcal{H}}_{a}$) and the dipole interaction energy ($\hat{\mathcal{H}}_{\rm int}$):
+	
+	\begin{equation}
+		\hat{\mathcal{H}} = \hat{\mathcal{H}}_{a} + \hat{\mathcal{H}}_{\rm int}.
+	\end{equation}
+	
+	The interaction Hamiltonian, $\hat{\mathcal{H}}_{\rm int}$, describes the energy of the interaction between the atom's transition dipole moment ($\hat{d}$) and the external electric field ($\vec{E}$). For transitions between states of definite parity, the diagonal elements of the dipole moment operator—such as $\langle g|\hat{d}|g\rangle$ and $\langle e|\hat{d}|e\rangle$—are both zero. The interaction is characterized by the off-diagonal matrix elements, $\mu_{eg} = \langle e|\hat{d}|g\rangle = \langle g|\hat{d}|e\rangle = \mu$, which are non-zero due to the atom's symmetry.
+	
+	After applying the completeness relation of the basis vectors and a mathematical simplification, the total Hamiltonian can be expressed as:
+	
+	\begin{equation}
+		\hat{\mathcal{H}} \approx \hbar\omega_{qd}|e\rangle\langle e| + \mu E_{0}\{|e\rangle\langle g| + |g\rangle\langle e|\}cos(\omega t)
+	\end{equation}
+	
+	Here, $\omega_{qd}$ is the transition frequency of the atom, $E_0$ is the amplitude of the external electric field, and $\omega$ is its frequency.
+	
+	To simplify this equation, the interaction picture is used, where both operators and states are time-dependent. This transformation eliminates the unperturbed component of the Hamiltonian. The final Hamiltonian in the interaction picture, after eliminating fast-rotating terms using the \textit{Rotating Wave Approximation} (RWA), is:
+	
+	\begin{equation}
+		\hat{\mathcal{H}}_{I} = \hbar\Delta_{qd}|e\rangle\langle e| + \hbar\Omega_{0}\{|e\rangle\langle g| + |g\rangle\langle e|\}
+	\end{equation}
+	
+	Here, $\Delta_{qd} = \omega_{qd} - \omega$ represents the detuning, or the difference between the atomic transition frequency and the field frequency. $\Omega_{0} = \mu E_{0}/(2\hbar)$ is the Rabi frequency, which quantifies the strength of the atom-field interaction.
+	
+	Again, as an analogy, think of a pendulum swinging back and forth. The unperturbed Hamiltonian, $\hat{\mathcal{H}}_{a}$, describes the pendulum at rest. The interaction with an oscillating electric field, $\hat{\mathcal{H}}_{int}$, is like someone rhythmically pushing the pendulum. The total Hamiltonian, $\hat{\mathcal{H}}$, describes the combination of the pendulum's natural motion and the external push. The Rabi frequency, $\Omega_0$, represents how hard and fast you are pushing it. If you push at just the right rate (near resonance, or $\Delta_{qd} \approx 0$), you can make the pendulum swing with a large amplitude, representing the transfer of population between the atom's ground and excited states.
+	%
+	%
+	%
+	\subsubsection{Rabi Oscillations}\label{subsubsec:Rabi Oscillations}
+	%	
+	The two--level atom driven by a resonant electric field can be used to describe the phenomenon of Rabi oscillations, i.e., the periodic exchange of population between the ground and excited states of a two-level system when it is subjected to an external oscillating field. The frequency of this oscillation, known as the \textit{Rabi frequency} ($\Omega_0$), is directly proportional to the strength of the interaction between the atom and the field.
+	
+	The probability of finding the atom in the excited state at time $t$, assuming it was initially in the ground state at $t=0$, is given by:
+	\begin{equation}
+		P_e(t) = \frac{1}{2}\sin^2(\Omega_0 t).
+	\end{equation}
+	%
+	This formula shows that the population of the excited state oscillates over time. A key aspect of this phenomenon is that the population of the excited state can be driven to $100\%$ and back to $0\%$ if the system is allowed to interact with the field for the correct amount of time.
+	
+	This oscillation is due to the \textit{coherent} nature of the system's interaction with the field. Unlike an incoherent process like spontaneous emission, where the atom randomly emits a photon, in Rabi oscillations, the atom is being driven back and forth between states in a predictable, controlled manner.
+	
+	A prime example of Rabi oscillations in action is in quantum computing. A single qubit, often a two-level system, can be manipulated by applying a microwave pulse. The duration and amplitude of this pulse can be precisely controlled to rotate the qubit from its ground state, to a superposition of the ground and excited states, and then to the excited state. For instance, a ``$\pi$--pulse'' is a pulse of a specific duration ($\pi/\Omega_0$) that perfectly flips the qubit's state from $|0\rangle$ to $|1\rangle$, achieving \textit{population inversion}. Conversely, a ``$\frac{\pi}{2}$--pulse'' will put the qubit into an equal superposition of $|0\rangle$ and $|1\rangle$.
+	%
+	%
+	%
+	\subsection{The Denstity Matrix}\label{subsec:The Density Matrix}
+	%
+	In this section we define and describe the key properties of the density matrix, a key statistical tool for the study of quantum systems.
+	%
+	%
+	%
+	\subsubsection{Definition}\label{subsubsec:Definition of d matrix}
+	%
+	%
+	%
+	A density matrix ($\hat{\rho}$) is a statistical operator used to describe a quantum system. For a mixture of quantum systems with independently prepared states ($|\psi_n\rangle$) and corresponding statistical weights ($W_n$), the density matrix is defined as:
+	
+	\begin{equation}
+		\hat{\rho} = \sum_n W_n |\psi_n\rangle\langle\psi_n|
+	\end{equation}
+	
+	The states do not need to be an orthonormal set. The density matrix is a Hermitian operator. The diagonal elements of the density matrix, $ \rho_{mm} $, represent the probability of finding the system in a particular basis state $|\psi_m\rangle$. The density matrix contains all the physically significant information of a quantum mechanical system. It can be used to calculate the expectation value of any operator ($\hat{\mathcal{Q}}$) by taking the trace of the product of the density matrix and the operator:
+	
+	\begin{equation}
+		\langle\hat{\mathcal{Q}}\rangle = \tr(\hat{\rho}\hat{\mathcal{Q}})
+	\end{equation}
+	
+	A \textit{pure state} is a system that can be described by a single state vector ($|\psi\rangle$). For a pure state, the density operator is:
+	
+	\begin{equation}
+		\hat{\rho} = |\psi\rangle\langle\psi|
+	\end{equation}
+	
+	A key condition to determine if a density matrix describes a pure state is:
+	
+	\begin{equation}
+		\tr(\hat{\rho}^2) = (\hat{\rho})^2
+	\end{equation}
+	
+	Pure states can always be expressed as a linear or coherent superposition of basis states. In contrast, a mixed state is a statistical ensemble of pure states, as described by the initial equation for the density matrix.
+	
+	Moving to the Schr\"odinger picture the fundamental equation governing the time evolution of a quantum state is:
+	
+	\begin{equation}
+		i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle=\hat{\mathcal{H}}|\psi(t)\rangle
+	\end{equation}
+	
+	Here, $\hat{\mathcal{H}}$ is the system's Hamiltonian and $|\psi(t)\rangle$ is the state vector in the Schr\"odinger picture. By applying the time derivative to the definition of the density matrix, $\hat{\rho} = \sum_n W_n |\psi_n\rangle\langle\psi_n|$ , and using the Schr\"odinger equation and its adjoint , we arrive at the Liouville-von Neumann equation. This equation describes the time evolution of the density matrix $\hat{\rho}$:
+	
+	\begin{equation}
+		\frac{\partial}{\partial t}\hat{\rho}=-\frac{i}{\hbar}[\hat{\mathcal{H}},\hat{\rho}]
+	\end{equation}
+	
+	In the Interaction Picture, the time dependence of the state vector $|\psi(t)\rangle_I$ is entirely due to the external perturbation $\hat{\mathcal{V}}(t)$.
+	
+	The relationship between the state vectors in the Schr\"odinger and interaction pictures is given by:
+	
+	\begin{equation}
+		|\psi(t)\rangle = e^{-(i/\hbar)\hat{\mathcal{H}}_{0}t}|\psi(t)\rangle_I
+	\end{equation}
+	
+	By applying this transformation to the Schr\"odinger equation, the time evolution of the state vector in the interaction picture is described by:
+	
+	\begin{equation}
+		i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle_I = \hat{\mathcal{V}}_I(t)|\psi(t)\rangle_I
+	\end{equation}
+	
+	where the perturbation operator in the interaction picture is $\hat{\mathcal{V}}_I(t) = e^{(i/\hbar)\hat{\mathcal{H}}_{0}t}\hat{\mathcal{V}}(t)e^{-(i/\hbar)\hat{\mathcal{H}}_{0}t}$. The rapidly varying factors caused by the unperturbed Hamiltonian $\hat{\mathcal{H}}_0$ are removed from the state vectors, which simplifies calculations.
+	
+	Similarly, the density operator in the interaction picture, $\hat{\rho}_I(t)$, evolves according to its own Liouville equation:
+	
+	\begin{equation}
+		\frac{\partial}{\partial t}\hat{\rho}_I(t) = -\frac{i}{\hbar}[\hat{\mathcal{V}}_I(t),\hat{\rho}_I(t)]
+	\end{equation}
+	
+	This formulation is particularly advantageous for time-dependent perturbation theory, as the slow variation of $|\psi(t)\rangle_I$ makes it more practically calculable than its Schr\"odinger picture counterpart.
+	%
+	%
+	%
+	\subsubsection{The Lindblad Equation}\label{subsubsec:}
+	%	
+	Unlike the ideal, isolated systems described by the Liouville-von Neumann equation, real quantum systems are always interacting with their environment. This interaction leads to irreversible processes like decay, dissipation, and dephasing, collectively known as relaxation phenomena. The Lindblad formalism is a powerful tool used to model the time evolution of such "open" quantum systems. It's widely considered the "workhorse" of open quantum systems due to its mathematical simplicity and well-behaved properties.
+	
+	The general form of the Lindblad equation is an extension of the Liouville-von Neumann equation:
+	
+	\begin{equation}
+		\frac{\partial}{\partial t}\hat{\rho}_{\rm sys}=-\frac{i}{\hbar}[\hat{\mathcal{H}}_{\rm sys},\hat{\rho}_{\rm sys}]+\sum_{j}\lambda_{j}(2\hat{L}_{j}\hat{\rho}_{\rm sys}\hat{L}_{j}^{\dagger}-\{\hat{L}_{j}^{\dagger}\hat{L}_{j},\hat{\rho}_{\rm sys}\})
+	\end{equation}
+	
+	The first term on the right-hand side represents the standard unitary time evolution of the system's density matrix, $\hat{\rho}_{\rm sys}$. The second term, known as the Lindblad term, accounts for the effects of the environment. The operators $\hat{L}_{j}$ are called Lindblad operators, and the coefficients $\lambda_{j}$ are parameters related to specific relaxation processes. These terms arise naturally from the Markov approximation, which simplifies the modeling of the system-bath interaction.
+	
+	Lindblad operators can be used to model various phenomena:
+	\begin{itemize}
+		\item If the operators $\hat{L}_{j}$ are Hermitian, the equation can model measurement processes;
+		\item If they are non-Hermitian, like an excitation annihilation operator, they can model phenomena such as dissipation, decay, or decoherence.
+	\end{itemize}
+	
+	For instance, the incoherent decay of an excited state or bath-induced excitations can be modeled using this formalism.
 	%
 	%
 	%

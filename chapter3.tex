@@ -7,10 +7,7 @@
 	%
 	\chapter{Modified Roland--Cerf Protocol}\label{chap:Modified Roland Cerf Protocol}
 	%
-\edcom{In this Chapter we follow the approach in \cite{Stefanatos2019SpeedingUA} fully justified, as a tutorial to the approach we will be using in our approach}
-
-In this Chapter we first present a modification of the Roland--Cerf protocol, which has been originally devised to accelerate quantum search in adiabatic quantum computation \cite{Roland2002QuantumSB}. We will follow and further discuss and analyze the approach presented by \cite{Stefanatos2019SpeedingUA} for the case of a two--level system with detuning control, deriving an optimal pulse sequence for this specific setting, which we are then going to apply to the SQD--MNP System. Essentially, this Chapter serves as a tutorial to help the reader get accustomed with the core methodology adopted in this thesis and also present the proposed methodology in a simplified setting. In what follows, we mostly stick to the notation adopted by \cite{Stefanatos2019SpeedingUA}, while any deviations from that are stated where needed.
-\edcom{Remember to define RC as an abbreviation in its very first occurrence and substitute it elsewhere in text.}
+In this Chapter we first present a modification of the Roland--Cerf protocol, which has been originally devised to accelerate quantum search in adiabatic quantum computation \cite{Roland2002QuantumSB}. We will follow and further discuss and analyze the approach presented by \cite{Stefanatos2019SpeedingUA} for the case of a two--level system with detuning control, deriving an optimal pulse sequence for this specific setting, which we are then going to apply to the SQD--MNP System. Essentially, this Chapter serves as a tutorial to help the reader get accustomed with the core methodology adopted in this thesis and also present the proposed methodology in a simplified setting. In what follows, we mostly stick to the notation adopted by \cite{Stefanatos2019SpeedingUA}, while any deviations from that are stated where needed\footnote{In the sequel, we drop hats from symbols for the Hamiltonian, the density matrix etc, used in Chapter~\ref{chap:Literature Review}, in order to simplify notation.}.
 %
 %
 %
@@ -20,7 +17,7 @@ In this section we present RC in the simple case of a two--level system using de
 \begin{equation}\label{eq:RC Two level system}
 	H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x=\frac{1}{2}\qmatr{\Delta(t)}{\Omega}{\Omega}{-\Delta(t)},
 \end{equation}
-where $\sigma_x,\sigma_z$ are the Pauli matrices. \ednote{Remember to define them in some previous section or here if needed.} We can re--write Eq.~\eqref{eq:RC Two level system} using the polar angle of the total field, defined as:
+where $\sigma_x,\sigma_z$ are the Pauli matrices. We can re--write Eq.~\eqref{eq:RC Two level system} using the polar angle of the total field, defined as:
 \begin{equation}\label{eq:RC polar angle}
 	\theta(t)=\arccot\frac{\Delta(t)}{\Omega}\Leftrightarrow\Delta(t)=\Omega\cot\theta(t).
 \end{equation}
@@ -120,7 +117,7 @@ Regarding $\hadt$, we have:
 	&=\frac{1}{2}\qmatr{1}{-i\hbar\theta^\prime}{i\hbar\theta^\prime}{-1}.
 \end{align}
 
-Observe that for the time rescaling described in \eqref{eq:rc tau def}, we have to demand $\sin\theta>0$, i.e., $\theta \in(2k\pi,(2k+1)\pi)$ for some $k\in\Z$. For simplicity, we assume that $\theta\in(0,\pi)$ in the sequel, as in most relevant works. Also, typically, in Adiabatic Rapid Passage (ARP)\ednote{Maybe ARP has already been defined as an abbreviation above.} one starts from large negative detunings, i.e., $\Delta(0)\ll0$, and, in particular, $\abs{\Delta(0)}\gg\abs{\Omega}$, which means that:
+Observe that for the time rescaling described in \eqref{eq:rc tau def}, we have to demand $\sin\theta>0$, i.e., $\theta \in(2k\pi,(2k+1)\pi)$ for some $k\in\Z$. For simplicity, we assume that $\theta\in(0,\pi)$ in the sequel, as in most relevant works. Also, typically, in Adiabatic Rapid Passage (ARP) one starts from large negative detunings, i.e., $\Delta(0)\ll0$, and, in particular, $\abs{\Delta(0)}\gg\abs{\Omega}$, which means that:
 \begin{equation}
 	\frac{\Delta(0)}{\Omega}\ll-1\Rightarrow\arccot\frac{\Delta(0)}{\Omega}\approx\pi\Rightarrow\theta(0)\approx\pi.
 \end{equation}
@@ -128,7 +125,7 @@ At the end of ARP at time $T$, the system is brought to large positive detunings
 \begin{equation}
 	\frac{\Delta(T)}{\Omega}\gg1\Rightarrow\arccot\frac{\Delta(T)}{\Omega}\approx 0\Rightarrow\theta(T)\approx 0.
 \end{equation}
-Also, typically, $\theta$ is linearly varied from its initial value $\theta_i\approx\pi$ to its final value $\theta_f\approx 0$. Given the linearity of the process and the fact that $\theta_f>\theta_i$, it follows that $\dot\theta<0$ so $\theta^\prime<0$. We set $u=-\theta^\prime>0$ and observe that the corresponding matrix element for the rate of change between the two adiabatic eigenstates, $\ket{\phi_{\pm}}$ is given by\ednote{Remember to mention that dot indicates time derivative, maybe, include an ``abbreviations'' sections or something like that.}:
+Also, typically, $\theta$ is linearly varied from its initial value $\theta_i\approx\pi$ to its final value $\theta_f\approx 0$. Given the linearity of the process and the fact that $\theta_f>\theta_i$, it follows that $\dot\theta<0$ so $\theta^\prime<0$. We set $u=-\theta^\prime>0$ and observe that the corresponding matrix element for the rate of change between the two adiabatic eigenstates, $\ket{\phi_{\pm}}$ is given by:
 \begin{align}\notag
 	\bra{\phi_{+}}\dd{H}{t}\ket{\phi_-}&=\frac{\Omega}{2}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\qmatr{\frac{1}{\sin^2\theta}\dot{\theta}}{0}{0}{-\frac{1}{\sin^2\theta}\dot{\theta}}\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}=\\\notag
 	&=\frac{\Omega}{2}\dot{\theta}\dRow{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}\dCol{\frac{\sin\frac{\theta}{2}}{\sin^2\theta}}{\frac{\cos\frac{\theta}{2}}{\sin^2\theta}}=\\\notag
@@ -146,7 +143,7 @@ we observe that the local adiabaticity condition:
 \begin{equation}\label{eq:rc local ad cond}
 	\abs{\frac{\bra{\phi_+(t)}\dd{H}{t}\ket{\phi_-(t)}}{g^2}}=\abs{\frac{\frac{\Omega}{2\sin\theta}\dot\theta}{\frac{\Omega^2}{\sin^2\theta}}}=\abs{\frac{\sin\theta}{2\Omega}\dot\theta}\xlongequal{\eqref{eq:rc theta tau}}\frac{1}{2}\abs{\theta^\prime}=\frac{u}{2}\ll 1,
 \end{equation}
-is equivalent to $u\ll 1$.\ednote{Remember to also verify this in the numerical simulations in the next chapter.} Using $u$ and the Pauli matrices:\ednote{Pauli matrices might have been defined before, so it might be wise not to present them here as well\ldots}
+is equivalent to $u\ll 1$. Using $u$ and the Pauli matrices:
 \begin{subequations}\label{eq:rc pauli matrices}
 	\begin{align}
 		\sigma_x&=\qmatr{0}{1}{1}{0},\\
@@ -226,7 +223,6 @@ We can re--write the above results in a more uniform way as follows:
 		\theta_k&=\frac{\theta_i-\theta_f}{2k\pi}.
 	\end{align}
 \end{subequations}
-\edcom{Consider adding a few numerical examples here, accompanied by corresponding plots, in the spirit of \cite{Stefanatos2019SpeedingUA} and maybe a brief discussion of the results.}
 %
 %
 %
@@ -268,7 +264,7 @@ Using Eq.~\eqref{eq:appa mult to cross} from Lemma~\ref{lem:appa skew-symmetric 
 \end{equation}
 where $\vec{m}=\qn{0,-u,\frac{1}{\hbar}}^T$.
 
-As discussed above, we seek to find a bounded non--negative control $u(\tau)\in\qn{0,v}$ for some predetermined constant value $v$, such that the final time $T$ of inversion is minimized. We are going to use Pontryagin's Maximum Principle \cite{Boscain2021IntroductionPMP} to derive a closed formula for this optimal control and study the corresponding pulse sequences. To that end, we first formalize the problem as an optimization problem, where system dynamics are described by:\ednote{PMP might have already been discussed, in which case it might be more appropriate to refer to the specific section as well (?).}
+As discussed above, we seek to find a bounded non--negative control $u(\tau)\in\qn{0,v}$ for some predetermined constant value $v$, such that the final time $T$ of inversion is minimized. We are going to use Pontryagin's Maximum Principle \cite{Boscain2021IntroductionPMP} to derive a closed formula for this optimal control and study the corresponding pulse sequences. To that end, we first formalize the problem as an optimization problem, where system dynamics are described by:
 \begin{equation}\label{eq:mrc pmp system dynamics}
 	\vec{s}^\prime=M\vec{s}=\vec{m}\times\vec{s}:=f(\vec{s}),
 \end{equation}
@@ -339,7 +335,7 @@ Since $\vec{m}=\qn{0,-u,\frac{1}{\hbar}}^T$, the only components of $H_c$ that a
 \begin{equation}\label{eq:mrc hc as linear function of u}
 	H_c=-u\phi_y+\frac{1}{\hbar}\phi_z+\mu u+\lambda_0=\lambda_0+\frac{1}{\hbar}\phi_z+\pn{\mu-\phi_y}u.
 \end{equation}
-This is clearly a linear function of $u$ so, maximizing $H_c$ with respect to $u$ boils down to studying the sign of the quantity $\hat{\phi}_y:=\mu-\phi_y$, since\ednote{Maybe add here a simple figure demonstrating the relationship between the sign of $\hat{\phi}_y$ and $u$ either by drawing simple lines or some example cases.}:
+This is clearly a linear function of $u$ so, maximizing $H_c$ with respect to $u$ boils down to studying the sign of the quantity $\hat{\phi}_y:=\mu-\phi_y$, since:
 \begin{itemize}
 	\item if $\hat{\phi}_y(\tau)>0$ then $u(\tau)$ should attain its maximum value for $H_c$ to be maximum, so $u(\tau)=v$;
 	\item if $\hat{\phi}_y(\tau)<0$ then $u(\tau)$ should attain its minimum value for $H_c$ to be maximum, so $u(\tau)=0$;
@@ -389,7 +385,7 @@ Since at $\tau_0$, as discussed above, $\hat{\phi}_y(\tau_0)=0$, it follows that
 \begin{equation}\label{eq:mrc phi y tau 0}
 	\hat{\phi}_y(\tau_0)=0\Leftrightarrow\mu-\phi_y(\tau_0)=0\Leftrightarrow\phi_y(\tau_0)=\mu.
 \end{equation}
-Recall that $\vec{\phi}$ is constrained on a sphere $S$, while \eqref{eq:mrc phi y tau 0} also implies that $\vec{\phi}$ lies on the plane $P$ defined by $\phi_y=\mu$, so $\vec{\phi}$ lies on the intersection $P\cap S$, and, in particular, $\vec{\phi}(\tau_0)=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$. During the time interval $(\tau_0,\tau_0,\tau_2)$, $\hat{\phi}_y(\tau)<0$ and, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $u(\tau)=0$, so, in this case, $\vec{m}=\qn{0,0,\frac{1}{\hbar}}^T$. Since $\vec{m}$ is constant on this time interval, as discussed above, $\vec{\phi}$ rotates on a circular arc $C_-$ around $\vec{m}$, lying on $S$, as shown in Figure~\ref{fig:mrc phi movement}.\ednote{This figure should contain some subfigures in the spirit of \cite{Stefanatos2019SpeedingUA} depicting $S$ and the trajectory of $\vec{\phi}$ on it, especially since we are using a different coordinate system (reflected on $y=\mu$). Maybe include a figure depicting the intersecting plane $P$ and the sphere as well as another one depicting the trajectory of $\vec{\phi}$ maybe from different angles to clarify its shape.} Since for all this time interval, $\hat{\phi}_y<0\Leftrightarrow\phi_y>\mu$, $\vec{\phi}$ does not intersect $P$ again and, in fact, it is constrained on one of the two subspaces defined by $P$.
+Recall that $\vec{\phi}$ is constrained on a sphere $S$, while \eqref{eq:mrc phi y tau 0} also implies that $\vec{\phi}$ lies on the plane $P$ defined by $\phi_y=\mu$, so $\vec{\phi}$ lies on the intersection $P\cap S$, and, in particular, $\vec{\phi}(\tau_0)=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$. During the time interval $(\tau_0,\tau_0,\tau_2)$, $\hat{\phi}_y(\tau)<0$ and, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $u(\tau)=0$, so, in this case, $\vec{m}=\qn{0,0,\frac{1}{\hbar}}^T$. Since $\vec{m}$ is constant on this time interval, as discussed above, $\vec{\phi}$ rotates on a circular arc $C_-$ around $\vec{m}$, lying on $S$. Since for all this time interval, $\hat{\phi}_y<0\Leftrightarrow\phi_y>\mu$, $\vec{\phi}$ does not intersect $P$ again and, in fact, it is constrained on one of the two subspaces defined by $P$.
 
 The next time $\vec{\phi}$ intersects $P$ is at time $\tau_0+\tau_2$, when:
 \begin{equation}\label{eq:mrc phiy eq mu}
@@ -424,19 +420,19 @@ Then, we are left with two choices for $\phi_x(\tau_0+\tau_2+\tau_3)$, since:
 \end{equation}
 As with the previous time interval, $(\tau_0,\tau_0+\tau_2)$, the starting and ending points are different\footnote{See footnote~\ref{foot:right handedness} above.}, consequently Eq.~\eqref{eq:mrc ip start} should hold, i.e., $\vec{\phi}$ returns to its starting point at the end of an ``off'' followed by an intermediate ``on'' pulse. That is, the process repeats itself, which implies that the ``off'' and intermediate ``on'' pulse durations are equal to some constant values, let $\tau_2$ and $\tau_3$ respectively. Finally, as for the initial and final ``on'' pulses we consider them of equal duration, let $\tau_1$, given the symmetry of the process, since, as noted in \cite{Stefanatos2019SpeedingUA}, both the starting and the ending states are at the north pole.
 
-\begin{figure}[!tb]
-	\centering
-	\begin{subfigure}[t]{0.5\textwidth}
-		\centering
-		\tbc
-	\end{subfigure}\hfill
-	\begin{subfigure}[t]{0.5\textwidth}
-		\centering
-		\tbc
-	\end{subfigure}
-	\caption{The motion of the vector $\vec{\phi}$ on the sphere $S$.}
-	\label{fig:mrc phi movement}
-\end{figure}
+%\begin{figure}[!tb]
+%	\centering
+%	\begin{subfigure}[t]{0.5\textwidth}
+%		\centering
+%		\tbc
+%	\end{subfigure}\hfill
+%	\begin{subfigure}[t]{0.5\textwidth}
+%		\centering
+%		\tbc
+%	\end{subfigure}
+%	\caption{The motion of the vector $\vec{\phi}$ on the sphere $S$.}
+%	\label{fig:mrc phi movement}
+%\end{figure}
 
 So, the optimal control function $u(\tau)$ has a shape as the one shown in Figure~\ref{fig:mrc optimal u shape}, given by the formula:
 \begin{equation}\label{eq:mrc optimal u}
@@ -476,15 +472,15 @@ where, as in Lemma~\ref{lem:appa skew-symmetric to cross-product}, if $\vec{m}=\
 \begin{equation}\label{eq:mrc cross product to skew-symmetric}
 	M=\tmatr{0}{-m_3}{m_2}{m_3}{0}{-m_1}{-m_2}{m_1}{0}.
 \end{equation}
-Using the matrix form of Eq.~\eqref{eq:mrc general exponential ode}, we obtain a solution of the form\ednote{Maybe add proof in Appendix~\ref{app:Mathematical Results}?}:
+Using the matrix form of Eq.~\eqref{eq:mrc general exponential ode}, we obtain a solution of the form:
 \begin{equation}\label{eq:mrc exp ode general solution}
 	\vec{x}(t)=e^{Mt}\vec{x}(0),
 \end{equation}
-where the matrix exponential is defined as follows\ednote{Again, maybe add a few comments / properties of the matrix exponential in Appendix~\ref{app:Mathematical Results}.}:
+where the matrix exponential is defined as follows:
 \begin{equation}\label{eq:mrc matrix exponential}
 	e^{Mt}=\sum_{k=0}^\infty\frac{t^k}{k!}M^k.
 \end{equation}
-In particular, observe that for skew--symmetric matrices, i.e., $A^T=-A$, we have\ednote{Again, maybe move this into the Appendix.}:
+In particular, observe that for skew--symmetric matrices, i.e., $A^T=-A$, we have:
 \begin{equation}\label{eq:mrc skew-symmetry}
 	e^{At}\pn{e^{At}}^T=e^{At}e^{A^T t}=e^{At}e^{-At}=e^{(A-A)t}=I_n\Rightarrow \pn{e^{At}}^{-1}=\pn{e^{At}}^T.
 \end{equation}
@@ -492,7 +488,7 @@ Now, recall that in every switching point, as shown in Table~\ref{tab:mrc hat ph
 \begin{equation}\label{eq:mrc switching point phiy}
 	\phi_y(\tau_1)=\phi_y(\tau_1+\tau_2)=\phi_y(\tau_1+\tau_2+\tau_3)=\mu.
 \end{equation}
-Recalling that $\vec{\phi}=\vec{s}\times\vec{\lambda}$, we have\ednote{In Appendices $i,j,k$ are used to denote the usual orthonormal basis of $\R^3$, so maybe align notation (either $i,j,k$ or $x,y,z$).}:
+Recalling that $\vec{\phi}=\vec{s}\times\vec{\lambda}$, we have:
 \begin{align}\notag
 	\mu&=\ip{\vecy}{\vec{s}(\tau_1)\times\vec{\lambda}(\tau_1)}=\\\notag
 	&=\ip{\vecy}{\vec{s}(\tau_1+\tau_2)\times\vec{\lambda}(\tau_1+\tau_2)}=\\
@@ -637,7 +633,7 @@ Then, subtracting the first two equations of Eq.~\eqref{eq:mrc convenient mp yi}
 		\bra{\vec{\lambda}(\tau_1+\tau_2)}\pn{Y-Y_3}\ket{\vec{s}(\tau_1+\tau_2)}&=0.
 	\end{align}
 \end{subequations}
-Also, observe that since $Y$ is skew--symmetric, $Y_2$ and $Y_3$ are too, since\ednote{$Y_i$ are also real matrices, which is necessary to talk about cross products, maybe this should also be proven here or in an appendix (it is generally true for products of this form).}:
+Also, observe that since $Y$ is skew--symmetric, $Y_2$ and $Y_3$ are too, since:
 \begin{subequations}\label{eq:mrc convenient matrices as cross products}
 	\begin{align}
 		Y_2^T&=\pn{U_2YU_2^T}^T=\pn{U_2^T}^T Y^T U_2^T=U_2(-Y)U_2^T=-U_2YU_2^T=-Y_2,\\
@@ -651,7 +647,7 @@ So, $Y_2$ and $Y_3$ acting by left multiplication can also be represented as vec
 		\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vec{y}_3)\times\vec{s}(\tau_1+\tau_2)}&=0.
 	\end{align}
 \end{subequations}
-Recalling that the Lagrange multiplier vector $\vec{\lambda}$, corresponding to inequality\ednote{This can also be formalized as $\vec{\lambda}(\tau_1+\tau_2)$ being member of both spaces perpendicular to $Y-Y_2$ and $Y-Y_3$, i.e., it has dimension at least $1$, and then proceed from there, however, it seems a bit more complex to handle.} constraints, is non--zero at any time, we have, in particular, that $\vec{\lambda}(\tau_1+\tau_2)\neq\vec{0}$, so, from Eqs.~\eqref{eq:mrc convenient as cross} we infer that $\vec{\lambda}(\tau_1+\tau_2)$ is perpendicular to the plane defined by $\vecy-\vec{y}_2$ and $\vec{s}(\tau_1+\tau_2)$ and the plane defined by $\vecy-\vec{y}_3$ and $\vec{s}(\tau_1+\tau_2)$. Since all vectors are three--dimensional, those two planes coincide, so all three vectors $\vecy-\vec{y}_2$, $\vecy-\vec{y}_3$, and $\vec{s}(\tau_1+\tau_2)$ are coplanar, i.e.:
+Recalling that the Lagrange multiplier vector $\vec{\lambda}$, corresponding to inequality constraints, is non--zero at any time, we have, in particular, that $\vec{\lambda}(\tau_1+\tau_2)\neq\vec{0}$, so, from Eqs.~\eqref{eq:mrc convenient as cross} we infer that $\vec{\lambda}(\tau_1+\tau_2)$ is perpendicular to the plane defined by $\vecy-\vec{y}_2$ and $\vec{s}(\tau_1+\tau_2)$ and the plane defined by $\vecy-\vec{y}_3$ and $\vec{s}(\tau_1+\tau_2)$. Since all vectors are three--dimensional, those two planes coincide, so all three vectors $\vecy-\vec{y}_2$, $\vecy-\vec{y}_3$, and $\vec{s}(\tau_1+\tau_2)$ are coplanar, i.e.:
 \begin{equation}\label{eq:mrc det coplanar}
 	\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=0.
 \end{equation}
@@ -714,7 +710,7 @@ We now proceed to compute $\vecy-\vec{y}_2$ and $\vecy-\vec{y}_3$, substituting 
 		&=\tCol{-\hatm_z\sin{\omega\tau_3}}{\hatm_z^2\pn{1-\cos{\omega\tau_3}}}{-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_3}}}
 	\end{align}
 \end{subequations}
-Now, we compute the determinant of Eq.~\eqref{eq:mrc det coplanar}:\ednote{Alignment issues to be addressed below!}
+Now, we compute the determinant of Eq.~\eqref{eq:mrc det coplanar}:
 \begin{align}\notag
 	&\eqpad\det\pn{\vecy-\vec{y}_2;\vecy-\vec{y}_3;\vec{s}(\tau_1+\tau_2)}=\\\notag
 	&=\det\tmatr{\sin\frac{\tau_2}{\hbar}}{-\hatm_z\sin{\omega\tau_3}}{\hatm_y\sin{\omega\tau_1}\cos\frac{\tau_2}{\hbar}-\hatm_y\hatm_z\pn{1-\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}}%
@@ -752,7 +748,7 @@ Using Eqs.~\eqref{eq:mrc det shorthands} we can re--write Eq.~\eqref{eq:mrc det 
 	&=(A_1+A_3)\sin\frac{\tau_2}{\hbar}-(A_2-A_4)\cos\frac{\tau_2}{\hbar}+A_2-A_4=\\
 	&=(A_1+A_3)\sin\frac{\tau_2}{\hbar}+(A_2-A_4)\pn{1-\cos\frac{\tau_2}{\hbar}}.\label{eq:mrc det shorthand v1}
 \end{align}
-Observe now that, since $\hatm_y^2+\hatm_z^2=1$ we can re--write Eqs.\eqref{eq:mrc det shorthands a1} and \eqref{eq:mrc det shorthands a4} as follows:\ednote{If we take care to denote $A_2$ as a function of $\tau_1$, $\tau_3$, i.e., $A_2(\tau_2,\tau_3)$, then $A_4(\tau_1,\tau_3)=-\hatm_z\sin{\omega\tau_3}+A_2(\tau_3,\tau_1)$, for this might be worth.}
+Observe now that, since $\hatm_y^2+\hatm_z^2=1$ we can re--write Eqs.\eqref{eq:mrc det shorthands a1} and \eqref{eq:mrc det shorthands a4} as follows:
 \begin{subequations}\label{eq: mrc det shorthands revisited}
 	\begin{align}\notag
 		A_1&=\hatm_z^2\pn{1-\cos{\omega\tau_3}}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}=\\\notag
@@ -791,7 +787,7 @@ Dividing by $A$ we obtain:
 \begin{equation}\label{eq:mrc optimality condition with lambda}
 	\sin\frac{\tau_2}{\hbar}+\frac{B}{A}\pn{1-\cos\frac{\tau_2}{\hbar}}=0.
 \end{equation}
-So, for $\lambda=\frac{B}{A}$ in the context of Lemma~\ref{lem:appa cot eq}, the solution of Eq.~\eqref{eq:mrc optimality condition with lambda} reads:\ednote{You do not need that Lemma, just a trigonometric identity, so fix this, to save up some space\ldots}
+So, for $\lambda=\frac{B}{A}$ in the context of Lemma~\ref{lem:appa cot eq}, the solution of Eq.~\eqref{eq:mrc optimality condition with lambda} reads:
 \begin{equation}\label{eq:mrc optimality solution}
 	\frac{\tau_2}{\hbar}=2\arccot\pn{-\frac{B}{A}}\Leftrightarrow\tau_2=2\hbar\arccot\pn{-\frac{B}{A}}.
 \end{equation}
@@ -882,7 +878,7 @@ where $\delta_{ij}$ is the Kronecker delta, i.e.:
 		0 & i\neq j
 	\end{cases},
 \end{equation}
-and $\epsilon_{ijk}$ is the three--dimensional Levi--Civita symbol, i.e.:\ednote{Add a figure here\ldots}
+and $\epsilon_{ijk}$ is the three--dimensional Levi--Civita symbol, i.e.:
 \begin{equation}
 	\epsilon_{ijk}=\begin{cases}
 		+1 & (i,j,k)\in\mn{(1,2,3),(2,3,1),(3,1,2)}\\
@@ -972,7 +968,7 @@ Then, $\hatu_T$ reads:
 \begin{equation}\label{eq:mrc hatu without ax}
 	\hatu_T=a_II_2+a_y\sigma_y+a_z\sigma_z.
 \end{equation}
-Observe that in Eq.~\eqref{eq:mrc hatu without ax} only the term $a_y\sigma_y$ contributes to the off--diagonal elements of $\hatu_T$, so we demand that $a_y=0$, which, alongside Eqs.~\eqref{eq:mrc optimality solution} and \eqref{eq:mrc tau1 as tau3}, completes the three equations required to compute the timing parameters $\tau_i$, $i=1,2,3$. We now proceed to evaluate $a_y$, by first computing $U_i\sigma_y U_i$ for $i=1,2,3$:\ednote{This can also be written as $\hatu_1\sigma_y\hatu_1=\sigma_y-f(\omega\tau_1/2)$, where $f(\theta)=2i\hatm_y\sin\theta e^{-i\theta\hatm\cdot\vec{\sigma}}$. So, for $\abs{\omega\tau_1}\ll1$ we have $U_1\sigma_yU_1\approx\sigma_y$, so, similarly $U_i\sigma_y\hatu_i\approx\sigma_y$ for $i=1,2,3$.}
+Observe that in Eq.~\eqref{eq:mrc hatu without ax} only the term $a_y\sigma_y$ contributes to the off--diagonal elements of $\hatu_T$, so we demand that $a_y=0$, which, alongside Eqs.~\eqref{eq:mrc optimality solution} and \eqref{eq:mrc tau1 as tau3}, completes the three equations required to compute the timing parameters $\tau_i$, $i=1,2,3$. We now proceed to evaluate $a_y$, by first computing $U_i\sigma_y U_i$ for $i=1,2,3$:
 \begin{subequations}\label{eq:mrc ui sigmay ui}
 	\begin{align}\notag
 		&\eqpad U_1\sigma_yU_1=\\\notag
@@ -1041,7 +1037,7 @@ Now, as with $\tr\pn{\sigma_x\hatu_T}$, we have:
 		\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3} & k\text{ even}
 	\end{cases}.
 \end{equation}
-So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and Eqs.~\eqref{eq:mrc ui sigmaz ui} to compute $\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}$ and $\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}$. To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:\ednote{Maybe move here the definition of the index set $\ci$?}
+So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and Eqs.~\eqref{eq:mrc ui sigmaz ui} to compute $\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}$ and $\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}$. To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:
 \begin{equation}
 	\hatu_i=u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha,\quad i=1,2,3,
 \end{equation}
@@ -1054,7 +1050,7 @@ we have, given that the Pauli matrices are traceless:
 	&=c_Iu_I\cancelto{2}{\tr(I_2)}+\sum_{\beta\in\ci}c_Iu_\beta\cancelto{0}{\tr(\sigma_\beta)}+\sum_{\alpha\in\ci}u_Ic_\alpha\cancelto{0}{\tr(\sigma_\alpha)}+\sum_{\alpha,\beta\in\ci}c_\alpha u_\beta\pn{\delta_{\alpha\beta}\cancelto{2}{\tr(I_2)}+i\epsilon_{\alpha\beta\gamma}\cancelto{0}{\tr(\sigma_\gamma)}}=\\
 	&=2c_Iu_I+2\sum_{\alpha\in\ci}c_\alpha u_\alpha.\label{eq:mrc tr pauli ui}
 \end{align}
-where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\mtwoc\to\mtwoc$ as:\ednote{$\mtwoc$ denotes the linear space of $2\times2$ complex matrices, which should be defined somewhere\ldots}
+where the index set $\ci$ is defined as $\ci=\{x,y,z\}$. So, we need to compute the coefficients $c_I,c_\alpha$, $\alpha\in\ci$, of $\hatuodd$ and $\hatueven$ for the various values of $k=1,2,\ldots$ and then utilize Eq.~\eqref{eq:mrc tr pauli ui} to, eventually, compute $a_y$. To that end, we define the linear operators $f_i:\mtwoc\to\mtwoc$ as:
 \begin{equation}\label{eq:mrc fi def}
 	f_i(A)=\hatu_iA\hatu_i,
 \end{equation}
@@ -1143,7 +1139,7 @@ So, we shall compute the action of $F_n:=(f_3\circ f_2)^{n}\circ f_1$ on $\sigma
 		&=\sum_{\alpha_{2n}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}\sigma_{\alpha_{2n}}.\label{eq:mrc F perplexed form}
 	\end{align}
 \end{subequations}
-Now, let:\ednote{Parentheses around the product seem a bit redundant, however they facilitate readability. Revisit this and make a decision\ldots}
+Now, let:
 \begin{equation}\label{eq:mrc F coefficient}
 	c_{\alpha,n}:=\begin{cases}
 		\displaystyle\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}} & n > 0\\[4ex]
@@ -1202,7 +1198,7 @@ Recapping, the three equations required to obtain the values for the timing para
 		\end{align}
 	\end{subequations}
 \end{itemize}
-Observe that Eq.~\eqref{eq:mrc timing equations odd k c} can be re--written as follows (assuming $\tau_2\neq0$, i.e., all those $k$ for which there is at least one ``off'' pulse):\ednote{Verify that $i\frac{c_{z,\frac{k-1}{2}}}{c_{I,\frac{k-1}{2}}}\in\R$.}
+Observe that Eq.~\eqref{eq:mrc timing equations odd k c} can be re--written as follows (assuming $\tau_2\neq0$, i.e., all those $k$ for which there is at least one ``off'' pulse):
 \begin{align}\notag
 	&\lrapad 2c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}=0\\\notag
 	&\Leftrightarrow c_{I,\frac{k-1}{2}}\cos\frac{\tau_2}{2\hbar}-ic_{z,\frac{k-1}{2}}\sin\frac{\tau_2}{2\hbar}=0\\\notag
@@ -1253,7 +1249,7 @@ Intuitively, observe that for $v\to\infty$ $\tau_1\approx-\frac{1}{2}(k-1)\tau_3
 %
 \subsection{Example Arithmetic Solutions Of The Timing Parameters}\label{subsec:Example Arithmetic Solutions Of The Timing Parameters}
 %
-We shall present, in the spirit of \cite{Stefanatos2019SpeedingUA}, some example solutions of systems of Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k}. In Table~\ref{tab:mrc fi coefficients values} we present the values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$. Also, in Table~\ref{tab:mrc final ay values} we present the values of $a_{y,k}=\frac{1}{2}\tr\pn{\sigma_y\hatu_T}$ for $k=1,2,3,4$, as they are computed by Eqs.~\eqref{eq:mrc tr sigmay ut odd} and \eqref{eq:mrc tr sigmay ut even}. Observe that, for $k=1$, which is the simplest case in which we have just one ``off'' pulse, the optimal pulse sequence has an ``on--off--on'' shape, so there is no intermediate ``on'' pulse, i.e., $\tau_3=0$. In this particular case, substituting $\tau_3=0$ in the system of Eqs.~\eqref{eq:mrc timing equations odd k} we obtain the following system for $\tau_1$, $\tau_2$:\ednote{There is a $i$ missing in (just) one term for $n=2$ in Table~\ref{tab:mrc fi coefficients values}, which might either mean that for $n=2$ there is no solution to the system or that there is an error. Check this part again!}
+We shall present, in the spirit of \cite{Stefanatos2019SpeedingUA}, some example solutions of systems of Eqs.~\eqref{eq:mrc final timing equations odd k} and \eqref{eq:mrc final timing equations even k}. In Table~\ref{tab:mrc fi coefficients values} we present the values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$. Also, in Table~\ref{tab:mrc final ay values} we present the values of $a_{y,k}=\frac{1}{2}\tr\pn{\sigma_y\hatu_T}$ for $k=1,2,3,4$, as they are computed by Eqs.~\eqref{eq:mrc tr sigmay ut odd} and \eqref{eq:mrc tr sigmay ut even}. Observe that, for $k=1$, which is the simplest case in which we have just one ``off'' pulse, the optimal pulse sequence has an ``on--off--on'' shape, so there is no intermediate ``on'' pulse, i.e., $\tau_3=0$. In this particular case, substituting $\tau_3=0$ in the system of Eqs.~\eqref{eq:mrc timing equations odd k} we obtain the following system for $\tau_1$, $\tau_2$:
 
 \begin{subequations}
 	\begin{align}
@@ -1294,47 +1290,6 @@ Observe that as $v\to\infty$, $T_1\to\hbar\pi$. Indeed, observe at first that:
 	\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\cancel{v}\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar\cancel{v}}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}.
 \end{equation}
 %
-\afterpage{%
-	\begin{landscape}
-		\clearpage\newpage
-		\begin{table}[!tb]
-			\centering\small
-			\begin{tabular}{*{5}{l}}
-				\toprule
-				$n$		& $I$ 	& $x$ 	& $y$ 	& $z$	\\\midrule
-				$0$		& $-i\hatm_y\sin{\omega\tau_1}$ & 0 & $1-\hatm_y^2(1-\cos{\omega\tau_1})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ \\\cmidrule(lr){1-5}
-				$1$		& \makecell[tl]{$-i\hatm_y\sin{\omega\tau_1}\pn{\cos\frac{\tau_2}{\hbar}\cos{\omega\tau_3}-\hatm_z\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$-i\hatm_y\sin{\omega\tau_3}(1-\hatm_y^2(1-\cos{\omega\tau_1}))$\\$-i\hatm_y\hatm_z(1-\cos{\omega\tau_1})\lpn{-\sin\frac{\tau_2}{\hbar}\cos{\omega\tau_3}}$\\$\rpn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$}		& $0$	& \makecell[tl]{$-\hatm_y\sin{\omega\tau_1}\lpn{\hatm_y\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})}$\\$+\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}$\\$+\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\lpn{\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}+}$\\$\rpn{+\hatm_z\cos\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})}$}		& \makecell[tl]{$\hatm_y\sin{\omega\tau_1}\lpn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\sin\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}}$\\$+\hatm_y\hatm_z(1-\cos{\omega\tau_3})(\hatm_y^2(1-\cos{\omega\tau_1})-1)$\\$+\hatm_y\hatm_z(1-\cos{\omega\tau_1})\lpn{\hatm_z\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}}$}\\\cmidrule(lr){1-5}%
-				$2$		&\makecell[tl]{$-i\hatm_y\cos{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$-i\hatm_y\sin{\omega\tau_3}\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$-i\hatm_y\hatm_z\sin{\omega\tau_3}\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}		%
-				& $0$   %
-				& \makecell[tl]{$-\hatm_y^2\sin{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_3})\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}		%
-				& \makecell[tl]{$-\hatm_y\hatm_z\sin{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$-\hatm_y\hatm_z(1-\cos{\omega\tau_3})\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$\hatm_y\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}%
-				\\\bottomrule
-			\end{tabular}
-			\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
-			\label{tab:mrc fi coefficients values}
-		\end{table}
-\end{landscape}}
-%
-\afterpage{%
-	\begin{landscape}
-		\clearpage\newpage
-		\begin{table}[!tb]
-			\centering
-			\begin{tabular}{*{2}{l}}
-				\toprule%
-				$k$	& $a_{y,k}$ \\\midrule
-				$1$	& $-i\hatm_y\sin\omega\tau_1\cos\frac{\tau_2}{2\hbar}+i\hatm_y\hatm_z(1-\cos\omega\tau_1)\sin\frac{\tau_2}{2\hbar}$ \\\cmidrule(lr){1-2}
-				$2$	& $-i\hatm_y\cos\frac{\omega\tau_3}{2}\pn{\sin\omega\tau_1\cos\frac{\tau_2}{\hbar}-\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos\omega\tau_1)}-i\hatm_y\sin\frac{\omega\tau_3}{2}\pn{\cos\omega\tau_1+\hatm_z\pn{-\sin\omega\tau_1\sin\omega\tau_2+\hatm_z(1-\cos\omega\tau_1)(1-\cos\omega\tau_2)}}$ \\\cmidrule(lr){1-2}
-				$3$	& \makecell[tl]{$-i\hatm_y\lpn{\pn{\cos\frac{\tau_2}{2\hbar}\cos\omega\tau_3-\hatm_z\sin\frac{\tau_2}{2\hbar}\sin\omega\tau_3}\pn{\sin\omega\tau_1\cos\frac{\tau_2}{\hbar}-\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos\omega\tau_1)}+\pn{\sin\frac{\tau_2}{2\hbar}\pn{\hatm_y^2+\hatm_z^2\cos\omega\tau_3}+\hatm_z\cos\frac{\tau_2}{2\hbar}\sin\omega\tau_3}}$\\$\rpn{\times\pn{\hatm_z(1-\cos\omega\tau_1)(1-\cos\frac{\tau_2}{\hbar})-\sin\omega\tau_1\sin\frac{\tau_2}{\hbar}}+\cos\omega\tau_1\cos\frac{\tau_2}{2\hbar}\sin\omega\tau_3-\hatm_z\sin\frac{\tau_2}{2\hbar}(1-\cos\omega\tau_1\cos\omega\tau_3)}$} \\\cmidrule(lr){1-2}
-				$4$	& \\
-				$5$	& \\
-				$6$	& \\\bottomrule
-			\end{tabular}
-			\caption{Coefficients $a_{y,k}$ for $k=1,2,3,4$, as computed using the values from Table~\ref{tab:mrc fi coefficients values}.}
-			\label{tab:mrc final ay values}
-		\end{table}
-\end{landscape}}
-%
 So:
 \begin{equation}
 	\lim_{v\to\infty}\frac{\sqrt{\hbar^2v^2+1}(\theta_i-\theta_f)}{4\hbar v}=\frac{\sqrt{\hbar^2+\frac{1}{v^2}}(\theta_i-\theta_f)}{4\hbar}=\frac{\theta_i-\theta_f}{4},
@@ -1361,40 +1316,40 @@ Thus, we finally get:
 	&=0+\cancel{2}\hbar\frac{\pi}{\cancel{2}}=\\
 	&=\hbar\pi.
 \end{align}
-In Figures~\ref{fig:mrc partial optimal timings} and ~\ref{fig:mrc optimal timings} we present the total time for $k=1,2,3$ separately and the minimum time $T=\min T_k$, respectively. For the computation of $T$ we have used only the values for $k\in\{1,2,3\}$, as also shown in Appendix~\ref{app:Numerical Results}, Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}.
+In Figures~\ref{fig:mrc partial optimal timings} and ~\ref{fig:mrc optimal timings} we present the total time for $k=1,2,3$ separately and the minimum time $T=\min T_k$, respectively. For the computation of $T$ we have used only the values for $k\in\{1,2,3\}$, as also shown in Appendix~\ref{app:Numerical Results}, Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}. The optimal timings pattern shown in Figure~\ref{fig:mrc optimal timings} confirms previous work \cite{Stefanatos2019SpeedingUA}.
 
 \begin{figure}[!tb]
 	\centering\hfill%
-	\begin{subfigure}{0.5\textwidth}
+	\begin{subfigure}{0.48\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf}
 		\caption{$k=1$ and $v\in[0.1,1.2)$ with a step of $0.001$.}
 		\label{fig:mrc partial optimal timings a}
 	\end{subfigure}\hfill%
-	\begin{subfigure}{0.5\textwidth}
+	\begin{subfigure}{0.48\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf}
 		\caption{$k=2$ and $v\in[0.1,0.6)$ with a step of $0.001$.}
 		\label{fig:mrc partial optimal timings b}
-	\end{subfigure}\hfill%
-	\begin{subfigure}{0.5\textwidth}
+	\end{subfigure}\hfill\\%
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf}
 		\caption{$k=3$ and $v\in[0.1,0.6)$ with a step of $0.001$.}
 		\label{fig:mrc partial optimal timings c}
 	\end{subfigure}\hfill%
-	\caption{Values of the timing parameters $\tau_1$, $\tau_2$, $\tau_3$, and $T_k$ for $k=1,2,3$ and various values of $v$. Used values are those of Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}. In all cases where negative values for some timing parameter (typically, $\tau_1$ and / or $T_k$) appear, the corresponding plots are interrupted by red--colored areas.}
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf}
+		\caption{Minimum values for $T_k$ for $k\in\{1,2,\ldots,8\}$, based on the values of Appendix~\ref{app:Numerical Results}.}
+		\label{fig:mrc optimal timings}
+	\end{subfigure}\hfill%
+	\caption{Values of the timing parameters $\tau_1$, $\tau_2$, $\tau_3$, and $T_k$ for $k=1,2,3$ (top left, top right, bottom left, accordingly) and various values of $v$. Used values are those of Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}. In all cases where negative values for some timing parameter (typically, $\tau_1$ and / or $T_k$) appear, the corresponding plots are interrupted by red--colored areas. Also, optimal timings for pulses with $k\in\mn{1,2,\ldots,8}$ intermediate ``off'' pulses (bottom right).}
 	\label{fig:mrc partial optimal timings}
 \end{figure}
 
-\begin{figure}[!tb]
-	\centering
-	\includegraphics[width=\textwidth]{scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf}
-	\caption{Minimum values for $T_k$ for $k=1,2,3$, based on the values of Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}.}
-	\label{fig:mrc optimal timings}
-\end{figure}
-
-\section{Summarizing}\label{sec:mrc summarising}
+\section{Summary}\label{sec:mrc summarising}
 %
 In this section we summarize the approach presented in this Chapter at a more abstract level, to facilitate its application to broader contexts. The first step includes computing the polar angle $\theta(t)$ defined in our case as:
 \begin{equation}\label{eq:mrc summary theta simple}
@@ -1465,6 +1420,51 @@ In the above we then demanded that $a_y=0$, which gives the third equation to so
     a_x+ia_y=0.
 \end{equation}
 Observe that this also implies that $a_x-ia_y=0$ (provided that $a_x$ and $a_y$ are real), hence $a_x\sigma_x+a_y\sigma_y=0$. Solving Eq.~\eqref{eq:mrc summary general condition} for $\tau_3$ whenever possible and the substituting to Eqs.\eqref{eq:mrc summary t1 as t3} and \eqref{eq:mrc summary t2 as t3} fully determines the three timing parameters and, hence, the optimal control function, $u$.
+%
+%
+%
+%
+\afterpage{%
+	\begin{landscape}
+		\clearpage\newpage
+		\begin{table}[!tb]
+			\centering\small
+			\begin{tabular}{*{5}{l}}
+				\toprule
+				$n$		& $I$ 	& $x$ 	& $y$ 	& $z$	\\\midrule
+				$0$		& $-i\hatm_y\sin{\omega\tau_1}$ & 0 & $1-\hatm_y^2(1-\cos{\omega\tau_1})$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ \\\cmidrule(lr){1-5}
+				$1$		& \makecell[tl]{$-i\hatm_y\sin{\omega\tau_1}\pn{\cos\frac{\tau_2}{\hbar}\cos{\omega\tau_3}-\hatm_z\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$-i\hatm_y\sin{\omega\tau_3}(1-\hatm_y^2(1-\cos{\omega\tau_1}))$\\$-i\hatm_y\hatm_z(1-\cos{\omega\tau_1})\lpn{-\sin\frac{\tau_2}{\hbar}\cos{\omega\tau_3}}$\\$\rpn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$}		& $0$	& \makecell[tl]{$-\hatm_y\sin{\omega\tau_1}\lpn{\hatm_y\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})}$\\$+\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}$\\$+\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\lpn{\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}+}$\\$\rpn{+\hatm_z\cos\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})}$}		& \makecell[tl]{$\hatm_y\sin{\omega\tau_1}\lpn{-\hatm_z\cos\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\sin\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}}$\\$+\hatm_y\hatm_z(1-\cos{\omega\tau_3})(\hatm_y^2(1-\cos{\omega\tau_1})-1)$\\$+\hatm_y\hatm_z(1-\cos{\omega\tau_1})\lpn{\hatm_z\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}}$\\$\rpn{-\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}}$}\\\cmidrule(lr){1-5}%
+				$2$		&\makecell[tl]{$-i\hatm_y\cos{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$-i\hatm_y\sin{\omega\tau_3}\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$-i\hatm_y\hatm_z\sin{\omega\tau_3}\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}		%
+				& $0$   %
+				& \makecell[tl]{$-\hatm_y^2\sin{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}}\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_3})\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}		%
+				& \makecell[tl]{$-\hatm_y\hatm_z\sin{\omega\tau_3}\lpn{-\frac{1}{2}\hatm_z(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+(1+\hatm_z^2)\cos{\omega\tau_3}}$\\$-\hatm_z^2(1-\cos{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar})$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\sin\frac{2\tau_2}{\hbar}$\\$+\sin{\omega\tau_1}\cos{\omega\tau_3}\cos^2\frac{2\tau_2}{\hbar}$\\$\frac{1}{2}i\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$+\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_1}}$\\$\rpn{-\hatm_z(1-\cos{\omega\tau_3})\sin\frac{\tau_2}{\hbar}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}}$\\$-\hatm_y\hatm_z(1-\cos{\omega\tau_3})\lpn{-\hatm_y^2\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{\tau_2}{\hbar}}$\\$-\hatm_y^2\hatm_z\sin{\omega\tau_1}\sin\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$\rpn{-\hatm_y\hatm_z(1-\cos{\omega\tau_1}\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_3}})}$\\$\hatm_y\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}\lpn{-\frac{1}{2}\sin{\omega\tau_1}\sin\frac{2\tau_2}{\hbar}}$\\$\lrapad\times\pn{\hatm_y^2+\hatm_z^2\cos{\omega\tau_3}}$\\$-\hatm_z\sin{\omega\tau_1}\sin{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_z(1-\cos{\omega\tau_1})\cos{\omega\tau_3}\cos\frac{2\tau_2}{\hbar}$\\$-\hatm_y^2\hatm_z(1-\cos{\omega\tau_1})\cos^2\frac{\tau_2}{\hbar}(1-\cos{\omega\tau_3})$\\$+\hatm_z^2(1-\cos{\omega\tau_1})\sin\frac{2\tau_2}{\hbar}\sin{\omega\tau_3}$\\$-\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\sin\frac{\tau_2}{\hbar}\sin{\omega\tau_3}$\\$\rpn{-\hatm_z\pn{\hatm_z^2+\hatm_y^2\cos{\omega\tau_1}}\cos\frac{\tau_2}{\hbar}}$}%
+				\\\bottomrule
+			\end{tabular}
+			\caption{Values of coefficients $c_{\alpha,n}$, $\alpha\in\ca$, $n=0,1,2$, as defined by Eq.~\eqref{eq:mrc F coefficient}.}
+			\label{tab:mrc fi coefficients values}
+		\end{table}
+\end{landscape}}
+%
+\afterpage{%
+	\begin{landscape}
+		\clearpage\newpage
+		\begin{table}[!tb]
+			\centering
+			\begin{tabular}{lp{1.4\textwidth}}
+				\toprule%
+				$k$	& $a_{y,k}$ \\\midrule
+				$1$	& $-i\hatm_y\sin\omega\tau_1\cos\frac{\tau_2}{2\hbar}+i\hatm_y\hatm_z(1-\cos\omega\tau_1)\sin\frac{\tau_2}{2\hbar}$ \\\cmidrule(lr){1-2}
+				$2$	& $-i\hatm_y\cos\frac{\omega\tau_3}{2}\pn{\sin\omega\tau_1\cos\frac{\tau_2}{\hbar}-\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos\omega\tau_1)}-i\hatm_y\sin\frac{\omega\tau_3}{2}\pn{\cos\omega\tau_1+\hatm_z\pn{-\sin\omega\tau_1\sin\omega\tau_2+\hatm_z(1-\cos\omega\tau_1)(1-\cos\omega\tau_2)}}$ \\\cmidrule(lr){1-2}
+				$3$	& \makecell[tl]{$-i\hatm_y\lpn{\pn{\cos\frac{\tau_2}{2\hbar}\cos\omega\tau_3-\hatm_z\sin\frac{\tau_2}{2\hbar}\sin\omega\tau_3}\pn{\sin\omega\tau_1\cos\frac{\tau_2}{\hbar}-\hatm_z\sin\frac{\tau_2}{\hbar}(1-\cos\omega\tau_1)}+\pn{\sin\frac{\tau_2}{2\hbar}\pn{\hatm_y^2+\hatm_z^2\cos\omega\tau_3}+\hatm_z\cos\frac{\tau_2}{2\hbar}\sin\omega\tau_3}}$\\$\rpn{\times\pn{\hatm_z(1-\cos\omega\tau_1)(1-\cos\frac{\tau_2}{\hbar})-\sin\omega\tau_1\sin\frac{\tau_2}{\hbar}}+\cos\omega\tau_1\cos\frac{\tau_2}{2\hbar}\sin\omega\tau_3-\hatm_z\sin\frac{\tau_2}{2\hbar}(1-\cos\omega\tau_1\cos\omega\tau_3)}$} \\\cmidrule(lr){1-2}
+				$4$	& $-  i  \hatm_y ( \hatm_x  2 \hatm_y  2 (1 - \cos(\omega \tau_1)) (1 - \cos(\omega \tau_3)) +  \hatm_y  2 \hatm_z  2 (1 - \cos(\omega \tau_1)) (1 - \cos(\omega \tau_3)) \cos(\tau_2 / 2\hbar) +  \hatm_y  2 \hatm_z (1 - \cos(\omega \tau_1)) \sin(\tau_2 / 2\hbar) \sin(\omega \tau_3) +  \hatm_y  2 \hatm_z (1 - \cos(\omega \tau_3)) \sin(\omega \tau_1) \sin(\tau_2 / 2\hbar) -  \hatm_y  2 \sin(\omega \tau_1) \sin(\omega \tau_3) \cos(\tau_2 / 2\hbar) + (- \hatm_y  2 (1 - \cos(\omega \tau_1)) + 1.0) (-\hatm_y  2 (1 - \cos(\omega \tau_3)) + 1)) \sin(\omega \tau_3/2) -   i  \hatm_z (-  i  (   i  \hatm_x  2 \hatm_y (1 - \cos(\omega \tau_1)) \sin(\omega \tau_3) +    i  \hatm_y \hatm_z  2 (1 - \cos(\omega \tau_1)) \sin(\omega \tau_3) \cos(\tau_2 / 2\hbar) +    i  \hatm_y \hatm_z (1 - \cos(\omega \tau_1)) \sin(\tau_2 / 2\hbar) \cos(\omega \tau_3) +    i  \hatm_y \hatm_z \sin(\omega \tau_1) \sin(\tau_2 / 2\hbar) \sin(\omega \tau_3) -   i  \hatm_y (- \hatm_y  2 (1 - \cos(\omega \tau_1)) + 1.0) \sin(\omega \tau_3) -    i  \hatm_y \sin(\omega \tau_1) \cos(\tau_2 / 2\hbar) \cos(\omega \tau_3)) \sin(\tau_2 / 2\hbar) + ( \hatm_x  2 \hatm_y \hatm_z (1 - \cos(\omega \tau_1)) (1 - \cos(\omega \tau_3)) +  \hatm_y \hatm_z  2 (1 - \cos(\omega \tau_1)) \sin(\tau_2 / 2\hbar) \sin(\omega \tau_3) -  \hatm_y \hatm_z (1 - \cos(\omega \tau_1)) (-\hatm_z  2 (1 - \cos(\omega \tau_3)) + 1) \cos(\tau_2 / 2\hbar) - \hatm_y \hatm_z (1 - \cos(\omega \tau_3)) (- \hatm_y  2 (1 - \cos(\omega \tau_1)) + 1.0) -  \hatm_y \hatm_z \sin(\omega \tau_1) \sin(\omega \tau_3) \cos(\tau_2 / 2\hbar) -  \hatm_y (-\hatm_z  2 (1 - \cos(\omega \tau_3)) + 1) \sin(\omega \tau_1) \sin(\tau_2 / 2\hbar)) \cos(\tau_2 / 2\hbar)) \sin(\omega \tau_3/2) + ((   i  \hatm_x  2 \hatm_y (1 - \cos(\omega \tau_1)) \sin(\omega \tau_3) +    i  \hatm_y \hatm_z  2 (1 - \cos(\omega \tau_1)) \sin(\omega \tau_3) \cos(\tau_2 / 2\hbar) +    i  \hatm_y \hatm_z (1 - \cos(\omega \tau_1)) \sin(\tau_2 / 2\hbar) \cos(\omega \tau_3) +    i  \hatm_y \hatm_z \sin(\omega \tau_1) \sin(\tau_2 / 2\hbar) \sin(\omega \tau_3) -   i  \hatm_y (- \hatm_y  2 (1 - \cos(\omega \tau_1)) + 1.0) \sin(\omega \tau_3) -    i  \hatm_y \sin(\omega \tau_1) \cos(\tau_2 / 2\hbar) \cos(\omega \tau_3)) \cos(\tau_2 / 2\hbar) -   i  ( \hatm_x  2 \hatm_y \hatm_z (1 - \cos(\omega \tau_1)) (1 - \cos(\omega \tau_3)) +  \hatm_y \hatm_z  2 (1 - \cos(\omega \tau_1)) \sin(\tau_2 / 2\hbar) \sin(\omega \tau_3) -  \hatm_y \hatm_z (1 - \cos(\omega \tau_1)) (-\hatm_z  2 (1 - \cos(\omega \tau_3)) + 1) \cos(\tau_2 / 2\hbar) - \hatm_y \hatm_z (1 - \cos(\omega \tau_3)) (- \hatm_y  2 (1 - \cos(\omega \tau_1)) + 1.0) -  \hatm_y \hatm_z \sin(\omega \tau_1) \sin(\omega \tau_3) \cos(\tau_2 / 2\hbar) -  \hatm_y (-\hatm_z  2 (1 - \cos(\omega \tau_3)) + 1) \sin(\omega \tau_1) \sin(\tau_2 / 2\hbar)) \sin(\tau_2 / 2\hbar)) \cos(\omega \tau_3/2)$\\%
+				%				$5$	& \\
+				%				$6$	& \\
+				\bottomrule
+			\end{tabular}
+			\caption{Coefficients $a_{y,k}$ for $k=1,2,3,4$, as computed using the values from Table~\ref{tab:mrc fi coefficients values}.}
+			\label{tab:mrc final ay values}
+		\end{table}
+\end{landscape}}
 %
 %
 %
