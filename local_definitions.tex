@@ -9,7 +9,7 @@
 \usepackage{libertinust1math}
 \usepackage[T1]{fontenc}
 
-\usepackage[backend=biber, sorting=none]{biblatex}
+\usepackage[sortcites, backend=biber, sorting=none]{biblatex}
 \addbibresource{references.bib}
 
 \usetikzlibrary{calc}
@@ -67,6 +67,7 @@
 \definecolor{c3}{HTML}{00ac00}
 
 \definecolor{main}{HTML}{5a189a}
+\definecolor{maincolor}{HTML}{5a189a}
 \definecolor{secondary}{HTML}{ff8500}
 
 \DeclareFixedFont{\ttb}{T1}{txtt}{bx}{n}{8} % for bold
@@ -130,6 +131,7 @@
 \DeclareMathOperator{\arccot}{arccot}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\sign}{sign}
 
 \renewcommand{\vec}[1]{{\boldsymbol{#1}}}
 
@@ -259,10 +261,12 @@
 
 \theoremstyle{definition}
 
+\newtheorem{definition}{Definition}
 \newtheorem{problem}{Problem}
 \newtheorem{question}{Question}
 \newtheorem{lemma}{Lemma}[chapter]
 \newtheorem{cor}{Corollary}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
 
 \theoremstyle{remark}
 \newtheorem*{hint}{Hint}

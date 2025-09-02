@@ -1,0 +1,1357 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{Stefanatos2019ResonantSA}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
+           family={Stefanatos},
+           familyi={S\bibinitperiod},
+           given={Dionisis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{fullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{bibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorbibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authornamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{1}
+      \field{journaltitle}{Phys. Rev. A}
+      \field{month}{7}
+      \field{title}{Resonant shortcuts for adiabatic rapid passage with only $z$-field control}
+      \field{volume}{100}
+      \field{year}{2019}
+      \field{pages}{012111}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevA.100.012111
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.100.012111
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.100.012111
+      \endverb
+    \endentry
+    \entry{Stefanatos2019SpeedingUA}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
+           family={Stefanatos},
+           familyi={S\bibinitperiod},
+           given={Dionisis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{fullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{bibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorbibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authornamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Physics A: Mathematical and Theoretical}
+      \field{title}{Speeding up adiabatic passage with an optimal modified Roland–Cerf protocol}
+      \field{volume}{53}
+      \field{year}{2019}
+      \verb{urlraw}
+      \verb https://api.semanticscholar.org/CorpusID:195767180
+      \endverb
+      \verb{url}
+      \verb https://api.semanticscholar.org/CorpusID:195767180
+      \endverb
+    \endentry
+    \entry{Stefanatos2022EfficientEG}{article}{}
+      \name{author}{4}{}{%
+        {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
+           family={Stefanatos},
+           familyi={S\bibinitperiod},
+           given={Dionisis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=8e6d945832da3960f819a808d74136a1}{%
+           family={Smponias},
+           familyi={S\bibinitperiod},
+           given={Athanasios},
+           giveni={A\bibinitperiod}}}%
+        {{hash=10167dea85901587b4bbcd9f8090aa9d}{%
+           family={Thanopulos},
+           familyi={T\bibinitperiod},
+           given={Ioannis},
+           giveni={I\bibinitperiod}}}%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{fullhash}{014981b8f466d5eb996f9acd41a45a8f}
+      \strng{bibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{authorbibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{authornamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{authorfullhash}{014981b8f466d5eb996f9acd41a45a8f}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{5}
+      \field{journaltitle}{Phys. Rev. A}
+      \field{month}{5}
+      \field{title}{Efficient exciton generation in a semiconductor quantum-dot--metal-nanoparticle composite structure using conventional chirped pulses}
+      \field{volume}{105}
+      \field{year}{2022}
+      \field{pages}{052604}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevA.105.052604
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.105.052604
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.105.052604
+      \endverb
+    \endentry
+    \entry{Paspalakis2013ControlgEP}{article}{}
+      \name{author}{3}{}{%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+        {{hash=571ef34776366390ab8b0a6d0486d4c9}{%
+           family={Evangelou},
+           familyi={E\bibinitperiod},
+           given={Sofia},
+           giveni={S\bibinitperiod}}}%
+        {{hash=ccbcaf4453a24f68c9ae006fe778f854}{%
+           family={Terzis},
+           familyi={T\bibinitperiod},
+           given={Andreas\bibnamedelima F.},
+           giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{fullhash}{802a779b7dae774ad476f42086b1a770}
+      \strng{bibnamehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{authorbibnamehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{authornamehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{authorfullhash}{802a779b7dae774ad476f42086b1a770}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{23}
+      \field{journaltitle}{Phys. Rev. B}
+      \field{month}{6}
+      \field{title}{Control of excitonic population inversion in a coupled semiconductor quantum dot--metal nanoparticle system}
+      \field{volume}{87}
+      \field{year}{2013}
+      \field{pages}{235302}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.87.235302
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.87.235302
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.87.235302
+      \endverb
+    \endentry
+    \entry{bacon2003decoherencecontrolsymmetryquantum}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=94b037259382595141231092b0af16da}{%
+           family={Bacon},
+           familyi={B\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{94b037259382595141231092b0af16da}
+      \strng{fullhash}{94b037259382595141231092b0af16da}
+      \strng{bibnamehash}{94b037259382595141231092b0af16da}
+      \strng{authorbibnamehash}{94b037259382595141231092b0af16da}
+      \strng{authornamehash}{94b037259382595141231092b0af16da}
+      \strng{authorfullhash}{94b037259382595141231092b0af16da}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{quant-ph}
+      \field{eprinttype}{arXiv}
+      \field{title}{Decoherence, Control, and Symmetry in Quantum Computers}
+      \field{year}{2003}
+      \verb{eprint}
+      \verb quant-ph/0305025
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/quant-ph/0305025
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/quant-ph/0305025
+      \endverb
+    \endentry
+    \entry{DAlessandro:1251242}{book}{}
+      \name{author}{1}{}{%
+        {{hash=3674d23c39e2038c2ce5890b32012c7f}{%
+           family={D'Alessandro},
+           familyi={D\bibinitperiod},
+           given={Domenico},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Hoboken, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Taylor & Francis Ltd}%
+      }
+      \strng{namehash}{3674d23c39e2038c2ce5890b32012c7f}
+      \strng{fullhash}{3674d23c39e2038c2ce5890b32012c7f}
+      \strng{bibnamehash}{3674d23c39e2038c2ce5890b32012c7f}
+      \strng{authorbibnamehash}{3674d23c39e2038c2ce5890b32012c7f}
+      \strng{authornamehash}{3674d23c39e2038c2ce5890b32012c7f}
+      \strng{authorfullhash}{3674d23c39e2038c2ce5890b32012c7f}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{series}{Chapman & Hall/CRC applied mathematics & nonlinear science}
+      \field{title}{{Introduction to quantum control and dynamics}}
+      \field{year}{2007}
+      \verb{urlraw}
+      \verb https://cds.cern.ch/record/1251242
+      \endverb
+      \verb{url}
+      \verb https://cds.cern.ch/record/1251242
+      \endverb
+    \endentry
+    \entry{jazaeri2019ReviewQC}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=2211b577f306f32b381f3ab5624b0156}{%
+           family={Jazaeri},
+           familyi={J\bibinitperiod},
+           given={Farzan},
+           giveni={F\bibinitperiod}}}%
+        {{hash=0e1d3955291d25599338063450b3cc37}{%
+           family={Beckers},
+           familyi={B\bibinitperiod},
+           given={Arnout},
+           giveni={A\bibinitperiod}}}%
+        {{hash=c8c8eb7e373ef15d9f015a332be0164f}{%
+           family={Tajalli},
+           familyi={T\bibinitperiod},
+           given={Armin},
+           giveni={A\bibinitperiod}}}%
+        {{hash=2a4ec185bea8e191961eba6cd051bb8a}{%
+           family={Sallese},
+           familyi={S\bibinitperiod},
+           given={Jean-Michel},
+           giveni={J\bibinithyphendelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{302e1fcdd4747973dd65af11e685885f}
+      \strng{fullhash}{6a296347f70adead80cdd4fc97968a46}
+      \strng{bibnamehash}{302e1fcdd4747973dd65af11e685885f}
+      \strng{authorbibnamehash}{302e1fcdd4747973dd65af11e685885f}
+      \strng{authornamehash}{302e1fcdd4747973dd65af11e685885f}
+      \strng{authorfullhash}{6a296347f70adead80cdd4fc97968a46}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2019 MIXDES - 26th International Conference "Mixed Design of Integrated Circuits and Systems"}
+      \field{title}{A Review on Quantum Computing: From Qubits to Front-end Electronics and Cryogenic MOSFET Physics}
+      \field{year}{2019}
+      \field{pages}{15\bibrangedash 25}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.23919/MIXDES.2019.8787164
+      \endverb
+      \keyw{Qubit;Logic gates;Quantum mechanics;Cryogenics;MOSFET;Quantum computing;qubits;cryogenic electronics;cryo-CMOS;MOSFET.}
+    \endentry
+    \entry{davis2006review}{inproceedings}{}
+      \name{author}{7}{}{%
+        {{hash=81d9ceb86418277b3c07f0e74cc76a93}{%
+           family={Davis},
+           familyi={D\bibinitperiod},
+           given={EW},
+           giveni={E\bibinitperiod}}}%
+        {{hash=8c90ee03646a5eaad22ceeb81cf3fcde}{%
+           family={Teofilo},
+           familyi={T\bibinitperiod},
+           given={VL},
+           giveni={V\bibinitperiod}}}%
+        {{hash=e95097afcf1311c57a282c770d1fbfd8}{%
+           family={Haisch},
+           familyi={H\bibinitperiod},
+           given={B},
+           giveni={B\bibinitperiod}}}%
+        {{hash=afc6e2d22b7004b58d59f7cfe00e6d87}{%
+           family={Puthoff},
+           familyi={P\bibinitperiod},
+           given={HE},
+           giveni={H\bibinitperiod}}}%
+        {{hash=b83a11e8985fba7ec383fe3a418340ae}{%
+           family={Nickisch},
+           familyi={N\bibinitperiod},
+           given={LJ},
+           giveni={L\bibinitperiod}}}%
+        {{hash=2f2d211b6237b10ca4811b4cb52f9a10}{%
+           family={Rueda},
+           familyi={R\bibinitperiod},
+           given={A},
+           giveni={A\bibinitperiod}}}%
+        {{hash=7a04de8fb231eb57e8933396ca4e13cc}{%
+           family={Cole},
+           familyi={C\bibinitperiod},
+           given={DC},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {American Institute of Physics}%
+      }
+      \strng{namehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
+      \strng{fullhash}{cb15b5b74d899062e53bb4d1aebb1924}
+      \strng{bibnamehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
+      \strng{authorbibnamehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
+      \strng{authornamehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
+      \strng{authorfullhash}{cb15b5b74d899062e53bb4d1aebb1924}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{AIP Conference Proceedings}
+      \field{number}{1}
+      \field{title}{Review of experimental concepts for studying the quantum vacuum field}
+      \field{volume}{813}
+      \field{year}{2006}
+      \field{pages}{1390\bibrangedash 1401}
+      \range{pages}{12}
+    \endentry
+    \entry{cooper2021additively}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{10}{}{%
+        {{hash=e1340892f2f9159b54754ec358ebffc2}{%
+           family={Cooper},
+           familyi={C\bibinitperiod},
+           given={Nathan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=b7953ed0cbf219e469620eed999bc6dd}{%
+           family={Coles},
+           familyi={C\bibinitperiod},
+           given={LA},
+           giveni={L\bibinitperiod}}}%
+        {{hash=93654fe6cd798f70b7ec5df15bfa90b6}{%
+           family={Everton},
+           familyi={E\bibinitperiod},
+           given={S},
+           giveni={S\bibinitperiod}}}%
+        {{hash=81e787d5daff77e386c74259abfaa305}{%
+           family={Maskery},
+           familyi={M\bibinitperiod},
+           given={I},
+           giveni={I\bibinitperiod}}}%
+        {{hash=153eb799dd71cdced971b8f2b7d57ef0}{%
+           family={Campion},
+           familyi={C\bibinitperiod},
+           given={RP},
+           giveni={R\bibinitperiod}}}%
+        {{hash=4b379b8c246ee47435c45d3069fa9565}{%
+           family={Madkhaly},
+           familyi={M\bibinitperiod},
+           given={S},
+           giveni={S\bibinitperiod}}}%
+        {{hash=88e0693107186878493ba0508cc1f993}{%
+           family={Morley},
+           familyi={M\bibinitperiod},
+           given={C},
+           giveni={C\bibinitperiod}}}%
+        {{hash=7e9dc857918e576df23a28f8b2415439}{%
+           family={O’shea},
+           familyi={O\bibinitperiod},
+           given={J},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ef2904b95d12d705c31d93910d14796a}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={William},
+           giveni={W\bibinitperiod}}}%
+        {{hash=77a7b2e9ce5eb78d1d70150e051e3367}{%
+           family={Saint},
+           familyi={S\bibinitperiod},
+           given={R},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{e9dfd510f39c6df9d9e731a16346e73d}
+      \strng{fullhash}{db0ac467aac75c9469deb9695a972626}
+      \strng{bibnamehash}{e9dfd510f39c6df9d9e731a16346e73d}
+      \strng{authorbibnamehash}{e9dfd510f39c6df9d9e731a16346e73d}
+      \strng{authornamehash}{e9dfd510f39c6df9d9e731a16346e73d}
+      \strng{authorfullhash}{db0ac467aac75c9469deb9695a972626}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Additive Manufacturing}
+      \field{title}{Additively manufactured ultra-high vacuum chamber for portable quantum technologies}
+      \field{volume}{40}
+      \field{year}{2021}
+      \field{pages}{101898}
+      \range{pages}{1}
+    \endentry
+    \entry{chiggiato2020outgassing}{article}{}
+      \name{author}{1}{}{%
+        {{hash=7b3ffdfb03874e2b9da31304968ef228}{%
+           family={Chiggiato},
+           familyi={C\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{7b3ffdfb03874e2b9da31304968ef228}
+      \strng{fullhash}{7b3ffdfb03874e2b9da31304968ef228}
+      \strng{bibnamehash}{7b3ffdfb03874e2b9da31304968ef228}
+      \strng{authorbibnamehash}{7b3ffdfb03874e2b9da31304968ef228}
+      \strng{authornamehash}{7b3ffdfb03874e2b9da31304968ef228}
+      \strng{authorfullhash}{7b3ffdfb03874e2b9da31304968ef228}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:2006.07124}
+      \field{title}{Outgassing properties of vacuum materials for particle accelerators}
+      \field{year}{2020}
+    \endentry
+    \entry{gill2022quantum}{article}{}
+      \name{author}{7}{}{%
+        {{hash=92dec359375c7439237c384d8cec2240}{%
+           family={Gill},
+           familyi={G\bibinitperiod},
+           given={Sukhpal\bibnamedelima Singh},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=3bd7ae2c44e397de05de5ab18c5b9cfd}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Adarsh},
+           giveni={A\bibinitperiod}}}%
+        {{hash=8da438d4bd995b7322da0dd3d85eca70}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Harvinder},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4861ce2580ff3089345d3f2e1466d529}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Manmeet},
+           giveni={M\bibinitperiod}}}%
+        {{hash=006846eb9aa8e86aff557a44f0f4edcb}{%
+           family={Kaur},
+           familyi={K\bibinitperiod},
+           given={Kamalpreet},
+           giveni={K\bibinitperiod}}}%
+        {{hash=9b188d486913142cb26c6acb66a85531}{%
+           family={Usman},
+           familyi={U\bibinitperiod},
+           given={Muhammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=029e03ba4e08a5605b31a31f86375741}{%
+           family={Buyya},
+           familyi={B\bibinitperiod},
+           given={Rajkumar},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley Online Library}%
+      }
+      \strng{namehash}{37edad9c3b711131f3715fccd0f74ae4}
+      \strng{fullhash}{5254a3ed118d8f1197ef8c125b37b982}
+      \strng{bibnamehash}{37edad9c3b711131f3715fccd0f74ae4}
+      \strng{authorbibnamehash}{37edad9c3b711131f3715fccd0f74ae4}
+      \strng{authornamehash}{37edad9c3b711131f3715fccd0f74ae4}
+      \strng{authorfullhash}{5254a3ed118d8f1197ef8c125b37b982}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Software: Practice and Experience}
+      \field{number}{1}
+      \field{title}{Quantum computing: A taxonomy, systematic review and future directions}
+      \field{volume}{52}
+      \field{year}{2022}
+      \field{pages}{66\bibrangedash 114}
+      \range{pages}{49}
+    \endentry
+    \entry{roffe2019quantum}{article}{}
+      \name{author}{1}{}{%
+        {{hash=221ffd441612b230ede4aafcb78fe79e}{%
+           family={Roffe},
+           familyi={R\bibinitperiod},
+           given={Joschka},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{221ffd441612b230ede4aafcb78fe79e}
+      \strng{fullhash}{221ffd441612b230ede4aafcb78fe79e}
+      \strng{bibnamehash}{221ffd441612b230ede4aafcb78fe79e}
+      \strng{authorbibnamehash}{221ffd441612b230ede4aafcb78fe79e}
+      \strng{authornamehash}{221ffd441612b230ede4aafcb78fe79e}
+      \strng{authorfullhash}{221ffd441612b230ede4aafcb78fe79e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Contemporary Physics}
+      \field{number}{3}
+      \field{title}{Quantum error correction: an introductory guide}
+      \field{volume}{60}
+      \field{year}{2019}
+      \field{pages}{226\bibrangedash 245}
+      \range{pages}{20}
+    \endentry
+    \entry{goswami2003optical}{article}{}
+      \name{author}{1}{}{%
+        {{hash=3cc1d359db855941b0e9a6f2d5c5897c}{%
+           family={Goswami},
+           familyi={G\bibinitperiod},
+           given={Debabrata},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{3cc1d359db855941b0e9a6f2d5c5897c}
+      \strng{fullhash}{3cc1d359db855941b0e9a6f2d5c5897c}
+      \strng{bibnamehash}{3cc1d359db855941b0e9a6f2d5c5897c}
+      \strng{authorbibnamehash}{3cc1d359db855941b0e9a6f2d5c5897c}
+      \strng{authornamehash}{3cc1d359db855941b0e9a6f2d5c5897c}
+      \strng{authorfullhash}{3cc1d359db855941b0e9a6f2d5c5897c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physics Reports}
+      \field{number}{6}
+      \field{title}{Optical pulse shaping approaches to coherent control}
+      \field{volume}{374}
+      \field{year}{2003}
+      \field{pages}{385\bibrangedash 481}
+      \range{pages}{97}
+    \endentry
+    \entry{dong2010quantum}{article}{}
+      \name{author}{2}{}{%
+        {{hash=0b23bb5479124ea4e94c4932b9bbd106}{%
+           family={Dong},
+           familyi={D\bibinitperiod},
+           given={Daoyi},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4d47ca1f31acb4009d292b679c4dd1c3}{%
+           family={Petersen},
+           familyi={P\bibinitperiod},
+           given={Ian\bibnamedelima R},
+           giveni={I\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IET}%
+      }
+      \strng{namehash}{a9bba6d9f7cdde26895b977ce19b2d48}
+      \strng{fullhash}{a9bba6d9f7cdde26895b977ce19b2d48}
+      \strng{bibnamehash}{a9bba6d9f7cdde26895b977ce19b2d48}
+      \strng{authorbibnamehash}{a9bba6d9f7cdde26895b977ce19b2d48}
+      \strng{authornamehash}{a9bba6d9f7cdde26895b977ce19b2d48}
+      \strng{authorfullhash}{a9bba6d9f7cdde26895b977ce19b2d48}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IET control theory \& applications}
+      \field{number}{12}
+      \field{title}{Quantum control theory and applications: a survey}
+      \field{volume}{4}
+      \field{year}{2010}
+      \field{pages}{2651\bibrangedash 2671}
+      \range{pages}{21}
+    \endentry
+    \entry{roloff2009optimal}{article}{}
+      \name{author}{3}{}{%
+        {{hash=8dda7be271c9b02fb332081e1d1f6cae}{%
+           family={Roloff},
+           familyi={R\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=388a9f59957ad91b61d937b9635e8931}{%
+           family={Wenin},
+           familyi={W\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod}}}%
+        {{hash=162841e1c9e11956331fcae82c47081c}{%
+           family={Pötz},
+           familyi={P\bibinitperiod},
+           given={Walter},
+           giveni={W\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Scientific Publishers}%
+      }
+      \strng{namehash}{c1194515380d9b093a733fdb314e4d57}
+      \strng{fullhash}{c1194515380d9b093a733fdb314e4d57}
+      \strng{bibnamehash}{c1194515380d9b093a733fdb314e4d57}
+      \strng{authorbibnamehash}{c1194515380d9b093a733fdb314e4d57}
+      \strng{authornamehash}{c1194515380d9b093a733fdb314e4d57}
+      \strng{authorfullhash}{c1194515380d9b093a733fdb314e4d57}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computational and Theoretical Nanoscience}
+      \field{number}{8}
+      \field{title}{Optimal control for open quantum systems: Qubits and quantum gates}
+      \field{volume}{6}
+      \field{year}{2009}
+      \field{pages}{1837\bibrangedash 1863}
+      \range{pages}{27}
+    \endentry
+    \entry{malossi2013quantum}{article}{}
+      \name{author}{7}{}{%
+        {{hash=a4d17616b5d4aac952a22134f7264262}{%
+           family={Malossi},
+           familyi={M\bibinitperiod},
+           given={Nicola},
+           giveni={N\bibinitperiod}}}%
+        {{hash=5409129a25c8111761f5e7c74e3803bf}{%
+           family={Bason},
+           familyi={B\bibinitperiod},
+           given={Mark\bibnamedelima George},
+           giveni={M\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=fa3324a905e96080af37b916451e5c6c}{%
+           family={Viteau},
+           familyi={V\bibinitperiod},
+           given={Matthieu},
+           giveni={M\bibinitperiod}}}%
+        {{hash=716162a89477925f8fb11e6ca3992074}{%
+           family={Arimondo},
+           familyi={A\bibinitperiod},
+           given={Ennio},
+           giveni={E\bibinitperiod}}}%
+        {{hash=a29a7f19db097b1194a7975608823ce3}{%
+           family={Mannella},
+           familyi={M\bibinitperiod},
+           given={Riccardo},
+           giveni={R\bibinitperiod}}}%
+        {{hash=f890f20b9de7a03f3e8cabc633597773}{%
+           family={Morsch},
+           familyi={M\bibinitperiod},
+           given={Oliver},
+           giveni={O\bibinitperiod}}}%
+        {{hash=6f8a31e218574263862af492d36f2dc7}{%
+           family={Ciampini},
+           familyi={C\bibinitperiod},
+           given={Donatella},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {APS}%
+      }
+      \strng{namehash}{6173adb17f19f0a987b89ef1652fbe5e}
+      \strng{fullhash}{89bd353f926a95746c43a53bd93156b2}
+      \strng{bibnamehash}{6173adb17f19f0a987b89ef1652fbe5e}
+      \strng{authorbibnamehash}{6173adb17f19f0a987b89ef1652fbe5e}
+      \strng{authornamehash}{6173adb17f19f0a987b89ef1652fbe5e}
+      \strng{authorfullhash}{89bd353f926a95746c43a53bd93156b2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical Review A—Atomic, Molecular, and Optical Physics}
+      \field{number}{1}
+      \field{title}{Quantum driving protocols for a two-level system: From generalized Landau-Zener sweeps to transitionless control}
+      \field{volume}{87}
+      \field{year}{2013}
+      \field{pages}{012116}
+      \range{pages}{1}
+    \endentry
+    \entry{delvecchio2022high}{article}{}
+      \name{author}{5}{}{%
+        {{hash=73ae21bf5f5c75300feddfb4dbbdd120}{%
+           family={Delvecchio},
+           familyi={D\bibinitperiod},
+           given={Michele},
+           giveni={M\bibinitperiod}}}%
+        {{hash=5a877cfe4d9880a22eb72275f571144e}{%
+           family={Kirova},
+           familyi={K\bibinitperiod},
+           given={Teodora},
+           giveni={T\bibinitperiod}}}%
+        {{hash=716162a89477925f8fb11e6ca3992074}{%
+           family={Arimondo},
+           familyi={A\bibinitperiod},
+           given={Ennio},
+           giveni={E\bibinitperiod}}}%
+        {{hash=6f8a31e218574263862af492d36f2dc7}{%
+           family={Ciampini},
+           familyi={C\bibinitperiod},
+           given={Donatella},
+           giveni={D\bibinitperiod}}}%
+        {{hash=b80c236d2db305fa2ef5adb216950e52}{%
+           family={Wimberger},
+           familyi={W\bibinitperiod},
+           given={Sandro},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {APS}%
+      }
+      \strng{namehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
+      \strng{fullhash}{ee85862392b577291b7a7af591163606}
+      \strng{bibnamehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
+      \strng{authorbibnamehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
+      \strng{authornamehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
+      \strng{authorfullhash}{ee85862392b577291b7a7af591163606}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Physical Review A}
+      \field{number}{5}
+      \field{title}{High-fidelity quantum control via Autler-Townes splitting}
+      \field{volume}{106}
+      \field{year}{2022}
+      \field{pages}{052802}
+      \range{pages}{1}
+    \endentry
+    \entry{bera2010quantum}{article}{}
+      \name{author}{4}{}{%
+        {{hash=514549df779b7e3eaf11adb35806d6f1}{%
+           family={Bera},
+           familyi={B\bibinitperiod},
+           given={Debasis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=5aa61ded4a4a20369ddfb4424d7f06a9}{%
+           family={Qian},
+           familyi={Q\bibinitperiod},
+           given={Lei},
+           giveni={L\bibinitperiod}}}%
+        {{hash=d72083cdc2c540174be5bb76a1858415}{%
+           family={Tseng},
+           familyi={T\bibinitperiod},
+           given={Teng-Kuan},
+           giveni={T\bibinithyphendelim K\bibinitperiod}}}%
+        {{hash=89e62294b78e46469853e968ab8ca165}{%
+           family={Holloway},
+           familyi={H\bibinitperiod},
+           given={Paul\bibnamedelima H},
+           giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Molecular Diversity Preservation International}%
+      }
+      \strng{namehash}{10d2aedef032fbc34c51cc2a5489c614}
+      \strng{fullhash}{8f4972279dbdc80e2dcafb599f4926a0}
+      \strng{bibnamehash}{10d2aedef032fbc34c51cc2a5489c614}
+      \strng{authorbibnamehash}{10d2aedef032fbc34c51cc2a5489c614}
+      \strng{authornamehash}{10d2aedef032fbc34c51cc2a5489c614}
+      \strng{authorfullhash}{8f4972279dbdc80e2dcafb599f4926a0}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Materials}
+      \field{number}{4}
+      \field{title}{Quantum dots and their multimodal applications: a review}
+      \field{volume}{3}
+      \field{year}{2010}
+      \field{pages}{2260\bibrangedash 2345}
+      \range{pages}{86}
+    \endentry
+    \entry{alhassid2000statistical}{article}{}
+      \name{author}{1}{}{%
+        {{hash=bbc6fc0cb77f48dad21b236a300acd76}{%
+           family={Alhassid},
+           familyi={A\bibinitperiod},
+           given={Yoram},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {APS}%
+      }
+      \strng{namehash}{bbc6fc0cb77f48dad21b236a300acd76}
+      \strng{fullhash}{bbc6fc0cb77f48dad21b236a300acd76}
+      \strng{bibnamehash}{bbc6fc0cb77f48dad21b236a300acd76}
+      \strng{authorbibnamehash}{bbc6fc0cb77f48dad21b236a300acd76}
+      \strng{authornamehash}{bbc6fc0cb77f48dad21b236a300acd76}
+      \strng{authorfullhash}{bbc6fc0cb77f48dad21b236a300acd76}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Reviews of Modern Physics}
+      \field{number}{4}
+      \field{title}{The statistical theory of quantum dots}
+      \field{volume}{72}
+      \field{year}{2000}
+      \field{pages}{895}
+      \range{pages}{1}
+    \endentry
+    \entry{griffiths2018introduction}{book}{}
+      \name{author}{2}{}{%
+        {{hash=a00328547222c4a2a201442ee59dccfd}{%
+           family={Griffiths},
+           familyi={G\bibinitperiod},
+           given={David\bibnamedelima J},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=7a89e36dbf4f2fc28b7fa782d433b9e9}{%
+           family={Schroeter},
+           familyi={S\bibinitperiod},
+           given={Darrell\bibnamedelima F},
+           giveni={D\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge university press}%
+      }
+      \strng{namehash}{53401a5b91631c47aa1d458117bf3f6f}
+      \strng{fullhash}{53401a5b91631c47aa1d458117bf3f6f}
+      \strng{bibnamehash}{53401a5b91631c47aa1d458117bf3f6f}
+      \strng{authorbibnamehash}{53401a5b91631c47aa1d458117bf3f6f}
+      \strng{authornamehash}{53401a5b91631c47aa1d458117bf3f6f}
+      \strng{authorfullhash}{53401a5b91631c47aa1d458117bf3f6f}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Introduction to quantum mechanics}
+      \field{year}{2018}
+    \endentry
+    \entry{Roland2002QuantumSB}{article}{}
+      \name{author}{2}{}{%
+        {{hash=7a49fa4783119dda2f89dbc76c00b06e}{%
+           family={Roland},
+           familyi={R\bibinitperiod},
+           given={Jérémie},
+           giveni={J\bibinitperiod}}}%
+        {{hash=9a8548c6de11bbce4319932b05a198b4}{%
+           family={Cerf},
+           familyi={C\bibinitperiod},
+           given={Nicolas\bibnamedelima J.},
+           giveni={N\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{79de92fed9c3e85f46a6a67a66b21fa4}
+      \strng{fullhash}{79de92fed9c3e85f46a6a67a66b21fa4}
+      \strng{bibnamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
+      \strng{authorbibnamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
+      \strng{authornamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
+      \strng{authorfullhash}{79de92fed9c3e85f46a6a67a66b21fa4}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{4}
+      \field{journaltitle}{Phys. Rev. A}
+      \field{month}{3}
+      \field{title}{Quantum search by local adiabatic evolution}
+      \field{volume}{65}
+      \field{year}{2002}
+      \field{pages}{042308}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevA.65.042308
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.65.042308
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.65.042308
+      \endverb
+    \endentry
+    \entry{Boscain2021IntroductionPMP}{article}{}
+      \name{author}{3}{}{%
+        {{hash=499c5d1f021519cf1c08313269b8c631}{%
+           family={Boscain},
+           familyi={B\bibinitperiod},
+           given={U.},
+           giveni={U\bibinitperiod}}}%
+        {{hash=a98548543a215589d5944b95075744bd}{%
+           family={Sigalotti},
+           familyi={S\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=024698b875730cabd85a7928964c92eb}{%
+           family={Sugny},
+           familyi={S\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{fullhash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{bibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authorbibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authornamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authorfullhash}{4f4ef93459093388c88a6487ec4e01ec}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{3}
+      \field{journaltitle}{PRX Quantum}
+      \field{month}{9}
+      \field{title}{Introduction to the Pontryagin Maximum Principle for Quantum Optimal Control}
+      \field{volume}{2}
+      \field{year}{2021}
+      \field{pages}{030203}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PRXQuantum.2.030203
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PRXQuantum.2.030203
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PRXQuantum.2.030203
+      \endverb
+    \endentry
+    \entry{Artuso2010StronglyCQ}{article}{}
+      \name{author}{2}{}{%
+        {{hash=425414da88566da13d342ede43214821}{%
+           family={Artuso},
+           familyi={A\bibinitperiod},
+           given={Ryan\bibnamedelima D.},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=7d3cc0dba87da5970c6acdc1ad6b5fbf}{%
+           family={Bryant},
+           familyi={B\bibinitperiod},
+           given={Garnett\bibnamedelima W.},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{fullhash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{bibnamehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{authorbibnamehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{authornamehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{authorfullhash}{434535ee0ce69f9d964184fee1facda1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{19}
+      \field{journaltitle}{Phys. Rev. B}
+      \field{month}{11}
+      \field{title}{Strongly coupled quantum dot-metal nanoparticle systems: Exciton-induced transparency, discontinuous response, and suppression as driven quantum oscillator effects}
+      \field{volume}{82}
+      \field{year}{2010}
+      \field{pages}{195419}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.82.195419
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.82.195419
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.82.195419
+      \endverb
+    \endentry
+    \entry{Landau1984ElectrodynamicsCM}{book}{}
+      \name{author}{2}{}{%
+        {{hash=146d6eac512d0f65e90b3c4eb74f42ff}{%
+           family={Landau},
+           familyi={L\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod},
+           suffix={L.},
+           suffixi={L\bibinitperiod}}}%
+        {{hash=4ef6f7c5a81ca3700974ffc6f440d44e}{%
+           family={Lifshitz},
+           familyi={L\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod},
+           suffix={E.},
+           suffixi={E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Oxford}%
+      }
+      \list{publisher}{1}{%
+        {Pergamon Press}%
+      }
+      \strng{namehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{fullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{bibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{authorbibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{authornamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{authorfullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0-08-030276-9}
+      \field{title}{Electrodynamics of Continuous Media}
+      \field{year}{1984}
+    \endentry
+    \entry{Yariv1989QuantumE}{book}{}
+      \name{author}{1}{}{%
+        {{hash=d7cc0459b3132aec399f41b1d24c2233}{%
+           family={Yariv},
+           familyi={Y\bibinitperiod},
+           given={Amnon},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {United States of America}%
+      }
+      \list{publisher}{1}{%
+        {John Wiley \& Sons}%
+      }
+      \strng{namehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{fullhash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{bibnamehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{authorbibnamehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{authornamehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{authorfullhash}{d7cc0459b3132aec399f41b1d24c2233}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0-471-60997-8}
+      \field{title}{Quantum Electronics}
+      \field{year}{1989}
+    \endentry
+    \entry{Yan2008OpticalPC}{article}{}
+      \name{author}{5}{}{%
+        {{hash=ce3f87701d47e95b89aea60656499f25}{%
+           family={Yan},
+           familyi={Y\bibinitperiod},
+           given={Jie-Yun},
+           giveni={J\bibinithyphendelim Y\bibinitperiod}}}%
+        {{hash=25bbf4047d900f3760c65b01ee899dba}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+        {{hash=09b48bbae2f9fd613e9e453df2aec940}{%
+           family={Duan},
+           familyi={D\bibinitperiod},
+           given={Suqing},
+           giveni={S\bibinitperiod}}}%
+        {{hash=311a1863428a252c52645fcafef31a85}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Xian-Geng},
+           giveni={X\bibinithyphendelim G\bibinitperiod}}}%
+        {{hash=a56b90f0531da16abbb4080206c49321}{%
+           family={Govorov},
+           familyi={G\bibinitperiod},
+           given={Alexander\bibnamedelima O.},
+           giveni={A\bibinitperiod\bibinitdelim O\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{99811ae62b5147fdb9339121baa523a6}
+      \strng{fullhash}{662bb1f33461599c0c831cafedf60847}
+      \strng{bibnamehash}{99811ae62b5147fdb9339121baa523a6}
+      \strng{authorbibnamehash}{99811ae62b5147fdb9339121baa523a6}
+      \strng{authornamehash}{99811ae62b5147fdb9339121baa523a6}
+      \strng{authorfullhash}{662bb1f33461599c0c831cafedf60847}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{16}
+      \field{journaltitle}{Phys. Rev. B}
+      \field{month}{4}
+      \field{title}{Optical properties of coupled metal-semiconductor and metal-molecule nanocrystal complexes: Role of multipole effects}
+      \field{volume}{77}
+      \field{year}{2008}
+      \field{pages}{165301}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.77.165301
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.77.165301
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.77.165301
+      \endverb
+    \endentry
+    \entry{Mie1908BeitrageOM}{article}{}
+      \name{author}{1}{}{%
+        {{hash=b5310cb5412246667c33681823ca1036}{%
+           family={Mie},
+           familyi={M\bibinitperiod},
+           given={Gustav},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{b5310cb5412246667c33681823ca1036}
+      \strng{fullhash}{b5310cb5412246667c33681823ca1036}
+      \strng{bibnamehash}{b5310cb5412246667c33681823ca1036}
+      \strng{authorbibnamehash}{b5310cb5412246667c33681823ca1036}
+      \strng{authornamehash}{b5310cb5412246667c33681823ca1036}
+      \strng{authorfullhash}{b5310cb5412246667c33681823ca1036}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Annalen der Physik}
+      \field{number}{3}
+      \field{title}{Beiträge zur Optik trüber Medien, speziell kolloidaler Metallösungen}
+      \field{volume}{330}
+      \field{year}{1908}
+      \field{pages}{377\bibrangedash 445}
+      \range{pages}{69}
+      \verb{doi}
+      \verb https://doi.org/10.1002/andp.19083300302
+      \endverb
+      \verb{eprint}
+      \verb https://onlinelibrary.wiley.com/doi/pdf/10.1002/andp.19083300302
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19083300302
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19083300302
+      \endverb
+    \endentry
+    \entry{Pu2007AdiabaticCF}{article}{}
+      \name{author}{4}{}{%
+        {{hash=35baa7a473c8a5ce10b2158595c523cf}{%
+           family={Pu},
+           familyi={P\bibinitperiod},
+           given={Han},
+           giveni={H\bibinitperiod}}}%
+        {{hash=1ade2302bb1dff38dc720a78e58beac0}{%
+           family={Maenner},
+           familyi={M\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+        {{hash=877da92a18e5427f695636ccec23f7cd}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Weiping},
+           giveni={W\bibinitperiod}}}%
+        {{hash=52b18690bace45cb0ca2c83adc9cd5a2}{%
+           family={Ling},
+           familyi={L\bibinitperiod},
+           given={Hong\bibnamedelima Y.},
+           giveni={H\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{61c116f07fc0371819753c56e546b9f5}
+      \strng{fullhash}{417206ab17d46cf55dda28c66c9e21ee}
+      \strng{bibnamehash}{61c116f07fc0371819753c56e546b9f5}
+      \strng{authorbibnamehash}{61c116f07fc0371819753c56e546b9f5}
+      \strng{authornamehash}{61c116f07fc0371819753c56e546b9f5}
+      \strng{authorfullhash}{417206ab17d46cf55dda28c66c9e21ee}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{5}
+      \field{journaltitle}{Phys. Rev. Lett.}
+      \field{month}{2}
+      \field{title}{Adiabatic Condition for Nonlinear Systems}
+      \field{volume}{98}
+      \field{year}{2007}
+      \field{pages}{050406}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevLett.98.050406
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevLett.98.050406
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevLett.98.050406
+      \endverb
+    \endentry
+    \entry{Kammerer2020ANonlinearQA}{article}{}
+      \name{author}{2}{}{%
+        {{hash=236f6b69c50670c027b4108f106bc6c4}{%
+           family={Fermanian\bibnamedelima Kammerer},
+           familyi={F\bibinitperiod\bibinitdelim K\bibinitperiod},
+           given={Clotilde},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b9d44126b2d85815aa28e51500cbe255}{%
+           family={Joye},
+           familyi={J\bibinitperiod},
+           given={Alain},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IOP Publishing}%
+      }
+      \strng{namehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
+      \strng{fullhash}{9c615e5a51a2f8e2ceda4bc6255224e8}
+      \strng{bibnamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
+      \strng{authorbibnamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
+      \strng{authornamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
+      \strng{authorfullhash}{9c615e5a51a2f8e2ceda4bc6255224e8}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{Nonlinearity}}
+      \field{title}{{A Nonlinear Quantum Adiabatic Approximation}}
+      \field{volume}{33}
+      \field{year}{2020}
+      \field{pages}{4715\bibrangedash 4751}
+      \range{pages}{37}
+      \verb{doi}
+      \verb 10.1088/1361-6544/ab8d15
+      \endverb
+      \verb{file}
+      \verb https://hal.science/hal-02163163v2/file/ferkamjoy_vf.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://hal.science/hal-02163163
+      \endverb
+      \verb{url}
+      \verb https://hal.science/hal-02163163
+      \endverb
+      \keyw{Adiabatic approximation ; nonlinear adiabatic theorem.}
+    \endentry
+    \entry{Johnson1972OptimalCNM}{article}{}
+      \name{author}{2}{}{%
+        {{hash=c9dc10413918689b413c600d90a00048}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={P.\bibnamedelimi B.},
+           giveni={P\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=95b89ad912640b9464d311e6df1628a9}{%
+           family={Christy},
+           familyi={C\bibinitperiod},
+           given={R.\bibnamedelimi W.},
+           giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{a643dbe3b2117352255dd033e36b8768}
+      \strng{fullhash}{a643dbe3b2117352255dd033e36b8768}
+      \strng{bibnamehash}{a643dbe3b2117352255dd033e36b8768}
+      \strng{authorbibnamehash}{a643dbe3b2117352255dd033e36b8768}
+      \strng{authornamehash}{a643dbe3b2117352255dd033e36b8768}
+      \strng{authorfullhash}{a643dbe3b2117352255dd033e36b8768}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{12}
+      \field{journaltitle}{Phys. Rev. B}
+      \field{month}{12}
+      \field{title}{Optical Constants of the Noble Metals}
+      \field{volume}{6}
+      \field{year}{1972}
+      \field{pages}{4370\bibrangedash 4379}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.6.4370
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.6.4370
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.6.4370
+      \endverb
+    \endentry
+    \entry{Hall2015}{book}{}
+      \name{author}{1}{}{%
+        {{hash=b805c00e09278506b061111d904aa5c8}{%
+           family={Hall},
+           familyi={H\bibinitperiod},
+           given={Brian\bibnamedelima C.},
+           giveni={B\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {English}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{fullhash}{b805c00e09278506b061111d904aa5c8}
+      \strng{bibnamehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{authorbibnamehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{authornamehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{authorfullhash}{b805c00e09278506b061111d904aa5c8}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{Second edition}
+      \field{isbn}{9783319134673}
+      \field{title}{Lie groups, Lie algebras, and representations : an elementary introduction}
+      \field{year}{2015}
+      \verb{doi}
+      \verb 10.1007/978-3-319-13467-3
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-319-13467-3
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-319-13467-3
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

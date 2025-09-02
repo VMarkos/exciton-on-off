@@ -28,7 +28,7 @@
 	Coherence, at a higher level, is the ``ability'' of a quantum system (e.g., a qubit) to maintain its quantum state and,\ednote{Add the corresponding references in the \texttt{.bib} file!} consequently, its corresponding quantum properties (e.g., superposition and / or entanglement) \cite{bacon2003decoherencecontrolsymmetryquantum}.-+
 	Decoherence is the process by which a quantum system loses its coherence due to interactions with its environment. It is the ``death'' of a qubit's quantum state, causing it to collapse into a classical ($\ket{0}$ or $\ket{1}$) state. This loss of quantum information is one of the primary sources of errors in quantum computers while it is also important for a quantum computer to effectively operate \cite{bacon2003decoherencecontrolsymmetryquantum}. Indeed, most quantum algorithms take advantage of purely non--classical phenomena like quantum superposition or quantum entanglement to achieve systematically better performance than their classical counterparts. This quantum advantage can be effectively lost in the case of qubits decohering too frequently, deeming those algorithms virtually useless. Consequently, given that quantum systems have a characteristic \emph{coherence time}, i.e., a time duration within which quantum state can be reliably maintained, effectively and efficaciously controlling a system implies making the most out of this system's coherence time. Moreover, coherence time can be prolonged by quantum control methods, eventually allowing time for more complex computations to be executed. On top of the above, qubit ensembles also suffer from decoherence ``accumulation'', in the sense of partial single--qubit decoherence related errors adding up as the computation flows throughout the ensemble, resulting into typically larger errors \cite{bacon2003decoherencecontrolsymmetryquantum}.
 	
-	As it is clear for the above, short decoherence times pose an actual threat for quantum computations, thus, several strategies have been developed to address them, which might be split into four broad categories \cite{D'Alessandro:1251242}:
+	As it is clear for the above, short decoherence times pose an actual threat for quantum computations, thus, several strategies have been developed to address them, which might be split into four broad categories \cite{DAlessandro:1251242}:
 	\begin{itemize}
 		\item \textbf{Passive Methods}, which are mostly related to having the system operate in an environment as ``friendly'' as possible to preserving coherence for as long as possible.
 		\item \textbf{Active Methods}, which concern approaches that aim to maximize coherence time by effectively interfering with the system in at least one way.
@@ -36,7 +36,7 @@
 		\item \textbf{Advanced Qubit Architectures}, which refer to new and typically more complex qubit designs that aim to increase qubit fidelity and, consequently, improve coherence time.
 	\end{itemize}
 	
-	Passive coherence preservation methods, concerning mostly the design and proper preparation of the environment surrounding a quantum system, are not affected by quantum control per se, however they do affect its efficiency and efficacy.	One such coherence preservation approach is the utilization of \emph{cryogenic cooling}, which is also essential for the very existence of some qubit designs (e.g., superconducting qubits) \cite{jazaeri2019ReviewQC}. In that approach, the system is brought into a temperature typically in the range of a few Kelvins or even millikelvins to allow for the emergence of superconductivity, i.e., the abrupt vanishing of electrical resistance of some materials to absolute zero below a certain critical temperature, $T_c$. Thus, superconducting qubits come to existence as ``artificial atoms'' \cite{D'Alessandro:1251242,bacon2003decoherencecontrolsymmetryquantum} whose two lowest energy states are typically utilized in quantum computation to create the $\ket{0}$ and $\ket{1}$ quantum states. Apart from allowing such qubits to exist, bring a system to such low temperatures also allows for the extension of coherence times in a few ways, such as thermal noise minimization. Thermal noise can be thought of as the fluctuating electromagnetic fields that are created by the constant vibration of atoms and particles, in general, in a material (at typically higher temperatures). Such electromagnetic fields can cause spontaneous coupling of qubits that might cause unwanted dephasing or state flips. Below a material's critical temperature, such vibrations are minimized, effectively resulting to longer coherence times and, hence, more stable qubits. In the same spirit, at near absolute zero temperatures, blackbody radiation is reduced, resulting into fewer blackbody photons emitted, hence lower probability of stray photons interfering with a qubit and potentially altering its state \cite{jazaeri2019ReviewQC}.
+	Passive coherence preservation methods, concerning mostly the design and proper preparation of the environment surrounding a quantum system, are not affected by quantum control per se, however they do affect its efficiency and efficacy.	One such coherence preservation approach is the utilization of \emph{cryogenic cooling}, which is also essential for the very existence of some qubit designs (e.g., superconducting qubits) \cite{jazaeri2019ReviewQC}. In that approach, the system is brought into a temperature typically in the range of a few Kelvins or even millikelvins to allow for the emergence of superconductivity, i.e., the abrupt vanishing of electrical resistance of some materials to absolute zero below a certain critical temperature, $T_c$. Thus, superconducting qubits come to existence as ``artificial atoms'' \cite{DAlessandro:1251242,bacon2003decoherencecontrolsymmetryquantum} whose two lowest energy states are typically utilized in quantum computation to create the $\ket{0}$ and $\ket{1}$ quantum states. Apart from allowing such qubits to exist, bring a system to such low temperatures also allows for the extension of coherence times in a few ways, such as thermal noise minimization. Thermal noise can be thought of as the fluctuating electromagnetic fields that are created by the constant vibration of atoms and particles, in general, in a material (at typically higher temperatures). Such electromagnetic fields can cause spontaneous coupling of qubits that might cause unwanted dephasing or state flips. Below a material's critical temperature, such vibrations are minimized, effectively resulting to longer coherence times and, hence, more stable qubits. In the same spirit, at near absolute zero temperatures, blackbody radiation is reduced, resulting into fewer blackbody photons emitted, hence lower probability of stray photons interfering with a qubit and potentially altering its state \cite{jazaeri2019ReviewQC}.
 	
 	Another passive approach that helps reduce decoherence is the utilization of \emph{high vacuum chambers}, i.e., the construction of a sealed enclosure from which gases (e.g., air) are removed, resulting to a low--pressure environment (the ``vacuum'') \cite{davis2006review, cooper2021additively}. Pressures in such chambers might range from just below atmospheric pressure (\SI{100}{\pascal}) down to below \SI{e-8}{\pascal} (Extreme High Vacuum (XHV)). Proper utilization of vacuum chambers reduces the probability of background gas molecules to interact with qubits, hence prolonging their coherence times. Vacuum chambers can also prove useful in the case of \emph{outgassing}, i.e., the spontaneous release of any gases already absorbed by used materials, by properly cleaning them (e.g., high temperature baking). Reducing such noise induced by gas related impurities also affects the quality of any quantum control methodology applied onto a system, since the presence of such gas molecules might result to scattering or absorption of controlling light beams, thus effectively reducing the efficiency of the control \cite{chiggiato2020outgassing}.
 	%
@@ -44,15 +44,15 @@
 	%
 	\subsection{Constructing High--Fidelity Quantum Gates}\label{sec:Constructing High--Fidelity Quantum Gates}
 	%
-	Achieving high--fidelity quantum gates is absolutely critical for the practical realization of quantum computers, and it is intimately linked to the sophistication of quantum control. Think of quantum gates as the fundamental building blocks of any quantum computation --- analogous to logic gates (AND, OR, NOT) in classical computing. If these building blocks are faulty, the entire computation will be unreliable.
+	Achieving high--fidelity quantum gates is absolutely critical for the practical realization of quantum computers, and it is intimately linked to the sophistication of quantum control \cite{bacon2003decoherencecontrolsymmetryquantum, jazaeri2019ReviewQC}. Think of quantum gates as the fundamental building blocks of any quantum computation --- analogous to logic gates (AND, OR, NOT) in classical computing. If these building blocks are faulty, the entire computation will be unreliable.
 	
-	A quantum gate is an operation that transforms the state of one or more qubits. For example, a single-qubit $X$ gate flips a qubit from $|0\rangle$ to $|1\rangle$ and vice versa, while a two-qubit ``CNOT'' (Controlled--NOT) gate flips the target qubit only if the control qubit is in the $|1\rangle$ state, creating entanglement. High fidelity quantum gates are important for a series of reasons, among others due to \textit{Error Accumulation}. Quantum computations often involve sequences of hundreds, thousands, or even millions of gates. If each gate has even a small error rate, these errors accumulate rapidly. For example, for a thousand gates each with $99\%$ fidelity ($1\%$ error rate), the probability of the entire sequence being correct is $(0.99)^{1000} \approx 0.00004$. This means the vast majority of the computations will be incorrect.
+	A quantum gate is an operation that transforms the state of one or more qubits. For example, a single-qubit $X$ gate flips a qubit from $|0\rangle$ to $|1\rangle$ and vice versa, while a two-qubit ``CNOT'' (Controlled--NOT) gate flips the target qubit only if the control qubit is in the $|1\rangle$ state, creating entanglement. High fidelity quantum gates are important for a series of reasons, among others due to \textit{Error Accumulation} \cite{gill2022quantum}. Quantum computations often involve sequences of hundreds, thousands, or even millions of gates. If each gate has even a small error rate, these errors accumulate rapidly. For example, for a thousand gates each with $99\%$ fidelity ($1\%$ error rate), the probability of the entire sequence being correct is $(0.99)^{1000} \approx 0.00004$. This means the vast majority of the computations will be incorrect.
 	
-	Further more, most Quantum Error Correction schemes, as discussed above, while being capable of mitigating errors, comes with a ``fault-tolerance threshold'', meaning that the physical gate error rate must be *below* a certain value for QEC to work effectively. If the physical gate error rates are above this threshold, errors accumulate faster than QEC can correct them, making the system intractable. This threshold is typically in the range of $10^{-3}$ to $10^{-4}$ ($99.9\%$ to $99.99\%$ fidelity) for two-qubit gates, depending on the QEC code.
+	Further more, most Quantum Error Correction schemes, as discussed above, while being capable of mitigating errors, comes with a ``fault-tolerance threshold'', meaning that the physical gate error rate must be \textit{below} a certain value for QEC to work effectively \cite{roffe2019quantum}. If the physical gate error rates are above this threshold, errors accumulate faster than QEC can correct them, making the system intractable. This threshold is typically in the range of $10^{-3}$ to $10^{-4}$ ($99.9\%$ to $99.99\%$ fidelity) for two-qubit gates, depending on the QEC code.
 		
-	Problems like the above can be effectively addressed by Quantum Control techniques, in particular by precise pulse generation and shaping. Quantum gates are typically executed by applying carefully designed microwave or laser pulses to the qubits. Quantum control systems generate these pulses with extremely high temporal resolution, amplitude accuracy, and phase stability. Also, typically, instead of simple square pulses, quantum control employs complex pulse shapes (e.g., Gaussian, DRAG (Derivative Removal by Adiabatic Gate), or other numerically optimized shapes, as we shall explore in our case). These shapes are designed to:
+	Problems like the above can be effectively addressed by Quantum Control techniques, in particular by precise pulse generation and shaping. Quantum gates are typically executed by applying carefully designed microwave or laser pulses to the qubits. Quantum control systems generate these pulses with extremely high temporal resolution, amplitude accuracy, and phase stability. Also, typically, instead of simple square pulses, quantum control employs complex pulse shapes (e.g., Gaussian, DRAG (Derivative Removal by Adiabatic Gate), or other numerically optimized shapes, as we shall explore in our case). These shapes are designed to \cite{goswami2003optical, DAlessandro:1251242}:
 	\begin{enumerate*}[label=(\roman*)]
-		\item minimize "leakage" errors (where the qubit state goes outside the computational subspace to higher energy levels);
+		\item minimize ``leakage'' errors (where the qubit state goes outside the computational subspace to higher energy levels);
 		\item compensate for non-linearities in the control hardware;
 		\item make the gate robust to small variations in qubit frequency or environmental noise;
 		\item achieve the desired unitary transformation in the shortest possible time, to minimize the impact of decoherence during the gate.
@@ -62,17 +62,17 @@
 	%
 	\subsection{Initializing Qubits}\label{sec:Initializing Qubits}
 	%
-	Before any quantum computation can begin, the qubits must be set to a known starting state. This process is called \textit{initialization} or \textit{state preparation}. The most common initial state is the ground state, denoted as $|0\rangle$. Think of it as "clearing the registers" in a classical computer before running a program. Evidently, accurate qubit initialization is of high importance for quantum computing since the entire computation relies on starting from a well-defined state. If the qubits are not properly initialized, the results will be unpredictable and meaningless. Moreover, errors in the initial state can propagate and amplify throughout the computation, leading to incorrect results, increasing the significance of proper initial state preparation. This, in turn, would also have, as discussed above, a deteriorating effect on any QEC scheme utilized, since, if the qubits are not reliably initialized, the error rate will be too high for QEC to function effectively.
+	Before any quantum computation can begin, the qubits must be set to a known starting state. This process is called \textit{initialization} or \textit{state preparation}. The most common initial state is the ground state, denoted as $|0\rangle$. Think of it as ``clearing the registers'' in a classical computer before running a program. Evidently, accurate qubit initialization is of high importance for quantum computing since the entire computation relies on starting from a well-defined state \cite{dong2010quantum}. If the qubits are not properly initialized, the results will be unpredictable and meaningless. Moreover, errors in the initial state can propagate and amplify throughout the computation, leading to incorrect results, increasing the significance of proper initial state preparation. This, in turn, would also have, as discussed above, a deteriorating effect on any QEC scheme utilized, since, if the qubits are not reliably initialized, the error rate will be too high for QEC to function effectively \cite{roloff2009optimal}.
 	
-	A common quantum control approach used to effectively prepare the initial state of a qubit is the deployment of carefully designed control pulses to actively drive the qubit to the ground state, as discussed above and as we shall also explore in this thesis. Also, the role of quantum control is apparent in other initialization techniques such as using trapped ions, where laser light is used to selectively excite an ion to a specific energy level, which then decays to the ground state through a series of spontaneous emissions. In such setups, quantum control systems precisely control the frequency, intensity, and polarization of the laser light to achieve high--fidelity initialization. Also relevant to our study are adiabatic approaches and shortcuts to adiabaticity, which involves slowly changing the control parameters to smoothly transition the qubit from an easily prepared state to the desired initial state. Provided that the change is slow enough, the qubit will remain in its instantaneous ground state throughout the process. In such cases, as we shall also demonstrate, quantum control can play a central role offering the necessary machinery to properly study, design and implement such adiabatic passages (or shortcuts of them).
+	A common quantum control approach used to effectively prepare the initial state of a qubit is the deployment of carefully designed control pulses to actively drive the qubit to the ground state, as discussed above and as we shall also explore in this thesis \cite{Paspalakis2013ControlgEP, DAlessandro:1251242, bacon2003decoherencecontrolsymmetryquantum}. Also, the role of quantum control is apparent in other initialization techniques such as using trapped ions, where laser light is used to selectively excite an ion to a specific energy level, which then decays to the ground state through a series of spontaneous emissions. In such setups, quantum control systems precisely control the frequency, intensity, and polarization of the laser light to achieve high--fidelity initialization. Also relevant to our study are adiabatic approaches and shortcuts to adiabaticity, which involves slowly changing the control parameters to smoothly transition the qubit from an easily prepared state to the desired initial state. Provided that the change is slow enough, the qubit will remain in its instantaneous ground state throughout the process. In such cases, as we shall also demonstrate, quantum control can play a central role offering the necessary machinery to properly study, design and implement such adiabatic passages (or shortcuts of them) \cite{Stefanatos2019ResonantSA, Stefanatos2019SpeedingUA, malossi2013quantum, delvecchio2022high}.
 	
 	In general, quantum control is not just about manipulating qubits during a computation; it's also essential for setting the stage for the computation by reliably preparing the initial state. Just as a classical computer needs its memory cleared before running a program, a quantum computer needs its qubits initialized with high precision. The higher the initialization fidelity, the more reliable and accurate the subsequent quantum computation will be.
 	%
 	%
 	%
-	\section{Theoretical Underpinnings}\label{sec:Theoretical Underpinnnigs}
+	\section{Exciton--Plasmon Nano--hybrids}\label{sec:Theoretical Underpinnnigs}
 	%
-	In this section we briefly discuss any theoretical concepts related to our work in the subsequent chapters.
+	In this section we briefly discuss any theoretical concepts related to our work in the subsequent chapters, focusing, in particular, to the study of exciton--plasmon Nano--hybrids.
 	%
 	%
 	%
@@ -83,64 +83,64 @@
 	%
 	Semiconductors have a \textit{band gap}, which is the energy difference between the valence and conduction bands. When energy, like an electric field, is applied to a semiconductor, electrons in the valence band can absorb this energy and move into the conduction band, allowing them to flow through the material.
 	
-	Quantum dots (QDs) are very small three--dimensional semiconductor systems, with dimensions smaller than the de Broglie wavelength of slow electrons, which means they exhibit prominent \textit{quantum confinement effects}. Because of this confinement, the electronic energy levels of QDs are discrete, much like those of an atom. The conduction band of a QD can be modeled as an electron trapped in an ``infinite square well'' or ``particle in a box''.
+	Quantum dots (QDs) are very small three--dimensional semiconductor systems, with dimensions smaller than the de Broglie wavelength of slow electrons, which means they exhibit prominent \textit{quantum confinement effects} \cite{bera2010quantum, bacon2003decoherencecontrolsymmetryquantum}. Because of this confinement, the electronic energy levels of QDs are discrete, much like those of an atom. The conduction band of a QD can be modeled as an electron trapped in an ``infinite square well'' or ``particle in a box''.
 	
 	In this model, the electron's wave function ($\psi$) and its energy ($E$) are quantized and depend on the quantum numbers ($n_x, n_y, n_z$) and the dimensions of the quantum dot ($l_x, l_y, l_z$). This relationship is described by the following equations:
 	\begin{align}
-		\psi(n_{x},n_{y},n_{z})&=\sqrt{\frac{8}{l_{x}l_{y}l_{z}}}\sin(\frac{n_{x}\pi x}{l_{x}})\sin(\frac{n_{y}\pi y}{l_{y}})\sin(\frac{n_{z}\pi z}{l_{z}}),\\
-		E(n_{x},n_{y},n_{z})&=\frac{\pi^{2}\hbar^{2}}{2m}[(\frac{n_{x}}{l_{x}})^{2}+(\frac{n_{y}}{l_{y}})^{2}+(\frac{n_{z}}{l_{z}})^{2}],
+		\psi(n_{x},n_{y},n_{z})&=\sqrt{\frac{8}{l_{x}l_{y}l_{z}}}\sin\pn{\frac{n_{x}\pi x}{l_{x}}}\sin\pn{\frac{n_{y}\pi y}{l_{y}}}\sin\pn{\frac{n_{z}\pi z}{l_{z}}},\\
+		E(n_{x},n_{y},n_{z})&=\frac{\pi^{2}\hbar^{2}}{2m}\qn{\pn{\frac{n_{x}}{l_{x}}}^{2}+\pn{\frac{n_{y}}{l_{y}}}^{2}+\pn{\frac{n_{z}}{l_{z}}}^{2}},
 	\end{align}
-	where $\hbar$ is the reduced Planck constant and $m$ is the electronic mass.
+	where $\hbar$ is the reduced Planck constant and $m$ is the electronic mass \cite{bera2010quantum}.
 	
 	A key takeaway from the energy equation is that as a QD's dimensions decrease, the separation between its energy levels increases. This allows for the creation of quantum dots where only the lowest conduction band energy level is accessible to typical electrons, with higher energy levels being out of reach.
 	
 	When a quantum dot is illuminated by a monochromatic light source at or near a specific frequency, the first electron absorbs energy and moves to the conduction band. This process, in turn, prohibits another electron from moving to the conduction band by shifting the valence-conduction energy gap away from the incident frequency.	The electron that has moved to the conduction band leaves a ``hole'' in the valence band where it used to be. Due to the Coulombic attraction (the pull between opposite charges), this electron and the hole become a single, coupled quasi--particle called an \textit{exciton}. The formation of an exciton is a crucial concept that allows the QD to be modeled as a two--level atom. An analogy to this would be a simple light switch. When the switch is in the ``off'' position (ground state), there's no current flowing. When you apply a specific action (flipping the switch), the current turns ``on'' (excited state) and a new, coupled system is created: the switch and the flowing current. In the case of the quantum dot, the ground state is when no exciton is present, and the excited state is when an electron--hole pair (exciton) is created.
 	
-	As long as the energy of the light source is in near resonance with the excitonic band--gap, the QD can be simplified to an effective two-level atom with a ground state (no exciton) and an excited state (exciton present). This two-level atom model is particularly useful for studying phenomena like \textit{Rabi oscillations}, where the system can be driven back and forth between the ground and excited states.
+	As long as the energy of the light source is in near resonance with the excitonic band--gap, the QD can be simplified to an effective two-level atom with a ground state (no exciton) and an excited state (exciton present). This two-level atom model is particularly useful for studying phenomena like \textit{Rabi oscillations}, where the system can be driven back and forth between the ground and excited states \cite{bera2010quantum}.
 	%
 	%
 	%
 	\subsubsection{Interaction With Light}\label{subsubsec:Interaction with light}
 	%
-	The unperturbed atomic Hamiltonian, $\hat{\mathcal{H}}_{a}$, describes the energy states of an atom without any external influence, such as an electric field. For a two-level system, the two basic eigenstates are the ground state, $|g\rangle$, and the excited state, $|e\rangle$. These can be represented as column vectors in a matrix notation:
+	The unperturbed atomic Hamiltonian, $H_{a}$, describes the energy states of an atom without any external influence, such as an electric field. For a two-level system, the two basic eigenstates are the ground state, $|g\rangle$, and the excited state, $|e\rangle$. These can be represented as column vectors in a matrix notation \cite{bera2010quantum, DAlessandro:1251242}:
 	\begin{align}
 		|g\rangle &= \begin{pmatrix} 1 \\ 0 \end{pmatrix},\\
 		|e\rangle &= \begin{pmatrix} 0 \\ 1 \end{pmatrix}
 	\end{align}
 	%
-	The ground and excited states have corresponding energies, $E_g$ and $E_e$ respectively. These eigenstates are orthonormal, meaning they are perpendicular to each other and have a length of one. This is expressed as $\langle e|g\rangle = \delta_{eg}$. They form a linearly independent basis for the atom's Hilbert space, allowing any state vector of the atom to be written as a linear combination of these two states in the absence of perturbations.
+	The ground and excited states have corresponding energies, $E_g$ and $E_e$ respectively. These eigenstates are orthonormal, meaning they are perpendicular to each other and have a length of one. This is expressed as $\langle e|g\rangle = \delta_{eg}$. They form a linearly independent basis for the atom's Hilbert space, allowing any state vector of the atom to be written as a linear combination of these two states in the absence of perturbations \cite{bera2010quantum, alhassid2000statistical}.
 	
-	The \textit{atomic transition frequency}, $\omega_{qd}$, is the frequency of a photon needed to excite the atom from the ground to the excited state. It is defined as $\omega_{qd} = (E_e - E_g) / \hbar$, where $\hbar$ is the reduced Planck constant.	A time-dependent state vector for the two-level system can be written in the Schr\"odinger picture as:
+	The \textit{atomic transition frequency}, $\omega_{qd}$, is the frequency of a photon needed to excite the atom from the ground to the excited state. It is defined as $\omega_{qd} = (E_e - E_g) / \hbar$, where $\hbar$ is the reduced Planck constant.	A time-dependent state vector for the two-level system can be written in the Schr\"odinger picture as \cite{alhassid2000statistical, bacon2003decoherencecontrolsymmetryquantum, DAlessandro:1251242, griffiths2018introduction}:
 	\begin{equation}
 		|\psi(t)\rangle_s = c_g|g\rangle e^{-iE_gt/\hbar} + c_e|e\rangle e^{-iE_et/\hbar},
 	\end{equation}
 	where $|c_g|^2$ and $|c_e|^2$ are the probabilities of finding the electron in the ground and excited states, respectively. The sum of these probabilities must equal one for normalization, i.e., $|c_g|^2 + |c_e|^2 = 1$.
 	
-	The eigenstates are related to the Hamiltonian by the following equations:
+	The eigenstates are related to the Hamiltonian by the following equations\cite{bera2010quantum, alhassid2000statistical, griffiths2018introduction}:
 	\begin{align}
-		\hat{\mathcal{H}}_{a}|g\rangle &= E_g|g\rangle,\\
-		\hat{\mathcal{H}}_{a}|e\rangle &= E_e|e\rangle
+		H_{a}|g\rangle &= E_g|g\rangle,\\
+		H_{a}|e\rangle &= E_e|e\rangle
 	\end{align}
 	%
-	For example, imagine a simplified hydrogen atom model. Its ground state, $|g\rangle$, could be the electron in the lowest energy orbital ($n=1$), and the excited state, $|e\rangle$, could be the electron in the next energy orbital ($n=2$). The Hamiltonian, $\hat{\mathcal{H}}_{a}$, would describe the energies of these two states. When represented as a matrix, the Hamiltonian of the unperturbed two-level atom is diagonal, meaning its non-diagonal elements are zero. This gives it the form:
+	For example, imagine a simplified hydrogen atom model. Its ground state, $|g\rangle$, could be the electron in the lowest energy orbital ($n=1$), and the excited state, $|e\rangle$, could be the electron in the next energy orbital ($n=2$). The Hamiltonian, $H_{a}$, would describe the energies of these two states. When represented as a matrix, the Hamiltonian of the unperturbed two-level atom is diagonal, meaning its non-diagonal elements are zero. This gives it the form \cite{alhassid2000statistical, bera2010quantum, griffiths2018introduction}:
 	\begin{equation}
-		\hat{\mathcal{H}}_{a} = \begin{pmatrix} E_g & 0 \\ 0 & E_e \end{pmatrix}.
+		H_{a} = \begin{pmatrix} E_g & 0 \\ 0 & E_e \end{pmatrix}.
 	\end{equation}
 	%
-	For convenience, we can choose the ground state energy $E_g$ to be zero, as we are concerned with energy differences. This simplifies the Hamiltonian to $\hat{\mathcal{H}}_{a} \approx \hbar\omega_{qd}|e\rangle\langle e|$.
+	For convenience, we can choose the ground state energy $E_g$ to be zero, as we are concerned with energy differences. This simplifies the Hamiltonian to $H_{a} \approx \hbar\omega_{qd}|e\rangle\langle e|$.
 	
-	Assume now that this system interacts with an oscillating coherent electric field, which is modeled classically. The total Hamiltonian for this system, $\hat{\mathcal{H}}$, is the sum of the unperturbed atomic Hamiltonian ($\hat{\mathcal{H}}_{a}$) and the dipole interaction energy ($\hat{\mathcal{H}}_{\rm int}$):
+	Assume now that this system interacts with an oscillating coherent electric field, which is modeled classically. The total Hamiltonian for this system, $H$, is the sum of the unperturbed atomic Hamiltonian ($H_{a}$) and the dipole interaction energy ($H_{\rm int}$):
 	
 	\begin{equation}
-		\hat{\mathcal{H}} = \hat{\mathcal{H}}_{a} + \hat{\mathcal{H}}_{\rm int}.
+		H = H_{a} + H_{\rm int}.
 	\end{equation}
 	
-	The interaction Hamiltonian, $\hat{\mathcal{H}}_{\rm int}$, describes the energy of the interaction between the atom's transition dipole moment ($\hat{d}$) and the external electric field ($\vec{E}$). For transitions between states of definite parity, the diagonal elements of the dipole moment operator—such as $\langle g|\hat{d}|g\rangle$ and $\langle e|\hat{d}|e\rangle$—are both zero. The interaction is characterized by the off-diagonal matrix elements, $\mu_{eg} = \langle e|\hat{d}|g\rangle = \langle g|\hat{d}|e\rangle = \mu$, which are non-zero due to the atom's symmetry.
+	The interaction Hamiltonian, $H_{\rm int}$, describes the energy of the interaction between the atom's transition dipole moment ($\hat{d}$) and the external electric field ($\vec{E}$). For transitions between states of definite parity, the diagonal elements of the dipole moment operator—such as $\langle g|\hat{d}|g\rangle$ and $\langle e|\hat{d}|e\rangle$—are both zero. The interaction is characterized by the off-diagonal matrix elements, $\mu_{eg} = \langle e|\hat{d}|g\rangle = \langle g|\hat{d}|e\rangle = \mu$, which are non-zero due to the atom's symmetry.
 	
-	After applying the completeness relation of the basis vectors and a mathematical simplification, the total Hamiltonian can be expressed as:
+	After applying the completeness relation of the basis vectors and a mathematical simplification, the total Hamiltonian can be expressed as\cite{bacon2003decoherencecontrolsymmetryquantum, griffiths2018introduction}:
 	
 	\begin{equation}
-		\hat{\mathcal{H}} \approx \hbar\omega_{qd}|e\rangle\langle e| + \mu E_{0}\{|e\rangle\langle g| + |g\rangle\langle e|\}cos(\omega t)
+		H \approx \hbar\omega_{qd}|e\rangle\langle e| + \mu E_{0}\{|e\rangle\langle g| + |g\rangle\langle e|\}\cos(\omega t)
 	\end{equation}
 	
 	Here, $\omega_{qd}$ is the transition frequency of the atom, $E_0$ is the amplitude of the external electric field, and $\omega$ is its frequency.
@@ -148,29 +148,27 @@
 	To simplify this equation, the interaction picture is used, where both operators and states are time-dependent. This transformation eliminates the unperturbed component of the Hamiltonian. The final Hamiltonian in the interaction picture, after eliminating fast-rotating terms using the \textit{Rotating Wave Approximation} (RWA), is:
 	
 	\begin{equation}
-		\hat{\mathcal{H}}_{I} = \hbar\Delta_{qd}|e\rangle\langle e| + \hbar\Omega_{0}\{|e\rangle\langle g| + |g\rangle\langle e|\}
+		H_{I} = \hbar\Delta_{qd}|e\rangle\langle e| + \hbar\Omega_{0}\{|e\rangle\langle g| + |g\rangle\langle e|\}
 	\end{equation}
 	
 	Here, $\Delta_{qd} = \omega_{qd} - \omega$ represents the detuning, or the difference between the atomic transition frequency and the field frequency. $\Omega_{0} = \mu E_{0}/(2\hbar)$ is the Rabi frequency, which quantifies the strength of the atom-field interaction.
 	
-	Again, as an analogy, think of a pendulum swinging back and forth. The unperturbed Hamiltonian, $\hat{\mathcal{H}}_{a}$, describes the pendulum at rest. The interaction with an oscillating electric field, $\hat{\mathcal{H}}_{int}$, is like someone rhythmically pushing the pendulum. The total Hamiltonian, $\hat{\mathcal{H}}$, describes the combination of the pendulum's natural motion and the external push. The Rabi frequency, $\Omega_0$, represents how hard and fast you are pushing it. If you push at just the right rate (near resonance, or $\Delta_{qd} \approx 0$), you can make the pendulum swing with a large amplitude, representing the transfer of population between the atom's ground and excited states.
+	Again, as an analogy, think of a pendulum swinging back and forth. The unperturbed Hamiltonian, $H_{a}$, describes the pendulum at rest. The interaction with an oscillating electric field, $H_{int}$, is like someone rhythmically pushing the pendulum. The total Hamiltonian, $H$, describes the combination of the pendulum's natural motion and the external push. The Rabi frequency, $\Omega_0$, represents how hard and fast you are pushing it. If you push at just the right rate (near resonance, or $\Delta_{qd} \approx 0$), you can make the pendulum swing with a large amplitude, representing the transfer of population between the atom's ground and excited states.
 	%
 	%
 	%
 	\subsubsection{Rabi Oscillations}\label{subsubsec:Rabi Oscillations}
 	%	
-	The two--level atom driven by a resonant electric field can be used to describe the phenomenon of Rabi oscillations, i.e., the periodic exchange of population between the ground and excited states of a two-level system when it is subjected to an external oscillating field. The frequency of this oscillation, known as the \textit{Rabi frequency} ($\Omega_0$), is directly proportional to the strength of the interaction between the atom and the field.
+	The two--level atom driven by a resonant electric field can be used to describe the phenomenon of Rabi oscillations, i.e., the periodic exchange of population between the ground and excited states of a two-level system when it is subjected to an external oscillating field \cite{bacon2003decoherencecontrolsymmetryquantum, bera2010quantum, griffiths2018introduction}. The frequency of this oscillation, known as the \textit{Rabi frequency} ($\Omega_0$), is directly proportional to the strength of the interaction between the atom and the field \cite{griffiths2018introduction}.
 	
-	The probability of finding the atom in the excited state at time $t$, assuming it was initially in the ground state at $t=0$, is given by:
+	The probability of finding the atom in the excited state at time $t$, assuming it was initially in the ground state at $t=0$, is given by \cite{griffiths2018introduction}:
 	\begin{equation}
 		P_e(t) = \frac{1}{2}\sin^2(\Omega_0 t).
 	\end{equation}
 	%
-	This formula shows that the population of the excited state oscillates over time. A key aspect of this phenomenon is that the population of the excited state can be driven to $100\%$ and back to $0\%$ if the system is allowed to interact with the field for the correct amount of time.
+	This formula shows that the population of the excited state oscillates over time. A key aspect of this phenomenon is that the population of the excited state can be driven to $100\%$ and back to $0\%$ if the system is allowed to interact with the field for the correct amount of time.	This oscillation is due to the \textit{coherent} nature of the system's interaction with the field. Unlike an incoherent process like spontaneous emission, where the atom randomly emits a photon, in Rabi oscillations, the atom is being driven back and forth between states in a predictable, controlled manner \cite{bacon2003decoherencecontrolsymmetryquantum}.
 	
-	This oscillation is due to the \textit{coherent} nature of the system's interaction with the field. Unlike an incoherent process like spontaneous emission, where the atom randomly emits a photon, in Rabi oscillations, the atom is being driven back and forth between states in a predictable, controlled manner.
-	
-	A prime example of Rabi oscillations in action is in quantum computing. A single qubit, often a two-level system, can be manipulated by applying a microwave pulse. The duration and amplitude of this pulse can be precisely controlled to rotate the qubit from its ground state, to a superposition of the ground and excited states, and then to the excited state. For instance, a ``$\pi$--pulse'' is a pulse of a specific duration ($\pi/\Omega_0$) that perfectly flips the qubit's state from $|0\rangle$ to $|1\rangle$, achieving \textit{population inversion}. Conversely, a ``$\frac{\pi}{2}$--pulse'' will put the qubit into an equal superposition of $|0\rangle$ and $|1\rangle$.
+	A prime example of Rabi oscillations in action is in quantum computing. A single qubit, often a two-level system, can be manipulated by applying a microwave pulse. The duration and amplitude of this pulse can be precisely controlled to rotate the qubit from its ground state, to a superposition of the ground and excited states, and then to the excited state. For instance, a ``$\pi$--pulse'' is a pulse of a specific duration ($\pi/\Omega_0$) that perfectly flips the qubit's state from $|0\rangle$ to $|1\rangle$, achieving \textit{population inversion}. Conversely, a ``$\frac{\pi}{2}$--pulse'' will put the qubit into an equal superposition of $|0\rangle$ and $|1\rangle$. \cite{griffiths2018introduction, bera2010quantum}
 	%
 	%
 	%
@@ -184,64 +182,64 @@
 	%
 	%
 	%
-	A density matrix ($\hat{\rho}$) is a statistical operator used to describe a quantum system. For a mixture of quantum systems with independently prepared states ($|\psi_n\rangle$) and corresponding statistical weights ($W_n$), the density matrix is defined as:
+	A density matrix ($\rho$) is a statistical operator used to describe a quantum system. For a mixture of quantum systems with independently prepared states ($|\psi_n\rangle$) and corresponding statistical weights ($W_n$), the density matrix is defined as \cite{griffiths2018introduction, DAlessandro:1251242}:
 	
 	\begin{equation}
-		\hat{\rho} = \sum_n W_n |\psi_n\rangle\langle\psi_n|
+		\rho = \sum_n W_n |\psi_n\rangle\langle\psi_n|
 	\end{equation}
 	
 	The states do not need to be an orthonormal set. The density matrix is a Hermitian operator. The diagonal elements of the density matrix, $ \rho_{mm} $, represent the probability of finding the system in a particular basis state $|\psi_m\rangle$. The density matrix contains all the physically significant information of a quantum mechanical system. It can be used to calculate the expectation value of any operator ($\hat{\mathcal{Q}}$) by taking the trace of the product of the density matrix and the operator:
 	
 	\begin{equation}
-		\langle\hat{\mathcal{Q}}\rangle = \tr(\hat{\rho}\hat{\mathcal{Q}})
+		\langle\hat{\mathcal{Q}}\rangle = \tr(\rho\hat{\mathcal{Q}})
 	\end{equation}
 	
 	A \textit{pure state} is a system that can be described by a single state vector ($|\psi\rangle$). For a pure state, the density operator is:
 	
 	\begin{equation}
-		\hat{\rho} = |\psi\rangle\langle\psi|
+		\rho = |\psi\rangle\langle\psi|
 	\end{equation}
 	
 	A key condition to determine if a density matrix describes a pure state is:
 	
 	\begin{equation}
-		\tr(\hat{\rho}^2) = (\hat{\rho})^2
+		\tr(\rho^2) = (\rho)^2
 	\end{equation}
 	
 	Pure states can always be expressed as a linear or coherent superposition of basis states. In contrast, a mixed state is a statistical ensemble of pure states, as described by the initial equation for the density matrix.
 	
-	Moving to the Schr\"odinger picture the fundamental equation governing the time evolution of a quantum state is:
+	Moving to the Schr\"odinger picture the fundamental equation governing the time evolution of a quantum state is\cite{DAlessandro:1251242, alhassid2000statistical, bera2010quantum, griffiths2018introduction}:
 	
 	\begin{equation}
-		i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle=\hat{\mathcal{H}}|\psi(t)\rangle
+		i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle=H|\psi(t)\rangle
 	\end{equation}
 	
-	Here, $\hat{\mathcal{H}}$ is the system's Hamiltonian and $|\psi(t)\rangle$ is the state vector in the Schr\"odinger picture. By applying the time derivative to the definition of the density matrix, $\hat{\rho} = \sum_n W_n |\psi_n\rangle\langle\psi_n|$ , and using the Schr\"odinger equation and its adjoint , we arrive at the Liouville-von Neumann equation. This equation describes the time evolution of the density matrix $\hat{\rho}$:
+	Here, $H$ is the system's Hamiltonian and $|\psi(t)\rangle$ is the state vector in the Schr\"odinger picture. By applying the time derivative to the definition of the density matrix, $\rho = \sum_n W_n |\psi_n\rangle\langle\psi_n|$ , and using the Schr\"odinger equation and its adjoint , we arrive at the Liouville-von Neumann equation. This equation describes the time evolution of the density matrix $\rho$ \cite{griffiths2018introduction}:
 	
 	\begin{equation}
-		\frac{\partial}{\partial t}\hat{\rho}=-\frac{i}{\hbar}[\hat{\mathcal{H}},\hat{\rho}]
+		\frac{\partial}{\partial t}\rho=-\frac{i}{\hbar}[H,\rho]
 	\end{equation}
 	
 	In the Interaction Picture, the time dependence of the state vector $|\psi(t)\rangle_I$ is entirely due to the external perturbation $\hat{\mathcal{V}}(t)$.
 	
-	The relationship between the state vectors in the Schr\"odinger and interaction pictures is given by:
+	The relationship between the state vectors in the Schr\"odinger and interaction pictures is given by \cite{griffiths2018introduction}:
 	
 	\begin{equation}
-		|\psi(t)\rangle = e^{-(i/\hbar)\hat{\mathcal{H}}_{0}t}|\psi(t)\rangle_I
+		|\psi(t)\rangle = e^{-(i/\hbar)H_{0}t}|\psi(t)\rangle_I
 	\end{equation}
 	
-	By applying this transformation to the Schr\"odinger equation, the time evolution of the state vector in the interaction picture is described by:
+	By applying this transformation to the Schr\"odinger equation, the time evolution of the state vector in the interaction picture is described by \cite{griffiths2018introduction}:
 	
 	\begin{equation}
 		i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle_I = \hat{\mathcal{V}}_I(t)|\psi(t)\rangle_I
 	\end{equation}
 	
-	where the perturbation operator in the interaction picture is $\hat{\mathcal{V}}_I(t) = e^{(i/\hbar)\hat{\mathcal{H}}_{0}t}\hat{\mathcal{V}}(t)e^{-(i/\hbar)\hat{\mathcal{H}}_{0}t}$. The rapidly varying factors caused by the unperturbed Hamiltonian $\hat{\mathcal{H}}_0$ are removed from the state vectors, which simplifies calculations.
+	where the perturbation operator in the interaction picture is $\hat{\mathcal{V}}_I(t) = e^{(i/\hbar)H_{0}t}\hat{\mathcal{V}}(t)e^{-(i/\hbar)H_{0}t}$. The rapidly varying factors caused by the unperturbed Hamiltonian $H_0$ are removed from the state vectors, which simplifies calculations.
 	
-	Similarly, the density operator in the interaction picture, $\hat{\rho}_I(t)$, evolves according to its own Liouville equation:
+	Similarly, the density operator in the interaction picture, $\rho_I(t)$, evolves according to its own Liouville equation \cite{griffiths2018introduction}:
 	
 	\begin{equation}
-		\frac{\partial}{\partial t}\hat{\rho}_I(t) = -\frac{i}{\hbar}[\hat{\mathcal{V}}_I(t),\hat{\rho}_I(t)]
+		\frac{\partial}{\partial t}\rho_I(t) = -\frac{i}{\hbar}[\hat{\mathcal{V}}_I(t),\rho_I(t)]
 	\end{equation}
 	
 	This formulation is particularly advantageous for time-dependent perturbation theory, as the slow variation of $|\psi(t)\rangle_I$ makes it more practically calculable than its Schr\"odinger picture counterpart.
@@ -252,21 +250,375 @@
 	%	
 	Unlike the ideal, isolated systems described by the Liouville-von Neumann equation, real quantum systems are always interacting with their environment. This interaction leads to irreversible processes like decay, dissipation, and dephasing, collectively known as relaxation phenomena. The Lindblad formalism is a powerful tool used to model the time evolution of such "open" quantum systems. It's widely considered the "workhorse" of open quantum systems due to its mathematical simplicity and well-behaved properties.
 	
-	The general form of the Lindblad equation is an extension of the Liouville-von Neumann equation:
+	The general form of the Lindblad equation is an extension of the Liouville-von Neumann equation \cite{griffiths2018introduction}:
 	
-	\begin{equation}
-		\frac{\partial}{\partial t}\hat{\rho}_{\rm sys}=-\frac{i}{\hbar}[\hat{\mathcal{H}}_{\rm sys},\hat{\rho}_{\rm sys}]+\sum_{j}\lambda_{j}(2\hat{L}_{j}\hat{\rho}_{\rm sys}\hat{L}_{j}^{\dagger}-\{\hat{L}_{j}^{\dagger}\hat{L}_{j},\hat{\rho}_{\rm sys}\})
+	\begin{equation}\label{eq:litrev lindblad}
+		\frac{\partial}{\partial t}\rho_{\rm sys}=-\frac{i}{\hbar}[H_{\rm sys},\rho_{\rm sys}]+\sum_{j}\lambda_{j}(2\hat{L}_{j}\rho_{\rm sys}\hat{L}_{j}^{\dagger}-\{\hat{L}_{j}^{\dagger}\hat{L}_{j},\rho_{\rm sys}\})
 	\end{equation}
 	
-	The first term on the right-hand side represents the standard unitary time evolution of the system's density matrix, $\hat{\rho}_{\rm sys}$. The second term, known as the Lindblad term, accounts for the effects of the environment. The operators $\hat{L}_{j}$ are called Lindblad operators, and the coefficients $\lambda_{j}$ are parameters related to specific relaxation processes. These terms arise naturally from the Markov approximation, which simplifies the modeling of the system-bath interaction.
+	The first term on the right-hand side represents the standard unitary time evolution of the system's density matrix, $\rho_{\rm sys}$. The second term, known as the Lindblad term, accounts for the effects of the environment. The operators $\hat{L}_{j}$ are called Lindblad operators, and the coefficients $\lambda_{j}$ are parameters related to specific relaxation processes. These terms arise naturally from the Markov approximation, which simplifies the modeling of the system-bath interaction.
 	
 	Lindblad operators can be used to model various phenomena:
 	\begin{itemize}
 		\item If the operators $\hat{L}_{j}$ are Hermitian, the equation can model measurement processes;
 		\item If they are non-Hermitian, like an excitation annihilation operator, they can model phenomena such as dissipation, decay, or decoherence.
 	\end{itemize}
+
+	Also, note that Eq.~\eqref{eq:litrev lindblad} can be written more compactly as:
+	\begin{equation}
+		i\hbar\dot{\rho}=\qn{H,\rho}+i\hbar\lcal(\rho),
+	\end{equation}
+	where $\lcal$ is the so called \textit{Lindblad} operator (or Lindbladian).
 	
 	For instance, the incoherent decay of an excited state or bath-induced excitations can be modeled using this formalism.
+	%
+	%
+	%
+	\section{Optimal Control Theory}\label{sec:Optimal Control Theory}
+	%
+	In this section we discuss Pontryagin's Maximum Principle (PMP) and present a brief application to pave the way for our analysis based on PMP in Chapter~\ref{chap:Modified Roland Cerf Protocol}.
+	%
+	%
+	%
+	\subsection{Optimal Control}\label{sec:Elements of Control theory}
+	%
+	Let us consider a system with dynamics as in Equation~\eqref{eq:litrev 201}:
+	\begin{equation}\label{eq:litrev 201}
+		\begin{cases}\displaystyle
+			\dd{}{t}{x}(t)&=f({x}(t),t)\\[1.2ex]
+			{x}(t_0)&=x_0
+		\end{cases}.
+	\end{equation}
+	In the above, $\vv{x}:I\to M$ is a smooth curve from an interval $I\subseteq\R$ to a smooth manifold\footnote{A smooth manifold might be thought as a \textit{locally euclidean} space, i.e., a space which locally seems like $\R^n$ but is not necessarily a euclidean space itself, like a sphere or a paraboloid.} $M$, of dimension $d$. Also, $f:M\times\R\to M$ is a function capturing system dynamics, i.e., a function relating ${x}$ and $t$ to the way ${x}$ changes over time while the second part in Equation~\eqref{eq:litrev 201} corresponds to the system's initial conditions. In what follows, let us assume that $I=[0,T]$, where $T$ is called \textit{terminal time}.
+	
+	Let us consider now the case we want to control the behavior of the system dynamics described by \eqref{eq:litrev 201}. To do so, we introduce a family of control functions, $u:I\to U\subseteq\R^m$ on which the function $f$ that captures the system's dynamics depends, i.e., Equation~\eqref{eq:litrev 201} now becomes:
+	\begin{equation}\label{eq:litrev 202}
+		\begin{cases}\displaystyle
+			\dd{}{t}{x}(t)&=f({x}(t),u(t),t)\\[1.2ex]
+			{x}(t_0)&=x_0
+		\end{cases}.
+	\end{equation}
+	We also define a \textit{cost functional} $J=J({x}(t),u(t))$ which we seek to minimize in our problem. In our case, we shall assume that the cost function has a certain form, which shall facilitate computations, namely:
+	\begin{equation}\label{eq:203}
+		J({x}(t),u(t))=\int_0^Tg({x}(t),u(t))dt.
+	\end{equation}
+	In the above, $g:M\times U\to\R$ is a smooth function. Usual choices for $J$ might not depend on ${x}$, in some occasions, even in $u$. Indeed, in case one wants to minimize the energy for $u$, then $g$ has the following form:
+	\begin{equation}\label{eq:204}
+		g({x}(t),u(t))=\frac{u^2(t)}{2}\Rightarrow J({x}(t),u(t))=\frac{1}{2}\int_0^Tu^2(t)dt.
+	\end{equation}
+	Or, in case one is interested in minimizing the total duration of the transition, i.e., $T$, then:
+	\begin{equation}\label{eq:205}
+		J(x(t),u(t))=T\Leftrightarrow\int_0^Tdt=T\Rightarrow g(x(t),u(t))=1.
+	\end{equation}
+	Observe how in the first case $T$ might be considered fixed or free, i.e., we might allow for the total duration of the phenomenon to be predetermined or not, while in the second case, where we seek to optimize with respect to $T$, it is considered a free variable of the problem. As we shall see next, this should be taken into account when thinking of necessary and/or sufficient conditions for a certain problem.
+	
+	Bearing all the above in mind, one may provide the following definition for an Optimal Control Problem\footnote{We have preferred the simple formalization of Definition~\ref{def:OCP} over using a more abstract formalization through optimal trajectories in product manifolds for simplicity.} \cite{Boscain_2021}:
+	\begin{definition}[Optimal Control Problem]\label{def:OCP}
+		An Optimal Control Problem is determined by the following (where $T$ might be considered free or not):
+		\begin{align*}
+			\dd{}{t}x(t)&=f(x(t),u(t),t)&&\text{System dynamics}\\
+			x(0)&=x_0&&\text{Initial conditions}\\
+			x(T)&\in \mathcal{T}&&\text{Target conditions}\\
+			\int_0^Tg(x(t),&u(t))dt+\phi(\mathcal{T},q(T))\rightarrow\min&&\text{Optimization conditions}
+		\end{align*}
+		In the above, $x,u,f,T,f$ are as above while $\mathcal{T}\subseteq M$ is a subset of $M$ corresponding to the \textit{target conditions} while $\phi:2^M\times M\to\R$ is a functional corresponding to the \textit{terminal costs} of the system.
+	\end{definition}
+	In our discussion so far, we have made no mention for any terminal costs. However, consider a case of a complex system, where determining whether there exist any controllable solutions is not feasible (at least, not in an efficient manner). In such cases, one tries to find a ``maximally optimal'' control modulo practical restrictions. The cost this assumption bears is expressed through $\phi$ (thus the characterization ``terminal cost''). Usually, $\phi$ measures some sort of distance between the quasi-optimal control, $u$, and the target state (or the space of target states).
+	
+	We shall close this section by presenting here the typical steps one follows when solving a general OCT problem, as found in \cite{Boscain_2021}:
+	\begin{enumerate}[label = S\arabic*.]
+		\item Guarantee the existence of the solutions (under certain conditions). This question is addressed in several works, including \cite{liberzon2011}, where Fillipov's theorem is proved. In what follows we shall assume that optimal solutions exist but for cases where we explicitly mention something different\footnote{A step backwards, another interesting question is when a system is \textit{controllable} (let alone optimally). For a sufficient condition on that, cf. \cite{Boscain_2021}, Appendix A.}.
+		\item Apply first order necessary conditions. Having established the existence of solutions, usually the easiest way to proceed is to determine some feasible solutions through first-order conditions, i.e., conditions that are somehow related to first order differentials (e.g., as in single-variable calculus Fermat's theorem).
+		\item Apply second-order necessary/sufficient conditions. First order conditions might have not led to a low number of candidate solutions. In that case, when possible, one might turn to second-order conditions, i.e., ones related to curvature.
+		\item Select the best-fit solutions. Once one is done with any trimming of the solution space through necessary conditions, then they might proceed to choosing (usually by hand) to most adequate solutions for the problem at hand.
+	\end{enumerate}
+	%
+	%
+	%
+	\subsection{Pontryagin's Maximum Principle}\label{sec:PMP}
+	Following Boscain's \cite{Boscain_2021} steps for solving optimal control problems, we shall now focus on determining necessary conditions for an optimal control problem. We shall start by presenting PMP and then provide a more thorough discussion.
+	\begin{theorem}[PMP]\label{thm:301}
+		Consider an optimal control problem as follows:
+		\begin{align*}
+			\dd{}{t}x(t)&=f(x(t),u(t),t)&&\text{System dynamics}\\
+			x(0)&=x_0&&\text{Initial conditions}\\
+			x(T)&\in \mathcal{T}&&\text{Target conditions}\\
+			\int_0^Tg(x(t),&u(t))dt+\phi(q(T))\rightarrow\min&&\text{Optimization conditions}
+		\end{align*}
+		where all parameters are as in Definition~\ref{def:OCP}. Then, define the following function (pre-Hamiltonian):
+		\begin{equation}\label{eq:301}
+			H(x,\lambda,u,\nu)=\ip{\lambda}{f(x,u)}+\nu g(x,u).
+		\end{equation}
+		If $(\lambda,u)$ is optimal, then there exists a never vanishing continuous pair $(\lambda,\nu)$ where $\nu\leq0$ is a constant such that almost everywhere\footnote{``Almost everywhere'' in the Lebesgue sense, i.e., the set $A\subseteq[0,1]$ where the desired conditions do not hold is such that it has Lebesgue measure $\lambda(A)=0$.} in $[0,T]$ we have:
+		\begin{enumerate}[label = C\arabic*.]
+			\item $x$ satisfies the Hamiltonian equation:
+			\begin{equation}\label{eq:302}
+				\dd{}{t}x(t)=\pd{H}{\lambda}.
+			\end{equation}
+			\item $\lambda$ satisfies the Hamiltonian equation:
+			\begin{equation}\label{eq:303}
+				\dd{}{t}\lambda(t)=-\pd{H}{x}
+			\end{equation}
+			\item The quantity $H_M(x,\lambda,\nu):=\max_{v\in U}H(x,\lambda,u,\nu)$ is well defined and:
+			\begin{equation}\label{eq:304}
+				H(x,\lambda,u,\nu)=H_M(x,\lambda,\nu).
+			\end{equation}
+			\item There exists a constant $c\geq0$ such that $H_M(x(t),\lambda(t),\nu)=c$ on $[0,T]$, with $c=0$ if the final time, $T$, is free.
+			\item For every\footnote{We denote by $T_xM$ the tangent plane to the smooth manifold $M$ at $x$.} $v\in T_{q(T)}\mathcal{T}$, we have $\ip{x(T)}{v}=\nu\ip{d\phi(x(T))}{v}$.
+		\end{enumerate}
+	\end{theorem}
+	In the above, $\ip{\cdot}{\cdot}$ denotes the usual inner product in $L^2$. Starting with the definition of the control problem in Theorem~\ref{thm:301}, the terminal cost is not directly dependent on $\mathcal{T}$ as in Definition~\ref{def:OCP} for simplicity. We shall now make some comments on the some conditions separately:
+	\begin{enumerate}[label = C\arabic*.]
+		\item The first condition corresponds to the system's dynamics, which follows directly from the definition of the pre-Hamiltonian.
+		\item The second condition i analogous to the corresponding multiplier condition in the Lagrange multipliers method.
+		\item The third condition is the maximization condition.
+		\item The fourth condition provides an additional equation in case the terminal time $T$ is a free variable --- e.g., in cases we aim to minimize time $T$, as explained above.
+	\end{enumerate}
+	Regarding the introduced parameter, $\nu$, we shall refer to solutions having $\nu<0$ as \textit{normal} while those with $\nu=0$ will be referred to as \textit{abnormal}.
+	
+	As discussed before, PMP provides necessary conditions for solutions to an optimal control problem. That is, provided that one has established the existence of such solutions, then using PMP one may reduce the size of the solution space up to some significant extent, from which selection by hand is possible.
+	
+	We close this section by reproducing (with some comments) the methodology of usage of the PMP from \cite{Boscain_2021}:
+	\begin{enumerate}[label = S\arabic*.]
+		\item At first, we use condition C3 to express the control as a function of $x$ and $\lambda$, if possible. In these cases, $u$ is called \textit{regular}, while, in case we cannot express $u$ as $u(x,\lambda)$ then we say that $u$ is \textit{abnormal}.
+		\item Using the expression for the control found in step S1, substitute $u$ in Equations~\eqref{eq:302} and \eqref{eq:303}.
+		\item Find an appropriate $x_0$ such that $x(T;x_0,\nu)\in\mathcal{T}$, i.e., determine appropriate initial conditions such that the terminal condition is satisfied, given the parameters specified so far.
+		\item Use C4 and C5 and possibly any other techniques to further determine the remaining solution, in case there are more than one candidate solutions.
+	\end{enumerate}
+	Again, recall that in all the above we have assumed that the existence of solutions has been established.
+	%
+	%
+	%
+	\subsection{Application on a Two-State System}\label{sec:Application}
+	%
+	We proceed by applying PMP in a simple example. Namely, we consider the problem of a spin-$1/2$ particle and its transition from an initial state to a given target state. To begin with, we shall work with real variables, so, as in \cite{Boscain_2021}, we consider the equations describing the particle's dynamics on the Bloch sphere:
+	\begin{subequations}\label{eq:401}
+		\begin{align}
+			\begin{split}
+				\dot{M}_x&=-\omega M_y
+			\end{split}\label{eq:401a}\\
+			\begin{split}
+				\dot{M}_y&=\omega M_x-\omega_x(t)M_z
+			\end{split}\label{eq:401b}\\
+			\begin{split}
+				\dot{M}_z&=\omega_x(t)M_y
+			\end{split}\label{eq:401c}
+		\end{align}
+	\end{subequations}
+	Following \cite{Boscain_2021}, we normalize Equations~\eqref{eq:401} by dividing by $M_0\omega_{\max}$, where $M_0$ is the thermal equilibrium magnetization and $\omega_{\max}$ is the maximum value of $\omega_x(t)$. Letting $x,y,z$ denote the normalized $M_x,M_y,M_z$ respectively, $\Delta=\omega/\omega_{\max}$, and $u(t)=\omega_x(t)/\omega_{\max}$ denote our control, we obtain:
+	\begin{subequations}\label{eq:402}
+		\begin{align}
+			\begin{split}
+				\dot{x}&=-\Delta y
+			\end{split}\label{eq:402a}\\
+			\begin{split}
+				\dot{y}&=\Delta x-u(t)z
+			\end{split}\label{eq:402b}\\
+			\begin{split}
+				\dot{z}&=u(t)y
+			\end{split}\label{eq:402c}
+		\end{align}
+	\end{subequations}
+	Assuming that an optimal solution to the above problem exists\footnote{In that case, this is relatively easy to see, given the geometry of the problem. Indeed, the normalized control $u$ takes values in a compact subset of $\R$, namely $[-1,1]$ while the projection $f_x(U)=\{f(x,u):u\in U\}$ is convex for any $x$ on the Bloch sphere in our case --- cf. also \cite{Boscain_2021}.}, we proceed with steps S1-S4 as in Section~\ref{sec:PMP}. At first, since we want to minimize time, the corresponding cost function is:
+	\begin{equation}\label{eq:403}
+		J(x,u)=T\Rightarrow\int_0^Tdy=T\Rightarrow g(x,u)=1.
+	\end{equation}
+	The corresponding Hamiltonian is:
+	\begin{equation}\label{eq:404}
+		H(x,\lambda,u,\nu)=\nu-\lambda_x\Delta y+\lambda_y(\Delta x-u(t)z)+\lambda_z u(t)y.
+	\end{equation}
+	Observe that $(\lambda_x,\lambda_y,\lambda_z)$ and $\nu$ do not vanish simultaneously. Then, the second condition, C2, of PMP reads:
+	\begin{subequations}\label{eq:405}
+		\begin{align}
+			\begin{split}
+				\dot{\lambda}_x&=-\Delta\lambda_y
+			\end{split}\label{eq:405a}\\
+			\begin{split}
+				\dot{\lambda}_y&=\Delta\lambda_x-\lambda_z u(t)
+			\end{split}\label{eq:405b}\\
+			\begin{split}
+				\dot{\lambda}_z&=\lambda_yu(t).
+			\end{split}\label{eq:405c}
+		\end{align}
+	\end{subequations}
+	Using matrix notation, observe at first that \eqref{eq:402} may be written as follows:
+	\begin{equation}\label{eq:406}
+		\dot{\vec{x}}=\pn{\Delta A+u(t)B}\vec{x}(t),
+	\end{equation}
+	where:
+	\begin{equation}\label{eq:407}
+		A=\qn{\begin{array}{ccc}
+				0 & -1 & 0 \\
+				1 &  0 & 0 \\
+				0 &  0 & 0
+		\end{array}},\quad B=\qn{\begin{array}{ccc}
+				0 & 0 &  0 \\
+				0 & 0 & -1 \\
+				0 & 1 &  0
+		\end{array}}.
+	\end{equation}
+	Then, Equations~\eqref{eq:303} read:
+	\begin{equation}\label{eq:408}
+		\dot{\vec{\lambda}}(t)=-\vec{\lambda}^T(t)(\Delta A+u(t) B)
+	\end{equation}
+	Observe that $u$ appears only in the $\vec{\lambda}(t)u(t)B$ part, so we consider the function\footnote{Such functions are usually called \textit{switching functions} since they determine the case in which the optimal control $u$ should ``switch'' between two extreme values.}:
+	\begin{equation}\label{eq:409}
+		\chi(t)=\vec{\lambda}^T(t)u(t)B\vec{x}(t).
+	\end{equation}
+	To achieve maximization (C3 in Theorem~\ref{thm:301}), it should hold that:
+	\begin{equation}\label{eq:410}
+		u(t)=\sign\pn{\chi(t)}.
+	\end{equation}
+	So, we have a bang-bang solution. It remains, yet, to find the roots of $\chi(t)$, in order to have a full solution of the problem. For that purpose, observe that, almost everywhere:
+	\begin{align}\notag
+		\dot\chi(t)&=\dot{\vec{\lambda}}^T(t)uB\vec{x}(t)+\vec{\lambda(t)}uB\dot{\vec{x}}(t)=&&\eqref{eq:408},\eqref{eq:406}\\\notag
+		&=-\vec{\lambda}^T(t)(\Delta A+uB)uB\vec{x}(t)+\vec{\lambda}^T(t)uB(\Delta A+uB)\vec{x}(t)=\\\notag
+		&=\vec{\lambda}^T(t)\pn{-\Delta uAB-u^2B^2+\Delta u BA+u^2B^2}\vec{x}(t)=\\
+		&=\vec{\lambda}^T(t)\qn{uB,\Delta A}\vec{x}(t).\label{eq:411}
+	\end{align}
+	Taking the second derivative, we get:
+	\begin{align}\notag
+		\ddot{\chi}(t)&=\dot{\vec{\lambda}}^T(t)\qn{uB,\Delta A}\vec{x}(t)+\vec{\lambda}^T(t)\qn{uB,\Delta A}\dot{\vec{x}}(t)&&\eqref{eq:408},\eqref{eq:406}\\\notag
+		&=-\vec{\lambda}^T(t)(\Delta A+uB)\qn{uB,\Delta A}\vec{x}(t)+\vec{\lambda}^T(t)\qn{uB,\Delta A}(\Delta A+uB)\vec{x}(t)=\\\notag
+		&=\vec{\lambda}^T(t)\pn{-\Delta A\qn{\Delta A,uB}-uB\qn{uB,\Delta A}+\qn{uB,\Delta A}\Delta A+\qn{uB,\Delta A}uB}\vec{x}(t)=\\
+		&=\vec{\lambda}^T(t)\pn{\qn{\qn{\Delta A,uB},\Delta A}+\qn{\qn{uB,\Delta A},uB}}\vec{x}(t).\label{eq:412}
+	\end{align}
+	It is easy to observe that:
+	\begin{equation}\label{eq:413}
+		\qn{\Delta A,uB}=\qn{\begin{array}{ccc}
+				0 &  0 &  u\Delta \\
+				0 &  0 & 0 \\
+				u\Delta & 0 & 0 
+		\end{array}},
+	\end{equation}
+	from which follows that:
+	\begin{equation}\label{eq:414}
+		\qn{\qn{\Delta A,uB},\Delta A}=-\Delta^2 B\quad \qn{\qn{uB,\Delta A},uB}=uA.
+	\end{equation}
+	From that, we get by Equation~\eqref{eq:412}
+	\begin{equation}\label{eq:415}
+		\ddot{\chi}(t)=-\Delta^2\chi(t)+u\Delta\vec{\lambda}^T(t)A\vec{x}(t)=-\Delta^2\chi(t)-\chi(t)+u\vec{\lambda}^T(t)(\Delta A+uB)\vec{x}(t).
+	\end{equation}
+	Recall that $H=\nu+\vec{\lambda}^T(t)(\Delta A+uB)\vec{x}(t)$ and, since $T$ is free, condition C4 implies that $H=0$, so $\nu=-\vec{\lambda}^T(t)(\Delta A+uB)\vec{x}(t)$. Then:
+	\begin{equation}\label{eq:416}
+		\ddot{\chi}(t)=-(1+\Delta^2)\chi(t)-\nu u=-\omega_0^2\chi(t)-\nu u,
+	\end{equation}
+	where $\omega_0^2=1+\Delta^2$. We now have to consider two cases:
+	\begin{itemize}
+		\item In case $\nu=0$, i.e., regarding \textit{abnormal solutions}, Equation~\eqref{eq:416} becomes:
+		\begin{equation}\label{eq:417}
+			\ddot{\chi}(t)+\omega_0^2\chi(t)=0.
+		\end{equation}
+		This is known to have solutions of the form $\chi(t)=A\cos(\omega_0t)+B\sin(\omega_0t)$, so any roots of $\chi(t)$ in that case are distinct and at fixed distances $\pi/\omega_0$.
+		\item In case $\nu<0$, i.e., regarding \textit{normal solutions}, then we can normalize $\nu$ to $\nu=-1$, so Equation~\eqref{eq:416} becomes:
+		\begin{equation}\label{eq:418}
+			\ddot{\chi}(t)+\omega_0^2\chi(t)=u.
+		\end{equation}
+		Let $\psi(t)=\chi(t)-u/\omega_0^2$, then $\dot{\psi}(t)=\dot{\chi}(t)$ and $\ddot{\psi}(t)=\ddot{\chi}(t)$, so Equation~\eqref{eq:418} becomes:
+		\begin{equation}\label{eq:419}
+			\ddot{\psi}(t)+\omega_0^2\psi(t)=0.
+		\end{equation}
+		Then, $\psi(t)$ is of the same form as $\chi(t)$ above, so:
+		\begin{equation}\label{eq:420}
+			\chi(t)=A\cos(\omega_0 t)+B\sin(\omega_0 t)+\frac{u}{\omega_0^2}.
+		\end{equation}
+		Observe how this can be transformed by setting $\theta_0=\arctan(-B/A)$ and $C=\sign(A)\sqrt{A^2+B^2}$:
+		\begin{equation}\label{eq:421}
+			\chi(t)=C\cos(\omega_0t+\theta_0)+\frac{u}{\omega_0^2}.
+		\end{equation}
+		Then, given that $\sign(u)=\sign(\chi(t))$, it follows that the time interval between two consecutive roots of $\chi(t)$, let $t_r$, is larger than $\pi/\omega_0$. Indeed, to illustrate that, consider the simple case shown in Figure~\ref{fig:401}. Essentially, roots of $\chi(t)$ coincide with roots of $\psi(t)=\mp\frac{1}{C\omega_0^2}$ (skipping one each time, as shown in Fig.~\ref{fig:401}), leading to root intervals of lengths $t_r\in[\pi/\omega_0,2\pi/\omega_0)$.
+		
+		\begin{figure}[!htb]
+			\centering
+			\begin{tikzpicture}[declare function = {f(\x) = 1.6*cos((1.5*\x + 1) r);}, point/.style = {circle, draw = maincolor, fill = maincolor, inner sep = 2pt}, empty point/.style = {circle, draw = maincolor, fill = white, inner sep = 2pt}]
+				\pgfmathsetmacro{\uom}{0.6}
+				\draw[thick, ->] (-1,0) -- (10,0) node[pos=1, below] {$t$};
+				\draw[thick, ->] (0,-3) -- (0,3) node[pos=1, left] {$y$};
+				\draw[dashed, maincolor, domain = -1:10, samples = 100, name path global = psi] plot (\x, {f(\x)}) node[right]{$\psi(t)$};
+				\draw[dashed, name path global = positive] (-1,\uom) -- (10,\uom) node[pos=1, right] {$y=\frac{1}{\omega_0^2}$};
+				\draw[dashed, name path global = negative] (-1,-\uom) -- (10,-\uom) node[pos=1, right] {$y=-\frac{1}{\omega_0^2}$};
+				% fixed points
+				\node[draw = none] (ur) at (10,3) {};
+				\node[draw = none] (mr) at (10,0) {};
+				\node[draw = none] (br) at (10,-3) {};
+				\node[draw = none] (neguom) at (10,-2*\uom) {};
+				\node[draw = none] (posuom) at (10,2*\uom) {};
+				% first root
+				\node[draw = none, name intersections = {of = psi and negative}] (neg1) at (intersection-1) {};
+				\node[point] (neg1 filled) at (neg1 |- mr) {};
+				\begin{scope}
+					\clip (-1,-3) rectangle (neg1 |- ur);
+					\draw[ultra thick, maincolor, domain = -1:10, samples = 100] plot (\x, {f(\x) + \uom});
+				\end{scope}
+				% second root
+				\node[draw = none, name intersections = {of = psi and positive}] (pos1) at (intersection-2) {};
+				\begin{scope}
+					\clip (neg1 |- br) rectangle (pos1 |- ur);
+					\draw[ultra thick, maincolor, domain = -1:10, samples = 100] plot (\x, {f(\x) - \uom});
+				\end{scope}
+				\node[point] (pos1 filled) at (pos1 |- mr) {};
+				\node[empty point] (neg1 empty) at (neg1 |- neguom) {};
+				\draw[thick, dashed, maincolor] (neg1 filled) -- (neg1 empty);
+				% third root
+				\node[draw = none, name intersections = {of = psi and negative}] (neg2) at (intersection-3) {};
+				\node[point] at (neg2 |- mr) {};
+				\begin{scope}
+					\clip (pos1 |- br) rectangle (neg2 |- ur);
+					\draw[ultra thick, maincolor, domain = -1:10, samples = 100] plot (\x, {f(\x) + \uom});
+				\end{scope}
+				\node[point] (neg2 filled) at (neg2 |- mr) {};
+				\node[empty point] (neg2 empty) at (pos1 |- posuom) {};
+				\draw[thick, dashed, maincolor] (pos1 filled) -- (neg2 empty);
+				% third root
+				\node[draw = none, name intersections = {of = psi and positive}] (pos2) at (intersection-4) {};
+				\node[point] at (pos2 |- mr) {};
+				\begin{scope}
+					\clip (neg2 |- br) rectangle (pos2 |- ur);
+					\draw[ultra thick, maincolor, domain = -1:10, samples = 100] plot (\x, {f(\x) - \uom});
+				\end{scope}
+				\node[point] (pos2 filled) at (pos2 |- mr) {};
+				\node[empty point] (pos2 empty) at (neg2 |- neguom) {};
+				\draw[thick, dashed, maincolor] (neg2 filled) -- (pos2 empty);
+				% fourth root
+				\node[draw = none, name intersections = {of = psi and negative}] (neg3) at (intersection-5) {};
+				\node[point] at (neg3 |- mr) {};
+				\begin{scope}
+					\clip (pos2 |- br) rectangle (neg3 |- ur);
+					\draw[ultra thick, maincolor, domain = -1:10, samples = 100] plot (\x, {f(\x) + \uom});
+				\end{scope}
+				\node[point] (neg3 filled) at (neg3 |- mr) {};
+				\node[empty point] (neg3 empty) at (pos2 |- posuom) {};
+				\draw[thick, dashed, maincolor] (pos2 filled) -- (neg3 empty);
+				% fifth root
+				\begin{scope}
+					\clip (neg3 |- br) rectangle (ur);
+					\draw[ultra thick, maincolor, domain = -1:10, samples = 100] plot (\x, {f(\x) - \uom});
+				\end{scope}
+				\node[empty point] (pos3 empty) at (neg3 |- neguom) {};
+				\draw[thick, dashed, maincolor] (neg3 filled) -- (pos3 empty);
+				\node[maincolor, right] (flabel) at (10,-2.2) {$\chi(t)$};
+				\draw[thick, <->] ($(neg1 filled) + (0,0.2)$) -- ($(pos1 filled) + (0,0.2)$) node[pos=0.5, above = -0.1cm] {$t_r$};
+			\end{tikzpicture}
+			\caption{A graphic explanation on why root intervals have length larger than $\pi/\omega_0$ in the case of $\nu<0$. Namely, in any case, $t_r\in[\pi/\omega_0,2\pi/\omega_0)$, where the lower bound is explained by the above figure and the upper bound by the cosine's period.}
+			\label{fig:401}
+		\end{figure}
+	\end{itemize}
+	
+	In the above, we have silently assumed that $\chi(t)$ has distinct roots. However, it might be the case that $\chi(t)$ vanishes on some interval $J\subseteq\R$. In that case, $\dot{\chi}(t)=\ddot{\chi}(t)=0$ on $J$, so necessarily (for normal solutions) $u(t)=0$ on $J$ (due to Eq.~\eqref{eq:416}). To determine the geometric intuition behind such solutions, observe that from Equation~\eqref{eq:411} follows:
+	\begin{equation}\label{eq:422}
+		\vec{\lambda}^T\qn{uB,\Delta A}\vec{x}(t)=0.
+	\end{equation}
+	Then, from Equation~\eqref{eq:409} it also follows:
+	\begin{equation}\label{eq:423}
+		\vec{\lambda}^T(t)B\vec{x}(t)=0.
+	\end{equation}
+	For the above to hold, one needs $\qn{uB,\Delta A}\vec{x}(t)\parallel B\vec{x}(t)$ so, since $B$ corresponds to rotation around the $x$ axis and $\qn{uB,\Delta A}$ to rotations around $y$ axis (cf. Eq.~\eqref{eq:413}), then any such solutions correspond to trajectories over the sphere's equator ($z=0$).
+	
+	Summarizing, we have the following types of optimal controls (as in \cite{Boscain_2021}):
+	\begin{itemize}
+		\item Concatenations of bang-bang controls as above, with (the same) duration $t_r\in[\pi/\omega_0,2\pi/\omega_0)$ as above. As remarked in \cite{Boscain_2021} and illustrated in Figure~\ref{fig:401}, the first and last bang-bang controls might have duration less than $t_r$.
+		\item Concatenations of two bang-bang solutions interrupted by a singular control (i.e., $u(t)=0$ on some interval $J$).
+	\end{itemize}
 	%
 	%
 	%
