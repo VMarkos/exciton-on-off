@@ -246,7 +246,7 @@
         {Hoboken, NJ}%
       }
       \list{publisher}{1}{%
-        {Taylor & Francis Ltd}%
+        {Taylor \\& Francis Ltd}%
       }
       \strng{namehash}{3674d23c39e2038c2ce5890b32012c7f}
       \strng{fullhash}{3674d23c39e2038c2ce5890b32012c7f}
@@ -258,7 +258,7 @@
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{series}{Chapman & Hall/CRC applied mathematics & nonlinear science}
+      \field{series}{Chapman \\& Hall/CRC applied mathematics \\& nonlinear science}
       \field{title}{{Introduction to quantum control and dynamics}}
       \field{year}{2007}
       \verb{urlraw}
@@ -535,7 +535,7 @@
            giveni={J\bibinitperiod}}}%
       }
       \list{publisher}{1}{%
-        {Taylor \& Francis}%
+        {Taylor \\& Francis}%
       }
       \strng{namehash}{221ffd441612b230ede4aafcb78fe79e}
       \strng{fullhash}{221ffd441612b230ede4aafcb78fe79e}
@@ -610,7 +610,7 @@
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{IET control theory \& applications}
+      \field{journaltitle}{IET control theory \\& applications}
       \field{number}{12}
       \field{title}{Quantum control theory and applications: a survey}
       \field{volume}{4}
@@ -867,6 +867,83 @@
       \field{title}{Introduction to quantum mechanics}
       \field{year}{2018}
     \endentry
+    \entry{Boscain_2021}{article}{}
+      \name{author}{3}{}{%
+        {{hash=499c5d1f021519cf1c08313269b8c631}{%
+           family={Boscain},
+           familyi={B\bibinitperiod},
+           given={U.},
+           giveni={U\bibinitperiod}}}%
+        {{hash=a98548543a215589d5944b95075744bd}{%
+           family={Sigalotti},
+           familyi={S\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=024698b875730cabd85a7928964c92eb}{%
+           family={Sugny},
+           familyi={S\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society ({APS})}%
+      }
+      \strng{namehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{fullhash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{bibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authorbibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authornamehash}{4f4ef93459093388c88a6487ec4e01ec}
+      \strng{authorfullhash}{4f4ef93459093388c88a6487ec4e01ec}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{PRX} Quantum}
+      \field{month}{9}
+      \field{number}{3}
+      \field{title}{Introduction to the Pontryagin Maximum Principle for Quantum Optimal Control}
+      \field{volume}{2}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.1103/prxquantum.2.030203
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1103%2Fprxquantum.2.030203
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1103%2Fprxquantum.2.030203
+      \endverb
+    \endentry
+    \entry{liberzon2011}{book}{}
+      \name{author}{1}{}{%
+        {{hash=c31eb151d9042c2fb3e8423c824ac9b7}{%
+           family={Liberzon},
+           familyi={L\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {USA}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{c31eb151d9042c2fb3e8423c824ac9b7}
+      \strng{fullhash}{c31eb151d9042c2fb3e8423c824ac9b7}
+      \strng{bibnamehash}{c31eb151d9042c2fb3e8423c824ac9b7}
+      \strng{authorbibnamehash}{c31eb151d9042c2fb3e8423c824ac9b7}
+      \strng{authornamehash}{c31eb151d9042c2fb3e8423c824ac9b7}
+      \strng{authorfullhash}{c31eb151d9042c2fb3e8423c824ac9b7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This textbook offers a concise yet rigorous introduction to calculus of variations and optimal control theory, and is a self-contained resource for graduate students in engineering, applied mathematics, and related subjects. Designed specifically for a one-semester course, the book begins with calculus of variations, preparing the ground for optimal control. It then gives a complete proof of the maximum principle and covers key topics such as the Hamilton-Jacobi-Bellman theory of dynamic programming and linear-quadratic optimal control. Calculus of Variations and Optimal Control Theory also traces the historical development of the subject and features numerous exercises, notes and references at the end of each chapter, and suggestions for further study.Offers a concise yet rigorous introduction Requires limited background in control theory or advanced mathematics Provides a complete proof of the maximum principle Uses consistent notation in the exposition of classical and modern topics Traces the historical development of the subject Solutions manual (available only to teachers)Leading universities that have adopted this book include: University of Illinois at Urbana-Champaign ECE 553: Optimum Control Systems Georgia Institute of Technology ECE 6553: Optimal Control and Optimization University of Pennsylvania ESE 680: Optimal Control Theory University of Notre Dame EE 60565: Optimal Control}
+      \field{isbn}{0691151873}
+      \field{title}{Calculus of Variations and Optimal Control Theory: A Concise Introduction}
+      \field{year}{2011}
+    \endentry
     \entry{Roland2002QuantumSB}{article}{}
       \name{author}{2}{}{%
         {{hash=7a49fa4783119dda2f89dbc76c00b06e}{%
@@ -889,8 +966,8 @@
       \strng{authorbibnamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authornamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authorfullhash}{79de92fed9c3e85f46a6a67a66b21fa4}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{4}
@@ -938,8 +1015,9 @@
       \strng{authorbibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{authornamehash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{authorfullhash}{4f4ef93459093388c88a6487ec4e01ec}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{3}
@@ -982,8 +1060,8 @@
       \strng{authorbibnamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authornamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authorfullhash}{434535ee0ce69f9d964184fee1facda1}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{19}
@@ -1033,8 +1111,8 @@
       \strng{authorbibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authornamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authorfullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{isbn}{0-08-030276-9}
@@ -1053,7 +1131,7 @@
         {United States of America}%
       }
       \list{publisher}{1}{%
-        {John Wiley \& Sons}%
+        {John Wiley \\& Sons}%
       }
       \strng{namehash}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{fullhash}{d7cc0459b3132aec399f41b1d24c2233}
@@ -1061,8 +1139,8 @@
       \strng{authorbibnamehash}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{authornamehash}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{authorfullhash}{d7cc0459b3132aec399f41b1d24c2233}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{isbn}{0-471-60997-8}
@@ -1106,8 +1184,8 @@
       \strng{authorbibnamehash}{99811ae62b5147fdb9339121baa523a6}
       \strng{authornamehash}{99811ae62b5147fdb9339121baa523a6}
       \strng{authorfullhash}{662bb1f33461599c0c831cafedf60847}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{16}
@@ -1142,8 +1220,8 @@
       \strng{authorbibnamehash}{b5310cb5412246667c33681823ca1036}
       \strng{authornamehash}{b5310cb5412246667c33681823ca1036}
       \strng{authorfullhash}{b5310cb5412246667c33681823ca1036}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Annalen der Physik}
@@ -1198,8 +1276,8 @@
       \strng{authorbibnamehash}{61c116f07fc0371819753c56e546b9f5}
       \strng{authornamehash}{61c116f07fc0371819753c56e546b9f5}
       \strng{authorfullhash}{417206ab17d46cf55dda28c66c9e21ee}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{5}
@@ -1242,8 +1320,8 @@
       \strng{authorbibnamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \strng{authornamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \strng{authorfullhash}{9c615e5a51a2f8e2ceda4bc6255224e8}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{{Nonlinearity}}
@@ -1288,8 +1366,8 @@
       \strng{authorbibnamehash}{a643dbe3b2117352255dd033e36b8768}
       \strng{authornamehash}{a643dbe3b2117352255dd033e36b8768}
       \strng{authorfullhash}{a643dbe3b2117352255dd033e36b8768}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{12}
@@ -1333,8 +1411,8 @@
       \strng{authorbibnamehash}{b805c00e09278506b061111d904aa5c8}
       \strng{authornamehash}{b805c00e09278506b061111d904aa5c8}
       \strng{authorfullhash}{b805c00e09278506b061111d904aa5c8}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{Second edition}
