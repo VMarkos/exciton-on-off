@@ -7,7 +7,7 @@
 	%
 	\chapter{Modified Roland--Cerf Protocol}\label{chap:Modified Roland Cerf Protocol}
 	%
-In this Chapter we first present a modification of the Roland--Cerf protocol, which has been originally devised to accelerate quantum search in adiabatic quantum computation \cite{Roland2002QuantumSB}. We will follow and further discuss and analyze the approach presented by \cite{Stefanatos2019SpeedingUA} for the case of a two--level system with detuning control, deriving an optimal pulse sequence for this specific setting, which we are then going to apply to the SQD--MNP System. Essentially, this Chapter serves as a tutorial to help the reader get accustomed with the core methodology adopted in this thesis and also present the proposed methodology in a simplified setting. In what follows, we mostly stick to the notation adopted by \cite{Stefanatos2019SpeedingUA}, while any deviations from that are stated where needed\footnote{In the sequel, we drop hats from symbols for the Hamiltonian, the density matrix etc, used in Chapter~\ref{chap:Literature Review}, in order to simplify notation.}.
+In this Chapter we first present a modification of the Roland--Cerf protocol, which has been originally devised to accelerate quantum search in adiabatic quantum computation \cite{Roland2002QuantumSB}. We will follow and further discuss and analyze the approach presented by \cite{Stefanatos2019SpeedingUA} for the case of a two--level system with detuning control, deriving an optimal pulse sequence for this specific setting, which we are then going to apply to the SQD--MNP System. Essentially, this Chapter serves as a tutorial to help the reader get accustomed with the core methodology adopted in this thesis and also present the proposed methodology in a simplified setting. In what follows, we mostly stick to the notation adopted by \cite{Stefanatos2019SpeedingUA}, while any deviations from that are stated where needed.
 %
 %
 %
@@ -53,7 +53,7 @@ Observe that $P^2=I_2$ and, since $P$ ($\det P=-\cos^2\frac{\theta}{2}-\sin^2\fr
 	&=\qmatr{\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2}}{\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}-\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}}{\cancel{\sin\frac{\theta}{2}\cos\frac{\theta}{2}}-\cancel{\cos\frac{\theta}{2}\sin\frac{\theta}{2}}}{\sin^2\frac{\theta}{2}+\cos^2\frac{\theta}{2}}=\\
 	&=\qmatr{1}{0}{0}{1}=I_2
 \end{align}
-Now, denoting by $\vec{b}=\dRow{b_0}{b_1}^T$ the state vector coordinates in the adiabatic reference frame, i.e., we have:
+Now, denoting by $\vec{b}=\dRow{b_0}{b_1}^T$ the state vector coordinates in the adiabatic reference frame, we have:
 \begin{equation}
 	\ket{\psi}=a_0\ket{0}+a_1\ket{1}=b_0\ket{\phi_+}+b_1\ket{\phi_-}.
 \end{equation}
@@ -117,7 +117,7 @@ Regarding $\hadt$, we have:
 	&=\frac{1}{2}\qmatr{1}{-i\hbar\theta^\prime}{i\hbar\theta^\prime}{-1}.
 \end{align}
 
-Observe that for the time rescaling described in \eqref{eq:rc tau def}, we have to demand $\sin\theta>0$, i.e., $\theta \in(2k\pi,(2k+1)\pi)$ for some $k\in\Z$. For simplicity, we assume that $\theta\in(0,\pi)$ in the sequel, as in most relevant works. Also, typically, in Adiabatic Rapid Passage (ARP) one starts from large negative detunings, i.e., $\Delta(0)\ll0$, and, in particular, $\abs{\Delta(0)}\gg\abs{\Omega}$, which means that:
+Observe that for the time rescaling described in \eqref{eq:rc tau def}, we have to demand $\sin\theta>0$, i.e., $\theta \in(2k\pi,(2k+1)\pi)$ for some $k\in\Z$. As in relevant works \cite{Stefanatos2019ResonantSA,Stefanatos2019SpeedingUA, Stefanatos2022EfficientEG}, we assume that $\theta\in(0,\pi)$ in the sequel, so $\sin\theta>0$ and Eq.~\eqref{eq:rc tau def} actually describes a time rescaling. Also, typically, in Adiabatic Rapid Passage (ARP) one starts from large negative detunings, i.e., $\Delta(0)\ll0$, and, in particular, $\abs{\Delta(0)}\gg\abs{\Omega}$, which means that:
 \begin{equation}
 	\frac{\Delta(0)}{\Omega}\ll-1\Rightarrow\arccot\frac{\Delta(0)}{\Omega}\approx\pi\Rightarrow\theta(0)\approx\pi.
 \end{equation}

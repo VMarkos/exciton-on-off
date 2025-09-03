@@ -13,7 +13,7 @@
 	%
 	\section{Quantum Control}\label{sec:Quantum Control}
 	%
-	Quantum control acts as the ``nervous system'' of a quantum computer, translating classical instructions into precise quantum manipulations and actively protecting the delicate quantum information from degradation. Indeed, quantum control plays a central role in several parts in quantum computing, which could be split into six broad categories as follows:
+	Quantum control acts as the ``nervous system'' of a quantum computer, translating classical instructions into precise quantum manipulations and actively protecting the delicate quantum information from degradation. Indeed, quantum control plays a central role in several parts in quantum computing, which could be split into three broad categories as follows:
 	\begin{enumerate*}[label=(\roman*)]
 		\item maximizing coherence or, equivalently, minimizing decoherence of a quantum system;
 		\item constructing high--fidelity quantum gates;
@@ -25,10 +25,10 @@
 	%
 	\subsection{Coherence Maximization}\label{subsec:Coherence Maximization / Decoherence Minimization}
 	%
-	Coherence, at a higher level, is the ``ability'' of a quantum system (e.g., a qubit) to maintain its quantum state and, consequently, its corresponding quantum properties (e.g., superposition and / or entanglement) \cite{bacon2003decoherencecontrolsymmetryquantum}.-+
+	Coherence, at a higher level, is the ``ability'' of a quantum system (e.g., a qubit) to maintain its quantum state and, consequently, its corresponding quantum properties (e.g., superposition and / or entanglement) \cite{bacon2003decoherencecontrolsymmetryquantum}.
 	Decoherence is the process by which a quantum system loses its coherence due to interactions with its environment. It is the ``death'' of a qubit's quantum state, causing it to collapse into a classical ($\ket{0}$ or $\ket{1}$) state. This loss of quantum information is one of the primary sources of errors in quantum computers while it is also important for a quantum computer to effectively operate \cite{bacon2003decoherencecontrolsymmetryquantum}. Indeed, most quantum algorithms take advantage of purely non--classical phenomena like quantum superposition or quantum entanglement to achieve systematically better performance than their classical counterparts. This quantum advantage can be effectively lost in the case of qubits decohering too frequently, deeming those algorithms virtually useless. Consequently, given that quantum systems have a characteristic \emph{coherence time}, i.e., a time duration within which quantum state can be reliably maintained, effectively and efficaciously controlling a system implies making the most out of this system's coherence time. Moreover, coherence time can be prolonged by quantum control methods, eventually allowing time for more complex computations to be executed. On top of the above, qubit ensembles also suffer from decoherence ``accumulation'', in the sense of partial single--qubit decoherence related errors adding up as the computation flows throughout the ensemble, resulting into typically larger errors \cite{bacon2003decoherencecontrolsymmetryquantum}.
 	
-	As it is clear for the above, short decoherence times pose an actual threat for quantum computations, thus, several strategies have been developed to address them, which might be split into four broad categories \cite{DAlessandro:1251242}:
+	As it is clear from the above, short decoherence times pose an actual threat for quantum computations, thus, several strategies have been developed to address them, which might be split into four broad categories \cite{DAlessandro:1251242}:
 	\begin{itemize}
 		\item \textbf{Passive Methods}, which are mostly related to having the system operate in an environment as ``friendly'' as possible to preserving coherence for as long as possible.
 		\item \textbf{Active Methods}, which concern approaches that aim to maximize coherence time by effectively interfering with the system in at least one way.
@@ -72,24 +72,23 @@
 	%
 	\section{Exciton--Plasmon Nano--hybrids}\label{sec:Theoretical Underpinnnigs}
 	%
-	In this section we briefly discuss any theoretical concepts related to our work in the subsequent chapters, focusing, in particular, to the study of exciton--plasmon Nano--hybrids.
+	In this section we briefly discuss any theoretical concepts related to the study of exciton--plasmon Nano--hybrids.
 	%
 	%
 	%
 	\subsection{Quantum Dots}\label{subsec:Quantum Dots}
 	%
-	In this section we briefly discuss key facts about quantum dots, their interaction with light and a few reminders on related formalism.
+	We start by exploring quantum dots, modeling them as two--state atoms, how they interact with light, and the key phenomenon of Rabi oscillations.
+	%
 	\subsubsection{Definition}\label{subsubsec:Definition}
 	%
-	Semiconductors have a \textit{band gap}, which is the energy difference between the valence and conduction bands. When energy, like an electric field, is applied to a semiconductor, electrons in the valence band can absorb this energy and move into the conduction band, allowing them to flow through the material.
-	
-	Quantum dots (QDs) are very small three--dimensional semiconductor systems, with dimensions smaller than the de Broglie wavelength of slow electrons, which means they exhibit prominent \textit{quantum confinement effects} \cite{bera2010quantum, bacon2003decoherencecontrolsymmetryquantum}. Because of this confinement, the electronic energy levels of QDs are discrete, much like those of an atom. The conduction band of a QD can be modeled as an electron trapped in an ``infinite square well'' or ``particle in a box''.
-	
-	In this model, the electron's wave function ($\psi$) and its energy ($E$) are quantized and depend on the quantum numbers ($n_x, n_y, n_z$) and the dimensions of the quantum dot ($l_x, l_y, l_z$). This relationship is described by the following equations:
-	\begin{align}
+	Semiconductors have a \textit{band gap}, which is the energy difference between the valence and conduction bands. When energy, like an electric field, is applied to a semiconductor, electrons in the valence band can absorb this energy and move into the conduction band, allowing them to flow through the material. Quantum dots (QDs) are very small three--dimensional semiconductor systems, with dimensions smaller than the de Broglie wavelength of slow electrons, which means they exhibit prominent \textit{quantum confinement effects} \cite{bera2010quantum, bacon2003decoherencecontrolsymmetryquantum}. Because of this confinement, the electronic energy levels of QDs are discrete, much like those of an atom. The conduction band of a QD can be modeled as an electron trapped in an ``infinite square well'' or ``particle in a box''. In this model, the electron's wave function ($\psi$) and its energy ($E$) are quantized and depend on the quantum numbers ($n_x, n_y, n_z$) and the dimensions of the quantum dot ($l_x, l_y, l_z$). This relationship is described by the following equations:
+	\begin{subequations}
+		\begin{align}
 		\psi(n_{x},n_{y},n_{z})&=\sqrt{\frac{8}{l_{x}l_{y}l_{z}}}\sin\pn{\frac{n_{x}\pi x}{l_{x}}}\sin\pn{\frac{n_{y}\pi y}{l_{y}}}\sin\pn{\frac{n_{z}\pi z}{l_{z}}},\\
 		E(n_{x},n_{y},n_{z})&=\frac{\pi^{2}\hbar^{2}}{2m}\qn{\pn{\frac{n_{x}}{l_{x}}}^{2}+\pn{\frac{n_{y}}{l_{y}}}^{2}+\pn{\frac{n_{z}}{l_{z}}}^{2}},
 	\end{align}
+	\end{subequations}
 	where $\hbar$ is the reduced Planck constant and $m$ is the electronic mass \cite{bera2010quantum}.
 	
 	A key takeaway from the energy equation is that as a QD's dimensions decrease, the separation between its energy levels increases. This allows for the creation of quantum dots where only the lowest conduction band energy level is accessible to typical electrons, with higher energy levels being out of reach.
@@ -103,10 +102,12 @@
 	\subsubsection{Interaction With Light}\label{subsubsec:Interaction with light}
 	%
 	The unperturbed atomic Hamiltonian, $H_{a}$, describes the energy states of an atom without any external influence, such as an electric field. For a two-level system, the two basic eigenstates are the ground state, $|g\rangle$, and the excited state, $|e\rangle$. These can be represented as column vectors in a matrix notation \cite{bera2010quantum, DAlessandro:1251242}:
-	\begin{align}
+	\begin{subequations}
+		\begin{align}
 		|g\rangle &= \begin{pmatrix} 1 \\ 0 \end{pmatrix},\\
 		|e\rangle &= \begin{pmatrix} 0 \\ 1 \end{pmatrix}
 	\end{align}
+	\end{subequations}
 	%
 	The ground and excited states have corresponding energies, $E_g$ and $E_e$ respectively. These eigenstates are orthonormal, meaning they are perpendicular to each other and have a length of one. This is expressed as $\langle e|g\rangle = \delta_{eg}$. They form a linearly independent basis for the atom's Hilbert space, allowing any state vector of the atom to be written as a linear combination of these two states in the absence of perturbations \cite{bera2010quantum, alhassid2000statistical}.
 	
@@ -117,10 +118,12 @@
 	where $|c_g|^2$ and $|c_e|^2$ are the probabilities of finding the electron in the ground and excited states, respectively. The sum of these probabilities must equal one for normalization, i.e., $|c_g|^2 + |c_e|^2 = 1$.
 	
 	The eigenstates are related to the Hamiltonian by the following equations\cite{bera2010quantum, alhassid2000statistical, griffiths2018introduction}:
-	\begin{align}
+	\begin{subequations}
+		\begin{align}
 		H_{a}|g\rangle &= E_g|g\rangle,\\
 		H_{a}|e\rangle &= E_e|e\rangle
 	\end{align}
+	\end{subequations}
 	%
 	For example, imagine a simplified hydrogen atom model. Its ground state, $|g\rangle$, could be the electron in the lowest energy orbital ($n=1$), and the excited state, $|e\rangle$, could be the electron in the next energy orbital ($n=2$). The Hamiltonian, $H_{a}$, would describe the energies of these two states. When represented as a matrix, the Hamiltonian of the unperturbed two-level atom is diagonal, meaning its non-diagonal elements are zero. This gives it the form \cite{alhassid2000statistical, bera2010quantum, griffiths2018introduction}:
 	\begin{equation}
@@ -159,9 +162,7 @@
 	%
 	\subsubsection{Rabi Oscillations}\label{subsubsec:Rabi Oscillations}
 	%	
-	The two--level atom driven by a resonant electric field can be used to describe the phenomenon of Rabi oscillations, i.e., the periodic exchange of population between the ground and excited states of a two-level system when it is subjected to an external oscillating field \cite{bacon2003decoherencecontrolsymmetryquantum, bera2010quantum, griffiths2018introduction}. The frequency of this oscillation, known as the \textit{Rabi frequency} ($\Omega_0$), is directly proportional to the strength of the interaction between the atom and the field \cite{griffiths2018introduction}.
-	
-	The probability of finding the atom in the excited state at time $t$, assuming it was initially in the ground state at $t=0$, is given by \cite{griffiths2018introduction}:
+	The two--level atom driven by a resonant electric field can be used to describe the phenomenon of Rabi oscillations, i.e., the periodic exchange of population between the ground and excited states of a two-level system when it is subjected to an external oscillating field \cite{bacon2003decoherencecontrolsymmetryquantum, bera2010quantum, griffiths2018introduction}. The frequency of this oscillation, known as the \textit{Rabi frequency} ($\Omega_0$), is directly proportional to the strength of the interaction between the atom and the field \cite{griffiths2018introduction}. The probability of finding the atom in the excited state at time $t$, assuming it was initially in the ground state at $t=0$, is given by \cite{griffiths2018introduction}:
 	\begin{equation}
 		P_e(t) = \frac{1}{2}\sin^2(\Omega_0 t).
 	\end{equation}
@@ -174,7 +175,7 @@
 	%
 	\subsection{The Denstity Matrix}\label{subsec:The Density Matrix}
 	%
-	In this section we define and describe the key properties of the density matrix, a key statistical tool for the study of quantum systems.
+	In this section we define and describe the core properties of the density matrix, a key statistical tool for the study of quantum systems.
 	%
 	%
 	%
@@ -203,7 +204,7 @@
 	A key condition to determine if a density matrix describes a pure state is:
 	
 	\begin{equation}
-		\tr(\rho^2) = (\rho)^2
+		\tr\pn{\rho^2} = (\rho)^2
 	\end{equation}
 	
 	Pure states can always be expressed as a linear or coherent superposition of basis states. In contrast, a mixed state is a statistical ensemble of pure states, as described by the initial equation for the density matrix.
@@ -248,7 +249,7 @@
 	%
 	\subsubsection{The Lindblad Equation}\label{subsubsec:}
 	%	
-	Unlike the ideal, isolated systems described by the Liouville-von Neumann equation, real quantum systems are always interacting with their environment. This interaction leads to irreversible processes like decay, dissipation, and dephasing, collectively known as relaxation phenomena. The Lindblad formalism is a powerful tool used to model the time evolution of such "open" quantum systems. It's widely considered the "workhorse" of open quantum systems due to its mathematical simplicity and well-behaved properties.
+	Unlike the ideal, isolated systems described by the Liouville-von Neumann equation, real quantum systems are always interacting with their environment. This interaction leads to irreversible processes like decay, dissipation, and dephasing, collectively known as relaxation phenomena. The Lindblad formalism is a powerful tool used to model the time evolution of such ``open'' quantum systems. It's widely considered the``workhorse'' of open quantum systems due to its mathematical simplicity and well-behaved properties.
 	
 	The general form of the Lindblad equation is an extension of the Liouville-von Neumann equation \cite{griffiths2018introduction}:
 	
@@ -268,7 +269,7 @@
 	\begin{equation}
 		i\hbar\dot{\rho}=\qn{H,\rho}+i\hbar\lcal(\rho),
 	\end{equation}
-	where $\lcal$ is the so called \textit{Lindblad} operator (or Lindbladian).
+	where $\lcal$ is the so called \textit{Lindblad} operator (or \textit{Lindbladian}).
 	
 	For instance, the incoherent decay of an excited state or bath-induced excitations can be modeled using this formalism.
 	%
@@ -298,21 +299,21 @@
 			{x}(t_0)&=x_0
 		\end{cases}.
 	\end{equation}
-	We also define a \textit{cost functional} $J=J({x}(t),u(t))$ which we seek to minimize in our problem. In our case, we shall assume that the cost function has a certain form, which shall facilitate computations, namely:
+	We also define a \textit{cost functional} $J=J({x}(t),u(t))$ which we seek to minimize in our problem. In our case, we shall assume that the cost functional has a certain form, which shall facilitate computations, namely:
 	\begin{equation}\label{eq:203}
 		J({x}(t),u(t))=\int_0^Tg({x}(t),u(t))dt.
 	\end{equation}
-	In the above, $g:M\times U\to\R$ is a smooth function. Usual choices for $J$ might not depend on ${x}$, in some occasions, even in $u$. Indeed, in case one wants to minimize the energy for $u$, then $g$ has the following form:
+	In the above, $g:M\times U\to\R$ is a smooth function. Usual choices for $J$ might not depend on ${x}$, in some occasions, even not on $u$. Indeed, in case one wants to minimize the energy for $u$, then $g$ has the following form:
 	\begin{equation}\label{eq:204}
-		g({x}(t),u(t))=\frac{u^2(t)}{2}\Rightarrow J({x}(t),u(t))=\frac{1}{2}\int_0^Tu^2(t)dt.
+		g({x}(t),u(t))=\frac{u^2(t)}{2}\Rightarrow J({x}(t),u(t))=\frac{1}{2}\int_0^Tu^2(t)dt,
 	\end{equation}
-	Or, in case one is interested in minimizing the total duration of the transition, i.e., $T$, then:
+	which is independent of $x$. Similarly, in case one is interested in minimizing the total duration of the transition, i.e., $T$, then:
 	\begin{equation}\label{eq:205}
-		J(x(t),u(t))=T\Leftrightarrow\int_0^Tdt=T\Rightarrow g(x(t),u(t))=1.
+		J(x(t),u(t))=T\Leftrightarrow\int_0^Tdt=T\Rightarrow g(x(t),u(t))=1,
 	\end{equation}
-	Observe how in the first case $T$ might be considered fixed or free, i.e., we might allow for the total duration of the phenomenon to be predetermined or not, while in the second case, where we seek to optimize with respect to $T$, it is considered a free variable of the problem. As we shall see next, this should be taken into account when thinking of necessary and/or sufficient conditions for a certain problem.
+	which is constant. Observe how in the first case $T$ might be considered fixed or free, i.e., we might allow for the total duration of the phenomenon to be predetermined or not, while in the second case, where we seek to optimize with respect to $T$, it is considered a free variable of the problem. As we shall see next, this should be taken into account when thinking of necessary and / or sufficient conditions for a certain problem.
 	
-	Bearing all the above in mind, one may provide the following definition for an Optimal Control Problem\footnote{We have preferred the simple formalization of Definition~\ref{def:OCP} over using a more abstract formalization through optimal trajectories in product manifolds for simplicity.} \cite{Boscain_2021}:
+	Bearing all the above in mind, one may provide the following definition for an Optimal Control Problem\footnote{We have preferred the simple formalization of Definition~\ref{def:OCP} over using a more abstract formalization through optimal trajectories in product manifolds for simplicity. Interested readers might be interested in the excellent tutorial \cite{Boscain2021IntroductionPMP}, in which optimal trajectories are used to formalize optimal control problems.} \cite{Boscain2021IntroductionPMP}:
 	\begin{definition}[Optimal Control Problem]\label{def:OCP}
 		An Optimal Control Problem is determined by the following (where $T$ might be considered free or not):
 		\begin{align*}
@@ -325,18 +326,18 @@
 	\end{definition}
 	In our discussion so far, we have made no mention for any terminal costs. However, consider a case of a complex system, where determining whether there exist any controllable solutions is not feasible (at least, not in an efficient manner). In such cases, one tries to find a ``maximally optimal'' control modulo practical restrictions. The cost this assumption bears is expressed through $\phi$ (thus the characterization ``terminal cost''). Usually, $\phi$ measures some sort of distance between the quasi-optimal control, $u$, and the target state (or the space of target states).
 	
-	We shall close this section by presenting here the typical steps one follows when solving a general OCT problem, as found in \cite{Boscain_2021}:
+	We shall close this section by presenting here the typical steps one follows when solving a general OCT problem, as found in \cite{Boscain2021IntroductionPMP}:
 	\begin{enumerate}[label = S\arabic*.]
-		\item Guarantee the existence of the solutions (under certain conditions). This question is addressed in several works, including \cite{liberzon2011}, where Fillipov's theorem is proved. In what follows we shall assume that optimal solutions exist but for cases where we explicitly mention something different\footnote{A step backwards, another interesting question is when a system is \textit{controllable} (let alone optimally). For a sufficient condition on that, cf. \cite{Boscain_2021}, Appendix A.}.
+		\item Guarantee the existence of the solutions (under certain conditions). This question is addressed in several works, including \cite{liberzon2011}, where Fillipov's theorem is proved. In what follows we shall assume that optimal solutions exist except for cases where we explicitly mention something different\footnote{A step backwards, another interesting question is when a system is \textit{controllable} (let alone optimally). For a sufficient condition on that, cf. \cite{Boscain2021IntroductionPMP}, Appendix A.}.
 		\item Apply first order necessary conditions. Having established the existence of solutions, usually the easiest way to proceed is to determine some feasible solutions through first-order conditions, i.e., conditions that are somehow related to first order differentials (e.g., as in single-variable calculus Fermat's theorem).
-		\item Apply second-order necessary/sufficient conditions. First order conditions might have not led to a low number of candidate solutions. In that case, when possible, one might turn to second-order conditions, i.e., ones related to curvature.
+		\item Apply second-order necessary / sufficient conditions. First order conditions might have not led to a low number of candidate solutions. In that case, when possible, one might turn to second-order conditions, i.e., ones related to curvature.
 		\item Select the best-fit solutions. Once one is done with any trimming of the solution space through necessary conditions, then they might proceed to choosing (usually by hand) to most adequate solutions for the problem at hand.
 	\end{enumerate}
 	%
 	%
 	%
 	\subsection{Pontryagin's Maximum Principle}\label{sec:PMP}
-	Following Boscain's \cite{Boscain_2021} steps for solving optimal control problems, we shall now focus on determining necessary conditions for an optimal control problem. We shall start by presenting PMP and then provide a more thorough discussion.
+	Following Boscain's \cite{Boscain2021IntroductionPMP} steps for solving optimal control problems, we shall now focus on determining necessary conditions for an optimal control problem. We shall start by presenting PMP and then provide a more thorough discussion.
 	\begin{theorem}[PMP]\label{thm:301}
 		Consider an optimal control problem as follows:
 		\begin{align*}
@@ -370,7 +371,7 @@
 	In the above, $\ip{\cdot}{\cdot}$ denotes the usual inner product in $L^2$. Starting with the definition of the control problem in Theorem~\ref{thm:301}, the terminal cost is not directly dependent on $\mathcal{T}$ as in Definition~\ref{def:OCP} for simplicity. We shall now make some comments on the some conditions separately:
 	\begin{enumerate}[label = C\arabic*.]
 		\item The first condition corresponds to the system's dynamics, which follows directly from the definition of the pre-Hamiltonian.
-		\item The second condition i analogous to the corresponding multiplier condition in the Lagrange multipliers method.
+		\item The second condition is analogous to the corresponding multiplier condition in the Lagrange multipliers method.
 		\item The third condition is the maximization condition.
 		\item The fourth condition provides an additional equation in case the terminal time $T$ is a free variable --- e.g., in cases we aim to minimize time $T$, as explained above.
 	\end{enumerate}
@@ -378,7 +379,7 @@
 	
 	As discussed before, PMP provides necessary conditions for solutions to an optimal control problem. That is, provided that one has established the existence of such solutions, then using PMP one may reduce the size of the solution space up to some significant extent, from which selection by hand is possible.
 	
-	We close this section by reproducing (with some comments) the methodology of usage of the PMP from \cite{Boscain_2021}:
+	We close this section by reproducing (with some comments) the methodology of usage of the PMP from \cite{Boscain2021IntroductionPMP}:
 	\begin{enumerate}[label = S\arabic*.]
 		\item At first, we use condition C3 to express the control as a function of $x$ and $\lambda$, if possible. In these cases, $u$ is called \textit{regular}, while, in case we cannot express $u$ as $u(x,\lambda)$ then we say that $u$ is \textit{abnormal}.
 		\item Using the expression for the control found in step S1, substitute $u$ in Equations~\eqref{eq:302} and \eqref{eq:303}.
@@ -391,7 +392,7 @@
 	%
 	\subsection{Application on a Two-State System}\label{sec:Application}
 	%
-	We proceed by applying PMP in a simple example. Namely, we consider the problem of a spin-$1/2$ particle and its transition from an initial state to a given target state. To begin with, we shall work with real variables, so, as in \cite{Boscain_2021}, we consider the equations describing the particle's dynamics on the Bloch sphere:
+	We proceed by applying PMP in a simple example. Namely, we consider the problem of a spin--$1/2$ particle and its transition from an initial state to a given target state. To begin with, we shall work with real variables, so, as in \cite{Boscain2021IntroductionPMP}, we consider the equations describing the particle's dynamics on the Bloch sphere:
 	\begin{subequations}\label{eq:401}
 		\begin{align}
 			\begin{split}
@@ -405,7 +406,7 @@
 			\end{split}\label{eq:401c}
 		\end{align}
 	\end{subequations}
-	Following \cite{Boscain_2021}, we normalize Equations~\eqref{eq:401} by dividing by $M_0\omega_{\max}$, where $M_0$ is the thermal equilibrium magnetization and $\omega_{\max}$ is the maximum value of $\omega_x(t)$. Letting $x,y,z$ denote the normalized $M_x,M_y,M_z$ respectively, $\Delta=\omega/\omega_{\max}$, and $u(t)=\omega_x(t)/\omega_{\max}$ denote our control, we obtain:
+	Following \cite{Boscain2021IntroductionPMP}, we normalize Equations~\eqref{eq:401} by dividing by $M_0\omega_{\max}$, where $M_0$ is the thermal equilibrium magnetization and $\omega_{\max}$ is the maximum value of $\omega_x(t)$. Letting $x,y,z$ denote the normalized $M_x,M_y,M_z$ respectively, $\Delta=\omega/\omega_{\max}$, and $u(t)=\omega_x(t)/\omega_{\max}$ denote our control, we obtain:
 	\begin{subequations}\label{eq:402}
 		\begin{align}
 			\begin{split}
@@ -419,7 +420,7 @@
 			\end{split}\label{eq:402c}
 		\end{align}
 	\end{subequations}
-	Assuming that an optimal solution to the above problem exists\footnote{In that case, this is relatively easy to see, given the geometry of the problem. Indeed, the normalized control $u$ takes values in a compact subset of $\R$, namely $[-1,1]$ while the projection $f_x(U)=\{f(x,u):u\in U\}$ is convex for any $x$ on the Bloch sphere in our case --- cf. also \cite{Boscain_2021}.}, we proceed with steps S1-S4 as in Section~\ref{sec:PMP}. At first, since we want to minimize time, the corresponding cost function is:
+	Assuming that an optimal solution to the above problem exists\footnote{In that case, this is relatively easy to see, given the geometry of the problem. Indeed, the normalized control $u$ takes values in a compact subset of $\R$, namely $[-1,1]$ while the projection $f_x(U)=\{f(x,u):u\in U\}$ is convex for any $x$ on the Bloch sphere in our case --- cf. also \cite{Boscain2021IntroductionPMP}.}, we proceed with steps S1-S4 as in Section~\ref{sec:PMP}. At first, since we want to minimize time, the corresponding cost function is:
 	\begin{equation}\label{eq:403}
 		J(x,u)=T\Rightarrow\int_0^Tdy=T\Rightarrow g(x,u)=1.
 	\end{equation}
@@ -471,7 +472,7 @@
 	\end{equation}
 	So, we have a bang-bang solution. It remains, yet, to find the roots of $\chi(t)$, in order to have a full solution of the problem. For that purpose, observe that, almost everywhere:
 	\begin{align}\notag
-		\dot\chi(t)&=\dot{\vec{\lambda}}^T(t)uB\vec{x}(t)+\vec{\lambda(t)}uB\dot{\vec{x}}(t)=&&\eqref{eq:408},\eqref{eq:406}\\\notag
+		\dot\chi(t)&=\dot{\vec{\lambda}}^T(t)uB\vec{x}(t)+\vec{\lambda}(t)uB\dot{\vec{x}}(t)=&&\eqref{eq:408},\eqref{eq:406}\\\notag
 		&=-\vec{\lambda}^T(t)(\Delta A+uB)uB\vec{x}(t)+\vec{\lambda}^T(t)uB(\Delta A+uB)\vec{x}(t)=\\\notag
 		&=\vec{\lambda}^T(t)\pn{-\Delta uAB-u^2B^2+\Delta u BA+u^2B^2}\vec{x}(t)=\\
 		&=\vec{\lambda}^T(t)\qn{uB,\Delta A}\vec{x}(t).\label{eq:411}
@@ -614,11 +615,12 @@
 	\end{equation}
 	For the above to hold, one needs $\qn{uB,\Delta A}\vec{x}(t)\parallel B\vec{x}(t)$ so, since $B$ corresponds to rotation around the $x$ axis and $\qn{uB,\Delta A}$ to rotations around $y$ axis (cf. Eq.~\eqref{eq:413}), then any such solutions correspond to trajectories over the sphere's equator ($z=0$).
 	
-	Summarizing, we have the following types of optimal controls (as in \cite{Boscain_2021}):
+	Summarizing, we have the following types of optimal controls (as in \cite{Boscain2021IntroductionPMP}):
 	\begin{itemize}
-		\item Concatenations of bang-bang controls as above, with (the same) duration $t_r\in[\pi/\omega_0,2\pi/\omega_0)$ as above. As remarked in \cite{Boscain_2021} and illustrated in Figure~\ref{fig:401}, the first and last bang-bang controls might have duration less than $t_r$.
+		\item Concatenations of bang-bang controls as above, with (the same) duration $t_r\in[\pi/\omega_0,2\pi/\omega_0)$ as above. As remarked in \cite{Boscain2021IntroductionPMP} and illustrated in Figure~\ref{fig:401}, the first and last bang-bang controls might have duration less than $t_r$.
 		\item Concatenations of two bang-bang solutions interrupted by a singular control (i.e., $u(t)=0$ on some interval $J$).
 	\end{itemize}
+	In Chapter~\ref{chap:Modified Roland Cerf Protocol} we shall present a similar approach to construct optimal ``bang--bang'' pulse sequences for a simple two--level system with detuning control.
 	%
 	%
 	%

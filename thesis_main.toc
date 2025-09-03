@@ -17,7 +17,7 @@
 \contentsline {subsection}{\numberline {2.2.2}The Denstity Matrix}{9}{subsection.2.2.2}%
 \contentsline {subsubsection}{Definition}{9}{section*.8}%
 \contentsline {subsubsection}{The Lindblad Equation}{10}{section*.9}%
-\contentsline {section}{\numberline {2.3}Optimal Control Theory}{11}{section.2.3}%
+\contentsline {section}{\numberline {2.3}Optimal Control Theory}{10}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Optimal Control}{11}{subsection.2.3.1}%
 \contentsline {subsection}{\numberline {2.3.2}Pontryagin's Maximum Principle}{12}{subsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.3.3}Application on a Two-State System}{13}{subsection.2.3.3}%
@@ -37,9 +37,9 @@
 \contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{60}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{64}{subsection.4.2.3}%
 \contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{67}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{67}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{68}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{69}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{71}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{72}{subsection.4.3.3}%
 \contentsline {section}{\numberline {4.4}Summary}{74}{section.4.4}%
 \contentsline {chapter}{\numberline {5}Conclusions}{81}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Discussion}{81}{section.5.1}%
