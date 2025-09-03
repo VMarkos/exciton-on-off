@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  3 SEP 2025 09:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  3 SEP 2025 11:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2045,7 +2045,7 @@ LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
  page 43 undefined on input line 1319.
 
 <scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1454, 462.52798pt x 346.89601pt>
+, id=1462, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
@@ -2054,7 +2054,7 @@ Package pdftex.def Info: scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0
 .001_ph0.0_t3min0.01.pdf  used on input line 1325.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 <scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1455, 462.52798pt x 346.89601pt>
+, id=1463, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
@@ -2063,7 +2063,7 @@ Package pdftex.def Info: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0
 .001_ph0.0_t3min0.01.pdf  used on input line 1331.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 <scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1456, 462.52798pt x 346.89601pt>
+, id=1464, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
@@ -2071,7 +2071,7 @@ File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 Package pdftex.def Info: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0
 .001_ph0.0_t3min0.01.pdf  used on input line 1338.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-<scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf, id=1457
+<scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf, id=1465
 , 462.52798pt x 346.89601pt>
 File: scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf Gra
 phic file (type pdf)
@@ -9605,7 +9605,7 @@ ine 886.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 886.
 <./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.pdf, i
-d=2282, 462.52798pt x 346.89601pt>
+d=2290, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.p
 df Graphic file (type pdf)
 <use ./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.pd
@@ -9975,7 +9975,7 @@ ine 972.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 972.
 <./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_230
-0.0_detuning0.01.pdf, id=2332, 462.52798pt x 346.89601pt>
+0.0_detuning0.01.pdf, id=2340, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
 T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T
@@ -9998,7 +9998,7 @@ ine 981.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 981.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1inf_T_
-2inf.pdf, id=2343, 462.52798pt x 346.89601pt>
+2inf.pdf, id=2351, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1i
 nf_T_2inf.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1in
@@ -10035,7 +10035,7 @@ ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 987.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf, id=2
-346, 462.52798pt x 346.89601pt>
+354, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf 
 Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf>
@@ -10071,7 +10071,7 @@ ine 993.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 993.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf_T_2i
-nf.pdf, id=2349, 462.52798pt x 346.89601pt>
+nf.pdf, id=2357, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf
 _T_2inf.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf_
@@ -10108,7 +10108,7 @@ ine 998.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 998.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800.0_T_
-2300.0.pdf, id=2352, 462.52798pt x 346.89601pt>
+2300.0.pdf, id=2360, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800
 .0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800.
@@ -10145,7 +10145,7 @@ ine 1004.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1004.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1inf_T_
-2inf.pdf, id=2355, 462.52798pt x 346.89601pt>
+2inf.pdf, id=2363, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1i
 nf_T_2inf.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1in
@@ -10182,7 +10182,7 @@ ine 1009.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1009.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_
-T_2300.0.pdf, id=2358, 462.52798pt x 346.89601pt>
+T_2300.0.pdf, id=2366, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_18
 00.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_180
@@ -10313,7 +10313,7 @@ ine 1036.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1036.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0.pdf, id=2400, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2408, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
@@ -10326,7 +10326,7 @@ ine 1043.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1043.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_1800.
-0_T_2300.0.pdf, id=2401, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2409, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_1
@@ -10339,7 +10339,7 @@ ine 1050.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1050.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0.pdf, id=2402, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2410, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
@@ -10352,7 +10352,7 @@ ine 1058.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1058.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_1800.
-0_T_2300.0.pdf, id=2403, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2411, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_1
@@ -10365,7 +10365,7 @@ ine 1065.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1065.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1800.
-0_T_2300.0.pdf, id=2404, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2412, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1
@@ -10378,7 +10378,7 @@ ine 1073.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1073.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0.pdf, id=2405, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2413, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
@@ -10445,7 +10445,7 @@ ine 1088.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1088.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2413, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2421, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_180
@@ -10462,7 +10462,7 @@ ine 1095.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1095.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2414, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2422, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_1
@@ -10479,7 +10479,7 @@ ine 1102.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1102.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2415, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2423, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_180
@@ -10496,7 +10496,7 @@ ine 1110.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1110.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2416, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2424, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_1
@@ -10513,7 +10513,7 @@ ine 1117.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1117.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2417, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2425, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_180
@@ -10530,7 +10530,7 @@ ine 1125.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1125.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2418, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2426, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1
@@ -10571,7 +10571,7 @@ ine 1135.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1135.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2424, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2432, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10599,7 +10599,7 @@ ine 1146.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1146.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf, id=2425, 462.52798
+_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf, id=2433, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf Graphic file (
@@ -10659,7 +10659,7 @@ _1inf_T_2inf.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5
 _t_00.75_t_p0.75_R80_T_1inf_T_2inf.pdf> <./scripts/python/plots/evolution_over_
 k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_T_2300.0.pdf>]
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v1.0_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2557, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2565, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v1.0_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10679,7 +10679,7 @@ ine 1166.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1166.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.8_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2558, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2566, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.8_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10699,7 +10699,7 @@ ine 1173.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1173.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.6_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2559, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2567, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.6_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10719,7 +10719,7 @@ ine 1180.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1180.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.45_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2560, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2568, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.45_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10739,7 +10739,7 @@ ine 1188.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1188.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.3_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2561, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2569, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.3_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10759,7 +10759,7 @@ ine 1195.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1195.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.25_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2562, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2570, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.25_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10779,7 +10779,7 @@ ine 1202.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1202.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.22_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2563, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2571, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.22_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10799,7 +10799,7 @@ ine 1210.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1210.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.2_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2564, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2572, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.2_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10819,7 +10819,7 @@ ine 1217.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1217.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.18_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2565, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2573, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.18_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10839,7 +10839,7 @@ ine 1224.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1224.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.151_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2566, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2574, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.151_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10859,7 +10859,7 @@ ine 1232.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1232.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.145_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2567, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2575, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.145_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10879,7 +10879,7 @@ ine 1239.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1239.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.139_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2568, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2576, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.139_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10899,7 +10899,7 @@ ine 1246.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1246.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.115_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2569, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2577, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.115_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10919,7 +10919,7 @@ ine 1254.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1254.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.11_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf, id=2570, 4
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf, id=2578, 4
 62.52798pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.11_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf Graphi
@@ -10939,7 +10939,7 @@ ine 1261.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1261.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.105_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2571, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2579, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.105_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10991,7 +10991,7 @@ python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1800.0_T_2300.0.
 pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0.pdf>]
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2675, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2683, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
@@ -11004,7 +11004,7 @@ ine 1289.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1289.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.05.pdf, id=2676, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.05.pdf, id=2684, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
@@ -11017,7 +11017,7 @@ ine 1296.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1296.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.1.pdf, id=2677, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.1.pdf, id=2685, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
@@ -11030,7 +11030,7 @@ ine 1304.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1304.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.5.pdf, id=2678, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.5.pdf, id=2686, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
@@ -11076,7 +11076,7 @@ _T_1800.0_T_2300.0_detuning0.01.pdf> <./scripts/python/plots/evolution_over_k1-
 on/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detu
 ning0.01.pdf>]
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2785, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2793, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
@@ -11089,7 +11089,7 @@ ine 1326.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1326.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.05.pdf, id=2786, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.05.pdf, id=2794, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
 1800.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
@@ -11102,7 +11102,7 @@ ine 1333.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1333.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.1.pdf, id=2787, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.1.pdf, id=2795, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
 1800.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
@@ -11115,7 +11115,7 @@ ine 1341.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1341.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.5.pdf, id=2788, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.5.pdf, id=2796, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
 1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
@@ -11136,7 +11136,7 @@ ine 1352.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1352.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2791, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2799, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
@@ -11149,7 +11149,7 @@ ine 1361.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1361.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.05.pdf, id=2792, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.05.pdf, id=2800, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
@@ -11162,7 +11162,7 @@ ine 1368.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1368.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.1.pdf, id=2793, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.1.pdf, id=2801, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
@@ -11175,7 +11175,7 @@ ine 1376.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1376.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.5.pdf, id=2794, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.5.pdf, id=2802, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
@@ -11196,7 +11196,7 @@ ine 1387.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1387.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2797, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2805, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
@@ -11209,7 +11209,7 @@ ine 1396.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1396.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.05.pdf, id=2798, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.05.pdf, id=2806, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
@@ -11222,7 +11222,7 @@ ine 1403.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1403.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.1.pdf, id=2799, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.1.pdf, id=2807, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
@@ -11235,7 +11235,7 @@ ine 1411.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1411.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.5.pdf, id=2800, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.5.pdf, id=2808, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
@@ -11304,7 +11304,7 @@ ine 1430.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1430.
 <./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1
-[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf, id=2813, 462.52798pt
+[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf, id=2821, 462.52798pt
  x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01
 ]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf Graphic file (ty
@@ -11336,7 +11336,7 @@ ine 1438.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1438.
 <./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T
-_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf, id=2814, 462.52798
+_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf, id=2822, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.
 01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf Graphic file (
@@ -11396,7 +11396,7 @@ ine 1449.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1449.
 <./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1
-[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf, id=2815, 462.52798pt
+[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf, id=2823, 462.52798pt
  x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01
 ]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf Graphic file (ty
@@ -11428,7 +11428,7 @@ ine 1458.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1458.
 <./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T
-_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf, id=2816, 462.52798
+_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf, id=2824, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.
 01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf Graphic file (
@@ -21527,9 +21527,9 @@ onts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fo
 nts/type1/public/amsfonts/euler/eufm10.pfb></usr/local/texlive/2024/texmf-dist/
 fonts/type1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/2024/texmf-
 dist/fonts/type1/public/stix/stix-mathcal.pfb>
-Output written on thesis_main.pdf (116 pages, 4798668 bytes).
+Output written on thesis_main.pdf (116 pages, 4798771 bytes).
 PDF statistics:
- 4541 PDF objects out of 5155 (max. 8388607)
+ 4549 PDF objects out of 5155 (max. 8388607)
  3589 compressed objects within 36 object streams
  1094 named destinations out of 1200 (max. 500000)
  643 words of extra memory for PDF output out of 10000 (max. 10000000)
