@@ -14,3 +14,5 @@ xtick.labelsize : 16
 ytick.labelsize : 16
 
 legend.fontsize : large
+
+text.latex.preamble : \usepackage{libertine} \usepackage{libertinust1math} \usepackage[T1]{fontenc}
