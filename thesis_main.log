@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  3 SEP 2025 11:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  4 SEP 2025 23:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1950,39 +1950,40 @@ Chapter 3.
 [23]
 
 [24]
+<./assets/mrc_sphere.png, id=883, 756.8275pt x 824.07875pt>
+File: ./assets/mrc_sphere.png Graphic file (type png)
+<use ./assets/mrc_sphere.png>
+Package pdftex.def Info: ./assets/mrc_sphere.png  used on input line 392.
+(pdftex.def)             Requested size: 317.07614pt x 345.25565pt.
 
-LaTeX Warning: Reference `fig:mrc phi movement' on page 25 undefined on input l
-ine 398.
 
+[25]
 
-
-[25] (./assets/u_shape.tex)
+[26 <./assets/mrc_sphere.png>] (./assets/u_shape.tex)
 LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
-(Font)              scaled to size 12.0pt on input line 454.
+(Font)              scaled to size 12.0pt on input line 461.
 LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
-(Font)              scaled to size 12.0pt on input line 454.
+(Font)              scaled to size 12.0pt on input line 461.
 LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
-(Font)              scaled to size 12.0pt on input line 454.
+(Font)              scaled to size 12.0pt on input line 461.
 LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
-(Font)              scaled to size 12.0pt on input line 454.
+(Font)              scaled to size 12.0pt on input line 461.
 LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
-(Font)              scaled to size 12.0pt on input line 454.
+(Font)              scaled to size 12.0pt on input line 461.
 LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
-(Font)              scaled to size 12.0pt on input line 454.
+(Font)              scaled to size 12.0pt on input line 461.
 LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
-(Font)              scaled to size 12.0pt on input line 454.
+(Font)              scaled to size 12.0pt on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 454.
+(hyperref)                removing `math shift' on input line 461.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 454.
+(hyperref)                removing `math shift' on input line 461.
 
 
-
-[26]
 
 [27]
 
@@ -1992,7 +1993,13 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 [30]
 
-[31]
+[31
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.10
+0}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.703 \end{align}
+                 ]
 
 [32]
 
@@ -2005,21 +2012,18 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [36]
 
 [37]
-Overfull \hbox (55.4616pt too wide) in paragraph at lines 1039--1041
-\T1/LinuxLibertineT-TLF/m/n/10 So, to com-pute $[]\LS1/libertinust1math/m/n/10 
-.\LS1/libertinust1math/m/it/10 ^^[[][]\LS1/libertinust1math/m/n/10 /$ \T1/Linux
-LibertineT-TLF/m/n/10 we shall re-peat-edly uti-lize Eqs. [] and Eqs. [] to com
--pute $[] \LS1/libertinust1math/m/n/10 = [][] []\LS1/libertinust1math/m/it/10 ^
-^[[][] [][]$
- []
-
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 1076.
-LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 1076.
-
 
 [38]
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 1086.
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 1086.
+
+Overfull \hbox (474.03786pt too wide) in paragraph at lines 1089--1116
+ [][]\T1/LinuxLibertineT-TLF/m/n/10 [2ex][] 
+ []
+
+
 
 [39]
 
@@ -2029,93 +2033,43 @@ LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 
 [42]
 
-LaTeX Warning: Reference `app:Numerical Results' on page 43 undefined on input 
-line 1319.
-
-
-LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 43 undefined on input line 1319.
-
-
-LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 43 undefined on input line 1319.
-
-
-LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 43 undefined on input line 1319.
-
+[43]
 <scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1462, 462.52798pt x 346.89601pt>
+, id=1480, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
 .pdf>
 Package pdftex.def Info: scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0
-.001_ph0.0_t3min0.01.pdf  used on input line 1325.
+.001_ph0.0_t3min0.01.pdf  used on input line 1333.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 <scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1463, 462.52798pt x 346.89601pt>
+, id=1481, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
 .pdf>
 Package pdftex.def Info: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0
-.001_ph0.0_t3min0.01.pdf  used on input line 1331.
+.001_ph0.0_t3min0.01.pdf  used on input line 1339.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 <scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1464, 462.52798pt x 346.89601pt>
+, id=1482, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
 .pdf>
 Package pdftex.def Info: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0
-.001_ph0.0_t3min0.01.pdf  used on input line 1338.
+.001_ph0.0_t3min0.01.pdf  used on input line 1346.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-<scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf, id=1465
+<scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf, id=1483
 , 462.52798pt x 346.89601pt>
 File: scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf Gra
 phic file (type pdf)
 <use scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf>
 Package pdftex.def Info: scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.
-0_t3min0.01.pdf  used on input line 1344.
+0_t3min0.01.pdf  used on input line 1352.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 8.0pt on input line 1345.
 
-LaTeX Warning: Reference `app:Numerical Results' on page 43 undefined on input 
-line 1345.
-
-
-LaTeX Warning: Reference `app:Numerical Results' on page 43 undefined on input 
-line 1345.
-
-
-LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 43 undefined on input line 1348.
-
-
-LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 43 undefined on input line 1348.
-
-
-LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 43 undefined on input line 1348.
-
-
-LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 43 undefined on input line 1348.
-
-
-LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 43 undefined on input line 1348.
-
-
-LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 43 undefined on input line 1348.
-
-
-
-[43]
 
 [44 <./scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.
 01.pdf> <./scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3m
@@ -2124,61 +2078,19 @@ _t3min0.01.pdf> <./scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3mi
 n0.01.pdf>]
 
 Package amsfonts Warning: Obsolete command \frak; \mathfrak should be used inst
-ead on input line 1382.
+ead on input line 1390.
 
 LaTeX Font Info:    Freeze math alphabet allocation in version normal.
-(Font)              Allocated math groups: 14 (local: 2) on input line 1382.
-LaTeX Font Info:    Trying to load font information for U+euf on input line 138
-2.
+(Font)              Allocated math groups: 14 (local: 2) on input line 1390.
+LaTeX Font Info:    Trying to load font information for U+euf on input line 139
+0.
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 )
 LaTeX Font Info:    Undo math alphabet allocation in version normal on input li
-ne 1382.
+ne 1390.
 LaTeX Font Info:    Undo math alphabet allocation in version normal on input li
-ne 1382.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1383.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1383.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1383.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1383.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1385.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1385.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1386.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1388.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1388.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1388.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1388.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1389.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1389.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1390.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1390.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1390.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1390.
+ne 1390.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1391.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2194,8 +2106,6 @@ ine 1393.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1394.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1394.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1395.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1395.
@@ -2203,10 +2113,24 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1395.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1395.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1396.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1396.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1396.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1396.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1397.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1397.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1398.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1398.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1398.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1398.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2221,10 +2145,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1401.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1401.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1402.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1402.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1402.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -2264,8 +2184,6 @@ ine 1410.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1410.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1410.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1411.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1411.
@@ -2280,12 +2198,6 @@ ine 1413.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1414.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1414.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1414.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1414.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1415.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1415.
@@ -2293,73 +2205,116 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1415.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1415.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1417.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1417.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1419.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1419.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1419.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1419.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1421.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1421.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
-)
+
 
 [45]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1417.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1417.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1418.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1418.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1418.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1418.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1418.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1419.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1419.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1419.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1419.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1421.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1421.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1422.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1422.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1422.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1422.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1423.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1423.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1423.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1423.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1425.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1425.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1427.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1427.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1427.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1427.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1429.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1429.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1430.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1430.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1430.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1430.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1430.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1430.
+)
 
 [46]
 LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
@@ -9252,6 +9207,16 @@ ine 824.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 824.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 831.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 832.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 832.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 832.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 832.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 832.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 833.
@@ -9296,19 +9261,29 @@ ine 836.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 837.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 837.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 837.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 837.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 837.
+ine 838.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 838.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 839.
+ine 845.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 839.
+ine 846.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 846.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 846.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 846.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 846.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 847.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 847.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 847.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 847.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 847.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -9344,83 +9319,122 @@ ine 850.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 851.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 851.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 851.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 851.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 851.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 852.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 852.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 852.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 852.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 852.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 853.
+
+Overfull \hbox (474.03786pt too wide) in paragraph at lines 827--854
+ [][]\T1/LinuxLibertineT-TLF/m/n/10 [2ex][] 
+ []
+
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 854.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 858.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 856.
+ine 858.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 860.
+ine 859.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 860.
+ine 859.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 861.
+ine 859.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 861.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 861.
+ine 859.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 861.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 863.
+ine 861.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 863.
+ine 862.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 864.
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 866.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 867.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 867.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 867.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 867.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 867.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 867.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 867.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 868.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -9429,103 +9443,49 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 868.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 868.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 869.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 869.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 869.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 869.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 869.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 869.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 869.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 870.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 870.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 870.
+ine 871.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 870.
+ine 871.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 872.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 872.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 872.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 872.
 
 
 [66]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 872.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 872.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 873.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 873.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 874.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 874.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 874.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 874.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 876.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 876.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 875.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 875.
  (./assets/u_theta_shapes.tex
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
@@ -9575,78 +9535,78 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 94.
 )
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 882.
+ine 880.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 882.
+ine 880.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 882.
+ine 880.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 882.
+ine 880.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 882.
+ine 880.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 882.
+ine 880.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 886.
+ine 884.
 <./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.pdf, i
-d=2290, 462.52798pt x 346.89601pt>
+d=2295, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.p
 df Graphic file (type pdf)
 <use ./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.pd
 f>
 Package pdftex.def Info: ./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-
-0.25-0.5-0.75-1.0.pdf  used on input line 890.
+0.25-0.5-0.75-1.0.pdf  used on input line 888.
 (pdftex.def)             Requested size: 317.07614pt x 237.81818pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 891.
+ine 889.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 901.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 902.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 903.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 904.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 905.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 906.
 
 
 Package siunitx Warning: Unit macro \elementarycharge has been deprecated in
@@ -9660,102 +9620,130 @@ Package siunitx Warning: Unit macro \elementarycharge has been deprecated in
 (siunitx)                \unhbox \voidb@x \hbox {\protect $\relax e$}}
 
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 907.
+ine 905.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 907.
+ine 905.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 906.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 908.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 910.
+ine 908.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 910.
+ine 908.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 910.
+ine 908.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 910.
+ine 914.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 914.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 915.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 915.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 916.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 916.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 917.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 917.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 918.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 918.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 919.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 919.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 920.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 921.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 929.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 929.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 929.
 
 
 [67]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 916.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 916.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 917.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 917.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 918.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 918.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 919.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 919.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 920.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 920.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 921.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 921.
+ine 934.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 922.
+ine 937.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 937.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 937.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 937.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 931.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 931.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 931.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 936.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 939.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 939.
+ine 938.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 939.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -9767,133 +9755,167 @@ ine 940.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 940.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 940.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 945.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 942.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 942.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 942.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 947.
+ine 945.
 
 
-LaTeX Warning: Reference `eq:' on page 68 undefined on input line 949.
+LaTeX Warning: Reference `eq:' on page 68 undefined on input line 947.
 
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 947.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 947.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 948.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 948.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 948.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 948.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 950.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 950.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 950.
+ine 952.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 950.
+ine 952.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 952.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 952.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 954.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 954.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 955.
 
 
 [68 <./scripts/python/plots/bulk_timings_plot_k1-2-3_ph0.0-0.25-0.5-0.75-1.0.pd
 f>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 952.
+ine 956.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 952.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 954.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 954.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 954.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 954.
+ine 956.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 956.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 956.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 957.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 958.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 958.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 958.
+ine 959.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 958.
+ine 959.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 960.
+ine 965.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 960.
+ine 965.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 961.
+ine 965.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 961.
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 965.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 966.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 966.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 966.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 967.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -9902,386 +9924,347 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 967.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 967.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 969.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 969.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 969.
+ine 970.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 969.
+ine 970.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 971.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 971.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 972.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 972.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 972.
+ine 970.
 <./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_230
-0.0_detuning0.01.pdf, id=2340, 462.52798pt x 346.89601pt>
+0.0_detuning0.01.pdf, id=2345, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
 T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T
 _2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_
-p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 976.
+p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 974.
 (pdftex.def)             Requested size: 317.07614pt x 237.81818pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 977.
+ine 975.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 977.
+ine 975.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 977.
+ine 975.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 977.
+ine 975.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 981.
+ine 979.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 981.
+ine 979.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 981.
+ine 979.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1inf_T_
-2inf.pdf, id=2351, 462.52798pt x 346.89601pt>
+2inf.pdf, id=2356, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1i
 nf_T_2inf.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1in
 f_T_2inf.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R80_T_1inf_T_2inf.pdf  used on input line 986.
+.5_t_p11.5_R80_T_1inf_T_2inf.pdf  used on input line 984.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 987.
+ine 985.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf, id=2
-354, 462.52798pt x 346.89601pt>
+359, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf 
 Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R80.pdf  used on input line 992.
+.5_t_p11.5_R80.pdf  used on input line 990.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 993.
+ine 991.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf_T_2i
-nf.pdf, id=2357, 462.52798pt x 346.89601pt>
+nf.pdf, id=2362, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf
 _T_2inf.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf_
 T_2inf.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.
-0_t_p5.0_R80_T_1inf_T_2inf.pdf  used on input line 997.
+0_t_p5.0_R80_T_1inf_T_2inf.pdf  used on input line 995.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 998.
+ine 996.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800.0_T_
-2300.0.pdf, id=2360, 462.52798pt x 346.89601pt>
+2300.0.pdf, id=2365, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800
 .0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800.
 0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.
-0_t_p5.0_R80_T_1800.0_T_2300.0.pdf  used on input line 1003.
+0_t_p5.0_R80_T_1800.0_T_2300.0.pdf  used on input line 1001.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1004.
+ine 1002.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1inf_T_
-2inf.pdf, id=2363, 462.52798pt x 346.89601pt>
+2inf.pdf, id=2368, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1i
 nf_T_2inf.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1in
 f_T_2inf.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.
-75_t_p0.75_R80_T_1inf_T_2inf.pdf  used on input line 1008.
+75_t_p0.75_R80_T_1inf_T_2inf.pdf  used on input line 1006.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1009.
+ine 1007.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_
-T_2300.0.pdf, id=2366, 462.52798pt x 346.89601pt>
+T_2300.0.pdf, id=2371, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_18
 00.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_180
 0.0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.
-75_t_p0.75_R80_T_1800.0_T_2300.0.pdf  used on input line 1014.
+75_t_p0.75_R80_T_1800.0_T_2300.0.pdf  used on input line 1012.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1015.
+ine 1013.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 1016.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 1016.
+
+
+[69 <./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T
+_2300.0_detuning0.01.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1026.
+ine 1024.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1026.
+ine 1024.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1026.
+ine 1024.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1026.
+ine 1024.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1026.
+ine 1024.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1026.
+ine 1024.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1025.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1025.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1025.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1025.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1027.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1027.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1027.
+ine 1028.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1027.
+ine 1028.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1028.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1028.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1028.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1028.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1029.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1029.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1030.
+ine 1029.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1030.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1030.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1030.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1030.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1030.
+ine 1029.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1031.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1031.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1031.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1031.
-
-
-[69]
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1033.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1033.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
+ine 1032.
 
 
 LaTeX Warning: Reference `app:Python Scripts' on page 70 undefined on input lin
-e 1034.
+e 1032.
 
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1032.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1034.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -10290,288 +10273,266 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1034.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1034.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1036.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1036.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1036.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1036.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0.pdf, id=2408, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2427, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
 800.0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R20.0_T_1800.0_T_2300.0.pdf  used on input line 1042.
+.5_t_p11.5_R20.0_T_1800.0_T_2300.0.pdf  used on input line 1040.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1043.
+ine 1041.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1043.
+ine 1041.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_1800.
-0_T_2300.0.pdf, id=2409, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2428, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_1
 800.0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R17.0_T_1800.0_T_2300.0.pdf  used on input line 1049.
+.5_t_p11.5_R17.0_T_1800.0_T_2300.0.pdf  used on input line 1047.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1050.
+ine 1048.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1050.
+ine 1048.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0.pdf, id=2410, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2429, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
 800.0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R15.0_T_1800.0_T_2300.0.pdf  used on input line 1057.
+.5_t_p11.5_R15.0_T_1800.0_T_2300.0.pdf  used on input line 1055.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1058.
+ine 1056.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1058.
+ine 1056.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_1800.
-0_T_2300.0.pdf, id=2411, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2430, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_1
 800.0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R13.0_T_1800.0_T_2300.0.pdf  used on input line 1064.
+.5_t_p11.5_R13.0_T_1800.0_T_2300.0.pdf  used on input line 1062.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1065.
+ine 1063.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1065.
+ine 1063.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1800.
-0_T_2300.0.pdf, id=2412, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2431, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1
 800.0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R12.0_T_1800.0_T_2300.0.pdf  used on input line 1072.
+.5_t_p11.5_R12.0_T_1800.0_T_2300.0.pdf  used on input line 1070.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1073.
+ine 1071.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1073.
+ine 1071.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0.pdf, id=2413, 462.52798pt x 346.89601pt>
+0_T_2300.0.pdf, id=2432, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
 800.0_T_2300.0.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R11.0_T_1800.0_T_2300.0.pdf  used on input line 1079.
+.5_t_p11.5_R11.0_T_1800.0_T_2300.0.pdf  used on input line 1077.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1080.
+ine 1078.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1080.
+ine 1078.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1084.
+ine 1082.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1088.
+ine 1086.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2421, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2440, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_180
 0.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.
-0_t_p5.0_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1094.
+0_t_p5.0_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1092.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1095.
+ine 1093.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1095.
+ine 1093.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1095.
+ine 1093.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1095.
+ine 1093.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2422, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2441, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_1
 800.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.
-75_t_p0.75_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1101.
+75_t_p0.75_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1099.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1102.
+ine 1100.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1102.
+ine 1100.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1102.
+ine 1100.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1102.
+ine 1100.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2423, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2442, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_180
 0.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.
-0_t_p5.0_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1109.
+0_t_p5.0_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1107.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1110.
+ine 1108.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1110.
+ine 1108.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1110.
+ine 1108.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1110.
+ine 1108.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2424, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2443, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_1
 800.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.
-75_t_p0.75_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1116.
+75_t_p0.75_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1114.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1117.
+ine 1115.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1117.
+ine 1115.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1117.
+ine 1115.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1117.
+ine 1115.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2425, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2444, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_180
 0.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.
-0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1124.
+0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1122.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1125.
+ine 1123.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1125.
+ine 1123.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1125.
+ine 1123.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1125.
+ine 1123.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2426, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2445, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1
 800.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.
-75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1130.
+75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1128.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1131.
+ine 1129.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1131.
+ine 1129.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1131.
+ine 1129.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1131.
+ine 1129.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1135.
+ine 1133.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2432, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2451, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10580,26 +10541,26 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.
 35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05
-].pdf  used on input line 1145.
+].pdf  used on input line 1143.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1146.
+ine 1144.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf, id=2433, 462.52798
+_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf, id=2452, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf Graphic file (
@@ -10608,58 +10569,46 @@ type pdf)
 0]_T_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.
 35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.0, 0.05]_t_0[0.7, 6.0, 0.05]
-.pdf  used on input line 1152.
+.pdf  used on input line 1150.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1153.
+ine 1151.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
+ine 1155.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1157.
-
-
-[70 <./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T
-_2300.0_detuning0.01.pdf>]
-
-[71 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1in
-f_T_2inf.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5
-_R80.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T
-_1inf_T_2inf.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5
-.0_R80_T_1800.0_T_2300.0.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5
-_t_00.75_t_p0.75_R80_T_1inf_T_2inf.pdf> <./scripts/python/plots/evolution_over_
-k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_T_2300.0.pdf>]
+ine 1155.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v1.0_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2565, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2455, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v1.0_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10668,18 +10617,18 @@ type pdf)
 ]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v1.
 0_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05]
-.pdf  used on input line 1165.
+.pdf  used on input line 1163.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1166.
+ine 1164.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1166.
+ine 1164.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1166.
+ine 1164.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1166.
+ine 1164.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.8_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2566, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2456, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.8_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10688,18 +10637,18 @@ type pdf)
 ]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.
 8_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05]
-.pdf  used on input line 1172.
+.pdf  used on input line 1170.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1173.
+ine 1171.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1173.
+ine 1171.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1173.
+ine 1171.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1173.
+ine 1171.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.6_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2567, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2457, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.6_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10708,18 +10657,18 @@ type pdf)
 ]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k1_v0.
 6_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05]
-.pdf  used on input line 1179.
+.pdf  used on input line 1177.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1180.
+ine 1178.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1180.
+ine 1178.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1180.
+ine 1178.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1180.
+ine 1178.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.45_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2568, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2458, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.45_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10728,18 +10677,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.45_d[0.001]_T_1[800
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.
 45_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05
-].pdf  used on input line 1187.
+].pdf  used on input line 1185.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1188.
+ine 1186.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1188.
+ine 1186.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1188.
+ine 1186.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1188.
+ine 1186.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.3_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2569, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2459, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.3_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10748,18 +10697,18 @@ type pdf)
 ]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.
 3_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05]
-.pdf  used on input line 1194.
+.pdf  used on input line 1192.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1195.
+ine 1193.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1195.
+ine 1193.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1195.
+ine 1193.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1195.
+ine 1193.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.25_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2570, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2460, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.25_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10768,18 +10717,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.25_d[0.001]_T_1[800
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.
 25_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05
-].pdf  used on input line 1201.
+].pdf  used on input line 1199.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1202.
+ine 1200.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1202.
+ine 1200.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1202.
+ine 1200.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1202.
+ine 1200.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.22_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2571, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2461, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.22_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10788,18 +10737,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.22_d[0.001]_T_1[800
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.
 22_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05
-].pdf  used on input line 1209.
+].pdf  used on input line 1207.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1210.
+ine 1208.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1210.
+ine 1208.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1210.
+ine 1208.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1210.
+ine 1208.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.2_d[0.001]_T_1[800.0]_T_
-2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2572, 462.52798
+2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2462, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.2_d[0.001]_T_1[800.
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file (
@@ -10808,18 +10757,18 @@ type pdf)
 ]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.
 2_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05]
-.pdf  used on input line 1216.
+.pdf  used on input line 1214.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1217.
+ine 1215.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1217.
+ine 1215.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1217.
+ine 1215.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1217.
+ine 1215.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.18_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2573, 462.5279
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2463, 462.5279
 8pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.18_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file 
@@ -10828,18 +10777,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.18_d[0.001]_T_1[800
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k3_v0.
 18_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05
-].pdf  used on input line 1223.
+].pdf  used on input line 1221.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1224.
+ine 1222.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1224.
+ine 1222.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1224.
+ine 1222.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1224.
+ine 1222.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.151_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2574, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2464, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.151_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10848,18 +10797,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.151_d[0.001]_T_1[80
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.
 151_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.0
-5].pdf  used on input line 1231.
+5].pdf  used on input line 1229.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1232.
+ine 1230.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1232.
+ine 1230.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1232.
+ine 1230.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1232.
+ine 1230.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.145_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2575, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2465, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.145_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10868,18 +10817,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.145_d[0.001]_T_1[80
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.
 145_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.0
-5].pdf  used on input line 1238.
+5].pdf  used on input line 1236.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1239.
+ine 1237.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1239.
+ine 1237.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1239.
+ine 1237.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1239.
+ine 1237.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.139_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2576, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2466, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.139_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10888,18 +10837,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.139_d[0.001]_T_1[80
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k4_v0.
 139_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.0
-5].pdf  used on input line 1245.
+5].pdf  used on input line 1243.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1246.
+ine 1244.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1246.
+ine 1244.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1246.
+ine 1244.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1246.
+ine 1244.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.115_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2577, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2467, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.115_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10908,18 +10857,18 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.115_d[0.001]_T_1[80
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.
 115_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.0
-5].pdf  used on input line 1253.
+5].pdf  used on input line 1251.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1254.
+ine 1252.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1254.
+ine 1252.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1254.
+ine 1252.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1254.
+ine 1252.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.11_d[0.001]_T_1[800.0]_T
-_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf, id=2578, 4
+_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf, id=2468, 4
 62.52798pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.11_d[0.001]_T_1[800
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf Graphi
@@ -10928,18 +10877,18 @@ c file (type pdf)
 0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05] (copy).pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.
 11_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05
-] (copy).pdf  used on input line 1260.
+] (copy).pdf  used on input line 1258.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1261.
+ine 1259.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1261.
+ine 1259.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1261.
+ine 1259.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1261.
+ine 1259.
 <./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.105_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2579, 462.527
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=2469, 462.527
 98pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.105_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -10948,38 +10897,49 @@ File: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.105_d[0.001]_T_1[80
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k5_v0.
 105_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.0
-5].pdf  used on input line 1267.
+5].pdf  used on input line 1265.
 (pdftex.def)             Requested size: 144.95303pt x 108.71703pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1268.
+ine 1266.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1268.
+ine 1266.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1268.
+ine 1266.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1268.
+ine 1266.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1272.
+ine 1270.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1272.
+ine 1270.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1272.
+ine 1270.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1272.
+ine 1270.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1272.
+ine 1270.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1272.
+ine 1270.
+
+
+[70]
+
+[71 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1in
+f_T_2inf.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5
+_R80.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T
+_1inf_T_2inf.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5
+.0_R80_T_1800.0_T_2300.0.pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5
+_t_00.75_t_p0.75_R80_T_1inf_T_2inf.pdf> <./scripts/python/plots/evolution_over_
+k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_T_2300.0.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1282.
+ine 1280.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1282.
+ine 1280.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1282.
+ine 1280.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1282.
+ine 1280.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1282.
+ine 1280.
 
 
 [72 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
@@ -10991,79 +10951,139 @@ python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1800.0_T_2300.0.
 pdf> <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0.pdf>]
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.01.pdf, id=2683, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.01.pdf, id=2687, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
 0.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1288.
+.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1286.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1289.
+ine 1287.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1289.
+ine 1287.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.05.pdf, id=2684, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.05.pdf, id=2688, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
 0.0_T_2300.0_detuning0.05.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1295.
+.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1293.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1296.
+ine 1294.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1296.
+ine 1294.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.1.pdf, id=2685, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.1.pdf, id=2689, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
 0.0_T_2300.0_detuning0.1.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1303.
+.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1301.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1304.
+ine 1302.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1304.
+ine 1302.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
-T_2300.0_detuning0.5.pdf, id=2686, 462.52798pt x 346.89601pt>
+T_2300.0_detuning0.5.pdf, id=2690, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_18
 00.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_180
 0.0_T_2300.0_detuning0.5.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1310.
+.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1308.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1311.
+ine 1309.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1311.
+ine 1309.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1315.
+ine 1313.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1315.
+ine 1313.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1315.
+ine 1313.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1315.
+ine 1313.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1319.
+ine 1317.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1319.
+ine 1317.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1319.
+ine 1317.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1319.
+ine 1317.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1319.
+ine 1317.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1319.
+ine 1317.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1319.
+ine 1317.
+<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
+0_T_2300.0_detuning0.01.pdf, id=2694, 462.52798pt x 346.89601pt>
+File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
+1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
+<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
+800.0_T_2300.0_detuning0.01.pdf>
+Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
+.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1323.
+(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1324.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1324.
+<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
+0_T_2300.0_detuning0.05.pdf, id=2695, 462.52798pt x 346.89601pt>
+File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
+1800.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
+<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
+800.0_T_2300.0_detuning0.05.pdf>
+Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
+.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1330.
+(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1331.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1331.
+<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
+0_T_2300.0_detuning0.1.pdf, id=2696, 462.52798pt x 346.89601pt>
+File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
+1800.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
+<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
+800.0_T_2300.0_detuning0.1.pdf>
+Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
+.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1338.
+(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1339.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1339.
+<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
+0_T_2300.0_detuning0.5.pdf, id=2697, 462.52798pt x 346.89601pt>
+File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
+1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
+<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
+800.0_T_2300.0_detuning0.5.pdf>
+Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
+.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1345.
+(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1346.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1346.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1350.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1350.
 
 
 [73 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_180
@@ -11075,202 +11095,142 @@ _T_1800.0_T_2300.0_detuning0.01.pdf> <./scripts/python/plots/evolution_over_k1-
 2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf> <./scripts/pyth
 on/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detu
 ning0.01.pdf>]
-<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2793, 462.52798pt x 346.89601pt>
-File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
-1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
-<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
-800.0_T_2300.0_detuning0.01.pdf>
-Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1325.
-(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1326.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1326.
-<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.05.pdf, id=2794, 462.52798pt x 346.89601pt>
-File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
-1800.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
-<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
-800.0_T_2300.0_detuning0.05.pdf>
-Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1332.
-(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1333.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1333.
-<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.1.pdf, id=2795, 462.52798pt x 346.89601pt>
-File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
-1800.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
-<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
-800.0_T_2300.0_detuning0.1.pdf>
-Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1340.
-(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1341.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1341.
-<./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.
-0_T_2300.0_detuning0.5.pdf, id=2796, 462.52798pt x 346.89601pt>
-File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_
-1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
-<use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1
-800.0_T_2300.0_detuning0.5.pdf>
-Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1347.
-(pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1348.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1348.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1352.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1352.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1352.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1352.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2799, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2804, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
 800.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1360.
+.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1358.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1361.
+ine 1359.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1361.
+ine 1359.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.05.pdf, id=2800, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.05.pdf, id=2805, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
 800.0_T_2300.0_detuning0.05.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1367.
+.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1365.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1368.
+ine 1366.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1368.
+ine 1366.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.1.pdf, id=2801, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.1.pdf, id=2806, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
 800.0_T_2300.0_detuning0.1.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1375.
+.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1373.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1376.
+ine 1374.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1376.
+ine 1374.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.
-0_T_2300.0_detuning0.5.pdf, id=2802, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.5.pdf, id=2807, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_
 1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1
 800.0_T_2300.0_detuning0.5.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1382.
+.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1380.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1383.
+ine 1381.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1383.
+ine 1381.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
+ine 1385.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
+ine 1385.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
+ine 1385.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1387.
+ine 1385.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.01.pdf, id=2805, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.01.pdf, id=2810, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
 800.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1395.
+.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 1393.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1396.
+ine 1394.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1396.
+ine 1394.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.05.pdf, id=2806, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.05.pdf, id=2811, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.05.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
 800.0_T_2300.0_detuning0.05.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1402.
+.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.05.pdf  used on input line 1400.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1403.
+ine 1401.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1403.
+ine 1401.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.1.pdf, id=2807, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.1.pdf, id=2812, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.1.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
 800.0_T_2300.0_detuning0.1.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1410.
+.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.1.pdf  used on input line 1408.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1411.
+ine 1409.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1411.
+ine 1409.
 <./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.
-0_T_2300.0_detuning0.5.pdf, id=2808, 462.52798pt x 346.89601pt>
+0_T_2300.0_detuning0.5.pdf, id=2813, 462.52798pt x 346.89601pt>
 File: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
 1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
 <use ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1
 800.0_T_2300.0_detuning0.5.pdf>
 Package pdftex.def Info: ./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011
-.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1417.
+.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 1415.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
+ine 1416.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1418.
+ine 1416.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
+ine 1420.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
+ine 1420.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
+ine 1420.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1422.
+ine 1420.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1426.
+ine 1424.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1426.
+ine 1424.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1426.
+ine 1424.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1426.
+ine 1424.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1426.
+ine 1424.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1426.
+ine 1424.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1426.
+ine 1424.
 LaTeX Font Info:    Trying to load font information for T1+LinuxLibertineMonoT-
-TLF on input line 1426.
+TLF on input line 1424.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/libertine/T1LinuxLibertineMonoT-T
 LF.fd
@@ -11280,9 +11240,17 @@ File: T1LinuxLibertineMonoT-TLF.fd 2019/05/20 (autoinst) Font definitions for T
 LaTeX Font Info:    Font shape `T1/LinuxLibertineMonoT-TLF/m/n' in size <8> not
  available
 (Font)              Font shape `T1/LinuxLibertineMonoT-TLF/regular/n' tried ins
-tead on input line 1426.
+tead on input line 1424.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineMonoT-TLF/regular/n' will be
-(Font)              scaled to size 8.0pt on input line 1426.
+(Font)              scaled to size 8.0pt on input line 1424.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1424.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1426.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1426.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -11294,17 +11262,9 @@ ine 1428.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 1428.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1430.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1430.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1430.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1430.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1430.
+ine 1428.
 <./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1
-[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf, id=2821, 462.52798pt
+[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf, id=2826, 462.52798pt
  x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01
 ]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf Graphic file (ty
@@ -11313,30 +11273,30 @@ pe pdf)
 _T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35
 _d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].p
-df  used on input line 1437.
+df  used on input line 1435.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1438.
+ine 1436.
 <./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T
-_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf, id=2822, 462.52798
+_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf, id=2827, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.
 01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf Graphic file (
@@ -11345,58 +11305,58 @@ type pdf)
 1]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.
 35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05]
-.pdf  used on input line 1444.
+.pdf  used on input line 1442.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1445.
+ine 1443.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1449.
+ine 1447.
 <./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1
-[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf, id=2823, 462.52798pt
+[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf, id=2828, 462.52798pt
  x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01
 ]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf Graphic file (ty
@@ -11405,30 +11365,30 @@ pe pdf)
 _T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35
 _d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].p
-df  used on input line 1457.
+df  used on input line 1455.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1458.
+ine 1456.
 <./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T
-_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf, id=2824, 462.52798
+_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf, id=2829, 462.52798
 pt x 346.89601pt>
 File: ./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.
 01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf Graphic file (
@@ -11437,64 +11397,64 @@ type pdf)
 1]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf>
 Package pdftex.def Info: ./scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.
 35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05]
-.pdf  used on input line 1464.
+.pdf  used on input line 1462.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1465.
+ine 1463.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1469.
+ine 1467.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1477.
+ine 1475.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1477.
+ine 1475.
 )
 
 [74{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/libertine/lbtn_dhi6qf.en
@@ -21105,7 +21065,9 @@ ine 5.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 5.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 6.
+ine 5.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 5.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 6.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21115,36 +21077,25 @@ ine 6.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 6.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 6.
-
-
-LaTeX Warning: Reference `tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025' on
- page 107 undefined on input line 6.
-
-
-LaTeX Warning: Reference `tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025' on
- page 107 undefined on input line 6.
-
-
-LaTeX Warning: Reference `tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025' on
- page 107 undefined on input line 6.
-
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 6.
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 6.
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 6.
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 6.
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 8.
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 8.
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 8.
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 8.
+ine 7.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 7.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 9.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21154,11 +21105,13 @@ ine 9.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 9.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 9.
+ine 10.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 9.
+ine 10.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 9.
+ine 10.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 10.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 10.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21170,17 +21123,7 @@ ine 11.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 11.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 12.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 12.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 12.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 12.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 12.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 12.
+ine 11.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 12.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21199,6 +21142,10 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 13.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 13.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 13.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 14.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 14.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21219,6 +21166,12 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 15.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 15.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 16.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 16.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21258,16 +21211,6 @@ ine 20.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 20.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 20.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 20.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 20.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 20.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 20.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 21.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 21.
@@ -21284,31 +21227,23 @@ ine 21.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 21.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 21.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 24.
+ine 22.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 25.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21333,6 +21268,30 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 25.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 25.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 26.
 )
 \tf@lof=\write7
 \openout7 = `thesis_main.lof'.
@@ -21482,7 +21441,7 @@ L3 programming layer <2024-08-30>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `thesis_main.out' has not changed.
-(rerunfilecheck)             Checksum: 2504EB1881D320B018B86777B63A81E7;7860.
+(rerunfilecheck)             Checksum: ECAA37C403AED43174241ADA31F1643F;7860.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                thesis_main
@@ -21493,11 +21452,11 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 48765 strings out of 473579
- 1039106 string characters out of 5728234
- 1773328 words of memory out of 5000000
- 69734 multiletter control sequences out of 15000+600000
- 741587 words of font info for 195 fonts, out of 8000000 for 9000
+ 48768 strings out of 473579
+ 1039123 string characters out of 5728234
+ 1773392 words of memory out of 5000000
+ 69737 multiletter control sequences out of 15000+600000
+ 736332 words of font info for 193 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  125i,30n,134p,2901b,1970s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertinust1math/Liber
@@ -21527,10 +21486,10 @@ onts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fo
 nts/type1/public/amsfonts/euler/eufm10.pfb></usr/local/texlive/2024/texmf-dist/
 fonts/type1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/2024/texmf-
 dist/fonts/type1/public/stix/stix-mathcal.pfb>
-Output written on thesis_main.pdf (116 pages, 4798771 bytes).
+Output written on thesis_main.pdf (116 pages, 5672548 bytes).
 PDF statistics:
- 4549 PDF objects out of 5155 (max. 8388607)
- 3589 compressed objects within 36 object streams
- 1094 named destinations out of 1200 (max. 500000)
- 643 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 4550 PDF objects out of 5155 (max. 8388607)
+ 3588 compressed objects within 36 object streams
+ 1095 named destinations out of 1200 (max. 500000)
+ 648 words of extra memory for PDF output out of 10000 (max. 10000000)
 

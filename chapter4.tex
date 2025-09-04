@@ -298,7 +298,7 @@
 	
 	Now, observe that Eq.~\eqref{eq:sys system dynamics no hbar c} is the complex conjugate of Eq.~\eqref{eq:sys system dynamics no hbar b}, so we can drop either of the two, say the latter, and maintain the other three. Furthermore, the repeated occurrences of:
 	\begin{equation}\label{eq:sys population difference def}
-		\Delta:=\sigma_{00}-\sigma_{11}=\rho_{00}-\rho_{11},
+		w:=\sigma_{00}-\sigma_{11}=\rho_{00}-\rho_{11},
 	\end{equation}
 	inspire us to subtract Eq.~\eqref{eq:sys system dynamics no hbar d} from Eq.~\eqref{eq:sys system dynamics no hbar a} to obtain:
 	\begin{equation}\label{eq:sys population difference as sigma}
@@ -306,7 +306,7 @@
 	\end{equation}
 	Abusing notation for a moment by setting\footnote{We have already denoted the slowly varying density matrix by $\sigma$ and now we are also denoting, for notational simplicity, one of its off--diagonal elements by $\sigma$, as well. In the sequel, if not mentioned otherwise, $\sigma$ has the latter meaning, i.e., $\sigma:=\sigma_{10}$.} $\sigma=\sigma_{10}$, so $\sigma^*=\sigma_{01}$, we can re--write Eq.~\eqref{eq:sys population difference as sigma} as follows:
 	\begin{equation}\label{eq:sys population difference pre pre final}
-		\dot{\Delta}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{2}{T_1}\sigma_{11}.
+		\dot{w}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{2}{T_1}\sigma_{11}.
 	\end{equation}
 	Recall also that:
 	\begin{equation}\label{eq:sys sigma delta 1}
@@ -314,19 +314,19 @@
 	\end{equation}
 	so, since:
 	\begin{equation}\label{eq:sys sigma delta 2}
-		\sigma_{00}-\sigma_{11}=\Delta,
+		\sigma_{00}-\sigma_{11}=w,
 	\end{equation}
 	by subtracting Eq.~\eqref{eq:sys sigma delta 2} from Eq.~\eqref{eq:sys sigma delta 1} we obtain:
 	\begin{equation}
-		2\sigma_{11}=1-\Delta.
+		2\sigma_{11}=1-w.
 	\end{equation}
 	Thus, Eq.~\eqref{eq:sys population difference pre pre final} reads:
 	\begin{equation}\label{eq:sys population difference pre final}
-		\dot{\Delta}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-\Delta}{T_1}.
+		\dot{w}=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-w}{T_1}.
 	\end{equation}
-	Also, Eq.~\eqref{eq:sys system dynamics no hbar c} reads, in terms of $\sigma$ and $\Delta$:
+	Also, Eq.~\eqref{eq:sys system dynamics no hbar c} reads, in terms of $\sigma$ and $w$:
 	\begin{equation}\label{eq:sys sigma pre final}
-		\dot{\sigma}=i(\delta+\dot{\phi}(t))\sigma^*+i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\Delta-\frac{1}{T_2}\sigma.
+		\dot{\sigma}=i(\delta+\dot{\phi}(t))\sigma^*+i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}w-\frac{1}{T_2}\sigma.
 	\end{equation}
 	Now, it will be convenient in the sequel to work under the Rotating Wave Approximation (RWA), in which we omit any higher frequency contributions. Under RWA, we can make the following approximations:
 	\begin{subequations}\label{eq:sys rwa esqd}
@@ -343,24 +343,24 @@
 	\end{subequations}
 	So, given the above, Eq.~\eqref{eq:sys population difference pre final} reads:
 	\begin{align}\notag
-		\dot{\Delta}&=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-\Delta}{T_1}=\\\notag
-		&=2i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\sigma-2i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\sigma^*+\frac{1-\Delta}{T_1}\xlongequal{\eqref{eq:sys rwa esqd}}\\\notag
-		&=2i\pn{\frac{\Omega^*}{2}+G^*_N\sigma^*}\sigma-2i\pn{\frac{\Omega}{2}+G_N\sigma}\sigma^*+\frac{1-\Delta}{T_1}=\\\notag
-		&=i\Omega^*\sigma-2iG_N^*\sigma^*\sigma-i\Omega\sigma^*+2iG_N\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\\notag
-		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(G_N-G_N^*)\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\\notag
-		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(2\Im G_N)\sigma^*\sigma+\frac{1-\Delta}{T_1}=\\
-		&=i\Omega^*\sigma-i\Omega\sigma^*+4iG_{N,I}\sigma^*\sigma+\frac{1-\Delta}{T_1},\label{eq:sys population difference final}
+		\dot{w}&=2i\frac{\mu}{\hbar}\esqd\pn{\sigma e^{-i(\omega t+\phi(t))}-\sigma^*e^{i(\omega t+\phi(t))}}+\frac{1-w}{T_1}=\\\notag
+		&=2i\frac{\mu}{\hbar}\esqd e^{-i(\omega t+\phi(t))}\sigma-2i\frac{\mu}{\hbar}\esqd e^{i(\omega t+\phi(t))}\sigma^*+\frac{1-w}{T_1}\xlongequal{\eqref{eq:sys rwa esqd}}\\\notag
+		&=2i\pn{\frac{\Omega^*}{2}+G^*_N\sigma^*}\sigma-2i\pn{\frac{\Omega}{2}+G_N\sigma}\sigma^*+\frac{1-w}{T_1}=\\\notag
+		&=i\Omega^*\sigma-2iG_N^*\sigma^*\sigma-i\Omega\sigma^*+2iG_N\sigma^*\sigma+\frac{1-w}{T_1}=\\\notag
+		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(G_N-G_N^*)\sigma^*\sigma+\frac{1-w}{T_1}=\\\notag
+		&=i\Omega^*\sigma-i\Omega\sigma^*+2i(2\Im G_N)\sigma^*\sigma+\frac{1-w}{T_1}=\\
+		&=i\Omega^*\sigma-i\Omega\sigma^*+4iG_{N,I}\sigma^*\sigma+\frac{1-w}{T_1},\label{eq:sys population difference final}
 	\end{align}
 	where, for convenience, we have set $\Im G_N=G_{N,I}$ and $\Re G_N=G_{N,R}$. Similarly, we can simplify Eq.~\eqref{eq:sys sigma pre final} using the RWA approximation expressions from Eqs.~\eqref{eq:sys rwa esqd}:
 	\begin{align}\notag
-		\dot{\sigma}&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\pn{\frac{\Omega}{2}+G_N\sigma}\Delta-\frac{1}{T_2}\sigma=\\
-		&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\frac{\Omega}{2}\Delta+iG_N\sigma\Delta-\frac{1}{T_2}\sigma.\label{eq:sys sigma final}
+		\dot{\sigma}&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\pn{\frac{\Omega}{2}+G_N\sigma}w-\frac{1}{T_2}\sigma=\\
+		&=i\pn{\delta+\dot{\phi}(t)}\sigma^*+i\frac{\Omega}{2}w+iG_N\sigma w-\frac{1}{T_2}\sigma.\label{eq:sys sigma final}
 	\end{align}
-	So, summarizing the above, system dynamics can be fully captured by the following two dimensional non--linear system with the population difference, $\Delta(t)$, and one of the two off--diagonal slowly varying density matrix elements, $\sigma(t):=\sigma_{10}(t)$:
+	So, summarizing the above, system dynamics can be fully captured by the following two dimensional non--linear system with the population difference, $w(t)$, and one of the two off--diagonal slowly varying density matrix elements, $\sigma(t):=\sigma_{10}(t)$:
 	\begin{subequations}\label{eq:sys system dynamics final}
 		\begin{align}
-			\dot{\Delta}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4iG_{N,I}\sigma^*(t)\sigma(t)+\frac{1-\Delta(t)}{T_1},\\
-			\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t)+iG_N\sigma(t)\Delta(t).
+			\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4iG_{N,I}\sigma^*(t)\sigma(t)+\frac{1-w(t)}{T_1},\\
+			\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t)+iG_N\sigma(t)w(t).
 		\end{align}
 	\end{subequations}
 	%
@@ -391,7 +391,7 @@
 	\begin{equation}\label{eq:sys u original t}
 		u(t)=-\frac{\sin\theta(t)}{\abs{\Omega(t)}}\dot{\theta}(t).
 	\end{equation}
-	We shall proceed to show that a similar approach can be applied to the non--linear SQD--MNP system. However, observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $\Delta$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, as per Eq.~\eqref{eq:sys time dependent rabi def}, the complex part of the Rabi frequency is due to the ``amplitude'' term $\Omega_0$, thus we can split $\Omega$ into a time dependent real part and a constant complex phase, i.e.:
+	We shall proceed to show that a similar approach can be applied to the non--linear SQD--MNP system. However, observe that in Chapter~\ref{chap:Modified Roland Cerf Protocol} we have assumed a constant real Rabi frequency, $\Omega$, and a time--dependent detuning, $w$. However, in the case of the SQD--MNP system, we have a constant detuning, $\delta=\omega-\omega_0$ and a complex time dependent Rabi frequency $\Omega(t)=\Omega_0 f(t)$, as per Eq.~\eqref{eq:sys time dependent rabi def}, the complex part of the Rabi frequency is due to the ``amplitude'' term $\Omega_0$, thus we can split $\Omega$ into a time dependent real part and a constant complex phase, i.e.:
 	\begin{equation}\label{eq:sys complex rabi freq}
 		\Omega(t)=\abs{\Omega_0}f(t)e^{i\varphi}.
 	\end{equation}
@@ -411,9 +411,9 @@
 	
 	Consider the two--level system of Eq.~\eqref{eq:RC Two level system}:
 	\begin{equation}\label{eq:sys two level system}
-		H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x.
+		H(t)=\frac{w(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x.
 	\end{equation}
-	In our case, we substitute $\Delta(t)\leftarrow\delta$ and $\Omega\leftarrow\abs{\Omega(t)}e^{i\varphi}$, so we obtain, in matrix notation:
+	In our case, we substitute $w(t)\leftarrow\delta$ and $\Omega\leftarrow\abs{\Omega(t)}e^{i\varphi}$, so we obtain, in matrix notation:
 	\begin{equation}\label{eq:sys two level varphi}
 		H(t)=\frac{1}{2}\qmatr{\delta}{\Omega(t)e^{-i\varphi}}{\Omega(t)e^{i\varphi}}{-\delta}.
 	\end{equation}
@@ -664,7 +664,7 @@
 		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{a_2}{b_2}{a_3}{b_3}-\pn{1-\cos\frac{\tau_2}{\hbar}}\pn{a_1b_3+a_3b_1}=\\
 		&=\sin\frac{\tau_2}{\hbar}\det\qmatr{a_2}{b_2}{a_3}{b_3}+\pn{1-\cos\frac{\tau_2}{\hbar}}\det\qmatr{a_1}{b_1}{a_3}{-b_3}.\label{eq:sys optimality det as dets}
 	\end{align}
-	Then, letting\footnote{Observe that the (intermediate) result of Eq.~\eqref{eq:sys optimality det as dets} generalizes the result obtained for the particular case explored in Section~\ref{subsec:Computing u} and, furthermore, regardless of the shape of the ``on'' pulses,``off'' pulses maintain the same time evolution, i.e., $U_2$ is as in Eq.~\eqref{eq:sys u2 varphi}, so $Y_2$ and, consequently, $\vec{y}_2$ are not affected by the shape of the ``on'' pulses. Then, since the computations in Eq.~\eqref{eq:sys optimality det as dets} only rely on the shape of $\vec{y}_2$, they can be repeated in any such case, meaning that the optimality condition, in case of bang--bang optimal pulses, is always of the form:\[\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A},\]with $A$ and $B$ defined as in Eqs.~\eqref{eq:sys A B defs}.}:
+	Then, letting\footnote{Observe that the (intermediate) result of Eq.~\eqref{eq:sys optimality det as dets} generalizes the result obtained for the particular case explored in Section~\ref{subsec:Computing u} and, furthermore, regardless of the shape of the ``on'' pulses, ``off'' pulses maintain the same time evolution, i.e., $U_2$ is as in Eq.~\eqref{eq:sys u2 varphi}, so $Y_2$ and, consequently, $\vec{y}_2$ are not affected by the shape of the ``on'' pulses. Then, since the computations in Eq.~\eqref{eq:sys optimality det as dets} only rely on the shape of $\vec{y}_2$, they can be repeated in any such case, meaning that the optimality condition, in case of bang--bang optimal pulses, is always of the form:\[\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A},\]with $A$ and $B$ defined as in Eqs.~\eqref{eq:sys A B defs}.}:
 	\begin{subequations}\label{eq:sys A B defs}
 		\begin{align}
 			A&=\det\qmatr{a_2}{b_2}{a_3}{b_3},\\
@@ -822,8 +822,7 @@
 				$z$ & $-i\hatm_z\sin{\omega\tau_1}$ & $-\hatm_x\hatm_z(1-\cos\omega\tau_1)$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ & $1-\hatm_z^2(1-\cos{\omega\tau_1})$ \\\bottomrule
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{1,\beta}$.}
-		\end{subtable}%
-		\vspace{2\topsep}
+		\end{subtable}\\[2ex]%
 		%
 		\begin{subtable}{\textwidth}
 			\centering
@@ -837,8 +836,7 @@
 				$z$ & $-i\sin\frac{\tau_2}{\hbar}$ & $0$ & $0$ & $\cos\frac{\tau_2}{\hbar}$ \\\bottomrule
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{2,\beta}$.}
-		\end{subtable}%
-		\vspace{2\topsep}
+		\end{subtable}[2ex]%
 		%
 		\begin{subtable}{\textwidth}
 			\centering
@@ -931,8 +929,8 @@
 	We shall start by verifying that the results obtained in Section~\ref{sec:Derivation-Of-Optimal-Timings-For-The-SQD--MNP-System} are similar to the ones obtained for the simple two--level system with detuning control in the case of Chapter~\ref{chap:Modified Roland Cerf Protocol}. To that end, the SQD--MNP dynamics for $G=0$ (i.e., $R\to\infty$) and no decays, i.e., $T_1,T_2\to\infty$, read:
 	\begin{subequations}\label{eq:sqd mnp dynamics linear no decays}
 		\begin{align}
-			\dot{\Delta}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t),\\
-			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t).
+			\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t),\\
+			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t).
 		\end{align}
 	\end{subequations}
 	Also, recall that:
@@ -942,8 +940,8 @@
 	which is a real quantity, so for $R\to\infty$ the Rabi frequency complex phase vanishes, i.e., $\varphi=0$, so $\Omega(t)$ is real and the system dynamics can be further simplified to:
 	\begin{subequations}\label{eq:sqd mnp dynamics linear no decays real}
 		\begin{align}
-			\dot{\Delta}(t)&=i\Omega(t)\sigma(t)-i\Omega(t)\sigma^*(t),\\
-			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}\Delta(t).
+			\dot{w}(t)&=i\Omega(t)\sigma(t)-i\Omega(t)\sigma^*(t),\\
+			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t).
 		\end{align}
 	\end{subequations}
 	Now, recall that from Eq~\eqref{eq:} we can express $\Omega(t)$ in terms of the polar angle $\theta(t)$ and the chirped detuning which, in our case, reads:
@@ -978,41 +976,41 @@
 		\label{fig:some optimal pulse envelopes}
 	\end{figure}
 
-	In Figure~\ref{fig:no g no decays} we present the time evolution of the population difference, $\Delta(t)$ for a pulse with half--duration of $t_0=\SI{11.5}{\pico\second}$ for the various values of $k,v$ in Table~\ref{tab:optimal k v choices}. As with previous works \cite{Paspalakis2013ControlgEP}, we verify that the exciton state generation is achieved within the desired duration, which is much sorter than the corresponding spontaneous emission and dephasing times in such cases. Indeed, as shown in Figure~\ref{fig:no g with decays}, population inversion is achieved in the same manner even in the presence of spontaneous emission and dephasing. Similar results are obtained in smaller time scales, as we observe in Figures~\ref{fig:no g no decays t0 5}, \ref{fig:no g with decays t0 5}, \ref{fig:no g no decays t0 0.75}, and \ref{fig:no g with decays t0 0.75}, where again, regardless of the introduction of decays or not, population inversion is achieved within the desired time span in each separate case.
+	In Figure~\ref{fig:no g no decays} we present the time evolution of the population difference, $w(t)$ for a pulse with half--duration of $t_0=\SI{11.5}{\pico\second}$ for the various values of $k,v$ in Table~\ref{tab:optimal k v choices}. As with previous works \cite{Paspalakis2013ControlgEP}, we verify that the exciton state generation is achieved within the desired duration, which is much sorter than the corresponding spontaneous emission and dephasing times in such cases. Indeed, as shown in Figure~\ref{fig:no g with decays}, population inversion is achieved in the same manner even in the presence of spontaneous emission and dephasing. Similar results are obtained in smaller time scales, as we observe in Figures~\ref{fig:no g no decays t0 5}, \ref{fig:no g with decays t0 5}, \ref{fig:no g no decays t0 0.75}, and \ref{fig:no g with decays t0 0.75}, where again, regardless of the introduction of decays or not, population inversion is achieved within the desired time span in each separate case.
 	
 	\begin{figure}[!tb]
 		\centering\hfill
 		\begin{subfigure}[t]{0.48\textwidth}
 			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1inf_T_2inf.pdf}
-			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
 			\label{fig:no g no decays}
 		\end{subfigure}\hfill
 		\begin{subfigure}[t]{0.48\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf}
-			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
 			\label{fig:no g with decays}
 		\end{subfigure}\hfill\\
 		\begin{subfigure}[t]{0.48\textwidth}
 			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf_T_2inf.pdf}
-			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
 			\label{fig:no g no decays t0 5}
 		\end{subfigure}\hfill
 		\begin{subfigure}[t]{0.48\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800.0_T_2300.0.pdf}
-			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
 			\label{fig:no g with decays t0 5}
 		\end{subfigure}\hfill\\
 		\begin{subfigure}[t]{0.48\textwidth}
 			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1inf_T_2inf.pdf}
-			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
 			\label{fig:no g no decays t0 0.75}
 		\end{subfigure}\hfill
 		\begin{subfigure}[t]{0.48\textwidth}
 			\centering
 			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_T_2300.0.pdf}
-			\caption{Population difference, $\Delta(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
 			\label{fig:no g with decays t0 0.75}
 		\end{subfigure}\hfill
 		\caption{Population difference evolution in the absence of interference between the SQD and the MNP without (left) and with (right) decays for various pulse durations (top to bottom). In all cases, $\delta_0(t)=0$ (i.e., no detuning and no chirp). As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, we observe that population inversion is achieved within the duration of the pulse in all cases.}
@@ -1023,7 +1021,7 @@
 	%
 	\subsection{Introducing Non--linearities}\label{subsec:Introducing-Non-linearities}
 	
-	Having studied the behavior of the system in the absence of the MNP, we now proceed to explore its effect on the system dynamics. Recall that, as per Eqs.~\eqref{eq:sys system dynamics final}, the presence of the MNP leads to and induced field which introduces a non--linear dependence on both equations between population difference, $\Delta$ and the off--diagonal element of the corresponding density matrix, $\sigma(:=\sigma_{10})$. In previous works \cite{Paspalakis2013ControlgEP}, it has been shown that the closer the SQD with the MNP are placed, the more significant the interference between the two and, hence, the effect of the MNP's presence on the population inversion. At first, as in \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG} and in Section~\ref{subsec:Ignoring Non--linearities And Decays}, we can choose an appropriate external field amplitude, $E_0$, such that the total pulse area $\Theta$, is $\pi$ (i.e., to obtain a $\pi$--pulse), as follows:
+	Having studied the behavior of the system in the absence of the MNP, we now proceed to explore its effect on the system dynamics. Recall that, as per Eqs.~\eqref{eq:sys system dynamics final}, the presence of the MNP leads to and induced field which introduces a non--linear dependence on both equations between population difference, $w$ and the off--diagonal element of the corresponding density matrix, $\sigma(:=\sigma_{10})$. In previous works \cite{Paspalakis2013ControlgEP}, it has been shown that the closer the SQD with the MNP are placed, the more significant the interference between the two and, hence, the effect of the MNP's presence on the population inversion. At first, as in \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG} and in Section~\ref{subsec:Ignoring Non--linearities And Decays}, we can choose an appropriate external field amplitude, $E_0$, such that the total pulse area $\Theta$, is $\pi$ (i.e., to obtain a $\pi$--pulse), as follows:
 	\begin{equation}\label{eq:sqd optimal R dependent E_0}
 		E_0=\frac{\hbar\epseffs}{2t_0\mu\abs{1+\frac{\gamma_1\alpha^3s_a}{R^3}}}.
 	\end{equation}
@@ -1085,7 +1083,7 @@
 		\label{fig:with g with decays}
 	\end{figure}
 
-	We now proceed to further examine the relationship between the interparticle distance, $R$, and pulse half--duration, $t_0$. We start by exploring for a specific pulse with $k=2$ and $v=0.35$, how the final population difference, i.e., $\Delta(2t_0)$, changes for various values of $R$ and $t_0$. In Figure~\ref{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 12} we present contour plots for $\Delta(2t_0)$ as a function of both $R$ and $t_0$. As one might observe, as the MNP moves away from the SQD, population is totally inversed while for smaller values of $R$ and not so small values of $t_0$, population inversion is impossible. Also, as noted above, for really short pulses, population inversion is possible even in the realm of small values of $R$.
+	We now proceed to further examine the relationship between the interparticle distance, $R$, and pulse half--duration, $t_0$. We start by exploring for a specific pulse with $k=2$ and $v=0.35$, how the final population difference, i.e., $w(2t_0)$, changes for various values of $R$ and $t_0$. In Figure~\ref{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 12} we present contour plots for $w(2t_0)$ as a function of both $R$ and $t_0$. As one might observe, as the MNP moves away from the SQD, population is totally inversed while for smaller values of $R$ and not so small values of $t_0$, population inversion is impossible. Also, as noted above, for really short pulses, population inversion is possible even in the realm of small values of $R$.
 
 	\begin{figure}[!tb]
 		\centering\hfill
@@ -1154,7 +1152,7 @@
 			\label{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 6}
 		\end{subfigure}\hfill
 		%%%%
-		\caption{Population difference at pulse end, $\Delta(2t_0)$ as a function of both interparticle distance, $R$, and pulse half--duration, $t_0$ for $k=2$, $v=0.35$ pulses. It is clear that, as expected, population inversion is possible so long as the MNP is not close to the SQD, as well as in very small time scales, as the MNP interference is not ``sensed'' by the SQD, confirming previous work \cite{Paspalakis2013ControlgEP}.}
+		\caption{Population difference at pulse end, $w(2t_0)$ as a function of both interparticle distance, $R$, and pulse half--duration, $t_0$ for $k=2$, $v=0.35$ pulses. It is clear that, as expected, population inversion is possible so long as the MNP is not close to the SQD, as well as in very small time scales, as the MNP interference is not ``sensed'' by the SQD, confirming previous work \cite{Paspalakis2013ControlgEP}.}
 		\label{fig:heatmaps k 2 v 0.35}
 	\end{figure}
 
@@ -1269,7 +1267,7 @@
 			\label{fig:r t0 k 5 v 0.105}
 		\end{subfigure}\hfill
 		%%%%%%%%%%%%%%%%%%%%%%%%
-		\caption{Population difference at the end of the pulse, $\Delta(2t_0)$, as a function of both $R$ and $t_0$. In all cases results are essentially identical, verifying the same trend of population inversion being possible whenever the two particles are away or the pulse is short enough to ``hide'' the MNP from the SQD.}
+		\caption{Population difference at the end of the pulse, $w(2t_0)$, as a function of both $R$ and $t_0$. In all cases results are essentially identical, verifying the same trend of population inversion being possible whenever the two particles are away or the pulse is short enough to ``hide'' the MNP from the SQD.}
 		\label{fig:R vs t_0 heatmaps}
 	\end{figure}
 	%
@@ -1423,7 +1421,7 @@
 		\label{fig:some detuning values R 11}
 	\end{figure}
 
-	We now proceed, as before, to explore the dependence of population difference at the end of the pulse, $\Delta(2t_0)$, with respect to detuning values and $R$. We consider a single optimal pulse with $k=2$ and $v=0.35$ and observe, as shown in Figure~\ref{fig:heatmap r d k 2 v 0.35} that population inversion is possible only for larger values of interparticle distance, $R$, and lower values of detuning. Similar observations also hold for all pulse configurations considered\footnote{Relevant data are available in the \url{./scripts/python/results} directory and, in particular, in its \texttt{big\_files} subdirectory.} (Table~\ref{tab:optimal k v choices}).
+	We now proceed, as before, to explore the dependence of population difference at the end of the pulse, $w(2t_0)$, with respect to detuning values and $R$. We consider a single optimal pulse with $k=2$ and $v=0.35$ and observe, as shown in Figure~\ref{fig:heatmap r d k 2 v 0.35} that population inversion is possible only for larger values of interparticle distance, $R$, and lower values of detuning. Similar observations also hold for all pulse configurations considered\footnote{Relevant data are available in the \url{./scripts/python/results} directory and, in particular, in its \texttt{big\_files} subdirectory.} (Table~\ref{tab:optimal k v choices}).
 	
 	In a similar fashion, in Figure~\ref{fig:heatmap t0 d k 2 v 0.35} we present the final population difference as a function of detuning, $\delta$, and pulse half--duration, $t_0$. As with interparticle distance, brief pulses appear to allow for more complete population inversion, even in the presence of relatively strong detuning. Similar observations hold for other values of $k$ and $v$, as presented in Table~\ref{tab:optimal k v choices}.
 	
@@ -1446,7 +1444,7 @@
 			\label{fig:heatmap t0 d k 2 v 0.35}
 		\end{subfigure}\hfill
 		%%%%
-		\caption{Population difference at pulse end, $\Delta(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, (left) and pulse half--duration, $t_0$ (right), for $k=2$, $v=0.35$ pulses. It is clear that, as expected, population inversion is possible so long as the MNP is not close to the SQD, and detuning is relatively low, while, interestingly, for relatively small pulse durations, population inversion is possible even for higher values of detuning. As a comment for both plots, the yellow straight line appearing at around $\delta=0.66$ is due to numerical instability of the used ODE solver, which could not be fixed throughout the thesis and is not expected to have any further physical interpretation.}
+		\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, (left) and pulse half--duration, $t_0$ (right), for $k=2$, $v=0.35$ pulses. It is clear that, as expected, population inversion is possible so long as the MNP is not close to the SQD, and detuning is relatively low, while, interestingly, for relatively small pulse durations, population inversion is possible even for higher values of detuning. As a comment for both plots, the yellow straight line appearing at around $\delta=0.66$ is due to numerical instability of the used ODE solver, which could not be fixed throughout the thesis and is not expected to have any further physical interpretation.}
 		\label{fig:heatmaps r d k 2 v 0.35}
 	\end{figure}
 	
@@ -1466,7 +1464,7 @@
 			\label{fig:heatmap t0 d k 2 v 0.35 deeper}
 		\end{subfigure}\hfill
 		%%%%
-		\caption{Population difference at pulse end, $\Delta(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, (left) and pulse half--duration, $t_0$ (right), for $k=2$, $v=0.35$ pulses. In this case, where $t_0$ (left) and $R$ (right) have more extreme values, we observe again that too brief pulses allow population inversion even in the realm of higher detuning (left) and lower interparticle distance (right). As for the horizontal yellow line, the same explanation as for Figures~\ref{fig:heatmaps r d k 2 v 0.35} is still valid.}
+		\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, (left) and pulse half--duration, $t_0$ (right), for $k=2$, $v=0.35$ pulses. In this case, where $t_0$ (left) and $R$ (right) have more extreme values, we observe again that too brief pulses allow population inversion even in the realm of higher detuning (left) and lower interparticle distance (right). As for the horizontal yellow line, the same explanation as for Figures~\ref{fig:heatmaps r d k 2 v 0.35} is still valid.}
 		\label{fig:heatmaps r d k 2 v 0.35 deeper}
 	\end{figure}
 	%

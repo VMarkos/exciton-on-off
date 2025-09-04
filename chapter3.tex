@@ -387,6 +387,13 @@ Since at $\tau_0$, as discussed above, $\hat{\phi}_y(\tau_0)=0$, it follows that
 \end{equation}
 Recall that $\vec{\phi}$ is constrained on a sphere $S$, while \eqref{eq:mrc phi y tau 0} also implies that $\vec{\phi}$ lies on the plane $P$ defined by $\phi_y=\mu$, so $\vec{\phi}$ lies on the intersection $P\cap S$, and, in particular, $\vec{\phi}(\tau_0)=\qn{\phi_x(\tau_0),\mu,\phi_z(\tau_0)}$. During the time interval $(\tau_0,\tau_0,\tau_2)$, $\hat{\phi}_y(\tau)<0$ and, as shown in Table~\ref{tab:mrc hat phi sign with u values}, $u(\tau)=0$, so, in this case, $\vec{m}=\qn{0,0,\frac{1}{\hbar}}^T$. Since $\vec{m}$ is constant on this time interval, as discussed above, $\vec{\phi}$ rotates on a circular arc $C_-$ around $\vec{m}$, lying on $S$. Since for all this time interval, $\hat{\phi}_y<0\Leftrightarrow\phi_y>\mu$, $\vec{\phi}$ does not intersect $P$ again and, in fact, it is constrained on one of the two subspaces defined by $P$.
 
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=0.7\textwidth]{./assets/mrc_sphere.png}
+	\caption{Movement of vector $\phi$ on the sphere $S$. The vector moves on arc $C_-$ during ``off'' pulses (purple) while it moves on arc $C_+$ during intermediate ``on'' pulses (orange). The symmetry of the movement of $\phi$ across each arc guarantees that the duration of all ``off'' pulses and all intermediate ``on'' pulses are, correspondingly, equal.}
+	\label{fig:mrc phi movement}
+\end{figure}
+
 The next time $\vec{\phi}$ intersects $P$ is at time $\tau_0+\tau_2$, when:
 \begin{equation}\label{eq:mrc phiy eq mu}
 	\hat{\phi}_y(\tau_0+\tau_2)=0\Leftrightarrow\phi_y(\tau_0+\tau_2)=\mu,
@@ -460,9 +467,9 @@ Given the above representation and considering $v$ as a constant parameter we ca
 	\item a sequence of $k-1$ ``on'' pulses of the same duration, $\tau_3$, followed by;
 	\item a final ``on'' pulse of duration $\tau_1$, same as the initial one.
 \end{itemize}
-Summing up the above, it must hold that:\edcom{Verify that all durations $T_k$ are explicitly written as $T_k$ and not just $T$.}
+Summing up the above, it must hold that:
 \begin{equation}\label{eq:mrc taui sum}
-	T_k=2\tau_1+k\tau_2+(k-1)\tau_3.
+	T=2\tau_1+k\tau_2+(k-1)\tau_3.
 \end{equation}
 Now, we shall study the time evolution of the Bloch vector $\vec{\phi}$ the Lagrange coefficients $\vec{\lambda}$ and their cross product, $\vec{\phi}$. Recall Eqs.~\eqref{eq:mrc s prime}, \eqref{eq:mrc lambda prime}, and \eqref{eq:mrc phi prime}, which all have the same form:
 \begin{equation}\label{eq:mrc general exponential ode}
@@ -653,10 +660,9 @@ Recalling that the Lagrange multiplier vector $\vec{\lambda}$, corresponding to 
 \end{equation}
 We shall now proceed to compute $\vec{y}_2$ and $\vec{y}_3$ by first computing the corresponding matrices, $Y_2$ and $Y_3$, substituting into the result of Lemma~\ref{lem:appa so3 conjugate} $a\leftarrow 0$, $b\leftarrow-v$ and $c\leftarrow\frac{1}{\hbar}$, to obtain:
 %
-\begin{align}\notag
-	U_3^\dagger YU_3&=e^{-\tau_3M}Ye^{\tau_3 M}=\\
-	&=\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{v^2+\frac{1}{\hbar^2}\cos\omega\tau_3}{\omega^2}Y - \frac{v(1-\cos\omega\tau_3)}{\hbar\omega^2}Z.\label{eq:mrc Y3 matrix}
-\end{align}
+\begin{equation}\notag
+	U_3^\dagger YU_3=e^{-\tau_3M}Ye^{\tau_3 M}=\frac{\sin\omega\tau_3}{\hbar\omega}X+\frac{v^2+\frac{1}{\hbar^2}\cos\omega\tau_3}{\omega^2}Y - \frac{v(1-\cos\omega\tau_3)}{\hbar\omega^2}Z.\label{eq:mrc Y3 matrix}
+\end{equation}
 Given the above expression for $Y_3$ we can derive the corresponding expression for $Y_2$ by making the following substitutions, as before:
 \begin{itemize}
 	\item $\tau_3\leftarrow-\tau_2$;
@@ -727,7 +733,7 @@ Now, we compute the determinant of Eq.~\eqref{eq:mrc det coplanar}:
 \end{align}
 Evaluating the integral condition \eqref{eq:mrc integral condition} using the shape of the optimal control function $u(\tau)$ as in Eq.~\eqref{eq:mrc optimal u} we obtain:
 \begin{equation}\label{eq:mrc tau1 to tau3}
-	\theta_i-\theta_f=\int_0^{T_k}u(\tau)d\tau\Rightarrow\theta_i-\theta_f=v\pn{2\tau_1+(k-1)\tau_3},
+	\theta_i-\theta_f=\int_0^{T}u(\tau)d\tau\Rightarrow\theta_i-\theta_f=v\pn{2\tau_1+(k-1)\tau_3},
 \end{equation}
 so we can express $\tau_1$ as a function of $\tau_3$ (or vice--versa). Consequently, it should be more convenient to factor out any terms containing $\tau_2$ in Eq.~\eqref{eq:mrc det on col 1} and then solve for $\tau_2$. To that end, we set:
 \begin{subequations}\label{eq:mrc det shorthands}
@@ -793,8 +799,7 @@ So, for $\lambda=\frac{B}{A}$ in the context of Lemma~\ref{lem:appa cot eq}, the
 \end{equation}
 We can also simplify the quantity $\frac{B}{A}$ as follows:
 \begin{align}\notag
-	&\eqpad\frac{B}{A}=\\\notag
-	&=\frac{\hatm_y^2\cancel{\hatm_z}\pn{\pn{1-\cos{\omega\tau_3}}\sin{\omega\tau_1}-\sin{\omega\tau_3}\pn{1-\cos{\omega\tau_1}}}+\cancel{\hatm_z}\sin{\omega\tau_3}}{\hatm_z^{\cancel{2}}\pn{1-\cos{\omega\tau_3}}}=\\\notag
+	\frac{B}{A}&=\frac{\hatm_y^2\cancel{\hatm_z}\pn{\pn{1-\cos{\omega\tau_3}}\sin{\omega\tau_1}-\sin{\omega\tau_3}\pn{1-\cos{\omega\tau_1}}}+\cancel{\hatm_z}\sin{\omega\tau_3}}{\hatm_z^{\cancel{2}}\pn{1-\cos{\omega\tau_3}}}=\\\notag
 	&=\frac{\hatm_y^2\pn{\pn{1-\cos{\omega\tau_3}}\sin{\omega\tau_1}-\sin{\omega\tau_3}\pn{1-\cos{\omega\tau_1}}}+\sin{\omega\tau_3}}{\hatm_z\pn{1-\cos{\omega\tau_3}}}\\\notag
 	&=\frac{\hatm_y^2\pn{\sin{\omega\tau_1}-\cos{\omega\tau_3}\sin{\omega\tau_1}-\sin{\omega\tau_3}+\sin{\omega\tau_3}\cos{\omega\tau_1}}+\sin{\omega\tau_3}}{\hatm_z\pn{1-\cos{\omega\tau_3}}}\\\notag
 	&=\frac{\hatm_y^2\pn{\sin{\omega\tau_1}+\sin{\omega\tau_3}\cos{\omega\tau_1}-\cos{\omega\tau_3}\sin{\omega\tau_1}-\sin{\omega\tau_3}}+\sin{\omega\tau_3}}{\hatm_z\pn{1-\cos{\omega\tau_3}}}\\\notag
@@ -924,8 +929,7 @@ That is, the middle pulse for $k$ odd is ``off'' while for $k$ even it is ``on''
 The product $\hatu_1\sigma_x\hatu_1$ appears in both Eqs.~\eqref{eq:mrc ut tr}, so we shall compute it. To that end, we shall utilize Lemma~\ref{lem:appa fi xyz coefficients} and Eqs~\eqref{eq:mrc time evolution trig}, we obtain:
 \begin{subequations}\label{eq:mrc ui sigmax ui}
 	\begin{align}\notag
-		&\eqpad\hatu_1\sigma_x\hatu_1=\\
-		&=2u_{1,I}\cancelto{0}{u_{1,x}}I_2+\pn{u_{1,I}^2+\cancelto{0}{u_{1,x}^2}-u_{1,y}^2-u_{1,z}^2}\sigma_x+2\cancelto{0}{u_{1,x}}u_{1,y}\sigma_y+2\cancelto{0}{u_{1,x}}u_{1,z}\sigma_z=\\\notag
+		\hatu_1\sigma_x\hatu_1&=2u_{1,I}\cancelto{0}{u_{1,x}}I_2+\pn{u_{1,I}^2+\cancelto{0}{u_{1,x}^2}-u_{1,y}^2-u_{1,z}^2}\sigma_x+2\cancelto{0}{u_{1,x}}u_{1,y}\sigma_y+2\cancelto{0}{u_{1,x}}u_{1,z}\sigma_z=\\\notag
 		&=\pn{\cos^2\frac{\omega\tau_1}{2}-i^2\hatm_y^2\sin^2\frac{\omega\tau_1}{2}-i^2\hatm_z^2\sin^2\frac{\omega\tau_1}{2}}\sigma_x=\\\notag
 		&=\pn{\cos^2\frac{\omega\tau_1}{2}+\hatm_y^2\sin^2\frac{\omega\tau_1}{2}+\hatm_z^2\sin^2\frac{\omega\tau_1}{2}}\sigma_x=\\\notag
 		&=\pn{\cos^2\frac{\omega\tau_1}{2}+\cancelto{1}{\pn{\hatm_y^2+\hatm_z^2}}\sin^2\frac{\omega\tau_1}{2}}\sigma_x=\\\notag
@@ -1037,7 +1041,13 @@ Now, as with $\tr\pn{\sigma_x\hatu_T}$, we have:
 		\tr\pn{\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}\hatu_3} & k\text{ even}
 	\end{cases}.
 \end{equation}
-So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and Eqs.~\eqref{eq:mrc ui sigmaz ui} to compute $\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}}$ and $\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}$. To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:
+So, to compute $\tr(\sigma_y\hatu_T)$ we shall repeatedly utilize Eqs.~\eqref{eq:mrc ui sigmay ui} and \eqref{eq:mrc ui sigmaz ui} to compute:
+\begin{equation}
+	\hatuodd=\pn{\hatu_3\hatu_2}^{\frac{k-1}{2}}\hatu_1\sigma_y\hatu_1\pn{\hatu_2\hatu_3}^{\frac{k-1}{2}},
+\end{equation}
+and: \begin{equation}
+	\hatueven=\pn{\hatu_2\hatu_3}^{\frac{k-2}{2}}\hatu_2\hatu_1\sigma_y\hatu_1\hatu_2\pn{\hatu_3\hatu_2}^{\frac{k-2}{2}}.
+\end{equation} To that end, observe that $\hatu_i\sigma_\alpha\hatu_i$ for $i=1,2,3$ and $\alpha=I,x,y,z$, is a linear combination of Pauli matrices, including the $2\times 2$ identity matrix, $I_2$, denoted also by $\sigma_I=I_2$ for notational convenience. Given Eqs.~\eqref{eq:mrc ui sigmay ui}, \eqref{eq:mrc ui sigmaz ui} and Eq.~\eqref{eq:mrc pauli products}, both $\hatuodd$ and $\hatueven$ can be written as linear combinations of $\sigma_\alpha$ for $\alpha\in\{I,x,y,z\}$. Observe that for any such linear combination, given that:
 \begin{equation}
 	\hatu_i=u_II_2+\sum_{\alpha\in\ci}u_\alpha\sigma_\alpha,\quad i=1,2,3,
 \end{equation}
@@ -1074,8 +1084,7 @@ The values of $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$ can be see
 			$z$ & $-i\hatm_z\sin{\omega\tau_1}$ & $0$ & $-\hatm_y\hatm_z(1-\cos{\omega\tau_1})$ & $1-\hatm_z^2(1-\cos{\omega\tau_1})$ \\\bottomrule
 		\end{tabular}
 		\caption{Values of $c_{\alpha}^{1,\beta}$.}
-	\end{subtable}%
-	\vspace{2\topsep}
+	\end{subtable}\\[2ex]%
 	%
 	\begin{subtable}{\textwidth}
 		\centering
@@ -1089,8 +1098,7 @@ The values of $c_{\alpha}^{i,\beta}$, $\alpha,\beta\in\ca$, $i=1,2,3$ can be see
 			$z$ & $-i\sin\frac{\tau_2}{\hbar}$ & $0$ & $0$ & $\cos\frac{\tau_2}{\hbar}$ \\\bottomrule
 		\end{tabular}
 		\caption{Values of $c_{\alpha}^{2,\beta}$.}
-	\end{subtable}%
-	\vspace{2\topsep}
+	\end{subtable}[2ex]%
 	%
 	\begin{subtable}{\textwidth}
 		\centering
@@ -1316,7 +1324,7 @@ Thus, we finally get:
 	&=0+\cancel{2}\hbar\frac{\pi}{\cancel{2}}=\\
 	&=\hbar\pi.
 \end{align}
-In Figures~\ref{fig:mrc partial optimal timings} and ~\ref{fig:mrc optimal timings} we present the total time for $k=1,2,3$ separately and the minimum time $T=\min T_k$, respectively. For the computation of $T$ we have used only the values for $k\in\{1,2,3\}$, as also shown in Appendix~\ref{app:Numerical Results}, Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}. The optimal timings pattern shown in Figure~\ref{fig:mrc optimal timings} confirms previous work \cite{Stefanatos2019SpeedingUA}.
+In Figures~\ref{fig:mrc partial optimal timings} we present the total time for $k=1,2,3$ separately and the minimum time $T=\min T_k$, where $T_k$ denotes the total durations for the corresponding pulses with $k$ ``off'' pulses, respectively. For the computation of $T$ we have used only the values for $k\in\{1,2,3\}$. The optimal timings pattern shown in Figure~\ref{fig:mrc optimal timings} confirms previous work \cite{Stefanatos2019SpeedingUA}.
 
 \begin{figure}[!tb]
 	\centering\hfill%
@@ -1342,10 +1350,10 @@ In Figures~\ref{fig:mrc partial optimal timings} and ~\ref{fig:mrc optimal timin
 	\begin{subfigure}{0.48\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf}
-		\caption{Minimum values for $T_k$ for $k\in\{1,2,\ldots,8\}$, based on the values of Appendix~\ref{app:Numerical Results}.}
+		\caption{Minimum values for $T_k$ for $k\in\{1,2,\ldots,8\}$.}
 		\label{fig:mrc optimal timings}
 	\end{subfigure}\hfill%
-	\caption{Values of the timing parameters $\tau_1$, $\tau_2$, $\tau_3$, and $T_k$ for $k=1,2,3$ (top left, top right, bottom left, accordingly) and various values of $v$. Used values are those of Tables~\ref{tab:appc timings k=1 vmin0.1 vmax1.2 vstep 0.0025}, \ref{tab:appc timings k=2 vmin0.1 vmax0.6 vstep 0.0025}, \ref{tab:appc timings k=3 vmin0.1 vmax0.6 vstep 0.0025}. In all cases where negative values for some timing parameter (typically, $\tau_1$ and / or $T_k$) appear, the corresponding plots are interrupted by red--colored areas. Also, optimal timings for pulses with $k\in\mn{1,2,\ldots,8}$ intermediate ``off'' pulses (bottom right).}
+	\caption{Values of the timing parameters $\tau_1$, $\tau_2$, $\tau_3$, and $T_k$ for $k=1,2,3$ (top left, top right, bottom left, accordingly) and various values of $v$. In all cases where negative values for some timing parameter (typically, $\tau_1$ and / or $T_k$) appear, the corresponding plots are interrupted by red--colored areas. Also, optimal timings for pulses with $k\in\mn{1,2,\ldots,8}$ intermediate ``off'' pulses (bottom right).}
 	\label{fig:mrc partial optimal timings}
 \end{figure}
 
