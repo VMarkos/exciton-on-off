@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  5 SEP 2025 11:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  5 SEP 2025 13:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2019,11 +2019,6 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 9.0pt on input line 1086.
 
-Overfull \hbox (474.03786pt too wide) in paragraph at lines 1089--1116
- [][]\T1/LinuxLibertineT-TLF/m/n/10 [2ex][] 
- []
-
-
 
 [39]
 
@@ -2035,7 +2030,7 @@ Overfull \hbox (474.03786pt too wide) in paragraph at lines 1089--1116
 
 [43]
 <scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1480, 462.52798pt x 346.89601pt>
+, id=1479, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
@@ -2044,7 +2039,7 @@ Package pdftex.def Info: scripts/python/plots/timings_k1_vmin0.1_vmax0.6_vstep0
 .001_ph0.0_t3min0.01.pdf  used on input line 1333.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 <scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1481, 462.52798pt x 346.89601pt>
+, id=1480, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
@@ -2053,7 +2048,7 @@ Package pdftex.def Info: scripts/python/plots/timings_k2_vmin0.1_vmax0.6_vstep0
 .001_ph0.0_t3min0.01.pdf  used on input line 1339.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
 <scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01.pdf
-, id=1482, 462.52798pt x 346.89601pt>
+, id=1481, 462.52798pt x 346.89601pt>
 File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 1.pdf Graphic file (type pdf)
 <use scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.01
@@ -2061,7 +2056,7 @@ File: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0.001_ph0.0_t3min0.0
 Package pdftex.def Info: scripts/python/plots/timings_k3_vmin0.1_vmax0.6_vstep0
 .001_ph0.0_t3min0.01.pdf  used on input line 1346.
 (pdftex.def)             Requested size: 217.42265pt x 163.06761pt.
-<scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf, id=1483
+<scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf, id=1482
 , 462.52798pt x 346.89601pt>
 File: scripts/python/plots/min_timings_k1-2-3-4-5-6-7-8_ph0.0_t3min0.01.pdf Gra
 phic file (type pdf)
@@ -11708,12 +11703,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 24.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 24.
-LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 5.0pt on input line 28.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 28.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 28.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 35.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -20031,1345 +20020,1464 @@ ine 872.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 873.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 873.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 873.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 877.
+ine 873.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 884.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 884.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 884.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 884.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 884.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 884.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 885.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 885.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 885.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 885.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 887.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 887.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 879.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 888.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 
 
 [102]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 914.
+ine 890.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 919.
+ine 896.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 919.
+ine 896.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 919.
+ine 896.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 896.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 896.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 923.
+ine 896.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 924.
+ine 897.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 924.
+ine 897.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 924.
+ine 897.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 924.
+ine 897.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 899.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 899.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 900.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 928.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 928.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 928.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 928.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 930.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 930.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 926.
 
 
 [103]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 941.
+ine 926.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 931.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 931.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 931.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 935.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 935.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 935.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 936.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 936.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 936.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 936.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 938.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 938.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 940.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 940.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 940.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 940.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 942.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 942.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 949.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 951.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 951.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 966.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 968.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 953.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 953.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 953.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 953.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 953.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 953.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 953.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 954.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 961.
 
 
 [104]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 975.
+ine 961.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 977.
+ine 963.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 977.
+ine 963.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 977.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 984.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 991.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 992.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 992.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 992.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 992.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 994.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 994.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 995.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1000.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1005.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1011.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 978.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 980.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 980.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 980.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 980.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 980.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 980.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 1018.
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 987.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 989.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 989.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 989.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 996.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1003.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1004.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1004.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1004.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1004.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1006.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1006.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1007.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1012.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1017.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+
+
+[105]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1023.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 1030.
 )
 
-[105] (./thesis_main.lof
+[106] (./thesis_main.lof
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 3.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21514,7 +21622,7 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 18.
 
 
-[106
+[107
 
 
 
@@ -21620,7 +21728,7 @@ ine 26.
 
 
 
-[107] (./thesis_main.lot
+[108] (./thesis_main.lot
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 4.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -21739,7 +21847,7 @@ ine 12.
 
 
 
-[108
+[109
 
 
 ] (./thesis_main.lol)
@@ -21748,7 +21856,7 @@ ine 12.
 
 
 
-[109
+[110
 
 
 ] (./thesis_main.aux (./cover_page.aux) (./dedication.aux)
@@ -21765,11 +21873,11 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 48770 strings out of 473579
- 1040507 string characters out of 5728234
- 1772611 words of memory out of 5000000
+ 48771 strings out of 473579
+ 1040499 string characters out of 5728234
+ 1772723 words of memory out of 5000000
  69736 multiletter control sequences out of 15000+600000
- 736332 words of font info for 193 fonts, out of 8000000 for 9000
+ 730645 words of font info for 190 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  125i,30n,134p,2901b,1971s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertinust1math/Liber
@@ -21799,10 +21907,10 @@ onts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fo
 nts/type1/public/amsfonts/euler/eufm10.pfb></usr/local/texlive/2024/texmf-dist/
 fonts/type1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/2024/texmf-
 dist/fonts/type1/public/stix/stix-mathcal.pfb>
-Output written on thesis_main.pdf (115 pages, 6174219 bytes).
+Output written on thesis_main.pdf (116 pages, 6176499 bytes).
 PDF statistics:
- 4388 PDF objects out of 5155 (max. 8388607)
- 3428 compressed objects within 35 object streams
- 1098 named destinations out of 1200 (max. 500000)
+ 4427 PDF objects out of 5155 (max. 8388607)
+ 3436 compressed objects within 35 object streams
+ 1101 named destinations out of 1200 (max. 500000)
  648 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -25,7 +25,7 @@ In this Appendix we present any mathematical results utilized throughout this th
 \end{lemma}
 
 \begin{proof}
-	We start by proving \eqref{eq:appa char polynomial}. By definition, we have:\ednote{Again, define here if not elsewhere above the notation $I_n$ for the identity matrix of dimension $n$.}
+	We start by proving \eqref{eq:appa char polynomial}. By definition, we have:
 	\begin{align}\notag
 		\chi_A(x)&=\det\pn{A-xI_2}=\\\notag
 		&=\det\qmatr{a_{11}-x}{a_{12}}{a_{21}}{a_{22}-x}=\\\notag
@@ -867,16 +867,28 @@ In this Appendix we present any mathematical results utilized throughout this th
 
 \begin{proof}
 	We will prove Eq.~\eqref{eq:appa Fn expression} by induction on $n$. For $n=1$ the desired result has already been computed in Eqs.~\eqref{eq:mrc fn proofs}. Assuming that the result holds for some $n\geq1$, i.e.:
-	\begin{equation}
+	\begin{equation}\label{eq:appa Fn hypothesis}
 		F_n(\sigma_y)=\sum_{\alpha\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}}}\sigma_{\alpha},
 	\end{equation}
-	we shall prove it for $n+1$. We have:
+	we shall prove it for $n+1$. At first, observe that acting from left with $f_3\circ f_2$ on some matrix $\sigma_{\gamma}$, $\gamma\in\ca$, yields:
+	\begin{align}\notag
+		(f_3\circ f_2)(\sigma_\gamma)&=f_3\pn{\sum_{\alpha\in\ca}c_\alpha^{2,\gamma}\sigma_\alpha}=\\\notag
+		&=\sum_{\alpha\in\ca}c_{\alpha}^{2,\gamma}f_3\pn{\sigma_{\alpha}}=\\\notag
+		&=\sum_{\alpha\in\ca}c_{\alpha}^{2,\gamma}\sum_{\beta\in\ca}c_{\beta}^{3,\alpha}\sigma_{\beta}=\\
+		&=\sum_{\alpha,\beta\in\ca}c_{\alpha}^{2,\gamma}c_{\beta}^{3,\alpha}\sigma_{\beta}.\label{eq:appa f3f2 action}
+	\end{align}
+	%
+	Then, we have:
 	\begin{align}\notag
 		F_{n+1}(\sigma_y)&=\pn{(f_3\circ f_2)\circ F_n}(\sigma_y)=\\\notag
-		&=
+		&=(f_3\circ f_2)\pn{F_n(\sigma_y)}\xlongequal[\eqref{eq:appa Fn hypothesis}]{\eqref{eq:appa f3f2 action}}\\\notag
+		&=(f_3\circ f_2)\pn{\sum_{\alpha\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n-1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}}}\sigma_{\alpha}}=\\\notag
+		&=(f_3\circ f_2)\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}}\sigma_{\alpha_{2n}}}=\\\notag
+		&=\sum_{\alpha_{2n+1},\alpha_{2n+2}\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n}}^{3,\alpha_{2n-1}}}c_{\alpha_{2n+1}}^{2,\alpha_{2n}}c_{\alpha_{2n+2}}^{3,\alpha_{2n+1}}\sigma_{\alpha_{2n+2}}=\\\notag
+		&=\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n+2}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha_{2n+2}}^{3,\alpha_{2n+1}}\sigma_{\alpha_{2n+2}}=\\
+		&=\sum_{\alpha\in\ca}\pn{\sum_{\alpha_0,\alpha_1,\ldots,\alpha_{2n+1}\in\ca}c_{\alpha_0}^{1,y}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n+1}}}\sigma_{\alpha},
 	\end{align}
-	
-	\tbc
+	which is the desired result.
 \end{proof}
 
 
