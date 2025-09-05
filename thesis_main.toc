@@ -37,16 +37,16 @@
 \contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{60}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{64}{subsection.4.2.3}%
 \contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{67}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{68}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{70}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{70}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Summary}{74}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Conclusions}{81}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Discussion}{81}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Future Work}{81}{section.5.2}%
-\contentsline {paragraph}{Experimental Implementation.}{81}{section*.36}%
-\contentsline {paragraph}{Additional Complexity.}{82}{section*.37}%
-\contentsline {paragraph}{Applications to Quantum Computing.}{82}{section*.38}%
-\contentsline {paragraph}{Further Exploration and Analysis.}{82}{section*.39}%
-\contentsline {chapter}{Appendix}{85}{section*.41}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{86}{appendix.a.A}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{67}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{71}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{75}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Summary}{76}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusions}{80}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Discussion}{80}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Future Work}{80}{section.5.2}%
+\contentsline {paragraph}{Experimental Implementation.}{80}{section*.36}%
+\contentsline {paragraph}{Additional Complexity.}{81}{section*.37}%
+\contentsline {paragraph}{Applications to Quantum Computing.}{81}{section*.38}%
+\contentsline {paragraph}{Further Exploration and Analysis.}{81}{section*.39}%
+\contentsline {chapter}{Appendix}{84}{section*.41}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{85}{appendix.a.A}%

@@ -64,7 +64,7 @@ class TimingsPlotter:
         ax.grid()
         ax.set_xlabel("$v$", fontsize=16)
         ax.set_ylabel("$\\tau/\\pi$", fontsize=16)
-        ax.set_title(f"Candidate Optimal Timings for $k={self.k}$")
+        # ax.set_title(f"Candidate Optimal Timings for $k={self.k}$")
         ax.legend()
 
     def _split_pos(self, data: tuple, i: int) -> tuple:

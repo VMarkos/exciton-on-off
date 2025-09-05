@@ -37,7 +37,7 @@ In this Appendix we present any mathematical results utilized throughout this th
 	\begin{equation}
 		\lambda_{\pm}=\frac{-(-\tr A)\pm\sqrt{(\tr A)^2-4\det A}}{2\cdot 1}=\frac{\tr A\pm\sqrt{(\tr A)^2-4\det A}}{2}.
 	\end{equation}
-	To compute the eigenvectors we have to solve the degenerate system\footnote{Since $\det(A-\lambda I_2)=\chi_A(\lambda_{\pm})=0$, so the two equations are linearly dependent.}:
+	To compute the eigenvectors we have to solve the degenerate system:
 	\begin{align}\notag
 		(A-\lambda_{\pm}I_2)\vec{x}=\vec{0}&\Leftrightarrow\qmatr{a_{11}-\lambda_{\pm}}{a_{12}}{a_{21}}{a_{22}-\lambda_{\pm}}\dCol{x_1}{x_2}=\dCol{0}{0}\\\notag
 		&\Leftrightarrow\begin{cases}
@@ -192,7 +192,7 @@ In this Appendix we present any mathematical results utilized throughout this th
 \end{proof}
 
 \begin{lemma}[Mixed product invariance under cyclic permutations]\label{lemma:mixed product cyclic permutation}
-	For any $\vec{a},\vec{b},\vec{c}\in\R^{3}$ if holds that:\ednote{Here we denote the real three dimensional space by $\R^3$, however all those vectors are implicitly columns in the rest of the thesis. Maybe then treat them as columns here as well for uniformity?}
+	For any $\vec{a},\vec{b},\vec{c}\in\R^{3}$ if holds that:
 	\begin{equation}\label{eq:appa mixed product cyclic invariance}
 		\ip{\vec{a}}{\vec{b}\times\vec{c}}=\ip{\vec{b}}{\vec{c}\times\vec{a}}=\ip{\vec{c}}{\vec{a}\times\vec{b}}.
 	\end{equation}
@@ -579,7 +579,7 @@ In this Appendix we present any mathematical results utilized throughout this th
 \end{proof}
 
 \begin{lemma}\label{lem:matrix exponential diagonal}
-	Let two matrices $A,B\in\Co^{n\times n}$ and define $e^{A}$ as:\ednote{Since we provide the definition, we might also need to prove that the matrix exponential is well defined (?).}
+	Let two matrices $A,B\in\Co^{n\times n}$ and define $e^{A}$ as:
 	\begin{equation}
 		e^{A}=\sum_{k=0}^\infty\frac{1}{k!}A^k.
 	\end{equation}
@@ -636,15 +636,48 @@ In this Appendix we present any mathematical results utilized throughout this th
 	For $M=aX+bY+cZ$, where $X$, $Y$, $Z$ are the skew--symmetric matrices corresponding to the usual orthonormal basis of $\R^3$, $\vecx$, $\vecy$, $\vecz$, it holds that:
 	\begin{subequations}\label{eq:appa [Y,X]_k}
 		\begin{align}
-			[Y,M]_{2n+1}&=(-1)^nc\omega^{2n}X-(-1)^na\omega^{2n}Z,\\
-			[Y,M]_{2n}&=-(-1)^nab\omega^{2n-2}X+(-1)^n(a^2+c^2)\omega^{2n-2}Y-(-1)^nbc\omega^{2n-2}Z,
+			[Y,M]_{2n+1}&=(-1)^nc\omega^{2n}X-(-1)^na\omega^{2n}Z,\label{eq:appa yxk odd}\\
+			[Y,M]_{2n}&=-(-1)^nab\omega^{2n-2}X+(-1)^n(a^2+c^2)\omega^{2n-2}Y-(-1)^nbc\omega^{2n-2}Z,\label{eq:appa yxk even}
 		\end{align}
 	\end{subequations}
 	where $\omega=\sqrt{a^2+b^2+c^2}$.
 \end{lemma}
 
 \begin{proof}
-	\tbc
+	We will by prove Eqs.~\eqref{lem:appa [X,Y]_k} jointly by induction on $n$. For $n=0,1$ there is nothing to prove, since Eq.~\eqref{eq:appa yxk odd} ($n=0$) reads:
+	\begin{equation}
+		\qn{Y,M}_1=aZ,
+	\end{equation}
+	and Eq.~\eqref{eq:appa yxk even} ($n=1$) reads:
+	\begin{equation}
+		\qn{Y,M}_{2}=abX-(a^2+c^2)Y+bcZ,
+	\end{equation}
+	which are easy to verify. Assuming that the result holds for some $n\geq0$, i.e.:
+	\begin{equation}\label{eq:appa yxk odd inductive hypothesis}
+		[Y,M]_{2n+1}=(-1)^nc\omega^{2n}X-(-1)^na\omega^{2n}Z,
+	\end{equation}
+	and:
+	\begin{equation}\label{eq:appa yxk even inductive hypothesis}
+		[Y,M]_{2n}=-(-1)^nab\omega^{2n-2}X+(-1)^n(a^2+c^2)\omega^{2n-2}Y-(-1)^nbc\omega^{2n-2}Z,
+	\end{equation}
+	we proceed to prove the result for $n+1$. To that end, for the even case observe that:
+	\begin{align}\notag
+		\qn{Y,M}_{2(n+1)}&=\qn{Y,M}_{2n+2}=\\\notag
+		&=\qn{\qn{Y,M}_{2n+1},M}=\\\notag
+		&=\qn{(-1)^nc\omega^{2n}X-(-1)^na\omega^{2n}Z,aX+bY+cZ}\xlongequal{\qn{A,A}=0}\\\notag
+		&=(-1)^nbc\omega^{2n}\qn{X,Y}+(-1)^nc^2\omega^{2n}\qn{X,Z}-(-1)^na^2\omega^{2n}\qn{Z,X}-(-1)^nab\omega^{2n}\qn{Z,Y}=\\
+		&=-(-1)^{n+1}ab\omega^{2n}X+(-1)^{n+1}(a^2+c^2)\omega^{2(n+1)}Y-(-1)^{n+1}bc\omega^{2n}Z,
+	\end{align}
+	as desired. Building on that, we can derive the case for odd indices, i.e.:
+	\begin{align}\notag
+		\qn{Y,M}_{2(n+1)+1}&=\qn{Y,M}_{2n+3}=\\\notag
+		&=\qn{\qn{Y,M}_{2n+2},M}=\\\notag
+		&=\qn{-(-1)^{n+1}ab\omega^{2n}X+(-1)^{n+1}(a^2+c^2)\omega^{2(n+1)}Y-(-1)^{n+1}bc\omega^{2n}Z,aX+bY+cZ}\xlongequal{\qn{A,A}=0}\\\notag
+		&=-(-1)^{n+1}ab^2\omega^{2n}\qn{X,Y}-\cancel{(-1)^{n+1}abc\omega^{2n}\qn{X,Z}}+(-1)^{n+1}a(a^2+c^2)\omega^{2n+2}\qn{Y,X}+\\\notag
+		&\eqpad+(-1)^{n+1}c(a^2+c^2)\omega^{2n+2}\qn{Y,Z}-\cancel{(-1)^{n+1}abc\omega^{2n}\qn{Z,X}}-(-1)^{n+1}b^2c\omega^{2n}\qn{Z,Y}=\\\notag
+		&=(-1)^{n+1}c\omega^{2(n+1)}X-(-1)^{n+1}a\omega^{2(n+1)}Z,
+	\end{align}
+	which is the desired result.
 \end{proof}
 
 \begin{lemma}\label{lem:appa so3 conjugate}
@@ -656,7 +689,7 @@ In this Appendix we present any mathematical results utilized throughout this th
 \end{lemma}
 
 \begin{proof}
-	as proven, e.g., in \cite{Hall2015}, it holds that:
+	As proven, e.g., in \cite{Hall2015}, it holds that:
 	\begin{equation}\label{eq:appa hall proposition 3.35}
 		e^{A}Be^{-A}=\sum_{k=0}^\infty\frac{_k\qn{A,B}}{k!},
 	\end{equation}

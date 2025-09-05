@@ -13,6 +13,7 @@ from tqdm import tqdm
 from api.DynamicsSolver import DynamicsSolver
 from api.PolarAngle import PolarAngle
 
+plt.style.use('thesis.mplstyle')
 
 class DynamicsPlotter:
     def __init__(
@@ -48,7 +49,7 @@ class DynamicsPlotter:
                 self._set_solution(k, v)
                 self._add_sol_plot(k, v, i, j)
         self.ax.set_xlabel("$t$ ($ps$)")
-        self.ax.set_ylabel("$\\Delta(t)$")
+        self.ax.set_ylabel("$w(t)$")
         self.ax.grid()
         self.ax.legend()
         save_path = os.path.join(self.PLOTS_DIR, filename)

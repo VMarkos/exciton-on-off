@@ -375,7 +375,7 @@
 			0 & \tau\in\bigcup_{k=0}^{n-1}\qn{\tau_1+k\tau_2+k\tau_3,\tau_1+(k+1)\tau_2+k\tau_3}
 		\end{cases}.
 	\end{equation}
-	Values for the optimal timings  for that case are presented in Appendix~\ref{app:Numerical Results}. The rescaled time, $\tau$, in which the above are expressed, is related to the original time--frame, $t$, by Eq.~\eqref{eq:rc tau def}:
+	The rescaled time, $\tau$, in which the above are expressed, is related to the original time--frame, $t$, by Eq.~\eqref{eq:rc tau def}:
 	\begin{equation}
 		d\tau=\frac{\Omega}{\sin\theta}dt.
 	\end{equation}
@@ -836,7 +836,7 @@
 				$z$ & $-i\sin\frac{\tau_2}{\hbar}$ & $0$ & $0$ & $\cos\frac{\tau_2}{\hbar}$ \\\bottomrule
 			\end{tabular}
 			\caption{Values of $c_{\alpha}^{2,\beta}$.}
-		\end{subtable}[2ex]%
+		\end{subtable}\\[2ex]%
 		%
 		\begin{subtable}{\textwidth}
 			\centering
@@ -855,6 +855,13 @@
 		\label{tab:sys cia coefficients}
 	\end{table}
 
+	\begin{figure}[!tb]
+		\centering
+		\input{assets/u_theta_shapes.tex}
+		\caption{The shape of the optimal pulse sequence, $u(\tau)$, (above) and the time evolution of the polar angle, $\theta(\tau)$, (below) in the rescaled time frame in the case of $k=7$ intermediate ``off'' pulses.}
+		\label{fig:sys theta as a step function}
+	\end{figure}
+	%
 	Using the coefficients from Tables~\ref{tab:sys cia coefficients} and the following results for $\tr\pn{\sigma_\beta\hatu_T}$ for even values of $k$:
 	\begin{equation}\label{eq:sys tr sigma beta ut odd}
 		\tr\pn{\sigma_\beta\hatu_T}2c_{I,\frac{k-1}{2},\beta}\cos\frac{\tau_2}{2\hbar}-2ic_{z,\frac{k-1}{2},\beta}\sin\frac{\tau_2}{2\hbar}.
@@ -874,13 +881,6 @@
 	\end{equation}
 	Since $u(\tau)$ has a bang--bang shape, oscillating between the extreme values of $0$ and $v$, $\theta(\tau)$ will gradually go down from $\theta_i$ towards $\theta_f$ in steps of slope $v$, initially and finally for duration $\tau_1$ and for intermediate ``on'' pulses for durations $\tau_3$, while it will remain constant for durations $\tau_2$ (intermediate ``off'' pulses). This is also depicted in Figure~\ref{fig:sys theta as a step function}.
 	
-	\begin{figure}[!tb]
-		\centering
-		\input{assets/u_theta_shapes.tex}
-		\caption{The shape of the optimal pulse sequence, $u(\tau)$, (above) and the time evolution of the polar angle, $\theta(\tau)$, (below) in the rescaled time frame in the case of $k=7$ intermediate ``off'' pulses.}
-		\label{fig:sys theta as a step function}
-	\end{figure}
-	%
 	Before we close this section, we shall briefly explain the effect of the Rabi frequency's complex phase, $\varphi$, to the shape of the optimal timings in our case. In Figure~\ref{fig:sqd optimal timings phase dependence} we present indicative optimal timings for $k\in\{1,2,3\}$ and $\varphi\in\mn{0,\frac{\pi}{4},\frac{\pi}{2},\frac{3\pi}{4},\pi}$. The abrupt jumps for smaller values of $v$ are expected to vanish as we consider larger values of $k$, as shown in Section~\ref{sec:Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}, while, as we shall see in the sequel, in our case $\varphi$ is small and approximately zero, hence we shall use the optimal timings derived for $\varphi=0$ to construct our pulses\footnote{As it will be shown next, this makes no observable difference for the generation of the exciton state, where this is possible.}.
 	
 	\begin{figure}[!tb]
@@ -933,6 +933,14 @@
 			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t).
 		\end{align}
 	\end{subequations}
+	
+	\begin{figure}[!tb]
+		\centering
+		\includegraphics[width=0.7\textwidth]{./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{Normalized pulse envelopes for the optimal $(k,v)$ pairs of Table~\ref{tab:optimal k v choices}. All envelopes share the same characteristics, gradually increasing around the middle of the pulse and then vanishing again. Outside $[0,1]$ we consider the envelope to vanish, too.}
+		\label{fig:some optimal pulse envelopes}
+	\end{figure}
+	%
 	Also, recall that:
 	\begin{equation}\label{eq:sys omega0 def}
 		\Omega_0=\frac{\mu E_0}{\hbar\epseffs}\pn{1+\frac{s_a\gamma a^3}{R^3}}\xlongrightarrow{R\to\infty}\frac{\mu E_0}{\hbar\epseffs},
@@ -944,7 +952,48 @@
 			\dot{\sigma}(t)&=i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t).
 		\end{align}
 	\end{subequations}
-	Now, recall that from Eq~\eqref{eq:} we can express $\Omega(t)$ in terms of the polar angle $\theta(t)$ and the chirped detuning which, in our case, reads:
+
+	
+	\begin{figure}[!tb]
+		\centering\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1inf_T_2inf_detuning0.001.pdf}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g no decays}
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g with decays}
+		\end{subfigure}\hfill\\
+		\begin{subfigure}[t]{0.48\textwidth}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80.0_T_1inf_T_2inf_detuning0.001.pdf}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g no decays t0 5}
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g with decays t0 5}
+		\end{subfigure}\hfill\\
+		\begin{subfigure}[t]{0.48\textwidth}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80.0_T_1inf_T_2inf_detuning0.001.pdf}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g no decays t0 0.75}
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
+			\label{fig:no g with decays t0 0.75}
+		\end{subfigure}\hfill
+		\caption{Population difference evolution in the absence of interference between the SQD and the MNP without (left) and with (right) decays for various pulse durations (top to bottom). In all cases, $\delta_0(t)=0$ (i.e., no detuning and no chirp). As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, we observe that population inversion is achieved within the duration of the pulse in all cases.}
+		\label{fig:no g}
+	\end{figure}
+
+	Now, recall that from Eq~\eqref{eq:RC polar angle} we can express $\Omega(t)$ in terms of the polar angle $\theta(t)$ and the chirped detuning which, in our case, reads:
 	\begin{equation}\label{eq:sqd chirped detuning}
 		\delta_0(t)=\delta+\dot{\phi}(t),
 	\end{equation}
@@ -970,52 +1019,56 @@
 	Indicative pulse envelopes for the $(k,v$) pairs of Table~\ref{tab:optimal k v choices} are shown in Figure~\ref{fig:some optimal pulse envelopes}. As one might observe, the general envelope shape remains the same across the different values for $k$ and $v$, respectively, indicating that the actual pulse choice should not be expected to have a significant difference regarding the feasibility of the population transfer, a speculation which is yet to be verified in the sequel.
 	
 	\begin{figure}[!tb]
-		\centering
-		\includegraphics[width=0.7\textwidth]{./scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf}
-		\caption{Normalized pulse envelopes for the optimal $(k,v)$ pairs of Table~\ref{tab:optimal k v choices}. All envelopes share the same characteristics, gradually increasing around the middle of the pulse and then vanishing again. Outside $[0,1]$ we consider the envelope to vanish, too.}
-		\label{fig:some optimal pulse envelopes}
-	\end{figure}
-
-	In Figure~\ref{fig:no g no decays} we present the time evolution of the population difference, $w(t)$ for a pulse with half--duration of $t_0=\SI{11.5}{\pico\second}$ for the various values of $k,v$ in Table~\ref{tab:optimal k v choices}. As with previous works \cite{Paspalakis2013ControlgEP}, we verify that the exciton state generation is achieved within the desired duration, which is much sorter than the corresponding spontaneous emission and dephasing times in such cases. Indeed, as shown in Figure~\ref{fig:no g with decays}, population inversion is achieved in the same manner even in the presence of spontaneous emission and dephasing. Similar results are obtained in smaller time scales, as we observe in Figures~\ref{fig:no g no decays t0 5}, \ref{fig:no g with decays t0 5}, \ref{fig:no g no decays t0 0.75}, and \ref{fig:no g with decays t0 0.75}, where again, regardless of the introduction of decays or not, population inversion is achieved within the desired time span in each separate case.
-	
-	\begin{figure}[!tb]
 		\centering\hfill
-		\begin{subfigure}[t]{0.48\textwidth}
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1inf_T_2inf.pdf}
-			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
-			\label{fig:no g no decays}
-		\end{subfigure}\hfill
-		\begin{subfigure}[t]{0.48\textwidth}
+		\begin{subfigure}[t]{0,48\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.pdf}
-			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{11.5}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
-			\label{fig:no g with decays}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{$R=\SI{20}{\nano\metre}$, population inversion possible.}
+			\label{fig:with g with decays R 20}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{$R=\SI{17}{\nano\metre}$, population inversion possible with lower fidelity.}
+			\label{fig:with g with decays R 17}
 		\end{subfigure}\hfill\\
-		\begin{subfigure}[t]{0.48\textwidth}
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1inf_T_2inf.pdf}
-			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
-			\label{fig:no g no decays t0 5}
-		\end{subfigure}\hfill
-		\begin{subfigure}[t]{0.48\textwidth}
+		%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0,48\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R80_T_1800.0_T_2300.0.pdf}
-			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{5.0}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
-			\label{fig:no g with decays t0 5}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{$R=\SI{15}{\nano\metre}$, population inversion possible with lower fidelity.}
+			\label{fig:with g with decays R 15}
+		\end{subfigure}\hfill
+		%
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{$R=\SI{13}{\nano\metre}$, population inversion impossible.}
+			\label{fig:with g with decays R 13}
 		\end{subfigure}\hfill\\
-		\begin{subfigure}[t]{0.48\textwidth}
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1inf_T_2inf.pdf}
-			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the absence of spontaneous emission and dephasing ($T_1\to\infty$, $T_2\to\infty$) and non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
-			\label{fig:no g no decays t0 0.75}
-		\end{subfigure}\hfill
-		\begin{subfigure}[t]{0.48\textwidth}
+		%%%%%%%%%%
+		\hfill
+		\begin{subfigure}[t]{0,48\textwidth}
 			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R80_T_1800.0_T_2300.0.pdf}
-			\caption{Population difference, $w(t)$, for $k,v$ as in Table~\ref{tab:optimal k v choices} and pulse half--duration $t_0=\SI{0.75}{\pico\second}$, in the presence of spontaneous emission and dephasing ($T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$) but without non--linearities ($R=\SI{80}{\nano\metre}$, $G\to0$).}
-			\label{fig:no g with decays t0 0.75}
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{$R=\SI{12}{\nano\metre}$, population inversion impossible.}
+			\label{fig:with g with decays R 12}
 		\end{subfigure}\hfill
-		\caption{Population difference evolution in the absence of interference between the SQD and the MNP without (left) and with (right) decays for various pulse durations (top to bottom). In all cases, $\delta_0(t)=0$ (i.e., no detuning and no chirp). As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, we observe that population inversion is achieved within the duration of the pulse in all cases.}
-		\label{fig:no g}
+		%
+		\begin{subfigure}[t]{0,48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.001.pdf}
+			\caption{$R=\SI{11}{\nano\metre}$, population inversion impossible.}
+			\label{fig:with g with decays R 11}
+		\end{subfigure}\hfill
+		%%%%%%%%%%
+		\caption{Population difference evolution for $(k,v)$ configurations as in Table~\ref{tab:optimal k v choices} and various values of interparticle distance $R$ (in \unit{\nano\metre}). As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, the closer the MNP is located to the SQD, the less feasible population inversion is. In all cases, $t_0=\SI{11.5}{\pico\second}$. In all cases, $N=20$ terms have been used to evaluate $G$, as in Eq.~\eqref{eq:sys gn definition}, and $\delta_0(t)=0$ (no detuning and no chirp).}
+		\label{fig:with g with decays}
 	\end{figure}
+	
+	In Figure~\ref{fig:no g no decays} we present the time evolution of the population difference, $w(t)$ for a pulse with half--duration of $t_0=\SI{11.5}{\pico\second}$ for the various values of $k,v$ in Table~\ref{tab:optimal k v choices}. As with previous works \cite{Paspalakis2013ControlgEP}, we verify that the exciton state generation is achieved within the desired duration, which is much sorter than the corresponding spontaneous emission and dephasing times in such cases. Indeed, as shown in Figure~\ref{fig:no g with decays}, population inversion is achieved in the same manner even in the presence of spontaneous emission and dephasing. Similar results are obtained in smaller time scales, as we observe in Figures~\ref{fig:no g no decays t0 5}, \ref{fig:no g with decays t0 5}, \ref{fig:no g no decays t0 0.75}, and \ref{fig:no g with decays t0 0.75}, where again, regardless of the introduction of decays or not, population inversion is achieved within the desired time span in each separate case.
 	%
 	%
 	%
@@ -1025,117 +1078,62 @@
 	\begin{equation}\label{eq:sqd optimal R dependent E_0}
 		E_0=\frac{\hbar\epseffs}{2t_0\mu\abs{1+\frac{\gamma_1\alpha^3s_a}{R^3}}}.
 	\end{equation}
+
+\begin{figure}[!tb]
+	\centering\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
+		\label{fig:R 13 t0 5}
+	\end{subfigure}\hfill%
+	%
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
+		\label{fig:R 13 t0 0.75}
+	\end{subfigure}\hfill\\%
+	%%%%%%%%%%%%
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
+		\label{fig:R 12 t0 5}
+	\end{subfigure}\hfill%
+	%
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
+		\label{fig:R 12 t0 0.75}
+	\end{subfigure}\hfill\\%
+	%%%%%%%%%%%%
+	\hfill
+	\begin{subfigure}{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
+		\label{fig:R 11 t0 5}
+	\end{subfigure}\hfill%
+	%
+	\begin{subfigure}{0.48\textwidth}
+		\centering		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+		\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
+		\label{fig:R 11 t0 0.75}
+	\end{subfigure}\hfill%
+	%%%%%%%%%%%%
+	\caption{Population difference evolution for $(k,v)$ configurations as in Table~\ref{tab:optimal k v choices} for $t_0=\SI{5}{\pico\second}$ (left) and $t_0=\SI{0.75}{\pico\second}$ (right), and $R=\SI{13}{\nano\metre}$ (top), $R=\SI{12}{\nano\metre}$ (middle), and $R=\SI{11}{\nano\metre}$ (bottom). As pulse duration reduces, the presence of the MNP appears to make no significant difference, confirming results for other similar pulse shapes in other works \cite{Paspalakis2013ControlgEP}.}
+	\label{fig:small times small R}
+\end{figure}
+
 	Thus, the corresponding Rabi frequency takes the form\footnote{In all subsequent cases, the value of the Rabi frequency amplitude phase, $\varphi$, is either close to $0$ or such that the optimal timings coincide with those in the case of $\varphi=0$, thus we always compute the corresponding envelopes with optimal timings corresponding to $\varphi0$.}:
 	\begin{equation}\label{eq:sqd optimal R dependent Omega}
 		\Omega(t)=\abs{\Omega_0}e^{i\varphi}f(t)=\frac{e^{i\varphi}}{2t_0}f(t),
 	\end{equation}
-	where, in general, $f(t)$ is computed by the corresponding optimal timings (for more on the exact numerical computation, see Appendix~\ref{app:Python Scripts}), having a shape similar to those shown in Figure~\ref{fig:some optimal pulse envelopes}. In Figures~\ref{fig:with g with decays} we present the time evolution of the system for various values of $R$ that result to non--zero values of $G$. Recall from Eq.~\eqref{eq:sys gn definition} that the (approximate) value of\footnote{As with previous works, e.g. \cite{Stefanatos2022EfficientEG}, we have used $N=20$ terms to compute $G$, since this gives convergent results.} $G$ capturing the interference between the SQD and the MNP increases as $R$ decreases, so, for smaller values of $R$, we expect a more significant interference between the two. This is evident, as in Figures~\ref{fig:with g with decays R 20}, \ref{fig:with g with decays R 17}, and \ref{fig:with g with decays R 15} population inversion is still possible, even in the presence of the MNP. However, as the MNP approaches at a closer distance, population inversion is deemed virtually impossible, as shown in Figures~\ref{fig:with g with decays R 13}, \ref{fig:with g with decays R 12}, and \ref{fig:with g with decays R 11}. Interestingly enough, the specific pulse shape, in terms of $k$ and $v$ appears to be irrelevant for the final outcome, with no clear relation to $R$.
+	where, in general, $f(t)$ is computed by the corresponding optimal timings, having a shape similar to those shown in Figure~\ref{fig:some optimal pulse envelopes}. In Figures~\ref{fig:with g with decays} we present the time evolution of the system for various values of $R$ that result to non--zero values of $G$. Recall from Eq.~\eqref{eq:sys gn definition} that the (approximate) value of\footnote{As with previous works, e.g. \cite{Stefanatos2022EfficientEG}, we have used $N=20$ terms to compute $G$, since this gives convergent results.} $G$ capturing the interference between the SQD and the MNP increases as $R$ decreases, so, for smaller values of $R$, we expect a more significant interference between the two. This is evident, as in Figures~\ref{fig:with g with decays R 20}, \ref{fig:with g with decays R 17}, and \ref{fig:with g with decays R 15} population inversion is still possible, even in the presence of the MNP. However, as the MNP approaches at a closer distance, population inversion is deemed virtually impossible, as shown in Figures~\ref{fig:with g with decays R 13}, \ref{fig:with g with decays R 12}, and \ref{fig:with g with decays R 11}. Interestingly enough, the specific pulse shape, in terms of $k$ and $v$ appears to be irrelevant for the final outcome, with no clear relation to $R$.
 	
-	In Figures~\ref{fig:small times small R} we observe, as in previous works \cite{Paspalakis2013ControlgEP}, that very short pulses allow for population inversion, even for very small values of $R$. Intuitively, this is plausible, since for very short pulses, the MNP cannot be ``sensed'' in time by the SQD, with any interference taking place at a greater time scale, thus not affecting population inversion. This is validated by the fact that for extremely shorter pulses, with half--duration $t_0=\SI{0.75}{\pico\second}$ population is virtually totally inversed (Figs.~\ref{fig:R 13 t0 0.75}, \ref{fig:R 12 t0 0.75}, and \ref{fig:R 11 t0 0.75}), while, even for notably longer pulses with $t_0=\SI{5}{\pico\second}$ population inversion is entirely feasible, e.g, for $R=\SI{13}{\nano\metre}$ (Fig.~\ref{fig:R 13 t0 5}).
-	
-	\begin{figure}[!tb]
-		\centering\hfill
-		\begin{subfigure}[t]{0,48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R20.0_T_1800.0_T_2300.0.pdf}
-			\caption{$R=\SI{20}{\nano\metre}$, population inversion possible.}
-			\label{fig:with g with decays R 20}
-		\end{subfigure}\hfill
-		%
-		\begin{subfigure}[t]{0,48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R17.0_T_1800.0_T_2300.0.pdf}
-			\caption{$R=\SI{17}{\nano\metre}$, population inversion possible with lower fidelity.}
-			\label{fig:with g with decays R 17}
-		\end{subfigure}\hfill\\
-		%%%%%%%%%%
-		\hfill
-		\begin{subfigure}[t]{0,48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R15.0_T_1800.0_T_2300.0.pdf}
-			\caption{$R=\SI{15}{\nano\metre}$, population inversion possible with lower fidelity.}
-			\label{fig:with g with decays R 15}
-		\end{subfigure}\hfill
-		%
-		\begin{subfigure}[t]{0,48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R13.0_T_1800.0_T_2300.0.pdf}
-			\caption{$R=\SI{13}{\nano\metre}$, population inversion impossible.}
-			\label{fig:with g with decays R 13}
-		\end{subfigure}\hfill\\
-		%%%%%%%%%%
-		\hfill
-		\begin{subfigure}[t]{0,48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R12.0_T_1800.0_T_2300.0.pdf}
-			\caption{$R=\SI{12}{\nano\metre}$, population inversion impossible.}
-			\label{fig:with g with decays R 12}
-		\end{subfigure}\hfill
-		%
-		\begin{subfigure}[t]{0,48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0.pdf}
-			\caption{$R=\SI{11}{\nano\metre}$, population inversion impossible.}
-			\label{fig:with g with decays R 11}
-		\end{subfigure}\hfill
-		%%%%%%%%%%
-		\caption{Population difference evolution for $(k,v)$ configurations as in Table~\ref{tab:optimal k v choices} and various values of interparticle distance $R$ (in \unit{\nano\metre}). As with previous works, e.g., \cite{Paspalakis2013ControlgEP}, the closer the MNP is located to the SQD, the less feasible population inversion is. In all cases, $t_0=\SI{11.5}{\pico\second}$. In all cases, $N=20$ terms have been used to evaluate $G$, as in Eq.~\eqref{eq:sys gn definition}, and $\delta_0(t)=0$ (no detuning and no chirp).}
-		\label{fig:with g with decays}
-	\end{figure}
-
-	We now proceed to further examine the relationship between the interparticle distance, $R$, and pulse half--duration, $t_0$. We start by exploring for a specific pulse with $k=2$ and $v=0.35$, how the final population difference, i.e., $w(2t_0)$, changes for various values of $R$ and $t_0$. In Figure~\ref{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 12} we present contour plots for $w(2t_0)$ as a function of both $R$ and $t_0$. As one might observe, as the MNP moves away from the SQD, population is totally inversed while for smaller values of $R$ and not so small values of $t_0$, population inversion is impossible. Also, as noted above, for really short pulses, population inversion is possible even in the realm of small values of $R$.
-
-	\begin{figure}[!tb]
-		\centering\hfill
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
-			\label{fig:R 13 t0 5}
-		\end{subfigure}\hfill%
-		%
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R13.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
-			\label{fig:R 13 t0 0.75}
-		\end{subfigure}\hfill\\%
-		%%%%%%%%%%%%
-		\hfill
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
-			\label{fig:R 12 t0 5}
-		\end{subfigure}\hfill%
-		%
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R12.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
-			\label{fig:R 12 t0 0.75}
-		\end{subfigure}\hfill\\%
-		%%%%%%%%%%%%
-		\hfill
-		\begin{subfigure}{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
-			\label{fig:R 11 t0 5}
-		\end{subfigure}\hfill%
-		%
-		\begin{subfigure}{0.48\textwidth}
-			\centering		\includegraphics[width=\textwidth]{./scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-			\caption{$R=\SI{13}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
-			\label{fig:R 11 t0 0.75}
-		\end{subfigure}\hfill%
-		%%%%%%%%%%%%
-		\caption{Population difference evolution for $(k,v)$ configurations as in Table~\ref{tab:optimal k v choices} for $t_0=\SI{5}{\pico\second}$ (left) and $t_0=\SI{0.75}{\pico\second}$ (right), and $R=\SI{13}{\nano\metre}$ (top), $R=\SI{12}{\nano\metre}$ (middle), and $R=\SI{11}{\nano\metre}$ (bottom). As pulse duration reduces, the presence of the MNP appears to make no significant difference, confirming results for other similar pulse shapes in other works \cite{Paspalakis2013ControlgEP}.}
-		\label{fig:small times small R}
-	\end{figure}
-
-	In a similar fashion, in Figures~\ref{fig:R vs t_0 heatmaps} we observe that the same trend persists across all pulse sequences under consideration, i.e., population inversion is not possible only in the case of high proximity between the SQD and the MNP, with the exception of too short pulses, in which case population inversion actually takes place. In the same spirit as above, the intuition behind this is that for too brief pulses, the MNP induced field does not interfere with the population transfer process in the SQD.
-
 	\begin{figure}[!tb]
 		\centering\hfill
 		\begin{subfigure}[t]{0.48\textwidth}
@@ -1155,6 +1153,12 @@
 		\caption{Population difference at pulse end, $w(2t_0)$ as a function of both interparticle distance, $R$, and pulse half--duration, $t_0$ for $k=2$, $v=0.35$ pulses. It is clear that, as expected, population inversion is possible so long as the MNP is not close to the SQD, as well as in very small time scales, as the MNP interference is not ``sensed'' by the SQD, confirming previous work \cite{Paspalakis2013ControlgEP}.}
 		\label{fig:heatmaps k 2 v 0.35}
 	\end{figure}
+	
+	In Figures~\ref{fig:small times small R} we observe, as in previous works \cite{Paspalakis2013ControlgEP}, that very short pulses allow for population inversion, even for very small values of $R$. Intuitively, this is plausible, since for very short pulses, the MNP cannot be ``sensed'' in time by the SQD, with any interference taking place at a greater time scale, thus not affecting population inversion. This is validated by the fact that for extremely shorter pulses, with half--duration $t_0=\SI{0.75}{\pico\second}$ population is virtually totally inversed (Figs.~\ref{fig:R 13 t0 0.75}, \ref{fig:R 12 t0 0.75}, and \ref{fig:R 11 t0 0.75}), while, even for notably longer pulses with $t_0=\SI{5}{\pico\second}$ population inversion is entirely feasible, e.g, for $R=\SI{13}{\nano\metre}$ (Fig.~\ref{fig:R 13 t0 5}).
+
+	We now proceed to further examine the relationship between the interparticle distance, $R$, and pulse half--duration, $t_0$. We start by exploring for a specific pulse with $k=2$ and $v=0.35$, how the final population difference, i.e., $w(2t_0)$, changes for various values of $R$ and $t_0$. In Figure~\ref{fig:heatmap k 2 v 0.35 R 10 20, t0 0.7 12} we present contour plots for $w(2t_0)$ as a function of both $R$ and $t_0$. As one might observe, as the MNP moves away from the SQD, population is totally inversed while for smaller values of $R$ and not so small values of $t_0$, population inversion is impossible. Also, as noted above, for really short pulses, population inversion is possible even in the realm of small values of $R$.
+
+	In a similar fashion, in Figures~\ref{fig:R vs t_0 heatmaps} we observe that the same trend persists across all pulse sequences under consideration, i.e., population inversion is not possible only in the case of high proximity between the SQD and the MNP, with the exception of too short pulses, in which case population inversion actually takes place. In the same spirit as above, the intuition behind this is that for too brief pulses, the MNP induced field does not interfere with the population transfer process in the SQD.
 
 	\begin{figure}[!tb]
 		\centering\hfill
@@ -1314,8 +1318,6 @@
 		\label{fig:some detuning values}
 	\end{figure}
 
-	Next, we explore how moving the MNP closer the SQD affects population inversion. In Figures~\ref{fig:some detuning values R 20} we present the effect of detuning in population inversion for $R=\SI{20}{\nano\metre}$ and $R=\SI{15}{\nano\metre}$ which appears to be insignificant compared to $R\to\infty$. This is expected, base on Figures~\ref{fig:R vs t_0 heatmaps}, since for values of $R$ beyond $\SI{13}{\nano\metre}$ population inversion is not affected by interparticle distance. For smaller values of $R$, e.g., $R=\SI{11}{\nano\metre}$ (Figs.~\ref{fig:some detuning values R 11}) we observe that population inversion is unattainable in all cases, regardless of the value of detuning. Also, as discussed above, we observe the same ``ordering'' pattern with respect to the configuration of the optimal pulse sequences, which, as discussed above, is induced by the direct dependence of the pulse shape to detuning.
-	
 	\begin{figure}[!tb]
 		\centering\hfill
 		\begin{subfigure}{0.48\textwidth}
@@ -1350,6 +1352,8 @@
 		\caption{Population difference for $R=\SI{20}{\nano\metre}$ and $t_0=\SI{11.5}{\pico\second}$ for various values of detuning. As expected, in the absence of any interference from the MNP induced field, larger values of detuning result to no population inversion at the end of the pulse. Compared to Figures~\ref{fig:some detuning values}, no significant difference is observed regarding population inversion at the end of the pulse.}
 		\label{fig:some detuning values R 20}
 	\end{figure}
+
+	Next, we explore how moving the MNP closer the SQD affects population inversion. In Figures~\ref{fig:some detuning values R 20} we present the effect of detuning in population inversion for $R=\SI{20}{\nano\metre}$ and $R=\SI{15}{\nano\metre}$ which appears to be insignificant compared to $R\to\infty$. This is expected, base on Figures~\ref{fig:R vs t_0 heatmaps}, since for values of $R$ beyond $\SI{13}{\nano\metre}$ population inversion is not affected by interparticle distance. For smaller values of $R$, e.g., $R=\SI{11}{\nano\metre}$ (Figs.~\ref{fig:some detuning values R 11}) we observe that population inversion is unattainable in all cases, regardless of the value of detuning. Also, as discussed above, we observe the same ``ordering'' pattern with respect to the configuration of the optimal pulse sequences, which, as discussed above, is induced by the direct dependence of the pulse shape to detuning.
 
 	\begin{figure}[!tb]
 		\centering\hfill
@@ -1421,7 +1425,7 @@
 		\label{fig:some detuning values R 11}
 	\end{figure}
 
-	We now proceed, as before, to explore the dependence of population difference at the end of the pulse, $w(2t_0)$, with respect to detuning values and $R$. We consider a single optimal pulse with $k=2$ and $v=0.35$ and observe, as shown in Figure~\ref{fig:heatmap r d k 2 v 0.35} that population inversion is possible only for larger values of interparticle distance, $R$, and lower values of detuning. Similar observations also hold for all pulse configurations considered\footnote{Relevant data are available in the \url{./scripts/python/results} directory and, in particular, in its \texttt{big\_files} subdirectory.} (Table~\ref{tab:optimal k v choices}).
+	We now proceed, as before, to explore the dependence of population difference at the end of the pulse, $w(2t_0)$, with respect to detuning values and $R$. We consider a single optimal pulse with $k=2$ and $v=0.35$ and observe, as shown in Figure~\ref{fig:heatmap r d k 2 v 0.35} that population inversion is possible only for larger values of interparticle distance, $R$, and lower values of detuning. Similar observations also hold for all pulse configurations considered (Table~\ref{tab:optimal k v choices}).
 	
 	In a similar fashion, in Figure~\ref{fig:heatmap t0 d k 2 v 0.35} we present the final population difference as a function of detuning, $\delta$, and pulse half--duration, $t_0$. As with interparticle distance, brief pulses appear to allow for more complete population inversion, even in the presence of relatively strong detuning. Similar observations hold for other values of $k$ and $v$, as presented in Table~\ref{tab:optimal k v choices}.
 	
