@@ -1,0 +1,89 @@
+latexml (LaTeXML version 0.8.7) processing ../thesis_main.tex
+(Digesting TeX thesis_main...
+(Loading /usr/share/perl5/LaTeXML/Package/TeX.pool.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/eTeX.pool.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/pdfTeX.pool.ltxml... 0.00 sec) 0.07 sec)
+(Processing content /home/bill/Documents/Studies/QCQT/Thesis/qcqt-thesis/thesis_main.tex...
+(Loading /usr/share/perl5/LaTeXML/Package/LaTeX.pool.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/textcomp.sty.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/latex-dev/base/ts1enc.dfu... 0.01 sec) 0.53 sec) 0.62 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/report.cls.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/standalone.sty.ltxml... 0.00 sec)
+(Processing content /home/bill/Documents/Studies/QCQT/Thesis/qcqt-thesis/local_definitions.tex...
+(Loading /usr/share/perl5/LaTeXML/Package/afterpage.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/amsmath.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/amsbsy.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/amsgen.sty.ltxml... 0.00 sec) 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/amstext.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/amsopn.sty.ltxml... 0.00 sec) 0.02 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/amsthm.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/amssymb.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/amsfonts.sty.ltxml... 0.00 sec) 0.01 sec)
+Warning:missing_file:atbegshi Can't find binding for package atbegshi
+	at local_definitions.tex; line 2 col 11 - line 2 col 11
+	Anticipate undefined macros or environments
+	search paths are /home/bill/Documents/Studies/QCQT/Thesis/qcqt-thesis, /home/bill/Documents/Studies/QCQT/Thesis/qcqt-thesis/_site
+	In Core::Definition::Constructor[\usepac... /usr/share/perl5/LaTeXML/Package/LaTeX.pool.ltxml; line 863
+Info:dependencies:dependencies Loading dependencies for /usr/share/texlive/texmf-dist/tex/generic/atbegshi/atbegshi.sty: infwarerr,ltxcmds,iftex
+	at local_definitions.tex; line 2 col 11 - line 2 col 11
+(Loading /usr/share/perl5/LaTeXML/Package/infwarerr.sty.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty... 0.03 sec) 0.03 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/ltxcmds.sty.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty... 0.05 sec) 0.05 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/iftex.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/bm.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/booktabs.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/cancel.sty.ltxml... 0.00 sec)
+Warning:missing_file:collcell Can't find binding for package collcell
+	at local_definitions.tex; line 2 col 11 - line 2 col 11
+	Anticipate undefined macros or environments
+	In Core::Definition::Constructor[\usepac... /usr/share/perl5/LaTeXML/Package/LaTeX.pool.ltxml; line 863
+Info:dependencies:dependencies Loading dependencies for /usr/share/texlive/texmf-dist/tex/latex/collcell/collcell.sty: array,tabularx,etoolbox
+	at local_definitions.tex; line 2 col 11 - line 2 col 11
+(Loading /usr/share/perl5/LaTeXML/Package/array.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/tabularx.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/etoolbox.sty.ltxml... 0.10 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/colortbl.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/color.sty.ltxml... 0.00 sec) 0.01 sec)
+Warning:missing_file:csvsimple-l3 Can't find binding for package csvsimple-l3
+	at local_definitions.tex; line 2 col 11 - line 2 col 11
+	Anticipate undefined macros or environments
+	In Core::Definition::Constructor[\usepac... /usr/share/perl5/LaTeXML/Package/LaTeX.pool.ltxml; line 863
+Warning:missing_file:esvect Can't find binding for package esvect
+	at local_definitions.tex; line 2 col 11 - line 2 col 11
+	Anticipate undefined macros or environments
+	In Core::Definition::Constructor[\usepac... /usr/share/perl5/LaTeXML/Package/LaTeX.pool.ltxml; line 863
+Warning:missing_file:extarrows Can't find binding for package extarrows
+	at local_definitions.tex; line 2 col 11 - line 2 col 11
+	Anticipate undefined macros or environments
+	In Core::Definition::Constructor[\usepac... /usr/share/perl5/LaTeXML/Package/LaTeX.pool.ltxml; line 863
+(Loading /usr/share/perl5/LaTeXML/Package/intcalc.sty.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty... 0.03 sec) 0.03 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/listings.sty.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg... 0.01 sec) 0.05 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/longtable.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/makecell.sty.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/latex/makecell/makecell.sty... 0.04 sec) 0.04 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/mathtools.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/keyval.sty.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/latex-dev/graphics/keyval.sty... 0.01 sec) 0.01 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/calc.sty.ltxml... 0.00 sec) 0.02 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/parskip.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/pdflscape.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/lscape.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/ifpdf.sty.ltxml... 0.00 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/ifxetex.sty.ltxml... 0.00 sec) 0.01 sec)
+(Loading /usr/share/perl5/LaTeXML/Package/siunitx.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/expl3.sty.ltxml...
+(Loading /usr/share/perl5/LaTeXML/Package/expl3.pool.ltxml...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.ltx...
+(Processing definitions /usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3-code.tex...
+Package: expl3
+2023-01-16 L3 programming layer (code)
+(Loading /usr/share/perl5/LaTeXML/Package/etex.sty.ltxml... 0.00 sec)
+Fatal:interrupt:interrupted LaTeXML was interrupted
+	at expl3-code.tex; line 32041 col 7 - line 32041 col 7
+	INT
+	In Mouth[/usr/share/texlive/texmf-dist/t... /usr/share/texlive/texmf-dist/tex/generic/unicode-data/UnicodeData.txt; from line 25532 col 40 to line 25532 col 40
+	 <= Core::Definition::Primitive[\read Num... <= Core::Stomach[@0x5596fd66b810] <= Core::Gullet[@0x5596fd66b948] <= Core::Definition::Expandable[\input T... <= Core::Gullet[@0x5596fd66b948] <= Core::Definition::Constructor[\usepac... <= Core::Stomach[@0x5596fd66b810]
+Conversion failed 5 warnings; 1 fatal error; 5 missing files[collcell.sty, atbegshi.sty, extarrows.sty, esvect.sty, csvsimple-l3.sty] (See /home/bill/Documents/Studies/QCQT/Thesis/qcqt-thesis/_site/thesis_main.latexml.log) (reqd. 7m 45.15s)
