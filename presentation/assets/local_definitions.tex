@@ -5,9 +5,11 @@
 \usepackage[sortcites, backend=biber, sorting=none]{biblatex}
 \addbibresource{../references.bib}
 
+\usepackage{kmath,kerkis} % The order of the packages matters; kmath changes the default text font
 \usepackage[T1]{fontenc}
-\usepackage{cmbright}
-%\usepackage{libertinust1math}
+
+%\usepackage[T1]{fontenc}
+%\usepackage{cmbright}
 
 \usetikzlibrary{calc}
 \usetikzlibrary{positioning}
@@ -30,7 +32,24 @@
 % RM to SF
 \renewcommand{\rm}{\sf}
 
+\let\Re\relax
+\let\Im\relax
+
+% Math operators
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Re}{Re}
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\Ei}{Ei}
+\DeclareMathOperator{\Cyc}{Cyc}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\sign}{sign}
+
 % Symbols
+\newcommand{\cc}{{\rm c.c.}}
 \newcommand{\esqd}{E_{\rm SQD}}
 \newcommand{\psqd}{P_{\rm SQD}}
 \newcommand{\epseffs}{\ensuremath{\varepsilon_{{\rm eff}S}}}

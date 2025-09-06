@@ -20,7 +20,7 @@
 %\usepackage{libertinus}
 %\usepackage{libertinust1math}
 
-\title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot -- Metal Nanoparticle Structure Using Specifically Designed ``on-off'' Pulses}
+\title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot - Metal Nanoparticle Structure Using Specifically Designed ``on-off'' Pulses}
 
 \author{V. Markos\\{\tiny Supervisors: E. Paspalakis, D. Stefanatos}}
 \institute{Demokritus University of Thrace, National Centre for Scientific Research ``Demokritos''}
@@ -30,13 +30,13 @@
 	
 	\maketitle
 
-	\section{Motivation \& Preliminaries}	
+	\section{Motivation: The SQD-MNP System}	
 	
 	\begin{frame}{Motivation}
 		\begin{figure}
 			\centering
 			\include{assets/sqd_mnp.tex}%
-			\caption{SQD--MNP system. Notation and layout as in \cite{Stefanatos2022EfficientEG}.}
+			\caption{The SQD-MNP system, frequently used in quantum computing and, in particular, qubit design. Notation and layout as in \cite{Stefanatos2022EfficientEG}.}
 		\end{figure}
 	\end{frame}
 
@@ -47,11 +47,11 @@
 		\item $\epsenv$ is the environment dielectric constant, $\varepsilon_m(\omega)$ is the dielectric constant of the MNP and $\varepsilon_S$ that of the SQD.
 	}
 
-	\begin{frame}[allowframebreaks]{System Dynamics}
+	\begin{frame}[allowframebreaks]{SQD-MNP Interference}
 		\begin{itemize}
-			\item The SQD--MNP system Hamiltonian reads:
+			\item The SQD-MNP system Hamiltonian reads:
 			\[H=\hbar\omega_0\ket{1}\bra{1}-\mu\esqd\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}.\]
-			\item $\esqd$ captures the total field sensed by the SQD in the presence of the MNP.
+			\item $\esqd$ captures the total field sensed by the SQD in the presence of the MNP, while $\mu$ is the corresponding dipole moment.
 			\item Assuming that the SQD acts as a dipole, we can approximate $\esqd$ by:
 			\[\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}},\]
 			where $\pmnp$ is the polarization of the MNP.
@@ -59,15 +59,93 @@
 			\[\pmnp=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^-e^{i(\omega t+\phi(t))}}.\]
 			\item Then, we substitute:
 			\[\pmnp=\mu(\sigma_{01}+\sigma_{10}),\]
-			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off--diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation) \cite{Stefanatos2022EfficientEG}.
+			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off-diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation) \cite{Stefanatos2022EfficientEG}.
 			\item This yields:
-			\[\esqd=\]
+			\[\esqd(t)=\frac{\hbar}{\mu}\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\cc\]
+			\item In the above, $\Omega_0$ is the complex Rabi frequency amplitude, while $G_1$ captures first order (dipole) interference:
+			\[\Omega_0=\frac{\mu E_0}{\hbar\epseffs}\pn{1+\frac{s_a\gamma a^3}{R^3}}\quad G_1=\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma \alpha^3\mu^2}{\hbar\epseffs^2 R^6}.\]
 		\end{itemize}
 	\end{frame}
 
-	\section{Modified Roland--Cerf Protocol}
+	\begin{frame}{Higher Order Interference}
+		\begin{itemize}
+			\item The SQD-MNP interference can be approximated at various levels of accuracy by taking into account not only dipole interference, but also quadrupole, octapole and higher order interference.
+			\item Taking into account all such orders results to the following expression for the interference coefficient, $G$ \cite{Yariv1989QuantumE, Mie1908BeitrageOM}:
+			\[G=\sum_{k=1}^\infty\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_k\alpha^{2k+1}\mu^2}{\hbar\epseffs^2 R^{2k+4}}.\]
+			\item A truncated version of this, taking into account terms up to order $N$, $G_N$, useful for numerical computations, reads:
+			\[G_N=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_k\alpha^{2k+1}\mu^2}{\hbar\epseffs^2 R^{2k+4}}.\]
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{System Dynamics Without Decays}
+		Using the von Neumann equation, temporarily ignoring any decays:
+		\begin{equation*}
+			i\hbar\dot{\rho}=\qn{H,\rho},
+		\end{equation*}
+		system dynamics read:
+		\begin{align}
+			i\hbar\dot{\rho}_{00}&=-\mu\esqd(\rho_{00}-\rho_{11}),\\
+			i\hbar\dot{\rho}_{01}&=-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11}),\\
+			i\hbar\dot{\rho}_{10}&=\hbar\omega_0\rho_{10}-\mu\esqd(\rho_{00}-\rho_{11}),\\
+			i\hbar\dot{\rho}_{11}&=\mu\esqd(\rho_{00}-\rho_{11}).
+		\end{align}
+	\end{frame}
+
+	\begin{frame}{Rotating Wave Approximation (RWA)}
+		Introducing the slowly varying elements:
+		\[\sigma_{00}=\rho_{00},\quad\sigma_{01}=e^{-i(\omega t+\phi(t))}\rho_{01},\quad\sigma_{10}=e^{i(\omega t+\phi(t))}\rho_{10},\quad\sigma_{11}=\rho_{11},\]
+		we move to the corresponding RWA approximation of system dynamics:
+		\begin{align}
+			i\hbar\dot{\sigma}_{00}&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\\
+			i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
+			i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
+			i\hbar\dot{\sigma}_{11}&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},
+		\end{align}
+		where $\delta=\omega-\omega_0$ is the detuning between the external field and the SQD.
+	\end{frame}
+
+	\begin{frame}{Simplified Dynamics}
+		\begin{itemize}
+			\item Under the RWA, we can make the following simplifications, omitting rapidly oscillating terms \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG, Artuso2010StronglyCQ}:
+			\begin{align}
+				\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}&\approx\frac{\Omega(t)}{2}+G_N\sigma_{10}(t),\\
+				\frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}&\approx\frac{\Omega^*(t)}{2}+G_N^*\sigma_{01}(t).
+			\end{align}
+			\item Then, SQD-MNP dynamics omitting any decays are simplified to:
+			\begin{align}
+				i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10},\\
+				i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}},\\
+				i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}},\\
+				i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}.
+			\end{align}
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Introducing Decays}
+		\begin{itemize}
+			\item Let $T_1$ and $T_2$ denote the spontaneous emission and dephasing times, respectively.
+			\item Introducing those two forms of decay, the system equations under the RWA read:
+			\begin{align}
+				i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10}+\frac{i}{T_1}\sigma_{11},\label{eq:sigma 00}\\
+				i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{01},\label{eq:sigma 01}\\
+				i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{10},\label{eq:sigma 10}\\
+				i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}-\frac{i}{T_1}\sigma_{11}.\label{eq:sigma 11}
+			\end{align}
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Compact Representation of System Dynamics}
+		Subtracting Eqs.~\eqref{eq:sigma 00} and \eqref{eq:sigma 11}, letting $w:=\sigma_{00}-\sigma_{11}$ and $\sigma:=\sigma_{10}$, we obtain the following more compact version for the SQD-MNP dynamics:
+		\begin{align}
+			\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4i\Im(G_N)\sigma^*(t)\sigma(t)+\frac{1-w(t)}{T_1},\\
+			\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t)+iG_N\sigma(t)w(t).
+		\end{align}
+		Note that we have dropped Eq.~\eqref{eq:sigma 01}, as it is just the complex conjugate of Eq.~\eqref{eq:sigma 10}, which we have kept in the above.
+	\end{frame}
+
+	\section{Modified Roland-Cerf Protocol}
 	
-	\begin{frame}{Roland--Cerf Protocol}
+	\begin{frame}{Roland-Cerf Protocol}
 		
 	\end{frame}
 

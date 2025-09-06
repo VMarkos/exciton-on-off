@@ -1,52 +1,52 @@
-\contentsline {chapter}{\numberline {1}Introduction}{2}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Motivation}{2}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Research Goals}{2}{section.1.2}%
-\contentsline {paragraph}{Extensibility.}{2}{section*.2}%
-\contentsline {paragraph}{Applicability.}{3}{section*.3}%
-\contentsline {paragraph}{Fine Tuning.}{3}{section*.4}%
-\contentsline {chapter}{\numberline {2}Literature Review}{4}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Quantum Control}{4}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Coherence Maximization}{4}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Constructing High--Fidelity Quantum Gates}{5}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Initializing Qubits}{6}{subsection.2.1.3}%
-\contentsline {section}{\numberline {2.2}Exciton--Plasmon Nano--hybrids}{6}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Quantum Dots}{6}{subsection.2.2.1}%
-\contentsline {subsubsection}{Definition}{6}{section*.5}%
-\contentsline {subsubsection}{Interaction With Light}{7}{section*.6}%
-\contentsline {subsubsection}{Rabi Oscillations}{8}{section*.7}%
-\contentsline {subsection}{\numberline {2.2.2}The Denstity Matrix}{9}{subsection.2.2.2}%
-\contentsline {subsubsection}{Definition}{9}{section*.8}%
-\contentsline {subsubsection}{The Lindblad Equation}{10}{section*.9}%
-\contentsline {section}{\numberline {2.3}Optimal Control Theory}{10}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Optimal Control}{11}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Pontryagin's Maximum Principle}{12}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}Application on a Two-State System}{13}{subsection.2.3.3}%
-\contentsline {chapter}{\numberline {3}Modified Roland--Cerf Protocol}{17}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{17}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{22}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{22}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{23}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{27}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{35}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{43}{subsection.3.2.5}%
-\contentsline {section}{\numberline {3.3}Summary}{45}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{49}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{49}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{57}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{57}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{60}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{64}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{67}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{67}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{71}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{75}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Summary}{76}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Conclusions}{80}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Discussion}{80}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Future Work}{80}{section.5.2}%
-\contentsline {paragraph}{Experimental Implementation.}{80}{section*.36}%
-\contentsline {paragraph}{Additional Complexity.}{81}{section*.37}%
-\contentsline {paragraph}{Applications to Quantum Computing.}{81}{section*.38}%
-\contentsline {paragraph}{Further Exploration and Analysis.}{81}{section*.39}%
-\contentsline {chapter}{Appendix}{84}{section*.41}%
-\contentsline {chapter}{\numberline {A}Mathematical Results}{85}{appendix.a.A}%
+\contentsline {chapter}{\numberline {1}Introduction}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation}{5}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Research Goals}{5}{section.1.2}%
+\contentsline {paragraph}{Extensibility.}{5}{section*.4}%
+\contentsline {paragraph}{Applicability.}{6}{section*.5}%
+\contentsline {paragraph}{Fine Tuning.}{6}{section*.6}%
+\contentsline {chapter}{\numberline {2}Literature Review}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Quantum Control}{7}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Coherence Maximization}{7}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Constructing High--Fidelity Quantum Gates}{8}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Initializing Qubits}{9}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Exciton--Plasmon Nano--hybrids}{9}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Quantum Dots}{9}{subsection.2.2.1}%
+\contentsline {subsubsection}{Definition}{9}{section*.7}%
+\contentsline {subsubsection}{Interaction With Light}{10}{section*.8}%
+\contentsline {subsubsection}{Rabi Oscillations}{11}{section*.9}%
+\contentsline {subsection}{\numberline {2.2.2}The Denstity Matrix}{12}{subsection.2.2.2}%
+\contentsline {subsubsection}{Definition}{12}{section*.10}%
+\contentsline {subsubsection}{The Lindblad Equation}{13}{section*.11}%
+\contentsline {section}{\numberline {2.3}Optimal Control Theory}{13}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Optimal Control}{14}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Pontryagin's Maximum Principle}{15}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Application on a Two-State System}{16}{subsection.2.3.3}%
+\contentsline {chapter}{\numberline {3}Modified Roland--Cerf Protocol}{20}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Roland--Cerf Protocol For A Two--Level System With Detuning Control}{20}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Modified Roland--Cerf Protocol For A Two--Level System With Detuning Control}{25}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Formalization As An Optimal Control Problem}{25}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Shape Of The Optimal Control}{26}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Computing $u$}{30}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Full Determination Of The Timing Parameters}{38}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Example Arithmetic Solutions Of The Timing Parameters}{46}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Summary}{48}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Application On The SQD--MNP System}{52}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Derivation Of System Dynamics}{52}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Derivation Of Optimal Timings For The SQD--MNP System}{60}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Introducing A Complex Rabi Frequency}{60}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Optimality Condition}{63}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Full Determination Of Optimal Timings}{67}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{70}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{70}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{74}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{76}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Summary}{79}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusions}{83}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Discussion}{83}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Future Work}{83}{section.5.2}%
+\contentsline {paragraph}{Experimental Implementation.}{83}{section*.38}%
+\contentsline {paragraph}{Additional Complexity.}{84}{section*.39}%
+\contentsline {paragraph}{Applications to Quantum Computing.}{84}{section*.40}%
+\contentsline {paragraph}{Further Exploration and Analysis.}{84}{section*.41}%
+\contentsline {chapter}{Appendix}{87}{section*.43}%
+\contentsline {chapter}{\numberline {A}Mathematical Results}{88}{appendix.a.A}%

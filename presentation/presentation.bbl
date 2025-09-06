@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 3.3 $
+% $ biblatex bbl format version 3.2 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -18,8 +18,8 @@
 
 
 \refsection{0}
-  \datalist[entry]{none/global//global/global/global}
-    \entry{Stefanatos2022EfficientEG}{article}{}{}
+  \datalist[entry]{none/global//global/global}
+    \entry{Stefanatos2022EfficientEG}{article}{}
       \name{author}{4}{}{%
         {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
            family={Stefanatos},
@@ -47,12 +47,10 @@
       }
       \strng{namehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{fullhash}{014981b8f466d5eb996f9acd41a45a8f}
-      \strng{fullhashraw}{014981b8f466d5eb996f9acd41a45a8f}
       \strng{bibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{authorbibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{authornamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{authorfullhash}{014981b8f466d5eb996f9acd41a45a8f}
-      \strng{authorfullhashraw}{014981b8f466d5eb996f9acd41a45a8f}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -75,7 +73,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevA.105.052604
       \endverb
     \endentry
-    \entry{Artuso2010StronglyCQ}{article}{}{}
+    \entry{Artuso2010StronglyCQ}{article}{}
       \name{author}{2}{}{%
         {{hash=425414da88566da13d342ede43214821}{%
            family={Artuso},
@@ -93,12 +91,10 @@
       }
       \strng{namehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{fullhash}{434535ee0ce69f9d964184fee1facda1}
-      \strng{fullhashraw}{434535ee0ce69f9d964184fee1facda1}
       \strng{bibnamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authorbibnamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authornamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authorfullhash}{434535ee0ce69f9d964184fee1facda1}
-      \strng{authorfullhashraw}{434535ee0ce69f9d964184fee1facda1}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
@@ -121,7 +117,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevB.82.195419
       \endverb
     \endentry
-    \entry{Landau1984ElectrodynamicsCM}{book}{}{}
+    \entry{Landau1984ElectrodynamicsCM}{book}{}
       \name{author}{2}{}{%
         {{hash=146d6eac512d0f65e90b3c4eb74f42ff}{%
            family={Landau},
@@ -146,12 +142,10 @@
       }
       \strng{namehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{fullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
-      \strng{fullhashraw}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{bibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authorbibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authornamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authorfullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
-      \strng{authorfullhashraw}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
@@ -159,6 +153,121 @@
       \field{isbn}{0-08-030276-9}
       \field{title}{Electrodynamics of Continuous Media}
       \field{year}{1984}
+    \endentry
+    \entry{Yariv1989QuantumE}{book}{}
+      \name{author}{1}{}{%
+        {{hash=d7cc0459b3132aec399f41b1d24c2233}{%
+           family={Yariv},
+           familyi={Y\bibinitperiod},
+           given={Amnon},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {United States of America}%
+      }
+      \list{publisher}{1}{%
+        {John Wiley \& Sons}%
+      }
+      \strng{namehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{fullhash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{bibnamehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{authorbibnamehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{authornamehash}{d7cc0459b3132aec399f41b1d24c2233}
+      \strng{authorfullhash}{d7cc0459b3132aec399f41b1d24c2233}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0-471-60997-8}
+      \field{title}{Quantum Electronics}
+      \field{year}{1989}
+    \endentry
+    \entry{Mie1908BeitrageOM}{article}{}
+      \name{author}{1}{}{%
+        {{hash=b5310cb5412246667c33681823ca1036}{%
+           family={Mie},
+           familyi={M\bibinitperiod},
+           given={Gustav},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{b5310cb5412246667c33681823ca1036}
+      \strng{fullhash}{b5310cb5412246667c33681823ca1036}
+      \strng{bibnamehash}{b5310cb5412246667c33681823ca1036}
+      \strng{authorbibnamehash}{b5310cb5412246667c33681823ca1036}
+      \strng{authornamehash}{b5310cb5412246667c33681823ca1036}
+      \strng{authorfullhash}{b5310cb5412246667c33681823ca1036}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Annalen der Physik}
+      \field{number}{3}
+      \field{title}{Beiträge zur Optik trüber Medien, speziell kolloidaler Metallösungen}
+      \field{volume}{330}
+      \field{year}{1908}
+      \field{pages}{377\bibrangedash 445}
+      \range{pages}{69}
+      \verb{doi}
+      \verb https://doi.org/10.1002/andp.19083300302
+      \endverb
+      \verb{eprint}
+      \verb https://onlinelibrary.wiley.com/doi/pdf/10.1002/andp.19083300302
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19083300302
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19083300302
+      \endverb
+    \endentry
+    \entry{Paspalakis2013ControlgEP}{article}{}
+      \name{author}{3}{}{%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+        {{hash=571ef34776366390ab8b0a6d0486d4c9}{%
+           family={Evangelou},
+           familyi={E\bibinitperiod},
+           given={Sofia},
+           giveni={S\bibinitperiod}}}%
+        {{hash=ccbcaf4453a24f68c9ae006fe778f854}{%
+           family={Terzis},
+           familyi={T\bibinitperiod},
+           given={Andreas\bibnamedelima F.},
+           giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{fullhash}{802a779b7dae774ad476f42086b1a770}
+      \strng{bibnamehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{authorbibnamehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{authornamehash}{802a779b7dae774ad476f42086b1a770}
+      \strng{authorfullhash}{802a779b7dae774ad476f42086b1a770}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{23}
+      \field{journaltitle}{Phys. Rev. B}
+      \field{month}{6}
+      \field{title}{Control of excitonic population inversion in a coupled semiconductor quantum dot--metal nanoparticle system}
+      \field{volume}{87}
+      \field{year}{2013}
+      \field{pages}{235302}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.87.235302
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.87.235302
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.87.235302
+      \endverb
     \endentry
   \enddatalist
 \endrefsection

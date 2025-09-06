@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 3.3 $
+% $ biblatex bbl format version 3.2 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -18,8 +18,8 @@
 
 
 \refsection{0}
-  \datalist[entry]{none/global//global/global/global}
-    \entry{Stefanatos2019ResonantSA}{article}{}{}
+  \datalist[entry]{none/global//global/global}
+    \entry{Stefanatos2019ResonantSA}{article}{}
       \name{author}{2}{}{%
         {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
            family={Stefanatos},
@@ -37,12 +37,10 @@
       }
       \strng{namehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{fullhash}{15055f5bd73f658f5bb906b16bcf903e}
-      \strng{fullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{bibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorbibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authornamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
-      \strng{authorfullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \field{extraname}{1}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
@@ -66,7 +64,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevA.100.012111
       \endverb
     \endentry
-    \entry{Stefanatos2019SpeedingUA}{article}{}{}
+    \entry{Stefanatos2019SpeedingUA}{article}{}
       \name{author}{2}{}{%
         {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
            family={Stefanatos},
@@ -81,12 +79,10 @@
       }
       \strng{namehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{fullhash}{15055f5bd73f658f5bb906b16bcf903e}
-      \strng{fullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{bibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorbibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authornamehash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
-      \strng{authorfullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \field{extraname}{2}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
@@ -103,7 +99,7 @@
       \verb https://api.semanticscholar.org/CorpusID:195767180
       \endverb
     \endentry
-    \entry{Stefanatos2022EfficientEG}{article}{}{}
+    \entry{Stefanatos2022EfficientEG}{article}{}
       \name{author}{4}{}{%
         {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
            family={Stefanatos},
@@ -131,12 +127,10 @@
       }
       \strng{namehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{fullhash}{014981b8f466d5eb996f9acd41a45a8f}
-      \strng{fullhashraw}{014981b8f466d5eb996f9acd41a45a8f}
       \strng{bibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{authorbibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{authornamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
       \strng{authorfullhash}{014981b8f466d5eb996f9acd41a45a8f}
-      \strng{authorfullhashraw}{014981b8f466d5eb996f9acd41a45a8f}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
@@ -159,7 +153,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevA.105.052604
       \endverb
     \endentry
-    \entry{Paspalakis2013ControlgEP}{article}{}{}
+    \entry{Paspalakis2013ControlgEP}{article}{}
       \name{author}{3}{}{%
         {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
            family={Paspalakis},
@@ -182,12 +176,10 @@
       }
       \strng{namehash}{802a779b7dae774ad476f42086b1a770}
       \strng{fullhash}{802a779b7dae774ad476f42086b1a770}
-      \strng{fullhashraw}{802a779b7dae774ad476f42086b1a770}
       \strng{bibnamehash}{802a779b7dae774ad476f42086b1a770}
       \strng{authorbibnamehash}{802a779b7dae774ad476f42086b1a770}
       \strng{authornamehash}{802a779b7dae774ad476f42086b1a770}
       \strng{authorfullhash}{802a779b7dae774ad476f42086b1a770}
-      \strng{authorfullhashraw}{802a779b7dae774ad476f42086b1a770}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
@@ -210,7 +202,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevB.87.235302
       \endverb
     \endentry
-    \entry{bacon2003decoherencecontrolsymmetryquantum}{misc}{}{}
+    \entry{bacon2003decoherencecontrolsymmetryquantum}{misc}{}
       \name{author}{1}{}{%
         {{hash=94b037259382595141231092b0af16da}{%
            family={Bacon},
@@ -220,12 +212,10 @@
       }
       \strng{namehash}{94b037259382595141231092b0af16da}
       \strng{fullhash}{94b037259382595141231092b0af16da}
-      \strng{fullhashraw}{94b037259382595141231092b0af16da}
       \strng{bibnamehash}{94b037259382595141231092b0af16da}
       \strng{authorbibnamehash}{94b037259382595141231092b0af16da}
       \strng{authornamehash}{94b037259382595141231092b0af16da}
       \strng{authorfullhash}{94b037259382595141231092b0af16da}
-      \strng{authorfullhashraw}{94b037259382595141231092b0af16da}
       \field{sortinit}{6}
       \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
@@ -244,7 +234,7 @@
       \verb https://arxiv.org/abs/quant-ph/0305025
       \endverb
     \endentry
-    \entry{DAlessandro:1251242}{book}{}{}
+    \entry{DAlessandro:1251242}{book}{}
       \name{author}{1}{}{%
         {{hash=3674d23c39e2038c2ce5890b32012c7f}{%
            family={D'Alessandro},
@@ -260,12 +250,10 @@
       }
       \strng{namehash}{3674d23c39e2038c2ce5890b32012c7f}
       \strng{fullhash}{3674d23c39e2038c2ce5890b32012c7f}
-      \strng{fullhashraw}{3674d23c39e2038c2ce5890b32012c7f}
       \strng{bibnamehash}{3674d23c39e2038c2ce5890b32012c7f}
       \strng{authorbibnamehash}{3674d23c39e2038c2ce5890b32012c7f}
       \strng{authornamehash}{3674d23c39e2038c2ce5890b32012c7f}
       \strng{authorfullhash}{3674d23c39e2038c2ce5890b32012c7f}
-      \strng{authorfullhashraw}{3674d23c39e2038c2ce5890b32012c7f}
       \field{sortinit}{9}
       \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
@@ -280,7 +268,7 @@
       \verb https://cds.cern.ch/record/1251242
       \endverb
     \endentry
-    \entry{jazaeri2019ReviewQC}{inproceedings}{}{}
+    \entry{jazaeri2019ReviewQC}{inproceedings}{}
       \name{author}{4}{}{%
         {{hash=2211b577f306f32b381f3ab5624b0156}{%
            family={Jazaeri},
@@ -305,12 +293,10 @@
       }
       \strng{namehash}{302e1fcdd4747973dd65af11e685885f}
       \strng{fullhash}{6a296347f70adead80cdd4fc97968a46}
-      \strng{fullhashraw}{6a296347f70adead80cdd4fc97968a46}
       \strng{bibnamehash}{302e1fcdd4747973dd65af11e685885f}
       \strng{authorbibnamehash}{302e1fcdd4747973dd65af11e685885f}
       \strng{authornamehash}{302e1fcdd4747973dd65af11e685885f}
       \strng{authorfullhash}{6a296347f70adead80cdd4fc97968a46}
-      \strng{authorfullhashraw}{6a296347f70adead80cdd4fc97968a46}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -325,7 +311,7 @@
       \endverb
       \keyw{Qubit;Logic gates;Quantum mechanics;Cryogenics;MOSFET;Quantum computing;qubits;cryogenic electronics;cryo-CMOS;MOSFET.}
     \endentry
-    \entry{davis2006review}{inproceedings}{}{}
+    \entry{davis2006review}{inproceedings}{}
       \name{author}{7}{}{%
         {{hash=81d9ceb86418277b3c07f0e74cc76a93}{%
            family={Davis},
@@ -368,12 +354,10 @@
       }
       \strng{namehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
       \strng{fullhash}{cb15b5b74d899062e53bb4d1aebb1924}
-      \strng{fullhashraw}{cb15b5b74d899062e53bb4d1aebb1924}
       \strng{bibnamehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
       \strng{authorbibnamehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
       \strng{authornamehash}{b30e1c519cba3edcb40f7ad9c514c0c2}
       \strng{authorfullhash}{cb15b5b74d899062e53bb4d1aebb1924}
-      \strng{authorfullhashraw}{cb15b5b74d899062e53bb4d1aebb1924}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -386,7 +370,7 @@
       \field{pages}{1390\bibrangedash 1401}
       \range{pages}{12}
     \endentry
-    \entry{cooper2021additively}{article}{}{}
+    \entry{cooper2021additively}{article}{}
       \true{moreauthor}
       \true{morelabelname}
       \name{author}{10}{}{%
@@ -446,12 +430,10 @@
       }
       \strng{namehash}{e9dfd510f39c6df9d9e731a16346e73d}
       \strng{fullhash}{db0ac467aac75c9469deb9695a972626}
-      \strng{fullhashraw}{db0ac467aac75c9469deb9695a972626}
       \strng{bibnamehash}{e9dfd510f39c6df9d9e731a16346e73d}
       \strng{authorbibnamehash}{e9dfd510f39c6df9d9e731a16346e73d}
       \strng{authornamehash}{e9dfd510f39c6df9d9e731a16346e73d}
       \strng{authorfullhash}{db0ac467aac75c9469deb9695a972626}
-      \strng{authorfullhashraw}{db0ac467aac75c9469deb9695a972626}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -463,7 +445,7 @@
       \field{pages}{101898}
       \range{pages}{1}
     \endentry
-    \entry{chiggiato2020outgassing}{article}{}{}
+    \entry{chiggiato2020outgassing}{article}{}
       \name{author}{1}{}{%
         {{hash=7b3ffdfb03874e2b9da31304968ef228}{%
            family={Chiggiato},
@@ -473,12 +455,10 @@
       }
       \strng{namehash}{7b3ffdfb03874e2b9da31304968ef228}
       \strng{fullhash}{7b3ffdfb03874e2b9da31304968ef228}
-      \strng{fullhashraw}{7b3ffdfb03874e2b9da31304968ef228}
       \strng{bibnamehash}{7b3ffdfb03874e2b9da31304968ef228}
       \strng{authorbibnamehash}{7b3ffdfb03874e2b9da31304968ef228}
       \strng{authornamehash}{7b3ffdfb03874e2b9da31304968ef228}
       \strng{authorfullhash}{7b3ffdfb03874e2b9da31304968ef228}
-      \strng{authorfullhashraw}{7b3ffdfb03874e2b9da31304968ef228}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -487,7 +467,7 @@
       \field{title}{Outgassing properties of vacuum materials for particle accelerators}
       \field{year}{2020}
     \endentry
-    \entry{gill2022quantum}{article}{}{}
+    \entry{gill2022quantum}{article}{}
       \name{author}{7}{}{%
         {{hash=92dec359375c7439237c384d8cec2240}{%
            family={Gill},
@@ -530,12 +510,10 @@
       }
       \strng{namehash}{37edad9c3b711131f3715fccd0f74ae4}
       \strng{fullhash}{5254a3ed118d8f1197ef8c125b37b982}
-      \strng{fullhashraw}{5254a3ed118d8f1197ef8c125b37b982}
       \strng{bibnamehash}{37edad9c3b711131f3715fccd0f74ae4}
       \strng{authorbibnamehash}{37edad9c3b711131f3715fccd0f74ae4}
       \strng{authornamehash}{37edad9c3b711131f3715fccd0f74ae4}
       \strng{authorfullhash}{5254a3ed118d8f1197ef8c125b37b982}
-      \strng{authorfullhashraw}{5254a3ed118d8f1197ef8c125b37b982}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -548,7 +526,7 @@
       \field{pages}{66\bibrangedash 114}
       \range{pages}{49}
     \endentry
-    \entry{roffe2019quantum}{article}{}{}
+    \entry{roffe2019quantum}{article}{}
       \name{author}{1}{}{%
         {{hash=221ffd441612b230ede4aafcb78fe79e}{%
            family={Roffe},
@@ -561,12 +539,10 @@
       }
       \strng{namehash}{221ffd441612b230ede4aafcb78fe79e}
       \strng{fullhash}{221ffd441612b230ede4aafcb78fe79e}
-      \strng{fullhashraw}{221ffd441612b230ede4aafcb78fe79e}
       \strng{bibnamehash}{221ffd441612b230ede4aafcb78fe79e}
       \strng{authorbibnamehash}{221ffd441612b230ede4aafcb78fe79e}
       \strng{authornamehash}{221ffd441612b230ede4aafcb78fe79e}
       \strng{authorfullhash}{221ffd441612b230ede4aafcb78fe79e}
-      \strng{authorfullhashraw}{221ffd441612b230ede4aafcb78fe79e}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -579,7 +555,7 @@
       \field{pages}{226\bibrangedash 245}
       \range{pages}{20}
     \endentry
-    \entry{goswami2003optical}{article}{}{}
+    \entry{goswami2003optical}{article}{}
       \name{author}{1}{}{%
         {{hash=3cc1d359db855941b0e9a6f2d5c5897c}{%
            family={Goswami},
@@ -592,12 +568,10 @@
       }
       \strng{namehash}{3cc1d359db855941b0e9a6f2d5c5897c}
       \strng{fullhash}{3cc1d359db855941b0e9a6f2d5c5897c}
-      \strng{fullhashraw}{3cc1d359db855941b0e9a6f2d5c5897c}
       \strng{bibnamehash}{3cc1d359db855941b0e9a6f2d5c5897c}
       \strng{authorbibnamehash}{3cc1d359db855941b0e9a6f2d5c5897c}
       \strng{authornamehash}{3cc1d359db855941b0e9a6f2d5c5897c}
       \strng{authorfullhash}{3cc1d359db855941b0e9a6f2d5c5897c}
-      \strng{authorfullhashraw}{3cc1d359db855941b0e9a6f2d5c5897c}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -610,7 +584,7 @@
       \field{pages}{385\bibrangedash 481}
       \range{pages}{97}
     \endentry
-    \entry{dong2010quantum}{article}{}{}
+    \entry{dong2010quantum}{article}{}
       \name{author}{2}{}{%
         {{hash=0b23bb5479124ea4e94c4932b9bbd106}{%
            family={Dong},
@@ -628,12 +602,10 @@
       }
       \strng{namehash}{a9bba6d9f7cdde26895b977ce19b2d48}
       \strng{fullhash}{a9bba6d9f7cdde26895b977ce19b2d48}
-      \strng{fullhashraw}{a9bba6d9f7cdde26895b977ce19b2d48}
       \strng{bibnamehash}{a9bba6d9f7cdde26895b977ce19b2d48}
       \strng{authorbibnamehash}{a9bba6d9f7cdde26895b977ce19b2d48}
       \strng{authornamehash}{a9bba6d9f7cdde26895b977ce19b2d48}
       \strng{authorfullhash}{a9bba6d9f7cdde26895b977ce19b2d48}
-      \strng{authorfullhashraw}{a9bba6d9f7cdde26895b977ce19b2d48}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -646,7 +618,7 @@
       \field{pages}{2651\bibrangedash 2671}
       \range{pages}{21}
     \endentry
-    \entry{roloff2009optimal}{article}{}{}
+    \entry{roloff2009optimal}{article}{}
       \name{author}{3}{}{%
         {{hash=8dda7be271c9b02fb332081e1d1f6cae}{%
            family={Roloff},
@@ -669,12 +641,10 @@
       }
       \strng{namehash}{c1194515380d9b093a733fdb314e4d57}
       \strng{fullhash}{c1194515380d9b093a733fdb314e4d57}
-      \strng{fullhashraw}{c1194515380d9b093a733fdb314e4d57}
       \strng{bibnamehash}{c1194515380d9b093a733fdb314e4d57}
       \strng{authorbibnamehash}{c1194515380d9b093a733fdb314e4d57}
       \strng{authornamehash}{c1194515380d9b093a733fdb314e4d57}
       \strng{authorfullhash}{c1194515380d9b093a733fdb314e4d57}
-      \strng{authorfullhashraw}{c1194515380d9b093a733fdb314e4d57}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -687,7 +657,7 @@
       \field{pages}{1837\bibrangedash 1863}
       \range{pages}{27}
     \endentry
-    \entry{malossi2013quantum}{article}{}{}
+    \entry{malossi2013quantum}{article}{}
       \name{author}{7}{}{%
         {{hash=a4d17616b5d4aac952a22134f7264262}{%
            family={Malossi},
@@ -730,12 +700,10 @@
       }
       \strng{namehash}{6173adb17f19f0a987b89ef1652fbe5e}
       \strng{fullhash}{89bd353f926a95746c43a53bd93156b2}
-      \strng{fullhashraw}{89bd353f926a95746c43a53bd93156b2}
       \strng{bibnamehash}{6173adb17f19f0a987b89ef1652fbe5e}
       \strng{authorbibnamehash}{6173adb17f19f0a987b89ef1652fbe5e}
       \strng{authornamehash}{6173adb17f19f0a987b89ef1652fbe5e}
       \strng{authorfullhash}{89bd353f926a95746c43a53bd93156b2}
-      \strng{authorfullhashraw}{89bd353f926a95746c43a53bd93156b2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -748,7 +716,7 @@
       \field{pages}{012116}
       \range{pages}{1}
     \endentry
-    \entry{delvecchio2022high}{article}{}{}
+    \entry{delvecchio2022high}{article}{}
       \name{author}{5}{}{%
         {{hash=73ae21bf5f5c75300feddfb4dbbdd120}{%
            family={Delvecchio},
@@ -781,12 +749,10 @@
       }
       \strng{namehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
       \strng{fullhash}{ee85862392b577291b7a7af591163606}
-      \strng{fullhashraw}{ee85862392b577291b7a7af591163606}
       \strng{bibnamehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
       \strng{authorbibnamehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
       \strng{authornamehash}{25b3a04c95803e9cdf0b01dd9d2795e4}
       \strng{authorfullhash}{ee85862392b577291b7a7af591163606}
-      \strng{authorfullhashraw}{ee85862392b577291b7a7af591163606}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -799,7 +765,7 @@
       \field{pages}{052802}
       \range{pages}{1}
     \endentry
-    \entry{bera2010quantum}{article}{}{}
+    \entry{bera2010quantum}{article}{}
       \name{author}{4}{}{%
         {{hash=514549df779b7e3eaf11adb35806d6f1}{%
            family={Bera},
@@ -827,12 +793,10 @@
       }
       \strng{namehash}{10d2aedef032fbc34c51cc2a5489c614}
       \strng{fullhash}{8f4972279dbdc80e2dcafb599f4926a0}
-      \strng{fullhashraw}{8f4972279dbdc80e2dcafb599f4926a0}
       \strng{bibnamehash}{10d2aedef032fbc34c51cc2a5489c614}
       \strng{authorbibnamehash}{10d2aedef032fbc34c51cc2a5489c614}
       \strng{authornamehash}{10d2aedef032fbc34c51cc2a5489c614}
       \strng{authorfullhash}{8f4972279dbdc80e2dcafb599f4926a0}
-      \strng{authorfullhashraw}{8f4972279dbdc80e2dcafb599f4926a0}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -845,7 +809,7 @@
       \field{pages}{2260\bibrangedash 2345}
       \range{pages}{86}
     \endentry
-    \entry{alhassid2000statistical}{article}{}{}
+    \entry{alhassid2000statistical}{article}{}
       \name{author}{1}{}{%
         {{hash=bbc6fc0cb77f48dad21b236a300acd76}{%
            family={Alhassid},
@@ -858,12 +822,10 @@
       }
       \strng{namehash}{bbc6fc0cb77f48dad21b236a300acd76}
       \strng{fullhash}{bbc6fc0cb77f48dad21b236a300acd76}
-      \strng{fullhashraw}{bbc6fc0cb77f48dad21b236a300acd76}
       \strng{bibnamehash}{bbc6fc0cb77f48dad21b236a300acd76}
       \strng{authorbibnamehash}{bbc6fc0cb77f48dad21b236a300acd76}
       \strng{authornamehash}{bbc6fc0cb77f48dad21b236a300acd76}
       \strng{authorfullhash}{bbc6fc0cb77f48dad21b236a300acd76}
-      \strng{authorfullhashraw}{bbc6fc0cb77f48dad21b236a300acd76}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -876,7 +838,7 @@
       \field{pages}{895}
       \range{pages}{1}
     \endentry
-    \entry{griffiths2018introduction}{book}{}{}
+    \entry{griffiths2018introduction}{book}{}
       \name{author}{2}{}{%
         {{hash=a00328547222c4a2a201442ee59dccfd}{%
            family={Griffiths},
@@ -894,12 +856,10 @@
       }
       \strng{namehash}{53401a5b91631c47aa1d458117bf3f6f}
       \strng{fullhash}{53401a5b91631c47aa1d458117bf3f6f}
-      \strng{fullhashraw}{53401a5b91631c47aa1d458117bf3f6f}
       \strng{bibnamehash}{53401a5b91631c47aa1d458117bf3f6f}
       \strng{authorbibnamehash}{53401a5b91631c47aa1d458117bf3f6f}
       \strng{authornamehash}{53401a5b91631c47aa1d458117bf3f6f}
       \strng{authorfullhash}{53401a5b91631c47aa1d458117bf3f6f}
-      \strng{authorfullhashraw}{53401a5b91631c47aa1d458117bf3f6f}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -907,7 +867,7 @@
       \field{title}{Introduction to quantum mechanics}
       \field{year}{2018}
     \endentry
-    \entry{Boscain2021IntroductionPMP}{article}{}{}
+    \entry{Boscain2021IntroductionPMP}{article}{}
       \name{author}{3}{}{%
         {{hash=499c5d1f021519cf1c08313269b8c631}{%
            family={Boscain},
@@ -930,12 +890,10 @@
       }
       \strng{namehash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{fullhash}{4f4ef93459093388c88a6487ec4e01ec}
-      \strng{fullhashraw}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{bibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{authorbibnamehash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{authornamehash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{authorfullhash}{4f4ef93459093388c88a6487ec4e01ec}
-      \strng{authorfullhashraw}{4f4ef93459093388c88a6487ec4e01ec}
       \field{sortinit}{4}
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
@@ -958,7 +916,7 @@
       \verb https://link.aps.org/doi/10.1103/PRXQuantum.2.030203
       \endverb
     \endentry
-    \entry{liberzon2011}{book}{}{}
+    \entry{liberzon2011}{book}{}
       \name{author}{1}{}{%
         {{hash=c31eb151d9042c2fb3e8423c824ac9b7}{%
            family={Liberzon},
@@ -974,12 +932,10 @@
       }
       \strng{namehash}{c31eb151d9042c2fb3e8423c824ac9b7}
       \strng{fullhash}{c31eb151d9042c2fb3e8423c824ac9b7}
-      \strng{fullhashraw}{c31eb151d9042c2fb3e8423c824ac9b7}
       \strng{bibnamehash}{c31eb151d9042c2fb3e8423c824ac9b7}
       \strng{authorbibnamehash}{c31eb151d9042c2fb3e8423c824ac9b7}
       \strng{authornamehash}{c31eb151d9042c2fb3e8423c824ac9b7}
       \strng{authorfullhash}{c31eb151d9042c2fb3e8423c824ac9b7}
-      \strng{authorfullhashraw}{c31eb151d9042c2fb3e8423c824ac9b7}
       \field{sortinit}{4}
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
@@ -989,7 +945,7 @@
       \field{title}{Calculus of Variations and Optimal Control Theory: A Concise Introduction}
       \field{year}{2011}
     \endentry
-    \entry{Roland2002QuantumSB}{article}{}{}
+    \entry{Roland2002QuantumSB}{article}{}
       \name{author}{2}{}{%
         {{hash=7a49fa4783119dda2f89dbc76c00b06e}{%
            family={Roland},
@@ -1007,12 +963,10 @@
       }
       \strng{namehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{fullhash}{79de92fed9c3e85f46a6a67a66b21fa4}
-      \strng{fullhashraw}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{bibnamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authorbibnamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authornamehash}{79de92fed9c3e85f46a6a67a66b21fa4}
       \strng{authorfullhash}{79de92fed9c3e85f46a6a67a66b21fa4}
-      \strng{authorfullhashraw}{79de92fed9c3e85f46a6a67a66b21fa4}
       \field{sortinit}{5}
       \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
@@ -1035,7 +989,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevA.65.042308
       \endverb
     \endentry
-    \entry{Artuso2010StronglyCQ}{article}{}{}
+    \entry{Artuso2010StronglyCQ}{article}{}
       \name{author}{2}{}{%
         {{hash=425414da88566da13d342ede43214821}{%
            family={Artuso},
@@ -1053,12 +1007,10 @@
       }
       \strng{namehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{fullhash}{434535ee0ce69f9d964184fee1facda1}
-      \strng{fullhashraw}{434535ee0ce69f9d964184fee1facda1}
       \strng{bibnamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authorbibnamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authornamehash}{434535ee0ce69f9d964184fee1facda1}
       \strng{authorfullhash}{434535ee0ce69f9d964184fee1facda1}
-      \strng{authorfullhashraw}{434535ee0ce69f9d964184fee1facda1}
       \field{sortinit}{7}
       \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
@@ -1081,7 +1033,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevB.82.195419
       \endverb
     \endentry
-    \entry{Landau1984ElectrodynamicsCM}{book}{}{}
+    \entry{Landau1984ElectrodynamicsCM}{book}{}
       \name{author}{2}{}{%
         {{hash=146d6eac512d0f65e90b3c4eb74f42ff}{%
            family={Landau},
@@ -1106,12 +1058,10 @@
       }
       \strng{namehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{fullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
-      \strng{fullhashraw}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{bibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authorbibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authornamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \strng{authorfullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
-      \strng{authorfullhashraw}{b94bbdf2aeb98eccc0563ea4f234eb60}
       \field{sortinit}{7}
       \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
@@ -1120,7 +1070,7 @@
       \field{title}{Electrodynamics of Continuous Media}
       \field{year}{1984}
     \endentry
-    \entry{Yariv1989QuantumE}{book}{}{}
+    \entry{Yariv1989QuantumE}{book}{}
       \name{author}{1}{}{%
         {{hash=d7cc0459b3132aec399f41b1d24c2233}{%
            family={Yariv},
@@ -1136,12 +1086,10 @@
       }
       \strng{namehash}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{fullhash}{d7cc0459b3132aec399f41b1d24c2233}
-      \strng{fullhashraw}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{bibnamehash}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{authorbibnamehash}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{authornamehash}{d7cc0459b3132aec399f41b1d24c2233}
       \strng{authorfullhash}{d7cc0459b3132aec399f41b1d24c2233}
-      \strng{authorfullhashraw}{d7cc0459b3132aec399f41b1d24c2233}
       \field{sortinit}{7}
       \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
@@ -1150,7 +1098,7 @@
       \field{title}{Quantum Electronics}
       \field{year}{1989}
     \endentry
-    \entry{Yan2008OpticalPC}{article}{}{}
+    \entry{Yan2008OpticalPC}{article}{}
       \name{author}{5}{}{%
         {{hash=ce3f87701d47e95b89aea60656499f25}{%
            family={Yan},
@@ -1183,12 +1131,10 @@
       }
       \strng{namehash}{99811ae62b5147fdb9339121baa523a6}
       \strng{fullhash}{662bb1f33461599c0c831cafedf60847}
-      \strng{fullhashraw}{662bb1f33461599c0c831cafedf60847}
       \strng{bibnamehash}{99811ae62b5147fdb9339121baa523a6}
       \strng{authorbibnamehash}{99811ae62b5147fdb9339121baa523a6}
       \strng{authornamehash}{99811ae62b5147fdb9339121baa523a6}
       \strng{authorfullhash}{662bb1f33461599c0c831cafedf60847}
-      \strng{authorfullhashraw}{662bb1f33461599c0c831cafedf60847}
       \field{sortinit}{8}
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
@@ -1211,7 +1157,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevB.77.165301
       \endverb
     \endentry
-    \entry{Mie1908BeitrageOM}{article}{}{}
+    \entry{Mie1908BeitrageOM}{article}{}
       \name{author}{1}{}{%
         {{hash=b5310cb5412246667c33681823ca1036}{%
            family={Mie},
@@ -1221,12 +1167,10 @@
       }
       \strng{namehash}{b5310cb5412246667c33681823ca1036}
       \strng{fullhash}{b5310cb5412246667c33681823ca1036}
-      \strng{fullhashraw}{b5310cb5412246667c33681823ca1036}
       \strng{bibnamehash}{b5310cb5412246667c33681823ca1036}
       \strng{authorbibnamehash}{b5310cb5412246667c33681823ca1036}
       \strng{authornamehash}{b5310cb5412246667c33681823ca1036}
       \strng{authorfullhash}{b5310cb5412246667c33681823ca1036}
-      \strng{authorfullhashraw}{b5310cb5412246667c33681823ca1036}
       \field{sortinit}{8}
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
@@ -1251,7 +1195,7 @@
       \verb https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19083300302
       \endverb
     \endentry
-    \entry{Pu2007AdiabaticCF}{article}{}{}
+    \entry{Pu2007AdiabaticCF}{article}{}
       \name{author}{4}{}{%
         {{hash=35baa7a473c8a5ce10b2158595c523cf}{%
            family={Pu},
@@ -1279,12 +1223,10 @@
       }
       \strng{namehash}{61c116f07fc0371819753c56e546b9f5}
       \strng{fullhash}{417206ab17d46cf55dda28c66c9e21ee}
-      \strng{fullhashraw}{417206ab17d46cf55dda28c66c9e21ee}
       \strng{bibnamehash}{61c116f07fc0371819753c56e546b9f5}
       \strng{authorbibnamehash}{61c116f07fc0371819753c56e546b9f5}
       \strng{authornamehash}{61c116f07fc0371819753c56e546b9f5}
       \strng{authorfullhash}{417206ab17d46cf55dda28c66c9e21ee}
-      \strng{authorfullhashraw}{417206ab17d46cf55dda28c66c9e21ee}
       \field{sortinit}{8}
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
@@ -1307,7 +1249,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevLett.98.050406
       \endverb
     \endentry
-    \entry{Kammerer2020ANonlinearQA}{article}{}{}
+    \entry{Kammerer2020ANonlinearQA}{article}{}
       \name{author}{2}{}{%
         {{hash=236f6b69c50670c027b4108f106bc6c4}{%
            family={Fermanian\bibnamedelima Kammerer},
@@ -1325,12 +1267,10 @@
       }
       \strng{namehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \strng{fullhash}{9c615e5a51a2f8e2ceda4bc6255224e8}
-      \strng{fullhashraw}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \strng{bibnamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \strng{authorbibnamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \strng{authornamehash}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \strng{authorfullhash}{9c615e5a51a2f8e2ceda4bc6255224e8}
-      \strng{authorfullhashraw}{9c615e5a51a2f8e2ceda4bc6255224e8}
       \field{sortinit}{8}
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
@@ -1355,7 +1295,7 @@
       \endverb
       \keyw{Adiabatic approximation ; nonlinear adiabatic theorem.}
     \endentry
-    \entry{Johnson1972OptimalCNM}{article}{}{}
+    \entry{Johnson1972OptimalCNM}{article}{}
       \name{author}{2}{}{%
         {{hash=c9dc10413918689b413c600d90a00048}{%
            family={Johnson},
@@ -1373,12 +1313,10 @@
       }
       \strng{namehash}{a643dbe3b2117352255dd033e36b8768}
       \strng{fullhash}{a643dbe3b2117352255dd033e36b8768}
-      \strng{fullhashraw}{a643dbe3b2117352255dd033e36b8768}
       \strng{bibnamehash}{a643dbe3b2117352255dd033e36b8768}
       \strng{authorbibnamehash}{a643dbe3b2117352255dd033e36b8768}
       \strng{authornamehash}{a643dbe3b2117352255dd033e36b8768}
       \strng{authorfullhash}{a643dbe3b2117352255dd033e36b8768}
-      \strng{authorfullhashraw}{a643dbe3b2117352255dd033e36b8768}
       \field{sortinit}{8}
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
@@ -1401,7 +1339,7 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevB.6.4370
       \endverb
     \endentry
-    \entry{Hall2015}{book}{}{}
+    \entry{Hall2015}{book}{}
       \name{author}{1}{}{%
         {{hash=b805c00e09278506b061111d904aa5c8}{%
            family={Hall},
@@ -1420,12 +1358,10 @@
       }
       \strng{namehash}{b805c00e09278506b061111d904aa5c8}
       \strng{fullhash}{b805c00e09278506b061111d904aa5c8}
-      \strng{fullhashraw}{b805c00e09278506b061111d904aa5c8}
       \strng{bibnamehash}{b805c00e09278506b061111d904aa5c8}
       \strng{authorbibnamehash}{b805c00e09278506b061111d904aa5c8}
       \strng{authornamehash}{b805c00e09278506b061111d904aa5c8}
       \strng{authorfullhash}{b805c00e09278506b061111d904aa5c8}
-      \strng{authorfullhashraw}{b805c00e09278506b061111d904aa5c8}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
