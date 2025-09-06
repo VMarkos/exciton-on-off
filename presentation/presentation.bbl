@@ -1,0 +1,166 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{Stefanatos2022EfficientEG}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
+           family={Stefanatos},
+           familyi={S\bibinitperiod},
+           given={Dionisis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=8e6d945832da3960f819a808d74136a1}{%
+           family={Smponias},
+           familyi={S\bibinitperiod},
+           given={Athanasios},
+           giveni={A\bibinitperiod}}}%
+        {{hash=10167dea85901587b4bbcd9f8090aa9d}{%
+           family={Thanopulos},
+           familyi={T\bibinitperiod},
+           given={Ioannis},
+           giveni={I\bibinitperiod}}}%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{fullhash}{014981b8f466d5eb996f9acd41a45a8f}
+      \strng{fullhashraw}{014981b8f466d5eb996f9acd41a45a8f}
+      \strng{bibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{authorbibnamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{authornamehash}{b9e56d7a04c8b48126d8a344f5aa49bd}
+      \strng{authorfullhash}{014981b8f466d5eb996f9acd41a45a8f}
+      \strng{authorfullhashraw}{014981b8f466d5eb996f9acd41a45a8f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{5}
+      \field{journaltitle}{Phys. Rev. A}
+      \field{month}{5}
+      \field{title}{Efficient exciton generation in a semiconductor quantum-dot--metal-nanoparticle composite structure using conventional chirped pulses}
+      \field{volume}{105}
+      \field{year}{2022}
+      \field{pages}{052604}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevA.105.052604
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.105.052604
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.105.052604
+      \endverb
+    \endentry
+    \entry{Artuso2010StronglyCQ}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=425414da88566da13d342ede43214821}{%
+           family={Artuso},
+           familyi={A\bibinitperiod},
+           given={Ryan\bibnamedelima D.},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=7d3cc0dba87da5970c6acdc1ad6b5fbf}{%
+           family={Bryant},
+           familyi={B\bibinitperiod},
+           given={Garnett\bibnamedelima W.},
+           giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{fullhash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{fullhashraw}{434535ee0ce69f9d964184fee1facda1}
+      \strng{bibnamehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{authorbibnamehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{authornamehash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{authorfullhash}{434535ee0ce69f9d964184fee1facda1}
+      \strng{authorfullhashraw}{434535ee0ce69f9d964184fee1facda1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{19}
+      \field{journaltitle}{Phys. Rev. B}
+      \field{month}{11}
+      \field{title}{Strongly coupled quantum dot-metal nanoparticle systems: Exciton-induced transparency, discontinuous response, and suppression as driven quantum oscillator effects}
+      \field{volume}{82}
+      \field{year}{2010}
+      \field{pages}{195419}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.82.195419
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.82.195419
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevB.82.195419
+      \endverb
+    \endentry
+    \entry{Landau1984ElectrodynamicsCM}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=146d6eac512d0f65e90b3c4eb74f42ff}{%
+           family={Landau},
+           familyi={L\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod},
+           suffix={L.},
+           suffixi={L\bibinitperiod}}}%
+        {{hash=4ef6f7c5a81ca3700974ffc6f440d44e}{%
+           family={Lifshitz},
+           familyi={L\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod},
+           suffix={E.},
+           suffixi={E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Oxford}%
+      }
+      \list{publisher}{1}{%
+        {Pergamon Press}%
+      }
+      \strng{namehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{fullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{fullhashraw}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{bibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{authorbibnamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{authornamehash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{authorfullhash}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \strng{authorfullhashraw}{b94bbdf2aeb98eccc0563ea4f234eb60}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0-08-030276-9}
+      \field{title}{Electrodynamics of Continuous Media}
+      \field{year}{1984}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

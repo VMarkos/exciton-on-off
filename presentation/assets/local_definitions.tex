@@ -1,0 +1,103 @@
+%\usepackage{enumitem}
+\usepackage{subcaption}
+\usepackage{tikz}
+
+\usepackage[sortcites, backend=biber, sorting=none]{biblatex}
+\addbibresource{../references.bib}
+
+\usepackage[T1]{fontenc}
+\usepackage{cmbright}
+%\usepackage{libertinust1math}
+
+\usetikzlibrary{calc}
+\usetikzlibrary{positioning}
+\usetikzlibrary{intersections}
+\usetikzlibrary{decorations.pathreplacing}
+
+\definecolor{main}{HTML}{4a4a4a}
+\definecolor{secondary}{HTML}{dddddd}
+
+% Captions
+\DeclareCaptionFormat{custom}
+{%
+	{\sf\footnotesize\textbf{#1#2}{#3}}
+}
+\captionsetup{format=custom}
+
+% Bold vectors
+\renewcommand{\vec}[1]{{\boldsymbol{#1}}}
+
+% RM to SF
+\renewcommand{\rm}{\sf}
+
+% Symbols
+\newcommand{\esqd}{E_{\rm SQD}}
+\newcommand{\psqd}{P_{\rm SQD}}
+\newcommand{\epseffs}{\ensuremath{\varepsilon_{{\rm eff}S}}}
+\newcommand{\epsenv}{\ensuremath{\varepsilon_{\rm env}}}
+\newcommand{\eext}{{E_{\rm ext}}}
+\newcommand{\emnpsqd}{E_{\rm MNP,SQD}}
+\newcommand{\pmnp}{P_{\rm MNP}}
+\newcommand{\emnp}{E_{\rm MNP}}
+
+\newcommand{\rcal}{\mathcal{R}}
+\newcommand{\isat}{{I_{\rm sat}}}
+
+\newcommand{\had}{H_{\rm ad}}
+\newcommand{\hadt}{H_{\rm ad}^{\tau}}
+\newcommand{\thad}{H_{\rm ad}^{(\tau)}}
+\newcommand{\hd}{H_{\rm D}}
+\newcommand{\hmax}{H_{\rm max}}
+
+\newcommand{\vecx}{{\hat{\vec{x}}}}
+\newcommand{\vecy}{{\hat{\vec{y}}}}
+\newcommand{\vecz}{{\hat{\vec{z}}}}
+\newcommand{\hatm}{{\hat{\vec{m}}}}
+\newcommand{\hatd}{{\hat{\delta}}}
+
+% Macros
+\newcommand{\avg}[1]{{\left\langle{#1}\right\rangle}}
+
+\newcommand{\bra}[1]{{\left\langle{#1}\right|}} 
+\newcommand{\ket}[1]{{\left|{#1}\right\rangle}} 
+\newcommand{\abs}[1]{{\left|{#1}\right|}}
+\newcommand{\ip}[2]{{\left\langle{#1}\left|\vphantom{{#1}#2}\right.{#2}\right\rangle}}
+\newcommand{\oip}[2]{\left\langle{#1},{#2}\right\rangle}
+\newcommand{\ep}[2]{{\left|\,{#1}\left\rangle\vphantom{#1}\vphantom{#2}\right\langle{#2}\,\right|}}
+\newcommand{\dCol}[2]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right]}}
+\newcommand{\ldCol}[2]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right.}}
+\newcommand{\rdCol}[2]{{\left.\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2}
+		\end{array}\right]}}
+\newcommand{\dRow}[2]{{\left[{#1},{#2}\right]}}
+\newcommand{\tCol}[3]{{\left[\begin{array}{c}
+			{#1} \\[1.4ex]
+			{#2} \\[1.4ex]
+			{#3}
+		\end{array}\right]}}
+
+\newcommand{\qmatr}[4]{{\left[\begin{array}{cc}
+			{#1} & {#2}\\[1.4ex]
+			{#3} & {#4}
+		\end{array}\right]}}
+\newcommand{\tmatr}[9]{{\left[\begin{array}{*{9}{c}}
+			#1 & #2 & #3\\[1.4ex]
+			#4 & #5 & #6\\[1.4ex]
+			#7 & #8 & #9
+		\end{array}\right]}}
+
+\newcommand{\pn}[1]{\left({#1}\right)}
+\newcommand{\lpn}[1]{\left({#1}\right.}
+\newcommand{\rpn}[1]{\left.{#1}\right)}
+\newcommand{\qn}[1]{\left[{#1}\right]}
+\newcommand{\mn}[1]{\left\{{#1}\right\}}
+\newcommand{\norm}[1]{\left\lVert{#1}\right\rVert}
+\newcommand{\pd}[2]{\frac{\partial{#1}}{\partial{#2}}}
+\newcommand{\dd}[2]{\frac{d{#1}}{d{#2}}}

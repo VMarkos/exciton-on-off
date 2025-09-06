@@ -1,0 +1,99 @@
+% !TeX spellcheck = en_US
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+
+\input{assets/local_definitions.tex}
+
+\usetheme{moloch}
+
+\usecolortheme{dove}
+
+\usepackage{standalone}
+
+%\defbibenvironment{bibliography}%
+%	{\scriptsize\begin{enumerate}[label={[\arabic*]}]}%
+%	{\end{enumerate}}%
+%	{\item}
+%	
+%\setbeamertemplate{bibliography item}{\insertbiblabel}
+
+%\usepackage{libertinus}
+%\usepackage{libertinust1math}
+
+\title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot -- Metal Nanoparticle Structure Using Specifically Designed ``on-off'' Pulses}
+
+\author{V. Markos\\{\tiny Supervisors: E. Paspalakis, D. Stefanatos}}
+\institute{Demokritus University of Thrace, National Centre for Scientific Research ``Demokritos''}
+\date{September 2025}
+
+\begin{document}
+	
+	\maketitle
+
+	\section{Motivation \& Preliminaries}	
+	
+	\begin{frame}{Motivation}
+		\begin{figure}
+			\centering
+			\include{assets/sqd_mnp.tex}%
+			\caption{SQD--MNP system. Notation and layout as in \cite{Stefanatos2022EfficientEG}.}
+		\end{figure}
+	\end{frame}
+
+	\note[itemize]{%
+		\item The SQD--MNP system occurs frequently in quantum computing, in particular in qubit design.
+		\item The MNP creates higher order interferences to the SQD, which affects the coherence / decoherence times of the SQD, hence the stability of the SQD.
+		\item In practice, as we shall see, those interferences translate into non--linearities in the system dynamics.
+		\item $\epsenv$ is the environment dielectric constant, $\varepsilon_m(\omega)$ is the dielectric constant of the MNP and $\varepsilon_S$ that of the SQD.
+	}
+
+	\begin{frame}[allowframebreaks]{System Dynamics}
+		\begin{itemize}
+			\item The SQD--MNP system Hamiltonian reads:
+			\[H=\hbar\omega_0\ket{1}\bra{1}-\mu\esqd\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}.\]
+			\item $\esqd$ captures the total field sensed by the SQD in the presence of the MNP.
+			\item Assuming that the SQD acts as a dipole, we can approximate $\esqd$ by:
+			\[\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}},\]
+			where $\pmnp$ is the polarization of the MNP.
+			\item By carefully splitting the positive and negative frequency contributions in $\pmnp$ we can write it as \cite{Artuso2010StronglyCQ,Landau1984ElectrodynamicsCM}:
+			\[\pmnp=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^-e^{i(\omega t+\phi(t))}}.\]
+			\item Then, we substitute:
+			\[\pmnp=\mu(\sigma_{01}+\sigma_{10}),\]
+			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off--diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation) \cite{Stefanatos2022EfficientEG}.
+			\item This yields:
+			\[\esqd=\]
+		\end{itemize}
+	\end{frame}
+
+	\section{Modified Roland--Cerf Protocol}
+	
+	\begin{frame}{Roland--Cerf Protocol}
+		
+	\end{frame}
+
+	\section{The SQD--MNP System}
+	
+	\begin{frame}{System Dynamics}
+		
+	\end{frame}
+	
+	\section{Results}
+	
+	\begin{frame}{Sanity Check}
+		
+	\end{frame}
+	
+	\section{Discussion \& Future Work}
+	
+	\begin{frame}{Discussion}
+		
+	\end{frame}
+
+%	\section{References}
+	
+	\begin{frame}[allowframebreaks]
+%		\newrefsection \nocite{*}
+		\printbibliography
+	\end{frame}
+	
+\end{document}

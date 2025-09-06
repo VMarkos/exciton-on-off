@@ -1,0 +1,28 @@
+% !TeX spellcheck = en_US
+\documentclass{standalone}
+
+\input{local_definitions.tex}
+
+\begin{document}
+	\begin{tikzpicture}
+		\pgfmathsetmacro{\mnpradius}{1.5}
+		\pgfmathsetmacro{\sqdradius}{0.7}
+		\pgfmathsetmacro{\ipdistance}{4}
+		
+		% MNP
+		\coordinate (mnp center) at (0,0);
+		\shade[ball color=main, fill opacity=0.6] (mnp center) circle (\mnpradius cm) node[below=\mnpradius cm, opacity=1.0]{MNP} node[above=\mnpradius cm, opacity=1.0] {$\varepsilon_m (\omega)$};
+		
+		% SQD
+		\coordinate (sqd center) at (\ipdistance, 0);
+		\shade[ball color=secondary, fill opacity=0.6] (sqd center) circle (\sqdradius cm) node[below=\sqdradius cm, opacity=1.0] {SQD} node[above=\sqdradius cm, opacity=1.0] {$\varepsilon_S$};
+		
+		% Arrows
+		\draw[|-|] (mnp center) -- (sqd center) node[pos=0.5, above] {$R$};
+		\draw (mnp center) -- ($(mnp center) + (150:\mnpradius)$) node[pos=0.5, above]{$\alpha$};
+		
+		% Environment
+		\node (epsenv) at ({-\mnpradius}, {-1.8 * \mnpradius}) {$\varepsilon_{\rm env}$};
+		\node[right={0.7 * \mnpradius cm of epsenv}] (external field) {$\vec{E_{\rm ext}}=\vec{z}E_0f(t)\cos(\omega t+\phi(t))$};
+	\end{tikzpicture}
+\end{document}
