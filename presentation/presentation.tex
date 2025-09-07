@@ -146,12 +146,57 @@
 	\section{Modified Roland-Cerf Protocol}
 	
 	\begin{frame}{Roland-Cerf Protocol}
-		Consider a simple two-level system with constant real Rabi frequency time dependent detuning:
-		\[H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x\]
+		\begin{itemize}
+			\item Consider a simple two-level system with constant real Rabi frequency time dependent detuning:
+			\[H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x.\]
+			\item Let $\theta(t)$ denote the polar angle:
+			\[\cot\theta(t)=\frac{\Delta(t)}{\Omega}.\]
+			\item Then, the corresponding instantaneous eigenvalue / eigenstate pairs, $E_\pm$ and $\ket{\phi_\pm}$ read:
+			\[E_\pm(t)=\pm\frac{\Omega}{2\sin\theta(t)},\quad\ket{\phi_+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\ \ket{\phi_-}=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.\]
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Roland-Cerf Protocol}
+		\begin{itemize}
+			\item In the adiabatic reference frame, the system Hamiltonian reads:
+			\[\had=\frac{\Omega}{2\sin\theta}\sigma_z+\frac{\hbar}{2}\dot{\theta}\sigma_y.\]
+			\item Under the time rescaling $d\tau=\frac{\Omega}{\sin\theta}dt$, the above reads:
+			\[\hadt=\frac{1}{2}\sigma_z+\frac{\hbar}{2}\theta^\prime\sigma_y,\]
+			where $\theta^\prime=\dd{\theta}{\tau}$.
+			\item Letting $u=-\theta^\prime>0$ be the constant rate of change for $\theta$ in the rescaled time, the Hamiltonian reads:
+			\[\hadt=\frac{1}{2}\sigma_z-\frac{\hbar u}{2}\sigma_y.\]
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Roland-Cerf Protocol}
+		\begin{itemize}
+			\item Since $\hadt$ is independent of $\tau$, the time propagator $U_T$ at the final time $T$ reads:
+			\[U_T=\exp\pn{-i\hadt T}=\exp\pn{-\frac{iT}{2}\pn{\sigma_z-\hbar u\sigma_y}}.\]
+			\item Using Euler's identity for Pauli vectors, we ca re-write the above as:
+			\[U_T=I\cos\frac{\omega T}{2}-i\sin\frac{\omega T}{2}\pn{\frac{1}{\omega}\sigma_z-\frac{u}{\omega}\sigma_y},\]
+			where $\omega=\sqrt{1+\hbar^2u^2}$.
+			\item Assuming that at $\tau=0$ we start at $\ket{\phi_+}=\qn{1,0}$ in the adiabatic frame, at $\tau=T$ we would like to return to $\ket{\phi_+}$, so any off-diagonal contributions in $U_T$ should vanish, i.e.:
+			\[\frac{u}{\omega}\sin\frac{\omega T}{2}=0\Leftrightarrow T:=T_k=\frac{2k\pi}{\omega}.\]
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Roland-Cerf Protocol}
+		\begin{itemize}
+			\item Since we start from and return to $\ket{\phi_+}$, $\theta$ should vary from $\theta_i\approx\pi$ to $\theta_f\approx 0$ in a duration of $T$, i.e.:
+			\[-u=\theta^\prime=\frac{\Delta\theta}{\Delta\tau}=\frac{\theta_f-\theta_i}{T}\Rightarrow u=\frac{\theta_i-\theta_f}{T}.\]
+			\item Using the optimal durations $T_k$ from above, we obtain the corresponding optimal values for $u$:
+			\[u_k=\frac{\theta_i-\theta_f}{\hbar\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}}.\]
+			\item Then, $T_k$ in terms of $\theta_i$, $\theta_f$ reads:
+			\[T_k=\hbar\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}.\]
+		\end{itemize}
 	\end{frame}
 
 	\begin{frame}{Modified Roland-Cerf Protocol}
-		
+		\begin{itemize}
+			\item So far, we have assumed that $\theta$ varies constantly with time \cite{Stefanatos2019SpeedingUA,Stefanatos2019ResonantSA}. We now assume that the polar angle rate of change is time-dependent and bounded, i.e.:
+			\[u(\tau)\in[0,v],\quad v>0.\]
+			\item 
+		\end{itemize}
 	\end{frame}
 
 	\section{The SQD--MNP System}

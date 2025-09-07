@@ -281,6 +281,90 @@
       \verb https://link.aps.org/doi/10.1103/PhysRevB.87.235302
       \endverb
     \endentry
+    \entry{Stefanatos2019SpeedingUA}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
+           family={Stefanatos},
+           familyi={S\bibinitperiod},
+           given={Dionisis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{fullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{fullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{bibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorbibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authornamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorfullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
+      \field{extraname}{1}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Physics A: Mathematical and Theoretical}
+      \field{title}{Speeding up adiabatic passage with an optimal modified Roland–Cerf protocol}
+      \field{volume}{53}
+      \field{year}{2019}
+      \verb{urlraw}
+      \verb https://api.semanticscholar.org/CorpusID:195767180
+      \endverb
+      \verb{url}
+      \verb https://api.semanticscholar.org/CorpusID:195767180
+      \endverb
+    \endentry
+    \entry{Stefanatos2019ResonantSA}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ab673a06f2ab35ab9594d3bda549eeb7}{%
+           family={Stefanatos},
+           familyi={S\bibinitperiod},
+           given={Dionisis},
+           giveni={D\bibinitperiod}}}%
+        {{hash=3a59d35f1ce4273c37b097dfc57d925f}{%
+           family={Paspalakis},
+           familyi={P\bibinitperiod},
+           given={Emmanuel},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Physical Society}%
+      }
+      \strng{namehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{fullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{fullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{bibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorbibnamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authornamehash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
+      \strng{authorfullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
+      \field{extraname}{2}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issue}{1}
+      \field{journaltitle}{Phys. Rev. A}
+      \field{month}{7}
+      \field{title}{Resonant shortcuts for adiabatic rapid passage with only $z$-field control}
+      \field{volume}{100}
+      \field{year}{2019}
+      \field{pages}{012111}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevA.100.012111
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.100.012111
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevA.100.012111
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
