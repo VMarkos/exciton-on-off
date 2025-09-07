@@ -1,15 +1,15 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
-[0] Config.pm:311> INFO - Logfile is 'thesis_main.blg'
-[127] biber:340> INFO - === Sat Sep  6, 2025, 22:28:01
-[157] Biber.pm:420> INFO - Reading 'thesis_main.bcf'
-[330] Biber.pm:994> INFO - Found 32 citekeys in bib section 0
-[355] Biber.pm:4463> INFO - Processing section 0
+[1] Config.pm:311> INFO - Logfile is 'thesis_main.blg'
+[128] biber:340> INFO - === Sun Sep  7, 2025, 14:01:39
+[159] Biber.pm:420> INFO - Reading 'thesis_main.bcf'
+[331] Biber.pm:994> INFO - Found 32 citekeys in bib section 0
+[356] Biber.pm:4463> INFO - Processing section 0
 [374] Biber.pm:4654> INFO - Looking for bibtex file 'references.bib' for section 0
-[379] bibtex.pm:1713> INFO - LaTeX decoding ...
-[466] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[979] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[979] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[979] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[979] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
-[1021] bbl.pm:676> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
-[1050] bbl.pm:779> INFO - Output to thesis_main.bbl
+[378] bibtex.pm:1713> INFO - LaTeX decoding ...
+[465] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[984] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[984] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[984] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[984] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[1025] bbl.pm:676> INFO - Writing 'thesis_main.bbl' with encoding 'UTF-8'
+[1053] bbl.pm:779> INFO - Output to thesis_main.bbl

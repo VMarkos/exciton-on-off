@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  6 SEP 2025 22:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  7 SEP 2025 15:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -21513,7 +21513,7 @@ Package logreq Info: Writing requests to 'thesis_main.run.xml'.
 Here is how much of TeX's memory you used:
  48762 strings out of 473579
  1040421 string characters out of 5728234
- 1786742 words of memory out of 5000000
+ 1787742 words of memory out of 5000000
  69732 multiletter control sequences out of 15000+600000
  730645 words of font info for 190 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -21544,7 +21544,7 @@ fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/f
 onts/type1/public/amsfonts/euler/eufm10.pfb></usr/local/texlive/2024/texmf-dist
 /fonts/type1/public/amsfonts/latxfont/line10.pfb></usr/local/texlive/2024/texmf
 -dist/fonts/type1/public/stix/stix-mathcal.pfb>
-Output written on thesis_main.pdf (115 pages, 6154782 bytes).
+Output written on thesis_main.pdf (115 pages, 6154775 bytes).
 PDF statistics:
  4355 PDF objects out of 5155 (max. 8388607)
  3367 compressed objects within 34 object streams

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  7 SEP 2025 12:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  7 SEP 2025 15:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1741,10 +1741,40 @@ LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
 [19
 
 ]
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 8.99994pt on input line 249.
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 6.29996pt on input line 249.
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 4.49997pt on input line 249.
+LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
+(Font)              scaled to size 6.29996pt on input line 249.
+LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
+(Font)              scaled to size 4.49997pt on input line 249.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 8.99994pt on input line 249.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 6.29996pt on input line 249.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 4.49997pt on input line 249.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 8.99994pt on input line 249.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 6.29996pt on input line 249.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 4.49997pt on input line 249.
+
 
 [20
 
-]
+] (./assets/u_shape.tex)
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 8.09995pt on input line 259.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 8.09995pt on input line 259.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 8.09995pt on input line 259.
+
 
 [21
 
@@ -1753,28 +1783,77 @@ LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
 [22
 
 ]
+<assets/mrc_sphere.png, id=201, 756.8275pt x 824.07875pt>
+File: assets/mrc_sphere.png Graphic file (type png)
+<use assets/mrc_sphere.png>
+Package pdftex.def Info: assets/mrc_sphere.png  used on input line 287.
+(pdftex.def)             Requested size: 181.2999pt x 197.4057pt.
+
 
 [23
 
-]
-LaTeX Font Info:    Font shape `T1/maksf/m/sc' will be
-(Font)              scaled to size 9.85492pt on input line 225.
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 22
-5.
- (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-)
+ <./assets/mrc_sphere.png>]
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 10.79993pt on input line 301.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 10.79993pt on input line 301.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 10.79993pt on input line 301.
+
 
 [24
 
-{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+]
 
 [25
-
 
 ]
 
 [26
+
+]
+
+[27
+
+]
+
+[28
+
+]
+
+[29
+
+]
+
+[30
+
+]
+
+[31
+
+]
+
+[32
+
+]
+LaTeX Font Info:    Font shape `T1/maksf/m/sc' will be
+(Font)              scaled to size 9.85492pt on input line 347.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 34
+7.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+
+[33
+
+{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+
+[34
+
+
+]
+
+[35
 
 
 ]
@@ -1796,26 +1875,20 @@ L3 programming layer <2024-08-30>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `presentation.out' has not changed.
-(rerunfilecheck)             Checksum: 8CEAEB217F79233D749E084F0F9AFCF8;884.
-
-Package biblatex Warning: Please rerun LaTeX.
-
+(rerunfilecheck)             Checksum: D2BC388E6B5A19132F107A339377A654;962.
 Package logreq Info: Writing requests to 'presentation.run.xml'.
 \openout1 = `presentation.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 38082 strings out of 473579
- 764764 string characters out of 5728234
- 1513250 words of memory out of 5000000
- 60173 multiletter control sequences out of 15000+600000
- 586119 words of font info for 122 fonts, out of 8000000 for 9000
+ 38392 strings out of 473579
+ 770510 string characters out of 5728234
+ 1523436 words of memory out of 5000000
+ 60456 multiletter control sequences out of 15000+600000
+ 607044 words of font info for 187 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,13n,123p,701b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,16n,123p,701b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/kerkis/Kerkis-Italic.p
 fb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/kerkis/KerkisSans-Bol
 d.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/kerkis/KerkisSans-
@@ -1824,15 +1897,17 @@ rkisSans-Italic.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/kerk
 is/KerkisSans-SmallCaps.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/pub
 lic/kerkis/KerkisSans.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/publi
 c/amsfonts/cm/cmss10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmss8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmssbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/
-txfonts/txex.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/txfonts
-/txsy.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/txfonts/txsyb.
-pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb>
-Output written on presentation.pdf (26 pages, 140678 bytes).
+/amsfonts/cm/cmss12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmss8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmss9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmssbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/txf
+onts/txex.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/txfonts/tx
+sy.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/txfonts/txsyb.pfb
+></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb>
+Output written on presentation.pdf (35 pages, 238736 bytes).
 PDF statistics:
- 319 PDF objects out of 1000 (max. 8388607)
- 253 compressed objects within 3 object streams
- 71 named destinations out of 1000 (max. 500000)
- 103 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 389 PDF objects out of 1000 (max. 8388607)
+ 307 compressed objects within 4 object streams
+ 90 named destinations out of 1000 (max. 500000)
+ 108 words of extra memory for PDF output out of 10000 (max. 10000000)
 

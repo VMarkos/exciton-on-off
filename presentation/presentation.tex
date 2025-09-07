@@ -20,10 +20,10 @@
 %\usepackage{libertinus}
 %\usepackage{libertinust1math}
 
-\title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot - Metal Nanoparticle Structure Using Specifically Designed ``on-off'' Pulses}
+\title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot - Metal Nanoparticle Structure Using Specifically Designed "on-off" Pulses}
 
 \author{V. Markos\\{\tiny Supervisors: E. Paspalakis, D. Stefanatos}}
-\institute{Demokritus University of Thrace, National Centre for Scientific Research ``Demokritos''}
+\institute{Demokritus University of Thrace, National Centre for Scientific Research "Demokritos"}
 \date{September 2025}
 
 \begin{document}
@@ -195,13 +195,135 @@
 		\begin{itemize}
 			\item So far, we have assumed that $\theta$ varies constantly with time \cite{Stefanatos2019SpeedingUA,Stefanatos2019ResonantSA}. We now assume that the polar angle rate of change is time-dependent and bounded, i.e.:
 			\[u(\tau)\in[0,v],\quad v>0.\]
-			\item 
+			\item Transitioning to the Bloch sphere, system dynamics read:
+			\begin{align}
+				s_x^\prime&=\frac{1}{\hbar}s_y-us_z,\\
+				s_y^\prime&=\frac{1}{\hbar}s_x,\\
+				s_z^\prime&=us_x.
+			\end{align}
 		\end{itemize}
 	\end{frame}
 
-	\section{The SQD--MNP System}
+	\begin{frame}{Modified Roland-Cerf Protocol}
+		Introducing the coefficient (time dependent) matrix:
+		\[M:=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},\]
+		we can re-write system dynamics more compactly, as:
+		\[\vec{s}^\prime=M\vec{s},\quad \vec{s}:=\qn{s_x,s_y,s_z}^T,\]
+		which, since $M$ is skew-symmetric, also reads:
+		\[\vec{s}^\prime=\vec{m}\times\vec{s},\]
+		with $\vec{m}=\qn{0,-u,\frac{1}{\hbar}}^T$.
+	\end{frame}
+
+	\begin{frame}{Formalization as an Optimal Control Problem}
+		To compute $u(\tau)$, we describe our system's dynamics as an optimal control problem \cite{Boscain2021IntroductionPMP}:
+		\begin{itemize}
+			\item System dynamics: $f(\vec{s}):=\vec{m}\times\vec{s}=M\vec{s}$;
+			\item Object function: $f_0\equiv 1$, since we seek to minimize $T=\int_0^T1d\tau$;
+			\item Integral constraint: $\int_0^Tu(\tau)d\tau=\theta_i-\theta_f$.
+		\end{itemize}
+		We also introduce the following Lagrange coefficients:
+		\begin{itemize}
+			\item $\vec{\lambda}:=\qn{\lambda_1,\lambda_2,\lambda_3}^T$ corresponding to $f(\vec{s})$;
+			\item $\lambda_0\leq0$ corresponding to $f_0$, and;
+			\item $\mu\in\R$ corresponding to the integral constraint.
+		\end{itemize}
+		Given the above, as per Pontryagin's Maximum Principle (PMP) \cite{Boscain2021IntroductionPMP}, we seek to maximize the following \textit{pre-Hamiltonian}:
+		\[H_c:=\ip{\vec{\lambda}}{f(\vec{s})}+\lambda_0f_0(\vec{s})+\mu u=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0\]
+	\end{frame}
+
+	\begin{frame}{Shape of the Optimal Control}
+		\begin{itemize}
+			\item We can re-write $H_c$ as:
+			\[H_c=\ip{\vec{m}}{\vec{s}\times\vec{\lambda}}+\mu u+\lambda_0.\]
+			\item Substituting $\vec{m}$ and grouping terms together, we get:
+			\[H_c=\lambda_0+\frac{1}{\hbar}\phi_z+(\mu-\phi_y)u,\]
+			where $\vec{\phi}:=\vec{s}\times\vec{\lambda}=\qn{\phi_x,\phi_y,\phi_z}$.
+			\item Since $H_c$ is a linear function of $u$, maximizing it reduces to studying the sign and roots of $\hat{\phi}_y:=\mu-\phi_y$:
+			\begin{itemize}
+				\item $\hat{\phi}_y>0\Rightarrow u(\tau)=v$ (maximum value);
+				\item $\hat{\phi}_y<0\Rightarrow u(\tau)=0$ (minimum value);
+				\item $\hat{\phi}_y=0$ at a singular point $\tau_0$ implies that $u(\tau)$ rapidly shifts between $0$ and $v$, and;
+				\item $\hat{\phi}_y=0$ for some interval or set of non-isolated values of $\tau$ cannot be captured by PMP.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Shape of the Optimal Control}
+		\begin{figure}
+			\centering
+			\resizebox{\textwidth}{!}{%
+				\input{assets/u_shape.tex}%
+			}
+			\caption{Shape of the optimal control function $u$ in the rescaled time $\tau$ and its dependence on the sign of $\hat{\phi}_y$. The characterization as a "bang-bang" solution is due to the rapid changes between the two extreme values, $0$ ("off" pulse), and $v$ ("on" pulse).}
+		\end{figure}
+	\end{frame}
+
+	\begin{frame}{Optimal Timings}
+		\begin{itemize}
+			\item We are interested in the roots of $\hat{\phi}_y$. To that end, observe that $\vec{\phi}$ obeys the following dynamics:
+			\[\vec{\phi}^\prime=\dd{}{\tau}(\vec{s}\times\vec{\lambda})=\cdots=\vec{m}\times\vec{\phi},\]
+			since, by PMP:
+			\begin{align*}
+				\vec{s}^\prime&=\vec{m}\times\vec{s},\\
+				\vec{\lambda}^\prime&=-\pd{}{\vec{s}}H_c=\cdots=\vec{m}\times\vec{\lambda}.
+			\end{align*}
+			\item So, $\vec{\phi}$ is constraint on a sphere, $S$, and;
+			\item For time intervals such that $\vec{m}$ is constant (i.e, $u$ is either $0$ or $v$), it rotates on a circular arc around an axis parallel to $\vec{m}$ passing through the origin.
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Optimal Timings}
+		\begin{minipage}{0.59\textwidth}
+			\includegraphics[width=\textwidth]{assets/mrc_sphere.png}
+		\end{minipage}\hfill
+		\begin{minipage}{0.4\textwidth}
+			\begin{itemize}
+				\item The first and last "on" pulses share the same duration, $\tau_1$ (symmetry);
+				\item During "off" pulses $\vec{\phi}$ moves along $C_-$;
+				\item During intermediate "on" pulses, $\vec{\phi}$ moves along $C_+$;
+				\item So, all "off" and intermediate "on" pulses have the same durations, $\tau_2$, and $\tau_3$, respectively.
+			\end{itemize}
+		\end{minipage}
+	\end{frame}
+
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}
+			\item To fully determine $u$, we need to specify $\tau_1$, $\tau_2$, and $\tau_3$.
+			\item Since $M$ is constant during each separate "on" and "off" pulse, we need to study the solutions of:
+			\[\vec{s}^\prime(\tau)=M\vec{s}(\tau),\quad \tau\in[\tau_0,\tau_0+\tau_i],\]
+			which have the following shape:
+			\[\vec{s}(\tau)=e^{M\tau}\vec{s}(\tau_0),\quad \tau\in[\tau_0,\tau_0+\tau_i].\]
+			\item So, the corresponding propagators have the form:
+			\[U_i=e^{M_i\tau_i},\quad i=1,2,3.\]
+			\item Since $M_i$ is skew-symmetric in all cases, letting $\omega_i=\norm{\vec{m}_i}$:
+			\[e^{M_i\tau_i}=I_3+\frac{\sin\omega_i\tau_i}{\omega_i}M_i+\frac{1-\cos\omega_i\tau_i}{\omega_i^2}M_i^2.\]
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Computing $u(\tau)$}
+		In particular, letting:
+		\[\omega_1=\omega_3=\omega:=\sqrt{v^2+\frac{1}{\hbar^2}},\quad \omega_2=\frac{1}{\hbar},\]
+		and:
+		\[M_1=M_3=M_+:=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},\quad M_2=M_-:=\tmatr{0}{-\frac{1}{\hbar}}{0}{\frac{1}{\hbar}}{0}{0}{0}{0}{0},\]
+		the corresponding expressions for the propagators read:
+		\begin{align*}
+			U_1&=I_3+\frac{\sin\omega\tau_1}{\omega}M_++\frac{1-\cos\omega\tau_1}{\omega^2}M_+^2,\\
+			U_2&=I_3+\hbar\sin\frac{\tau_2}{\hbar}M_-+\hbar^2\pn{1-\cos\frac{\tau_2}{\hbar}}M_-^2,\\
+			U_3&=I_3+\frac{\sin\omega\tau_3}{\omega}M_++\frac{1-\cos\omega\tau_3}{\omega^2}M_+^2.
+		\end{align*}
+	\end{frame}
+
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}
+			\item Recall that at each bang, $\hat{\phi}_y=0\Leftrightarrow\phi_y=\mu$. In particular:
+			\[\phi_y(\tau_1)=\phi_y(\tau_1+\tau_2)=\phi_y(\tau_1+\tau_2+\tau_3)=\mu.\]
+			\item Since $\vec{\phi}:=\vec{s}\times\vec{\lambda}$, this reads:
+		\end{itemize}
+	\end{frame}
+
+	\section{Application on the SQD-MNP System}
 	
-	\begin{frame}{System Dynamics}
+	\begin{frame}{(Reminder) System Dynamics}
 		
 	\end{frame}
 	
