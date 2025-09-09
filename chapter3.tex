@@ -553,12 +553,12 @@ where $\omega=\sqrt{v^2+\frac{1}{\hbar^2}}$. Next, we compute ${M}_{+}^2$:
 \end{align}
 Let also:
 \begin{equation}\label{eq:mrc hatm def}
-	\hatm:=(\hatm_x,\hatm_y,\hatm_z)=\frac{1}{\omega}\pn{0,-v,\frac{1}{\hbar}},
+	\hatm:=\qn{\hatm_x,\hatm_y,\hatm_z}=\frac{1}{\omega}\pn{0,-v,\frac{1}{\hbar}},
 \end{equation}
 be the normalized vector corresponding to $M_{+}$. Then, by substituting Eq.~\eqref{eq:mrc mplus square} into Eq.~\eqref{eq:mrc tau1 mplus exponential} we obtain:
 \begin{align}\notag
 	U_1&=e^{\tau_1M_{+}}=\\\notag
-	&=I_3+\frac{\sin\omega t}{\omega}M_{+}+\frac{1-\cos\omega t}{\omega^2}M_{+}^2=\\\notag
+	&=I_3+\frac{\sin\omega\tau_1}{\omega}M_{+}+\frac{1-\cos\omega \tau_1}{\omega^2}M_{+}^2=\\\notag
 	&=I_3+\frac{\sin\omega\tau_1}{\omega}\tmatr{0}{-\frac{1}{\hbar}}{-v}{\frac{1}{\hbar}}{0}{0}{v}{0}{0}+\frac{1-\cos\omega\tau_1}{\omega^2}\tmatr{-\omega^2}{0}{0}{0}{-\frac{1}{\hbar^2}}{-\frac{v}{\hbar}}{0}{-\frac{v}{\hbar}}{-v^2}=\\\notag
 	&=I_3+\tmatr{0}{-\hatm_z\sin\omega\tau_1}{\hatm_y\sin\omega\tau_1}{\hatm_z\sin\omega\tau_1}{0}{0}{-\hatm_y\sin\omega\tau_1}{0}{0}+\\\notag
 	&\eqpad+\tmatr{-1+\cos\omega\tau_1}{0}{0}{0}{-\hatm_z^2(1-\cos\omega\tau_1)}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{0}{\hatm_y\hatm_z(1-\cos\omega\tau_1)}{-\hatm_y^2(1-\cos\omega\tau_1)}=\\\notag

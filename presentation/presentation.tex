@@ -324,7 +324,47 @@
 				&=\ip{\vecy}{\vec{s}(\tau_1+\tau_2+\tau_3)\times\vec{\lambda}(\tau_1+\tau_2+\tau_3)},
 			\end{align*}
 			where $\vecx$, $\vecy$, $\vecz$ it the usual orthonormal basis of $\R^3$.
-			\item By subtracting 
+			\item By a cyclic permutation we get the equivalent form:
+			\begin{align*}
+				\mu&=\ip{\vec{\lambda}(\tau_1)}{\vecy\times\vec{s}(\tau_1)}=\\
+				&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
+				&=\ip{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}{\vecy\times\vec{s}(\tau_1+\tau_2+\tau_3)},
+			\end{align*}
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}
+			\item Using the corresponding propagators, we can re-write the above as:
+			\begin{align*}
+				\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2\ket{\vecy\times\pn{U_2^\dagger\vec{s}(\tau_1+\tau_2)}}=\\
+				&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
+				&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger\ket{\vecy\times\pn{U_3\vec{s}(\tau_1+\tau_2)}}.
+			\end{align*}
+			\item Then, using the infinitesimal rotation matrices, $X$, $Y$, $Z$, the above reads:
+			\begin{align}
+				\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_2\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu first}\\
+				&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu second}\\
+				&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_3\ket{\vec{s}(\tau_1+\tau_2)},\label{eq:mu third}
+			\end{align}
+			where $Y_2=U_2YU_2^\dagger$ and $Y_3=U_3^\dagger yU_3$.
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}
+			\item Subtracting \eqref{eq:mu first} and \eqref{eq:mu third} from \eqref{eq:mu second} and setting $\vecy_2$ and $\vecy_3$ the corresponding normal vectors of the skew-symmetric matrices $Y_2$ and $Y_3$, respectively, we obtain:
+			\begin{subequations}\label{eq:pre opt}
+				\begin{align}
+				\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vecy_2)\times\vec{s}(\tau_1+\tau_2)}&=0,\label{eq:pre opt first}\\
+				\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vecy_3)\times\vec{s}(\tau_1+\tau_2)}&=0,\label{eq:pre opt second}.
+			\end{align}
+			\end{subequations}
+			\item Geometrically, Eqs.~\eqref{eq:pre opt} imply that $\vec{\lambda}(\tau_1+\tau_2)$ is perpendicular\footnote{$\vec{\lambda}$ is non-vanishing, as demanded by PMP \cite{Boscain2021IntroductionPMP}} on both planes defined by $(\vecy-\vecy_2)$, $\vec{s}(\tau_1+\tau_2)$ and $(\vecy-\vecy_3)$, $\vec{s}(\tau_1+\tau_2)$. So, $\vecy-\vecy_2$, $\vecy-\vecy_3$ and $\vec{s}(\tau_1+\tau_2)$ are coplanar, i.e.:
+			\begin{equation}\label{eq:opt det}
+				\boxed{\det\pn{\vecy-\vecy_2;\vecy-\vecy_3;\vec{s}(\tau_1+\tau_2)}=0.}
+			\end{equation}
+			\item Eq.~\eqref{eq:opt det} is the optimality condition for the timings, $\tau_1$, $\tau_2$, $\tau_3$.
 		\end{itemize}
 	\end{frame}
 
