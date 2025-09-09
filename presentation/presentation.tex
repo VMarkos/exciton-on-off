@@ -369,13 +369,33 @@
 	\end{frame}
 
 	\begin{frame}{Computing $u(\tau)$}
+		Setting:
+		\begin{align*}
+			\vecy-\vecy_3&=\qn{a_1,a_2,a_3}^t,\\
+			\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)=\qn{b_1,b_2,b_3}^T,
+		\end{align*}
+		we can write Eq.~\eqref{eq:opt det} as follows:
+		\begin{equation}\label{eq:opt cot}
+			\boxed{\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A},}
+		\end{equation}
+		where:
+		\[A=\det\qmatr{a_2}{b_2}{a_3}{b_3},\quad B=\det\qmatr{a_1}{b_1}{a_3}{-b_3}.\]
+	\end{frame}
+
+	\begin{frame}{Optimal Timings}
 		\begin{itemize}
-			\item Setting:
-			\begin{align*}
-				\vecy-\vecy_3&=\qn{a_1,a_2,a_3}^t,\\
-				\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)=\qn{b_1,b_2,b_3}^T,
-			\end{align*}
-			we can write Eq.~\eqref{eq:opt det} as follows:
+			\item By the integral constraint we obtain:
+			\begin{equation}\label{eq:int constr}
+				\int_0^Td u(\tau)\tau=\theta_i-\theta_f\Leftrightarrow\boxed{\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.}
+			\end{equation}
+			So, Eq.~\eqref{eq:opt cot} can be used alongside Eq.~\eqref{eq:int constr} to express $\tau_1$ and $\tau_2$ in terms of $\tau_3$.
+			\item The third equation to fully determine $\tau_i$ stems from the demand that the propagator at the final time $T$ is diagonal.
+			\item Expressing $U_T$ in terms of the Pauli matrices, i.e.:
+			\[U_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z,\]
+			this is equivalent to:
+			\begin{equation}
+				\boxed{\abs{a_x+ia_y}=0.}
+			\end{equation}
 		\end{itemize}
 	\end{frame}
 
