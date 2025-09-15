@@ -22,7 +22,7 @@
 
 \title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot - Metal Nanoparticle Structure Using Specifically Designed "on-off" Pulses}
 
-\author{V. Markos\\{\tiny Supervisors: E. Paspalakis, D. Stefanatos}}
+\author{V. Markos\\{\scriptsize Presentation Committee: E. Paspalakis (Supervisor), D. Stefanatos, I. Thanopulos}}
 \institute{Demokritus University of Thrace, National Centre for Scientific Research "Demokritos"}
 \date{September 2025}
 
@@ -83,41 +83,49 @@
 			i\hbar\dot{\rho}=\qn{H,\rho},
 		\end{equation*}
 		system dynamics read:
-		\begin{align}
-			i\hbar\dot{\rho}_{00}&=-\mu\esqd(\rho_{00}-\rho_{11}),\\
-			i\hbar\dot{\rho}_{01}&=-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11}),\\
-			i\hbar\dot{\rho}_{10}&=\hbar\omega_0\rho_{10}-\mu\esqd(\rho_{00}-\rho_{11}),\\
-			i\hbar\dot{\rho}_{11}&=\mu\esqd(\rho_{00}-\rho_{11}).
-		\end{align}
+		\begin{subequations}
+			\begin{align}
+				i\hbar\dot{\rho}_{00}&=-\mu\esqd(\rho_{00}-\rho_{11}),\\
+				i\hbar\dot{\rho}_{01}&=-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11}),\\
+				i\hbar\dot{\rho}_{10}&=\hbar\omega_0\rho_{10}-\mu\esqd(\rho_{00}-\rho_{11}),\\
+				i\hbar\dot{\rho}_{11}&=\mu\esqd(\rho_{00}-\rho_{11}).
+			\end{align}
+		\end{subequations}
 	\end{frame}
 
 	\begin{frame}{Rotating Wave Approximation (RWA)}
 		Introducing the slowly varying elements:
 		\[\sigma_{00}=\rho_{00},\quad\sigma_{01}=e^{-i(\omega t+\phi(t))}\rho_{01},\quad\sigma_{10}=e^{i(\omega t+\phi(t))}\rho_{10},\quad\sigma_{11}=\rho_{11},\]
 		we move to the corresponding RWA approximation of system dynamics:
-		\begin{align}
-			i\hbar\dot{\sigma}_{00}&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\\
-			i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
-			i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
-			i\hbar\dot{\sigma}_{11}&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},
-		\end{align}
+		\begin{subequations}
+			\begin{align}
+				i\hbar\dot{\sigma}_{00}&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\\
+				i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
+				i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
+				i\hbar\dot{\sigma}_{11}&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},
+			\end{align}
+		\end{subequations}
 		where $\delta=\omega-\omega_0$ is the detuning between the external field and the SQD.
 	\end{frame}
 
 	\begin{frame}{Simplified Dynamics}
 		\begin{itemize}
 			\item Under the RWA, we can make the following simplifications, omitting rapidly oscillating terms \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG, Artuso2010StronglyCQ}:
-			\begin{align}
-				\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}&\approx\frac{\Omega(t)}{2}+G_N\sigma_{10}(t),\\
-				\frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}&\approx\frac{\Omega^*(t)}{2}+G_N^*\sigma_{01}(t).
-			\end{align}
+			\begin{subequations}
+				\begin{align}
+					\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}&\approx\frac{\Omega(t)}{2}+G_N\sigma_{10}(t),\\
+					\frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}&\approx\frac{\Omega^*(t)}{2}+G_N^*\sigma_{01}(t).
+				\end{align}
+			\end{subequations}
 			\item Then, SQD-MNP dynamics omitting any decays are simplified to:
-			\begin{align}
-				i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10},\\
-				i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}},\\
-				i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}},\\
-				i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}.
-			\end{align}
+			\begin{subequations}
+				\begin{align}
+					i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10},\\
+					i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}},\\
+					i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}},\\
+					i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}.
+				\end{align}
+			\end{subequations}
 		\end{itemize}
 	\end{frame}
 
@@ -125,21 +133,25 @@
 		\begin{itemize}
 			\item Let $T_1$ and $T_2$ denote the spontaneous emission and dephasing times, respectively.
 			\item Introducing those two forms of decay, the system equations under the RWA read:
-			\begin{align}
-				i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10}+\frac{i}{T_1}\sigma_{11},\label{eq:sigma 00}\\
-				i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{01},\label{eq:sigma 01}\\
-				i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{10},\label{eq:sigma 10}\\
-				i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}-\frac{i}{T_1}\sigma_{11}.\label{eq:sigma 11}
-			\end{align}
+			\begin{subequations}
+				\begin{align}
+					i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10}+\frac{i}{T_1}\sigma_{11},\label{eq:sigma 00}\\
+					i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{01},\label{eq:sigma 01}\\
+					i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{10},\label{eq:sigma 10}\\
+					i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}-\frac{i}{T_1}\sigma_{11}.\label{eq:sigma 11}
+				\end{align}
+		\end{subequations}
 		\end{itemize}
 	\end{frame}
 
 	\begin{frame}{Compact Representation of System Dynamics}
 		Subtracting Eqs.~\eqref{eq:sigma 00} and \eqref{eq:sigma 11}, letting $w:=\sigma_{00}-\sigma_{11}$ and $\sigma:=\sigma_{10}$, we obtain the following more compact version for the SQD-MNP dynamics:
-		\begin{align}
-			\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4i\Im(G_N)\sigma^*(t)\sigma(t)+\frac{1-w(t)}{T_1},\\
-			\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t)+iG_N\sigma(t)w(t).
-		\end{align}
+		\begin{subequations}
+			\begin{align}
+				\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4i\Im(G_N)\sigma^*(t)\sigma(t)+\frac{1-w(t)}{T_1},\\
+				\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t)+iG_N\sigma(t)w(t).
+			\end{align}
+		\end{subequations}
 		Note that we have dropped Eq.~\eqref{eq:sigma 01}, as it is just the complex conjugate of Eq.~\eqref{eq:sigma 10}, which we have kept in the above.
 	\end{frame}
 
@@ -196,11 +208,13 @@
 			\item So far, we have assumed that $\theta$ varies constantly with time \cite{Stefanatos2019SpeedingUA,Stefanatos2019ResonantSA}. We now assume that the polar angle rate of change is time-dependent and bounded, i.e.:
 			\[u(\tau)\in[0,v],\quad v>0.\]
 			\item Transitioning to the Bloch sphere, system dynamics read:
-			\begin{align}
-				s_x^\prime&=\frac{1}{\hbar}s_y-us_z,\\
-				s_y^\prime&=\frac{1}{\hbar}s_x,\\
-				s_z^\prime&=us_x.
-			\end{align}
+			\begin{subequations}
+				\begin{align}
+					s_x^\prime&=\frac{1}{\hbar}s_y-us_z,\\
+					s_y^\prime&=\frac{1}{\hbar}s_x,\\
+					s_z^\prime&=us_x.
+				\end{align}
+			\end{subequations}
 		\end{itemize}
 	\end{frame}
 
@@ -342,11 +356,13 @@
 				&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger\ket{\vecy\times\pn{U_3\vec{s}(\tau_1+\tau_2)}}.
 			\end{align*}
 			\item Then, using the infinitesimal rotation matrices, $X$, $Y$, $Z$, the above reads:
-			\begin{align}
-				\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_2\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu first}\\
-				&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu second}\\
-				&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_3\ket{\vec{s}(\tau_1+\tau_2)},\label{eq:mu third}
-			\end{align}
+			\begin{subequations}
+				\begin{align}
+					\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_2\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu first}\\
+					&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu second}\\
+					&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_3\ket{\vec{s}(\tau_1+\tau_2)},\label{eq:mu third}
+				\end{align}
+			\end{subequations}
 			where $Y_2=U_2YU_2^\dagger$ and $Y_3=U_3^\dagger yU_3$.
 		\end{itemize}
 	\end{frame}
@@ -396,6 +412,33 @@
 			\begin{equation}
 				\boxed{\abs{a_x+ia_y}=0.}
 			\end{equation}
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Determination of $a_x$, $a_y$}
+		\begin{itemize}
+			\item $U_T$ can be expressed as follows in terms of the optimal timing propagators, $U_1$, $U_2$, $U_3$:
+			\begin{equation}
+				U_T=
+			\end{equation}
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}{Summary (so far\ldots)}
+		\begin{itemize}
+			\item The optimal timings for and "on-off" pulse sequence with $k$ "off" pulses, starting are given by the solutions of the following system of equations:
+			\begin{subequations}
+				\begin{align}
+					\tau_1&=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},\label{eq:opt tau1}\\
+					\cot\frac{\tau_2}{2\hbar}&=-\frac{B}{A},\label{eq:opt tau2}\\
+					\abs{a_x+ia_y}&=0.\label{eq:opt tau3}
+				\end{align}
+			\end{subequations}
+			\item To solve them we:
+			\begin{itemize}
+				\item substitute Eq.~\eqref{eq:opt tau1} to Eq~\eqref{eq:opt tau2} to obtain $\tau_2$ as a function of $\tau_3$;
+				\item solve Eq.~\eqref{eq:opt tau3} for $\tau_3$ and then compute $\tau_1$ and $\tau_2$.
+			\end{itemize}
 		\end{itemize}
 	\end{frame}
 
