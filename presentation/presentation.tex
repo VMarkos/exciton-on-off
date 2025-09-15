@@ -476,7 +476,23 @@
 	\section{Application on the SQD-MNP System}
 	
 	\begin{frame}{(Reminder) System Dynamics}
-		
+		\begin{itemize}
+			\item System dynamics for the SQD-MNP system read:
+			\begin{subequations}
+				\begin{align}
+					\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4i\Im(G_N)\sigma^*(t)\sigma(t)+\frac{1-w(t)}{T_1},\\
+					\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t)+iG_N\sigma(t)w(t).
+				\end{align}
+			\end{subequations}
+			\item Finite values of $T_1$, $T_2$ capture decays due to spontaneous emission and dephasing, respectively, while non-vanishing values of $G_N$ correspond to SQD-MNP interference.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Control By Optimal "On-Off" Pulses}
+		\begin{itemize}
+			\item Given the optimal control function $u(\tau)$, we can retrieve the polar angle, $\theta(t)$ in the original time, $t$:
+			\[\theta(t)=\]
+		\end{itemize}
 	\end{frame}
 	
 	\section{Results}

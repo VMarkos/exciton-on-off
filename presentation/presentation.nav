@@ -79,29 +79,31 @@
 \headcommand {\beamer@framepages {35}{35}}
 \headcommand {\slideentry {3}{0}{2}{36/36}{}{0}}
 \headcommand {\beamer@framepages {36}{36}}
-\headcommand {\beamer@sectionpages {35}{36}}
-\headcommand {\beamer@subsectionpages {35}{36}}
-\headcommand {\sectionentry {4}{Results}{37}{Results}{0}}
-\headcommand {\slideentry {4}{0}{1}{37/37}{}{0}}
+\headcommand {\slideentry {3}{0}{3}{37/37}{}{0}}
 \headcommand {\beamer@framepages {37}{37}}
-\headcommand {\slideentry {4}{0}{2}{38/38}{}{0}}
+\headcommand {\beamer@sectionpages {35}{37}}
+\headcommand {\beamer@subsectionpages {35}{37}}
+\headcommand {\sectionentry {4}{Results}{38}{Results}{0}}
+\headcommand {\slideentry {4}{0}{1}{38/38}{}{0}}
 \headcommand {\beamer@framepages {38}{38}}
-\headcommand {\beamer@sectionpages {37}{38}}
-\headcommand {\beamer@subsectionpages {37}{38}}
-\headcommand {\sectionentry {5}{Discussion \& Future Work}{39}{Discussion \& Future Work}{0}}
-\headcommand {\slideentry {5}{0}{1}{39/39}{}{0}}
+\headcommand {\slideentry {4}{0}{2}{39/39}{}{0}}
 \headcommand {\beamer@framepages {39}{39}}
-\headcommand {\slideentry {5}{0}{2}{40/40}{}{0}}
+\headcommand {\beamer@sectionpages {38}{39}}
+\headcommand {\beamer@subsectionpages {38}{39}}
+\headcommand {\sectionentry {5}{Discussion \& Future Work}{40}{Discussion \& Future Work}{0}}
+\headcommand {\slideentry {5}{0}{1}{40/40}{}{0}}
 \headcommand {\beamer@framepages {40}{40}}
-\headcommand {\beamer@sectionpages {39}{40}}
-\headcommand {\beamer@subsectionpages {39}{40}}
-\headcommand {\sectionentry {6}{References}{41}{References}{0}}
-\headcommand {\slideentry {6}{0}{0}{41/41}{}{0}}
+\headcommand {\slideentry {5}{0}{2}{41/41}{}{0}}
 \headcommand {\beamer@framepages {41}{41}}
-\headcommand {\slideentry {6}{0}{0}{41/42}{}{0}}
-\headcommand {\beamer@framepages {41}{42}}
-\headcommand {\beamer@partpages {1}{42}}
-\headcommand {\beamer@subsectionpages {39}{42}}
-\headcommand {\beamer@sectionpages {39}{42}}
-\headcommand {\beamer@documentpages {42}}
-\headcommand {\gdef \inserttotalframenumber {36}}
+\headcommand {\beamer@sectionpages {40}{41}}
+\headcommand {\beamer@subsectionpages {40}{41}}
+\headcommand {\sectionentry {6}{References}{42}{References}{0}}
+\headcommand {\slideentry {6}{0}{0}{42/42}{}{0}}
+\headcommand {\beamer@framepages {42}{42}}
+\headcommand {\slideentry {6}{0}{0}{42/43}{}{0}}
+\headcommand {\beamer@framepages {42}{43}}
+\headcommand {\beamer@partpages {1}{43}}
+\headcommand {\beamer@subsectionpages {40}{43}}
+\headcommand {\beamer@sectionpages {40}{43}}
+\headcommand {\beamer@documentpages {43}}
+\headcommand {\gdef \inserttotalframenumber {37}}
