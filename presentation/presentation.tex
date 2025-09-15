@@ -415,12 +415,43 @@
 		\end{itemize}
 	\end{frame}
 
-	\begin{frame}{Determination of $a_x$, $a_y$}
+	\begin{frame}[allowframebreaks]{Determination of $a_x$, $a_y$}
 		\begin{itemize}
 			\item $U_T$ can be expressed as follows in terms of the optimal timing propagators, $U_1$, $U_2$, $U_3$:
 			\begin{equation}
-				U_T=
+				U=\begin{cases}
+					{U}_1\pn{{U}_2{U}_3}^{\frac{k-1}{2}}{U}_2\pn{{U}_3{U}_2}^{\frac{k-1}{2}}{U}_1 & k \text{ odd}\\[1.4ex]
+					{U}_1{U}_2\pn{{U}_3{U}_2}^{\frac{k-2}{2}}{U}_3\pn{{U}_2{U}_3}^{\frac{k-2}{2}}{U}_2{U}_1 & k \text{ even}
+				\end{cases},\quad k=1,2,\ldots
 			\end{equation}
+			\item Observe now that for each $\alpha,\beta\in\mathcal{A}:=\{I,x,y,z\}$ we have ($\sigma_I=I_2$):
+			\begin{equation}\label{eq:base ui formula}
+				U_i\sigma_\beta U_i=\sum_{\alpha\in\mathcal{A}}c_{\alpha}^{i,\beta}\sigma_\beta,\quad i=1,2,3,
+			\end{equation}
+			for some known complex coefficients $c_{\alpha}^{i,\beta}\in\Co$.
+			\item Also, since:
+			\begin{equation}
+				a_\beta=\frac{1}{2}\tr\pn{\sigma_\beta U_T},
+			\end{equation}
+			determining $a_x$, $a_y$ reduces to computing $\tr\pn{\sigma_\beta U_T}$, which reads, given trace invariance under cyclic permutations:
+			\begin{equation}
+				\tr\pn{\sigma_\beta{U}_T}=\begin{cases}
+					\tr\pn{\pn{{U}_3{U}_2}^{\frac{k-1}{2}}{U}_1\sigma_\beta{U}_1\pn{{U}_2{U}_3}^{\frac{k-1}{2}}{U}_2} & k\text{ odd}\\[1.4ex]
+					\tr\pn{U_2\pn{{U}_3{U}_2}^{\frac{k-2}{2}}{U}_1\sigma_\beta{U}_1\pn{{U}_2{U}_3}^{\frac{k-2}{2}}U_2{U}_3} & k\text{ even}
+				\end{cases}.
+			\end{equation}
+			\item We are interested in the quantity:
+			\[F_n(\sigma_\beta):=\pn{{U}_3{U}_2}^{n}{U}_1\sigma_\beta{U}_1\pn{{U}_2{U}_3}^{n}.\]
+			\item $F_n(\sigma_\beta)$ can be expanded as a sum on $\sigma_\alpha$, $\alpha\in\mathcal{A}$:
+			\[F_n(\sigma_\beta)=\sum_{\alpha\in\mathcal{A}}c_{\alpha,n}^{\beta}\sigma_\alpha.\]
+			\item By repeatedly applying Eq.~\eqref{eq:base ui formula} we obtain the following formula for $c_{\alpha,n}^{\beta}$:
+			\begin{equation}\label{eq:can formula}
+				c_{\alpha,n}^{\beta}:=\begin{cases}
+					\displaystyle\sum_{\alpha_0,\ldots,\alpha_{2n-1}\in\mathcal{A}}c_{\alpha_0}^{1,\beta}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}} & n > 0\\[4ex]
+					c_\alpha^{1,\beta} & n=0
+				\end{cases}.
+			\end{equation}
+			\item Using Eq.~\eqref{eq:can formula} we can evaluate and solve Eq.~\eqref{eq:opt tau3} for $\tau_3$ for all values of $k$.
 		\end{itemize}
 	\end{frame}
 
