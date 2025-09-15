@@ -551,15 +551,97 @@
 		\end{figure}
 	\end{frame}
 	
-	\section{Results}
-	
-	\begin{frame}{Sanity Check}
-		
+	\begin{frame}{Interparticle Distance vs Detuning}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\label{fig:delta 0.01}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf}
+				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\label{fig:delta 0.05}
+			\end{subfigure}\hfill
+			\caption{Detuning variation for $R=\SI{80}{\nano\metre}$. As expected, in a virtually absent SQD-MNP interference, higher values of detuning deem population inversion impossible.}
+		\end{figure}
+	\end{frame}
+
+	\begin{frame}{Interparticle Distance vs Detuning}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\label{fig:delta 0.01 R11}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf}
+				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\label{fig:delta 0.05 R 11}
+			\end{subfigure}\hfill
+			\caption{Detuning variation for $R=\SI{11}{\nano\metre}$. High interference between the SQD and the MNP deems population inversion impossible regardless of detuning.}
+		\end{figure}
+	\end{frame}
+
+	\begin{frame}{Detuning vs $R$ vs $t_0$}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf}
+				\caption{$t_0=\SI{11.5}{\pico\second}$.}
+				\label{fig:heatmap r d k 2 v 0.35}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf}
+				\caption{$R=\SI{15}{\nano\metre}$.}
+				\label{fig:heatmap t0 d k 2 v 0.35}
+			\end{subfigure}\hfill
+			%%%%
+			\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, $k=2$, $v=0.35$ pulses.}
+			\label{fig:heatmaps r d k 2 v 0.35}
+		\end{figure}
+	\end{frame}
+
+	\begin{frame}{Detuning vs $R$ vs $t_0$ (extreme)}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf}
+				\caption{$t_0=\SI{0.75}{\pico\second}$.}
+				\label{fig:heatmap r d k 2 v 0.35 deeper}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf}
+				\caption{$R=\SI{11}{\nano\metre}$.}
+				\label{fig:heatmap t0 d k 2 v 0.35 deeper}
+			\end{subfigure}\hfill
+			%%%%
+			\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, for $k=2$, $v=0.35$ pulses. We observe again that too brief pulses allow population inversion even in the realm of higher detuning and lower interparticle distance.}
+			\label{fig:heatmaps r d k 2 v 0.35 deeper}
+		\end{figure}
 	\end{frame}
 	
 	\section{Discussion \& Future Work}
 	
 	\begin{frame}{Discussion}
+		
+	\end{frame}
+
+	\begin{frame}{Future Work}
 		
 	\end{frame}
 

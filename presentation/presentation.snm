@@ -21,3 +21,21 @@
 \beamer@slide {fig:R 11 t0 0.75}{39}
 \beamer@slide {sub@fig:R 11 t0 0.75}{39}
 \beamer@slide {fig:small times small R}{39}
+\beamer@slide {fig:delta 0.01}{41}
+\beamer@slide {sub@fig:delta 0.01}{41}
+\beamer@slide {fig:delta 0.05}{41}
+\beamer@slide {sub@fig:delta 0.05}{41}
+\beamer@slide {fig:delta 0.01 R11}{42}
+\beamer@slide {sub@fig:delta 0.01 R11}{42}
+\beamer@slide {fig:delta 0.05 R 11}{42}
+\beamer@slide {sub@fig:delta 0.05 R 11}{42}
+\beamer@slide {fig:heatmap r d k 2 v 0.35}{43}
+\beamer@slide {sub@fig:heatmap r d k 2 v 0.35}{43}
+\beamer@slide {fig:heatmap t0 d k 2 v 0.35}{43}
+\beamer@slide {sub@fig:heatmap t0 d k 2 v 0.35}{43}
+\beamer@slide {fig:heatmaps r d k 2 v 0.35}{43}
+\beamer@slide {fig:heatmap r d k 2 v 0.35 deeper}{44}
+\beamer@slide {sub@fig:heatmap r d k 2 v 0.35 deeper}{44}
+\beamer@slide {fig:heatmap t0 d k 2 v 0.35 deeper}{44}
+\beamer@slide {sub@fig:heatmap t0 d k 2 v 0.35 deeper}{44}
+\beamer@slide {fig:heatmaps r d k 2 v 0.35 deeper}{44}
