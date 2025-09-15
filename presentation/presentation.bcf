@@ -2364,6 +2364,10 @@
     <bcf:citekey order="8" intorder="1">Boscain2021IntroductionPMP</bcf:citekey>
     <bcf:citekey order="9" intorder="1">Boscain2021IntroductionPMP</bcf:citekey>
     <bcf:citekey order="10" intorder="1">Boscain2021IntroductionPMP</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Paspalakis2013ControlgEP</bcf:citekey>
+    <bcf:citekey order="11" intorder="2">Stefanatos2022EfficientEG</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">Paspalakis2013ControlgEP</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">Paspalakis2013ControlgEP</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

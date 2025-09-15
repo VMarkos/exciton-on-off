@@ -39,7 +39,7 @@
 \contentsline {section}{\numberline {4.3}Optimal Control Of The SQD--MNP System}{70}{section.4.3}%
 \contentsline {subsection}{\numberline {4.3.1}Ignoring Non--linearities And / Or Decays}{70}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Introducing Non--linearities}{74}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{78}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.3}Varying Detuning}{76}{subsection.4.3.3}%
 \contentsline {section}{\numberline {4.4}Summary}{79}{section.4.4}%
 \contentsline {chapter}{\numberline {5}Conclusions}{83}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Discussion}{83}{section.5.1}%
