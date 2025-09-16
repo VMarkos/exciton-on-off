@@ -5,8 +5,16 @@
 \usepackage{subcaption}
 \usepackage{tikz}
 
-\usepackage[sortcites, backend=biber, sorting=none]{biblatex}
+\usepackage[autocite=footnote, backend=biber]{biblatex}
 \addbibresource{../references.bib}
+
+\renewbibmacro*{cite:title}{%
+	\printtext[bibhyperref]{%
+		\printfield[citetitle]{labeltitle}%
+		\setunit{\space}%
+		\printtext[parens]{\printdate}%
+	}%
+}
 
 \usepackage{kmath,kerkis} % The order of the packages matters; kmath changes the default text font
 \usepackage[T1]{fontenc}

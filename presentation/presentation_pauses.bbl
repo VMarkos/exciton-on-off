@@ -259,8 +259,8 @@
       \strng{authornamehash}{802a779b7dae774ad476f42086b1a770}
       \strng{authorfullhash}{802a779b7dae774ad476f42086b1a770}
       \strng{authorfullhashraw}{802a779b7dae774ad476f42086b1a770}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{23}
@@ -303,8 +303,8 @@
       \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorfullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \field{extraname}{1}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Physics A: Mathematical and Theoretical}
@@ -343,8 +343,8 @@
       \strng{authorfullhash}{15055f5bd73f658f5bb906b16bcf903e}
       \strng{authorfullhashraw}{15055f5bd73f658f5bb906b16bcf903e}
       \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{1}
@@ -394,8 +394,8 @@
       \strng{authornamehash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{authorfullhash}{4f4ef93459093388c88a6487ec4e01ec}
       \strng{authorfullhashraw}{4f4ef93459093388c88a6487ec4e01ec}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issue}{3}
@@ -441,8 +441,8 @@
       \strng{authornamehash}{b805c00e09278506b061111d904aa5c8}
       \strng{authorfullhash}{b805c00e09278506b061111d904aa5c8}
       \strng{authorfullhashraw}{b805c00e09278506b061111d904aa5c8}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{Second edition}
