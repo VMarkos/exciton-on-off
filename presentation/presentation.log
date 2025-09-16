@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  15 SEP 2025 23:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.9.23)  16 SEP 2025 09:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1743,6 +1743,7 @@ LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
 
 [6
 
+
 ]
 
 [7
@@ -1796,69 +1797,69 @@ LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
 [19
 
 ]
-LaTeX Font Info:    Font shape `OML/mak/m/it' will be
-(Font)              scaled to size 8.99994pt on input line 263.
-LaTeX Font Info:    Font shape `OML/mak/m/it' will be
-(Font)              scaled to size 6.29996pt on input line 263.
-LaTeX Font Info:    Font shape `OML/mak/m/it' will be
-(Font)              scaled to size 4.49997pt on input line 263.
-LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 263.
-LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 263.
-LaTeX Font Info:    Font shape `T1/mak/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 263.
-LaTeX Font Info:    Font shape `T1/mak/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 263.
-LaTeX Font Info:    Font shape `T1/mak/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 263.
-LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
-(Font)              scaled to size 8.99994pt on input line 263.
-LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
-(Font)              scaled to size 6.29996pt on input line 263.
-LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
-(Font)              scaled to size 4.49997pt on input line 263.
-
 
 [20
 
-] (./assets/u_shape.tex)
+]
 LaTeX Font Info:    Font shape `OML/mak/m/it' will be
-(Font)              scaled to size 8.09995pt on input line 273.
+(Font)              scaled to size 8.99994pt on input line 266.
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 6.29996pt on input line 266.
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 4.49997pt on input line 266.
+LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
+(Font)              scaled to size 6.29996pt on input line 266.
+LaTeX Font Info:    Font shape `T1/maksf/m/n' will be
+(Font)              scaled to size 4.49997pt on input line 266.
 LaTeX Font Info:    Font shape `T1/mak/m/n' will be
-(Font)              scaled to size 8.09995pt on input line 273.
+(Font)              scaled to size 8.99994pt on input line 266.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 6.29996pt on input line 266.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 4.49997pt on input line 266.
 LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
-(Font)              scaled to size 8.09995pt on input line 273.
+(Font)              scaled to size 8.99994pt on input line 266.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 6.29996pt on input line 266.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 4.49997pt on input line 266.
 
 
 [21
 
-]
+] (./assets/u_shape.tex)
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 8.09995pt on input line 276.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 8.09995pt on input line 276.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 8.09995pt on input line 276.
+
 
 [22
 
 ]
-<assets/mrc_sphere.png, id=197, 756.8275pt x 824.07875pt>
-File: assets/mrc_sphere.png Graphic file (type png)
-<use assets/mrc_sphere.png>
-Package pdftex.def Info: assets/mrc_sphere.png  used on input line 301.
-(pdftex.def)             Requested size: 181.2999pt x 197.4057pt.
-
 
 [23
 
- <./assets/mrc_sphere.png>]
-LaTeX Font Info:    Font shape `OML/mak/m/it' will be
-(Font)              scaled to size 10.79993pt on input line 315.
-LaTeX Font Info:    Font shape `T1/mak/m/n' will be
-(Font)              scaled to size 10.79993pt on input line 315.
-LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
-(Font)              scaled to size 10.79993pt on input line 315.
+]
+<assets/mrc_sphere.png, id=198, 756.8275pt x 824.07875pt>
+File: assets/mrc_sphere.png Graphic file (type png)
+<use assets/mrc_sphere.png>
+Package pdftex.def Info: assets/mrc_sphere.png  used on input line 304.
+(pdftex.def)             Requested size: 181.2999pt x 197.4057pt.
 
 
 [24
 
-]
+ <./assets/mrc_sphere.png>]
+LaTeX Font Info:    Font shape `OML/mak/m/it' will be
+(Font)              scaled to size 10.79993pt on input line 318.
+LaTeX Font Info:    Font shape `T1/mak/m/n' will be
+(Font)              scaled to size 10.79993pt on input line 318.
+LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
+(Font)              scaled to size 10.79993pt on input line 318.
+
 
 [25
 
@@ -1871,27 +1872,27 @@ LaTeX Font Info:    Font shape `T1/maksf/m/it' will be
 [27
 
 ]
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <9> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 385.
-
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 385.
-
-LaTeX Font Info:    Font shape `OML/mak/b/it' will be
-(Font)              scaled to size 8.09995pt on input line 385.
-LaTeX Font Info:    Font shape `OML/mak/b/it' will be
-(Font)              scaled to size 4.49997pt on input line 385.
-LaTeX Font Info:    Font shape `T1/maksf/b/n' will be
-(Font)              scaled to size 4.49997pt on input line 385.
-LaTeX Font Info:    Font shape `T1/maksf/b/it' will be
-(Font)              scaled to size 8.09995pt on input line 385.
-LaTeX Font Info:    Font shape `T1/maksf/b/it' will be
-(Font)              scaled to size 4.49997pt on input line 385.
-
 
 [28
 
 ]
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <9> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 388.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 388.
+
+LaTeX Font Info:    Font shape `OML/mak/b/it' will be
+(Font)              scaled to size 8.09995pt on input line 388.
+LaTeX Font Info:    Font shape `OML/mak/b/it' will be
+(Font)              scaled to size 4.49997pt on input line 388.
+LaTeX Font Info:    Font shape `T1/maksf/b/n' will be
+(Font)              scaled to size 4.49997pt on input line 388.
+LaTeX Font Info:    Font shape `T1/maksf/b/it' will be
+(Font)              scaled to size 8.09995pt on input line 388.
+LaTeX Font Info:    Font shape `T1/maksf/b/it' will be
+(Font)              scaled to size 4.49997pt on input line 388.
+
 
 [29
 
@@ -1907,7 +1908,6 @@ LaTeX Font Info:    Font shape `T1/maksf/b/it' will be
 
 [32
 
-
 ]
 
 [33
@@ -1917,77 +1917,82 @@ LaTeX Font Info:    Font shape `T1/maksf/b/it' will be
 
 [34
 
+
 ]
 
 [35
 
 ]
-Overfull \hbox (6.72462pt too wide) detected at line 489
+
+[36
+
+]
+Overfull \hbox (6.72462pt too wide) detected at line 492
 []
  []
 
 
 
-[36
+[37
 
 ]
 <../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_23
-00.0_detuning0.01.pdf, id=306, 462.52798pt x 346.89601pt>
+00.0_detuning0.01.pdf, id=308, 462.52798pt x 346.89601pt>
 File: ../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0
 _T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_
 T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t
-_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 507.
-(pdftex.def)             Requested size: 178.22868pt x 133.67447pt.
-
-
-[37
-
- <../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2
-300.0_detuning0.01.pdf>]
-<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1inf
-_T_2inf_detuning0.001.pdf, id=327, 462.52798pt x 346.89601pt>
-File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T
-_1inf_T_2inf_detuning0.001.pdf Graphic file (type pdf)
-<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_
-1inf_T_2inf_detuning0.001.pdf>
-Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
-1.5_t_p11.5_R80.0_T_1inf_T_2inf_detuning0.001.pdf  used on input line 522.
+_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 510.
 (pdftex.def)             Requested size: 178.22868pt x 133.67447pt.
 
 
 [38
 
+ <../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2
+300.0_detuning0.01.pdf>]
+<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1inf
+_T_2inf_detuning0.001.pdf, id=328, 462.52798pt x 346.89601pt>
+File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T
+_1inf_T_2inf_detuning0.001.pdf Graphic file (type pdf)
+<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_
+1inf_T_2inf_detuning0.001.pdf>
+Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
+1.5_t_p11.5_R80.0_T_1inf_T_2inf_detuning0.001.pdf  used on input line 525.
+(pdftex.def)             Requested size: 178.22868pt x 133.67447pt.
+
+
+[39
+
  <../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1in
 f_T_2inf_detuning0.001.pdf>]
 <../scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0
-_T_2300.0_detuning0.01.pdf, id=343, 462.52798pt x 346.89601pt>
+_T_2300.0_detuning0.01.pdf, id=344, 462.52798pt x 346.89601pt>
 File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1
 800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_18
 00.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_05
-.0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 544.
+.0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 547.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 <../scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800
-.0_T_2300.0_detuning0.01.pdf, id=344, 462.52798pt x 346.89601pt>
+.0_T_2300.0_detuning0.01.pdf, id=345, 462.52798pt x 346.89601pt>
 File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T
 _1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
 <use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_
 1800.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_00
-.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 544.
+.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 547.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 
 
-[39
+[40
 
  <../scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.
 0_T_2300.0_detuning0.01.pdf> <../scripts/python/plots/evolution_over_k1-2-3-4-5
 _t_00.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf>]
 <../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_
-T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=377, 462.5279
+T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf, id=378, 462.5279
 8pt x 346.89601pt>
 File: ../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[80
 0.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf Graphic file
@@ -1996,66 +2001,66 @@ File: ../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[80
 .0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>
 Package pdftex.def Info: ../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0
 .35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.0
-5].pdf  used on input line 552.
+5].pdf  used on input line 555.
 (pdftex.def)             Requested size: 243.96709pt x 182.97476pt.
-
-
-[40
-
- <../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]
-_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>]
-<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800
-.0_T_2300.0_detuning0.01.pdf, id=392, 462.52798pt x 346.89601pt>
-File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T
-_1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
-<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_
-1800.0_T_2300.0_detuning0.01.pdf>
-Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
-1.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 572.
-(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
-<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800
-.0_T_2300.0_detuning0.5.pdf, id=393, 462.52798pt x 346.89601pt>
-File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T
-_1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
-<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_
-1800.0_T_2300.0_detuning0.5.pdf>
-Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
-1.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 572.
-(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 
 
 [41
 
- <../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_180
-0.0_T_2300.0_detuning0.01.pdf> <../scripts/python/plots/evolution_over_k1-2-3-4
--5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf>]
-<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800
-.0_T_2300.0_detuning0.01.pdf, id=424, 462.52798pt x 346.89601pt>
-File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T
+ <../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]
+_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf>]
+<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800
+.0_T_2300.0_detuning0.01.pdf, id=393, 462.52798pt x 346.89601pt>
+File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T
 _1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
-<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
+<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_
 1800.0_T_2300.0_detuning0.01.pdf>
 Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
-1.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 592.
+1.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 575.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
-<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800
-.0_T_2300.0_detuning0.5.pdf, id=425, 462.52798pt x 346.89601pt>
-File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T
+<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800
+.0_T_2300.0_detuning0.5.pdf, id=394, 462.52798pt x 346.89601pt>
+File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T
 _1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
-<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
+<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_
 1800.0_T_2300.0_detuning0.5.pdf>
 Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
-1.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 592.
+1.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 575.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 
 
 [42
 
+ <../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_180
+0.0_T_2300.0_detuning0.01.pdf> <../scripts/python/plots/evolution_over_k1-2-3-4
+-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf>]
+<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800
+.0_T_2300.0_detuning0.01.pdf, id=425, 462.52798pt x 346.89601pt>
+File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T
+_1800.0_T_2300.0_detuning0.01.pdf Graphic file (type pdf)
+<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
+1800.0_T_2300.0_detuning0.01.pdf>
+Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
+1.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf  used on input line 595.
+(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
+<../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800
+.0_T_2300.0_detuning0.5.pdf, id=426, 462.52798pt x 346.89601pt>
+File: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T
+_1800.0_T_2300.0_detuning0.5.pdf Graphic file (type pdf)
+<use ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_
+1800.0_T_2300.0_detuning0.5.pdf>
+Package pdftex.def Info: ../scripts/python/plots/evolution_over_k1-2-3-4-5_t_01
+1.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf  used on input line 595.
+(pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
+
+
+[43
+
  <../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_180
 0.0_T_2300.0_detuning0.01.pdf> <../scripts/python/plots/evolution_over_k1-2-3-4
 -5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf>]
 <../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_
-1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf, id=455, 462.52798pt
+1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf, id=457, 462.52798pt
  x 346.89601pt>
 File: ../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.0
 1]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf Graphic file (t
@@ -2064,10 +2069,10 @@ ype pdf)
 ]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf>
 Package pdftex.def Info: ../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.3
 5_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].
-pdf  used on input line 614.
+pdf  used on input line 617.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 <../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_
-T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf, id=456, 462.52798
+T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf, id=458, 462.52798
 pt x 346.89601pt>
 File: ../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0
 .01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf Graphic file 
@@ -2076,18 +2081,18 @@ File: ../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0
 01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf>
 Package pdftex.def Info: ../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0
 .35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05
-].pdf  used on input line 614.
+].pdf  used on input line 617.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 
 
-[43
+[44
 
  <../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T
 _1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf> <../scripts/python
 /plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300
 .0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf>]
 <../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_
-1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf, id=506, 462.52798pt
+1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf, id=507, 462.52798pt
  x 346.89601pt>
 File: ../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.0
 1]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf Graphic file (t
@@ -2096,10 +2101,10 @@ ype pdf)
 ]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf>
 Package pdftex.def Info: ../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.3
 5_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].
-pdf  used on input line 636.
+pdf  used on input line 639.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 <../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_
-T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf, id=507, 462.52798
+T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf, id=508, 462.52798
 pt x 346.89601pt>
 File: ../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0
 .01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf Graphic file 
@@ -2108,20 +2113,16 @@ File: ../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0
 01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf>
 Package pdftex.def Info: ../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0
 .35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05
-].pdf  used on input line 636.
+].pdf  used on input line 639.
 (pdftex.def)             Requested size: 147.49782pt x 110.62257pt.
 
 
-[44
+[45
 
  <../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T
 _1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf> <../scripts/python
 /plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300
 .0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf>]
-
-[45
-
-]
 
 [46
 
@@ -2130,19 +2131,32 @@ _1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf> <../scripts/python
 [47
 
 ]
+
+[48
+
+]
+
+[49
+
+]
 LaTeX Font Info:    Font shape `T1/maksf/m/sc' will be
-(Font)              scaled to size 7.19995pt on input line 653.
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 65
-3.
+(Font)              scaled to size 7.19995pt on input line 678.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 67
+8.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 
-[48
+[50
 
 {/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}]
 
-[49
+[51
+
+
+]
+
+[52
 
 
 ]
@@ -2165,16 +2179,16 @@ L3 programming layer <2024-08-30>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `presentation.out' has not changed.
-(rerunfilecheck)             Checksum: D89634CBD444F67D79E2B1D21448DDCE;884.
+(rerunfilecheck)             Checksum: E958F9DAA1CAACF173576F5E41E75CC2;791.
 Package logreq Info: Writing requests to 'presentation.run.xml'.
 \openout1 = `presentation.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 42460 strings out of 473579
- 904153 string characters out of 5728234
- 1611336 words of memory out of 5000000
- 64446 multiletter control sequences out of 15000+600000
+ 42474 strings out of 473579
+ 904416 string characters out of 5728234
+ 1611389 words of memory out of 5000000
+ 64454 multiletter control sequences out of 15000+600000
  613434 words of font info for 208 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,24n,123p,701b,1789s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2200,10 +2214,10 @@ e1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1
 /txfonts/txsy.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/txfont
 s/txsyb.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/courier/ucrr8a.
 pfb>
-Output written on presentation.pdf (49 pages, 2682183 bytes).
+Output written on presentation.pdf (52 pages, 2686498 bytes).
 PDF statistics:
- 704 PDF objects out of 1000 (max. 8388607)
- 581 compressed objects within 6 object streams
- 154 named destinations out of 1000 (max. 500000)
- 165 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 722 PDF objects out of 1000 (max. 8388607)
+ 596 compressed objects within 6 object streams
+ 160 named destinations out of 1000 (max. 500000)
+ 157 words of extra memory for PDF output out of 10000 (max. 10000000)
 

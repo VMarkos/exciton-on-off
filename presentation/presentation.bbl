@@ -416,6 +416,49 @@
       \verb https://link.aps.org/doi/10.1103/PRXQuantum.2.030203
       \endverb
     \endentry
+    \entry{Hall2015}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=b805c00e09278506b061111d904aa5c8}{%
+           family={Hall},
+           familyi={H\bibinitperiod},
+           given={Brian\bibnamedelima C.},
+           giveni={B\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {English}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{fullhash}{b805c00e09278506b061111d904aa5c8}
+      \strng{fullhashraw}{b805c00e09278506b061111d904aa5c8}
+      \strng{bibnamehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{authorbibnamehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{authornamehash}{b805c00e09278506b061111d904aa5c8}
+      \strng{authorfullhash}{b805c00e09278506b061111d904aa5c8}
+      \strng{authorfullhashraw}{b805c00e09278506b061111d904aa5c8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{Second edition}
+      \field{isbn}{9783319134673}
+      \field{title}{Lie groups, Lie algebras, and representations : an elementary introduction}
+      \field{year}{2015}
+      \verb{doi}
+      \verb 10.1007/978-3-319-13467-3
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-319-13467-3
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-319-13467-3
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

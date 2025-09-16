@@ -1,0 +1,680 @@
+% !TeX spellcheck = en_US
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+
+\input{assets/local_definitions.tex}
+
+\usetheme{moloch}
+
+\usecolortheme{dove}
+
+\usepackage{standalone}
+
+%\defbibenvironment{bibliography}%
+%	{\scriptsize\begin{enumerate}[label={[\arabic*]}]}%
+	%	{\end{enumerate}}%
+%	{\item}
+%	
+%\setbeamertemplate{bibliography item}{\insertbiblabel}
+
+%\usepackage{libertinus}
+%\usepackage{libertinust1math}
+
+\title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot - Metal Nanoparticle Structure Using Specifically Designed "on-off" Pulses}
+
+\author{V. Markos\\{\scriptsize Presentation Committee: E. Paspalakis (Supervisor), D. Stefanatos, I. Thanopulos}}
+\institute{Demokritus University of Thrace, National Centre for Scientific Research "Demokritos"}
+\date{September 2025}
+
+\begin{document}
+	
+	\maketitle
+	
+	\section{Motivation: The SQD-MNP System}	
+	
+	\begin{frame}{Motivation}
+		\begin{figure}
+			\centering
+			\include{assets/sqd_mnp.tex}%
+			\caption{The SQD-MNP system, frequently used in quantum computing and, in particular, qubit design. Notation and layout as in \cite{Stefanatos2022EfficientEG}.}
+		\end{figure}
+	\end{frame}
+	
+	\note[itemize]{%
+		\item The SQD--MNP system occurs frequently in quantum computing, in particular in qubit design.
+		\item The MNP creates higher order interferences to the SQD, which affects the coherence / decoherence times of the SQD, hence the stability of the SQD.
+		\item In practice, as we shall see, those interferences translate into non--linearities in the system dynamics.
+		\item $\epsenv$ is the environment dielectric constant, $\varepsilon_m(\omega)$ is the dielectric constant of the MNP and $\varepsilon_S$ that of the SQD.
+	}
+	
+	\begin{frame}[allowframebreaks]{SQD-MNP Interference}
+		\begin{itemize}
+			\item The SQD-MNP system Hamiltonian reads:
+			\[H=\hbar\omega_0\ket{1}\bra{1}-\mu\esqd\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}.\]
+			\item $\esqd$ captures the total field sensed by the SQD in the presence of the MNP, while $\mu$ is the corresponding dipole moment.
+			\item Assuming that the MNP acts as a dipole, we can approximate $\esqd$ by:
+			\[\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}},\]
+			where $\pmnp$ is the polarization of the MNP.
+			\item By carefully splitting the positive and negative frequency contributions in $\pmnp$ we can write it as \cite{Artuso2010StronglyCQ,Landau1984ElectrodynamicsCM}:
+			\[\pmnp=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^-e^{i(\omega t+\phi(t))}}.\]
+			\item As with $\esqd$, we can express $\emnp$ in a split form as follows:
+			\[\emnp=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3},\]
+			where $\psqd$ is the polarization of the SQD.
+			\item Then, we substitute:
+			\[\pmnp=\mu(\sigma_{01}+\sigma_{10}),\]
+			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off-diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation) \cite{Stefanatos2022EfficientEG}.\\[4em]
+			\item This yields:
+			\[\esqd(t)=\frac{\hbar}{\mu}\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\cc\]
+			\item In the above, $\Omega_0$ is the complex Rabi frequency amplitude, while $G_1$ captures first order (dipole) interference:
+			\[\Omega_0=\frac{\mu E_0}{\hbar\epseffs}\pn{1+\frac{s_a\gamma a^3}{R^3}}\quad G_1=\frac{1}{4\pi\epsenv}\frac{s_a^2\gamma \alpha^3\mu^2}{\hbar\epseffs^2 R^6}.\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Higher Order Interference}
+		\begin{itemize}
+			\item The SQD-MNP interference can be approximated at various levels of accuracy by taking into account not only dipole interference, but also quadrupole, octapole and higher order interference.
+			\item Taking into account all such orders results to the following expression for the interference coefficient, $G$ \cite{Yariv1989QuantumE, Mie1908BeitrageOM}:
+			\[G=\sum_{k=1}^\infty\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_k\alpha^{2k+1}\mu^2}{\hbar\epseffs^2 R^{2k+4}}.\]
+			\item A truncated version of this, taking into account terms up to order $N$, $G_N$, useful for numerical computations, reads:
+			\[G_N=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_k\alpha^{2k+1}\mu^2}{\hbar\epseffs^2 R^{2k+4}}.\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{System Dynamics Without Decays}
+		Using the von Neumann equation, temporarily ignoring any decays:
+		\begin{equation*}
+			i\hbar\dot{\rho}=\qn{H,\rho},
+		\end{equation*}
+		system dynamics read:
+		\begin{subequations}
+			\begin{align}
+				i\hbar\dot{\rho}_{00}&=-\mu\esqd(\rho_{00}-\rho_{11}),\\
+				i\hbar\dot{\rho}_{01}&=-\hbar\omega_0\rho_{01}+\mu\esqd(\rho_{00}-\rho_{11}),\\
+				i\hbar\dot{\rho}_{10}&=\hbar\omega_0\rho_{10}-\mu\esqd(\rho_{00}-\rho_{11}),\\
+				i\hbar\dot{\rho}_{11}&=\mu\esqd(\rho_{00}-\rho_{11}).
+			\end{align}
+		\end{subequations}
+	\end{frame}
+	
+	\begin{frame}{Rotating Wave Approximation (RWA)}
+		Introducing the slowly varying elements:
+		\[\sigma_{00}=\rho_{00},\quad\sigma_{01}=e^{-i(\omega t+\phi(t))}\rho_{01},\quad\sigma_{10}=e^{i(\omega t+\phi(t))}\rho_{10},\quad\sigma_{11}=\rho_{11},\]
+		we move to the corresponding RWA approximation of system dynamics:
+		\begin{subequations}
+			\begin{align}
+				i\hbar\dot{\sigma}_{00}&=-\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},\\
+				i\hbar\dot{\sigma}_{01}&=\hbar(\delta+\dot{\phi}(t))\sigma_{01}+\mu\esqd e^{-i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
+				i\hbar\dot{\sigma}_{10}&=-\hbar(\delta+\dot{\phi}(t))\sigma_{10}-\mu\esqd e^{i(\omega t+\phi(t))}\pn{\sigma_{00}-\sigma_{11}},\\
+				i\hbar\dot{\sigma}_{11}&=\mu\esqd\pn{\sigma_{10}e^{-i(\omega t+\phi(t))}-\sigma_{01}e^{i(\omega t+\phi(t))}},
+			\end{align}
+		\end{subequations}
+		where $\delta=\omega-\omega_0$ is the detuning between the external field and the SQD.
+	\end{frame}
+	
+	\begin{frame}{Simplified Dynamics}
+		\begin{itemize}
+			\item Under the RWA, we can make the following simplifications, omitting rapidly oscillating terms \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG, Artuso2010StronglyCQ}:
+			\begin{subequations}
+				\begin{align}
+					\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}&\approx\frac{\Omega(t)}{2}+G_N\sigma_{10}(t),\\
+					\frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}&\approx\frac{\Omega^*(t)}{2}+G_N^*\sigma_{01}(t).
+				\end{align}
+			\end{subequations}
+			\item Then, SQD-MNP dynamics omitting any decays are simplified to:
+			\begin{subequations}
+				\begin{align}
+					i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10},\\
+					i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}},\\
+					i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}},\\
+					i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}.
+				\end{align}
+			\end{subequations}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Introducing Decays}
+		\begin{itemize}
+			\item Let $T_1$ and $T_2$ denote the spontaneous emission and dephasing times, respectively.
+			\item Introducing those two forms of decay, the system equations under the RWA read:
+			\begin{subequations}
+				\begin{align}
+					i\dot{\sigma}_{00}&=-\frac{\Omega^*}{2}\sigma_{10}+\frac{\Omega}{2}\sigma_{01}+2\Im(G_N)\sigma_{01}\sigma_{10}+\frac{i}{T_1}\sigma_{11},\label{eq:sigma 00}\\
+					i\dot{\sigma}_{01}&=(\delta+\dot{\phi}(t))\sigma_{01}+\pn{\frac{\Omega^*}{2}+G_N^*\sigma_{01}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{01},\label{eq:sigma 01}\\
+					i\dot{\sigma}_{10}&=-(\delta+\dot{\phi}(t))\sigma_{10}-\pn{\frac{\Omega}{2}+G_N\sigma_{10}}\pn{\sigma_{00}-\sigma_{11}}-\frac{i}{T_2}\sigma_{10},\label{eq:sigma 10}\\
+					i\dot{\sigma}_{11}&=\frac{\Omega^*}{2}\sigma_{10}-\frac{\Omega}{2}\sigma_{01}-2\Im(G_N)\sigma_{01}\sigma_{10}-\frac{i}{T_1}\sigma_{11}.\label{eq:sigma 11}
+				\end{align}
+			\end{subequations}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Compact Representation of System Dynamics}
+		Subtracting Eqs.~\eqref{eq:sigma 00} and \eqref{eq:sigma 11}, letting $w:=\sigma_{00}-\sigma_{11}$ and $\sigma:=\sigma_{10}$, we obtain the following more compact version for the SQD-MNP dynamics:
+		\begin{subequations}
+			\begin{align}
+				\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4i\Im(G_N)\sigma^*(t)\sigma(t)+\frac{1-w(t)}{T_1},\\
+				\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t)+iG_N\sigma(t)w(t).
+			\end{align}
+		\end{subequations}
+		Note that we have dropped Eq.~\eqref{eq:sigma 01}, as it is just the complex conjugate of Eq.~\eqref{eq:sigma 10}, which we have kept in the above.
+	\end{frame}
+	
+	\section{Modified Roland-Cerf Protocol}
+	
+	\begin{frame}{Roland-Cerf Protocol}
+		\begin{itemize}[<+->]
+			\item Consider a simple two-level system with constant real Rabi frequency time dependent detuning:
+			\[H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x.\]
+			\item Let $\theta(t)$ denote the polar angle:
+			\[\cot\theta(t)=\frac{\Delta(t)}{\Omega}.\]
+			\item Then, the corresponding instantaneous eigenvalue / eigenstate pairs, $E_\pm$ and $\ket{\phi_\pm}$ read:
+			\[E_\pm(t)=\pm\frac{\Omega}{2\sin\theta(t)},\quad\ket{\phi_+}=\dCol{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}},\ \ket{\phi_-}=\dCol{\sin\frac{\theta}{2}}{-\cos\frac{\theta}{2}}.\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Roland-Cerf Protocol}
+		\begin{itemize}[<+->]
+			\item In the adiabatic reference frame, the system Hamiltonian reads:
+			\[\had=\frac{\Omega}{2\sin\theta}\sigma_z+\frac{\hbar}{2}\dot{\theta}\sigma_y.\]
+			\item Under the time rescaling $d\tau=\frac{\Omega}{\sin\theta}dt$, the above reads:
+			\[\hadt=\frac{1}{2}\sigma_z+\frac{\hbar}{2}\theta^\prime\sigma_y,\]
+			where $\theta^\prime=\dd{\theta}{\tau}$.
+			\item Letting $u=-\theta^\prime>0$ be the constant rate of change for $\theta$ in the rescaled time, the Hamiltonian reads:
+			\[\hadt=\frac{1}{2}\sigma_z-\frac{\hbar u}{2}\sigma_y.\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Roland-Cerf Protocol}
+		\begin{itemize}[<+->]
+			\item Since $\hadt$ is independent of $\tau$, the time propagator $U_T$ at the final time $T$ reads:
+			\[U_T=\exp\pn{-i\hadt T}=\exp\pn{-\frac{iT}{2}\pn{\sigma_z-\hbar u\sigma_y}}.\]
+			\item Using Euler's identity for Pauli vectors, we ca re-write the above as:
+			\[U_T=I\cos\frac{\omega T}{2}-i\sin\frac{\omega T}{2}\pn{\frac{1}{\omega}\sigma_z-\frac{u}{\omega}\sigma_y},\]
+			where $\omega=\sqrt{1+\hbar^2u^2}$.
+			\item Assuming that at $\tau=0$ we start at $\ket{\phi_+}=\qn{1,0}$ in the adiabatic frame, at $\tau=T$ we would like to return to $\ket{\phi_+}$, so any off-diagonal contributions in $U_T$ should vanish, i.e.:
+			\[\frac{u}{\omega}\sin\frac{\omega T}{2}=0\Leftrightarrow T:=T_k=\frac{2k\pi}{\omega}.\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Roland-Cerf Protocol}
+		\begin{itemize}[<+->]
+			\item Since we start from and return to $\ket{\phi_+}$, $\theta$ should vary from $\theta_i\approx\pi$ to $\theta_f\approx 0$ in a duration of $T$, i.e.:
+			\[-u=\theta^\prime=\frac{\Delta\theta}{\Delta\tau}=\frac{\theta_f-\theta_i}{T}\Rightarrow u=\frac{\theta_i-\theta_f}{T}.\]
+			\item Using the optimal durations $T_k$ from above, we obtain the corresponding optimal values for $u$:
+			\[u_k=\frac{\theta_i-\theta_f}{\hbar\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}}.\]
+			\item Then, $T_k$ in terms of $\theta_i$, $\theta_f$ reads:
+			\[T_k=\hbar\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}.\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Modified Roland-Cerf Protocol}
+		\begin{itemize}[<+->]
+			\item So far, we have assumed that $\theta$ varies constantly with time \cite{Stefanatos2019SpeedingUA,Stefanatos2019ResonantSA}. We now assume that the polar angle rate of change is time-dependent and bounded, i.e.:
+			\[u(\tau)\in[0,v],\quad v>0.\]
+			\item Transitioning to the Bloch sphere, system dynamics read:
+			\begin{subequations}
+				\begin{align}
+					s_x^\prime&=\frac{1}{\hbar}s_y-us_z,\\
+					s_y^\prime&=\frac{1}{\hbar}s_x,\\
+					s_z^\prime&=us_x.
+				\end{align}
+			\end{subequations}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Modified Roland-Cerf Protocol}
+		Introducing the coefficient (time dependent) matrix:
+		\[M:=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},\]
+		we can re-write system dynamics more compactly, as:
+		\[\vec{s}^\prime=M\vec{s},\quad \vec{s}:=\qn{s_x,s_y,s_z}^T,\]
+		which, since $M$ is skew-symmetric, also reads:
+		\[\vec{s}^\prime=\vec{m}\times\vec{s},\]
+		with $\vec{m}=\qn{0,-u,\frac{1}{\hbar}}^T$.
+	\end{frame}
+	
+	\begin{frame}{Formalization as an Optimal Control Problem}
+		To compute $u(\tau)$, we describe our system's dynamics as an optimal control problem \cite{Boscain2021IntroductionPMP}:
+		\begin{itemize}
+			\item System dynamics: $f(\vec{s}):=\vec{m}\times\vec{s}=M\vec{s}$;
+			\item Object function: $f_0\equiv 1$, since we seek to minimize $T=\int_0^T1d\tau$;
+			\item Integral constraint: $\int_0^Tu(\tau)d\tau=\theta_i-\theta_f$.
+		\end{itemize}
+		We also introduce the following Lagrange coefficients:
+		\begin{itemize}
+			\item $\vec{\lambda}:=\qn{\lambda_1,\lambda_2,\lambda_3}^T$ corresponding to $f(\vec{s})$;
+			\item $\lambda_0\leq0$ corresponding to $f_0$, and;
+			\item $\mu\in\R$ corresponding to the integral constraint.
+		\end{itemize}
+		Given the above, as per Pontryagin's Maximum Principle (PMP) \cite{Boscain2021IntroductionPMP}, we seek to maximize the following \textit{pre-Hamiltonian}:
+		\[H_c:=\ip{\vec{\lambda}}{f(\vec{s})}+\lambda_0f_0(\vec{s})+\mu u=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0\]
+	\end{frame}
+	
+	\begin{frame}{Shape of the Optimal Control}
+		\begin{itemize}[<+->]
+			\item We can re-write $H_c$ as:
+			\[H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0=\ip{\vec{m}}{\vec{s}\times\vec{\lambda}}+\mu u+\lambda_0.\]
+			\item Substituting $\vec{m}$ and grouping terms together, we get:
+			\[H_c=\lambda_0+\frac{1}{\hbar}\phi_z+(\mu-\phi_y)u,\]
+			where $\vec{\phi}:=\vec{s}\times\vec{\lambda}=\qn{\phi_x,\phi_y,\phi_z}$.
+			\item Since $H_c$ is a linear function of $u$, maximizing it reduces to studying the sign and roots of $\hat{\phi}_y:=\mu-\phi_y$:
+			\begin{itemize}
+				\item $\hat{\phi}_y>0\Rightarrow u(\tau)=v$ (maximum value);
+				\item $\hat{\phi}_y<0\Rightarrow u(\tau)=0$ (minimum value);
+				\item $\hat{\phi}_y=0$ at a singular point $\tau_0$ implies that $u(\tau)$ rapidly shifts between $0$ and $v$, and;
+				\item $\hat{\phi}_y=0$ for some interval or set of non-isolated values of $\tau$ cannot be captured by PMP.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Shape of the Optimal Control}
+		\begin{figure}
+			\centering
+			\resizebox{\textwidth}{!}{%
+				\input{assets/u_shape.tex}%
+			}
+			\caption{Shape of the optimal control function $u$ in the rescaled time $\tau$ and its dependence on the sign of $\hat{\phi}_y$. The characterization as a "bang-bang" solution is due to the rapid changes between the two extreme values, $0$ ("off" pulse), and $v$ ("on" pulse).}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Optimal Timings}
+		\begin{itemize}[<+->]
+			\item We are interested in the roots of $\hat{\phi}_y$. To that end, observe that $\vec{\phi}$ obeys the following dynamics:
+			\[\vec{\phi}^\prime=\dd{}{\tau}(\vec{s}\times\vec{\lambda})=\cdots=\vec{m}\times\vec{\phi},\]
+			since, by PMP:
+			\begin{align*}
+				\vec{s}^\prime&=\vec{m}\times\vec{s},\\
+				\vec{\lambda}^\prime&=-\pd{}{\vec{s}}H_c=\cdots=\vec{m}\times\vec{\lambda}.
+			\end{align*}
+			\item So, $\vec{\phi}$ is constraint on a sphere, $S$, and;
+			\item For time intervals such that $\vec{m}$ is constant (i.e, $u$ is either $0$ or $v$), it rotates on a circular arc around an axis parallel to $\vec{m}$ passing through the origin.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Optimal Timings}
+		\begin{minipage}{0.59\textwidth}
+			\includegraphics[width=\textwidth]{assets/mrc_sphere.png}
+		\end{minipage}\hfill
+		\begin{minipage}{0.4\textwidth}
+			\begin{itemize}[<+->]
+				\item The first and last "on" pulses share the same duration, $\tau_1$ (symmetry);
+				\item During "off" pulses $\vec{\phi}$ moves along $C_-$;
+				\item During intermediate "on" pulses, $\vec{\phi}$ moves along $C_+$;
+				\item So, all "off" and intermediate "on" pulses have the same durations, $\tau_2$, and $\tau_3$, respectively.
+			\end{itemize}
+		\end{minipage}
+	\end{frame}
+	
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}[<+->]
+			\item To fully determine $u$, we need to specify $\tau_1$, $\tau_2$, and $\tau_3$.
+			\item Since $M$ is constant during each separate "on" and "off" pulse, we need to study the solutions of:
+			\[\vec{s}^\prime(\tau)=M\vec{s}(\tau),\quad \tau\in[\tau_0,\tau_0+\tau_i],\]
+			which have the following shape:
+			\[\vec{s}(\tau)=e^{M\tau}\vec{s}(\tau_0),\quad \tau\in[\tau_0,\tau_0+\tau_i].\]
+			\item So, the corresponding propagators have the form:
+			\[U_i=e^{M_i\tau_i},\quad i=1,2,3.\]
+			\item Since $M_i$ is skew-symmetric in all cases, letting $\omega_i=\norm{\vec{m}_i}$:
+			\[e^{M_i\tau_i}=I_3+\frac{\sin\omega_i\tau_i}{\omega_i}M_i+\frac{1-\cos\omega_i\tau_i}{\omega_i^2}M_i^2.\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Computing $u(\tau)$}
+		In particular, letting:
+		\[\omega_1=\omega_3=\omega:=\sqrt{v^2+\frac{1}{\hbar^2}},\quad \omega_2=\frac{1}{\hbar},\]
+		and:
+		\[M_1=M_3=M_+:=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},\quad M_2=M_-:=\tmatr{0}{-\frac{1}{\hbar}}{0}{\frac{1}{\hbar}}{0}{0}{0}{0}{0},\]
+		the corresponding expressions for the propagators read:
+		\begin{align*}
+			U_1&=I_3+\frac{\sin\omega\tau_1}{\omega}M_++\frac{1-\cos\omega\tau_1}{\omega^2}M_+^2,\\
+			U_2&=I_3+\hbar\sin\frac{\tau_2}{\hbar}M_-+\hbar^2\pn{1-\cos\frac{\tau_2}{\hbar}}M_-^2,\\
+			U_3&=I_3+\frac{\sin\omega\tau_3}{\omega}M_++\frac{1-\cos\omega\tau_3}{\omega^2}M_+^2.
+		\end{align*}
+	\end{frame}
+	
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}[<+->]
+			\item Recall that at each bang, $\hat{\phi}_y=0\Leftrightarrow\phi_y=\mu$. In particular:
+			\[\phi_y(\tau_1)=\phi_y(\tau_1+\tau_2)=\phi_y(\tau_1+\tau_2+\tau_3)=\mu.\]
+			\item Since $\vec{\phi}:=\vec{s}\times\vec{\lambda}$, this reads:
+			\begin{align*}
+				\mu&=\ip{\vecy}{\vec{s}(\tau_1)\times\vec{\lambda}(\tau_1)}=\\
+				&=\ip{\vecy}{\vec{s}(\tau_1+\tau_2)\times\vec{\lambda}(\tau_1+\tau_2)}=\\
+				&=\ip{\vecy}{\vec{s}(\tau_1+\tau_2+\tau_3)\times\vec{\lambda}(\tau_1+\tau_2+\tau_3)},
+			\end{align*}
+			where $\vecx$, $\vecy$, $\vecz$ it the usual orthonormal basis of $\R^3$.
+			\item By a cyclic permutation we get the equivalent form:
+			\begin{align*}
+				\mu&=\ip{\vec{\lambda}(\tau_1)}{\vecy\times\vec{s}(\tau_1)}=\\
+				&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
+				&=\ip{\vec{\lambda}(\tau_1+\tau_2+\tau_3)}{\vecy\times\vec{s}(\tau_1+\tau_2+\tau_3)},
+			\end{align*}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}[<+->]
+			\item Using the corresponding propagators, we can re-write the above at $\tau=\tau_1+\tau_2$:
+			\begin{align*}
+				\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2\ket{\vecy\times\pn{U_2^\dagger\vec{s}(\tau_1+\tau_2)}}=\\
+				&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
+				&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_3^\dagger\ket{\vecy\times\pn{U_3\vec{s}(\tau_1+\tau_2)}}.
+			\end{align*}
+			\item Then, using the infinitesimal rotation matrices, $X$, $Y$, $Z$, the above reads:
+			\begin{subequations}
+				\begin{align}
+					\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_2\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu first}\\
+					&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y\ket{\vec{s}(\tau_1+\tau_2)}=\label{eq:mu second}\\
+					&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_3\ket{\vec{s}(\tau_1+\tau_2)},\label{eq:mu third}
+				\end{align}
+			\end{subequations}
+			where $Y_2=U_2YU_2^\dagger$ and $Y_3=U_3^\dagger yU_3$.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Computing $u(\tau)$}
+		\begin{itemize}[<+->]
+			\item Subtracting \eqref{eq:mu first} and \eqref{eq:mu third} from \eqref{eq:mu second} and setting $\vecy_2$ and $\vecy_3$ the corresponding normal vectors of the skew-symmetric matrices $Y_2$ and $Y_3$, respectively, we obtain:
+			\begin{subequations}\label{eq:pre opt}
+				\begin{align}
+					\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vecy_2)\times\vec{s}(\tau_1+\tau_2)}&=0,\label{eq:pre opt first}\\
+					\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vecy_3)\times\vec{s}(\tau_1+\tau_2)}&=0,\label{eq:pre opt second}.
+				\end{align}
+			\end{subequations}
+			\item Geometrically, Eqs.~\eqref{eq:pre opt} imply that $\vec{\lambda}(\tau_1+\tau_2)$ is perpendicular\footnote{$\vec{\lambda}$ is non-vanishing, as demanded by PMP \cite{Boscain2021IntroductionPMP}} on both planes defined by $(\vecy-\vecy_2)$, $\vec{s}(\tau_1+\tau_2)$ and $(\vecy-\vecy_3)$, $\vec{s}(\tau_1+\tau_2)$. So, $\vecy-\vecy_2$, $\vecy-\vecy_3$ and $\vec{s}(\tau_1+\tau_2)$ are coplanar, i.e.:
+			\begin{equation}\label{eq:opt det}
+				\boxed{\det\pn{\vecy-\vecy_2;\vecy-\vecy_3;\vec{s}(\tau_1+\tau_2)}=0.}
+			\end{equation}
+			\item Eq.~\eqref{eq:opt det} is the optimality condition for the timings, $\tau_1$, $\tau_2$, $\tau_3$.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Computing $u(\tau)$}
+		Setting:
+		\begin{align*}
+			\vecy-\vecy_3&=\qn{a_1,a_2,a_3}^t,\\
+			\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)=\qn{b_1,b_2,b_3}^T,
+		\end{align*}
+		we can write Eq.~\eqref{eq:opt det} as follows:
+		\begin{equation}\label{eq:opt cot}
+			\boxed{\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A},}
+		\end{equation}
+		where:
+		\[A=\det\qmatr{a_2}{b_2}{a_3}{b_3},\quad B=\det\qmatr{a_1}{b_1}{a_3}{-b_3}.\]
+	\end{frame}
+	
+	\begin{frame}{Optimal Timings}
+		\begin{itemize}[<+->]
+			\item By the integral constraint we obtain:
+			\begin{equation}\label{eq:int constr}
+				\int_0^Td u(\tau)\tau=\theta_i-\theta_f\Leftrightarrow\boxed{\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.}
+			\end{equation}
+			So, Eq.~\eqref{eq:opt cot} can be used alongside Eq.~\eqref{eq:int constr} to express $\tau_1$ and $\tau_2$ in terms of $\tau_3$.
+			\item The third equation to fully determine $\tau_i$ stems from the demand that the propagator at the final time $T$ is diagonal, for propagation inversion to be possible.
+			\item Expressing $U_T$ in terms of the Pauli matrices, i.e.:
+			\[U_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z,\]
+			this is equivalent to:
+			\begin{equation}
+				\boxed{\abs{a_x+ia_y}=0.}
+			\end{equation}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}[allowframebreaks]{Determination of $a_x$, $a_y$}
+		\begin{itemize}
+			\item $U_T$ can be expressed as follows in terms of the optimal timing propagators, $U_1$, $U_2$, $U_3$:
+			\begin{equation}
+				U=\begin{cases}
+					{U}_1\pn{{U}_2{U}_3}^{\frac{k-1}{2}}{U}_2\pn{{U}_3{U}_2}^{\frac{k-1}{2}}{U}_1 & k \text{ odd}\\[1.4ex]
+					{U}_1{U}_2\pn{{U}_3{U}_2}^{\frac{k-2}{2}}{U}_3\pn{{U}_2{U}_3}^{\frac{k-2}{2}}{U}_2{U}_1 & k \text{ even}
+				\end{cases},\quad k=1,2,\ldots
+			\end{equation}
+			\item Observe now that for each $\alpha,\beta\in\mathcal{A}:=\{I,x,y,z\}$ we have ($\sigma_I=I_2$):
+			\begin{equation}\label{eq:base ui formula}
+				U_i\sigma_\beta U_i=\sum_{\alpha\in\mathcal{A}}c_{\alpha}^{i,\beta}\sigma_\beta,\quad i=1,2,3,
+			\end{equation}
+			for some known complex coefficients $c_{\alpha}^{i,\beta}\in\Co$.
+			\item Also, since:
+			\begin{equation}
+				a_\beta=\frac{1}{2}\tr\pn{\sigma_\beta U_T},\quad \beta\in\mathcal{A},
+			\end{equation}
+			determining $a_x$, $a_y$ reduces to computing $\tr\pn{\sigma_\beta U_T}$, which reads, given trace invariance under cyclic permutations:
+			\begin{equation}
+				\tr\pn{\sigma_\beta{U}_T}=\begin{cases}
+					\tr\pn{\pn{{U}_3{U}_2}^{\frac{k-1}{2}}{U}_1\sigma_\beta{U}_1\pn{{U}_2{U}_3}^{\frac{k-1}{2}}{U}_2} & k\text{ odd}\\[1.4ex]
+					\tr\pn{U_2\pn{{U}_3{U}_2}^{\frac{k-2}{2}}{U}_1\sigma_\beta{U}_1\pn{{U}_2{U}_3}^{\frac{k-2}{2}}U_2{U}_3} & k\text{ even}
+				\end{cases}.
+			\end{equation}
+			\item We are interested in the quantity:
+			\[F_n(\sigma_\beta):=\pn{{U}_3{U}_2}^{n}{U}_1\sigma_\beta{U}_1\pn{{U}_2{U}_3}^{n}.\]
+			\item $F_n(\sigma_\beta)$ can be expanded as a sum on $\sigma_\alpha$, $\alpha\in\mathcal{A}$:
+			\[F_n(\sigma_\beta)=\sum_{\alpha\in\mathcal{A}}c_{\alpha,n}^{\beta}\sigma_\alpha.\]
+			\item By repeatedly applying Eq.~\eqref{eq:base ui formula} we obtain the following formula for $c_{\alpha,n}^{\beta}$:
+			\begin{equation}\label{eq:can formula}
+				c_{\alpha,n}^{\beta}:=\begin{cases}
+					\displaystyle\sum_{\alpha_0,\ldots,\alpha_{2n-1}\in\mathcal{A}}c_{\alpha_0}^{1,\beta}c_{\alpha_1}^{2,\alpha_0}\pn{\prod_{j=1}^{n-1}c_{\alpha_{2j}}^{3,\alpha_{2j-1}}c_{\alpha_{2j+1}}^{2,\alpha_{2j}}}c_{\alpha}^{3,\alpha_{2n-1}} & n > 0\\[4ex]
+					c_\alpha^{1,\beta} & n=0
+				\end{cases}.
+			\end{equation}
+			\item Using Eq.~\eqref{eq:can formula} we can evaluate and solve Eq.~\eqref{eq:opt tau3} for $\tau_3$ for all values of $k$.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Summary (so far\ldots)}
+		\begin{itemize}[<+->]
+			\item The optimal timings for and "on-off" pulse sequence with $k$ "off" pulses, starting are given by the solutions of the following system of equations:
+			\begin{subequations}
+				\begin{align}
+					\tau_1&=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},\label{eq:opt tau1}\\
+					\cot\frac{\tau_2}{2\hbar}&=-\frac{B}{A},\label{eq:opt tau2}\\
+					\abs{a_x+ia_y}&=0.\label{eq:opt tau3}
+				\end{align}
+			\end{subequations}
+			\item To solve them we:
+			\begin{itemize}
+				\item substitute Eq.~\eqref{eq:opt tau1} to Eq~\eqref{eq:opt tau2} to obtain $\tau_2$ as a function of $\tau_3$;
+				\item solve Eq.~\eqref{eq:opt tau3} for $\tau_3$ and then compute $\tau_1$ and $\tau_2$.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	\section{Application on the SQD-MNP System}
+	
+	\begin{frame}{(Reminder) System Dynamics}
+		\begin{itemize}[<+->]
+			\item System dynamics for the SQD-MNP system read:
+			\begin{subequations}
+				\begin{align}
+					\dot{w}(t)&=i\Omega^*(t)\sigma(t)-i\Omega(t)\sigma^*(t)+4i\Im(G_N)\sigma^*(t)\sigma(t)+\frac{1-w(t)}{T_1},\\
+					\dot{\sigma}(t)&=-\frac{1}{T_2}\sigma(t)+i\pn{\delta+\dot{\phi}(t)}\sigma^*(t)+i\frac{\Omega(t)}{2}w(t)+iG_N\sigma(t)w(t).
+				\end{align}
+			\end{subequations}
+			\item Finite values of $T_1$, $T_2$ capture decays due to spontaneous emission and dephasing, respectively, while non-vanishing values of $G_N$ correspond to SQD-MNP interference.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Control By Optimal "On-Off" Pulses}
+		\begin{minipage}[t]{0.4\textwidth}
+			In the case of the SQD-MNP system, the polar angle, $\theta$, reads:
+			\[\cot\theta(t)=\frac{\Omega(t)}{\delta_0(t)},\]
+			where $\delta_0(t)=\delta+\dot{\phi}(t)$ denotes the "chirped" detuning
+			and $\Omega(t)=\Omega_0f(t)$.
+			
+			Hence, we can express $f(t)$ in terms of\footnote{Also, as in \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}, we always choose $\Omega_0=\Omega_0(R)$ such that we have a $\pi$ pulse.} $\theta(t)$.
+		\end{minipage}\hfill
+		\begin{minipage}[t]{0.58\textwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf}
+				\caption{Normalized pulse envelopes for various optimal $(k,v)$ configurations for a CdSe SQD and a gold MNP.}
+			\end{figure}
+		\end{minipage}
+	\end{frame}
+	
+	\begin{frame}{Dropping Decays / Non-linearities}
+		\begin{minipage}[t]{0.4\textwidth}
+			In the absence of any decays and non-linearities, the system behaves as expected in typical time-scales (pulse half-duration $t_0=\SI{11.5}{\pico\second}$).
+			
+			Similar results are obtained for typical values of $T_1,T_2$, e.g., $T_1=\SI{0.8}{\nano\second}$, $T_2=\SI{0.3}{\nano\second}$, validating that spontaneous emission and dephasing do not affect population inversion.
+		\end{minipage}\hfill
+		\begin{minipage}[t]{0.58\textwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1inf_T_2inf_detuning0.001.pdf}
+				\caption{Population difference for $t_0=\SI{11.5}{\pico\second}$, $T_1,T_2\to\infty$, $R=\SI{80}{\nano\metre}$ ($G\to0$), $\delta_0=\SI{0}{\pico\second}$, for various $(k,v)$ configurations.}
+			\end{figure}
+		\end{minipage}
+	\end{frame}
+	
+	\begin{frame}{Interparticle Distance vs Pulse Duration}
+		\begin{figure}
+			\centering
+			\hfill
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_05.0_t_p5.0_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+				\caption{$R=\SI{11}{\nano\metre}$, $t_0=\SI{5}{\pico\second}$}
+				\label{fig:R 11 t0 5}
+			\end{subfigure}\hfill%
+			%
+			\begin{subfigure}{0.48\textwidth}
+				\centering		\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_00.75_t_p0.75_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+				\caption{$R=\SI{11}{\nano\metre}$, $t_0=\SI{0.75}{\pico\second}$}
+				\label{fig:R 11 t0 0.75}
+			\end{subfigure}\hfill%
+			%%%%%%%%%%%%
+			\caption{Population difference evolution for various $(k,v)$ configurations for $R=\SI{11}{\nano\metre}$. As pulse duration reduces, the presence of the MNP appears to make no significant difference, confirming results for other similar pulse shapes in other works \cite{Paspalakis2013ControlgEP}.}
+			\label{fig:small times small R}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Interparticle Distance vs Pulse Duration}
+		\begin{figure}
+			\centering
+			\includegraphics[height=0.7\textheight]{../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
+			\caption{$R\in[10,20]$ with a step of $\SI{0.5}{\nano\metre}$, and $t_0\in[0.7,12]$, with a step of $\SI{0.05}{\pico\second}$ ($k=2$, $v=0.35$).}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Interparticle Distance vs Detuning}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\label{fig:delta 0.01}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf}
+				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\label{fig:delta 0.05}
+			\end{subfigure}\hfill
+			\caption{Detuning variation for $R=\SI{80}{\nano\metre}$. As expected, in a virtually absent SQD-MNP interference, higher values of detuning deem population inversion impossible.}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Interparticle Distance vs Detuning}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
+				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\label{fig:delta 0.01 R11}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf}
+				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\label{fig:delta 0.05 R 11}
+			\end{subfigure}\hfill
+			\caption{Detuning variation for $R=\SI{11}{\nano\metre}$. High interference between the SQD and the MNP deems population inversion impossible regardless of detuning.}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Detuning vs $R$ vs $t_0$}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[11.5].pdf}
+				\caption{$t_0=\SI{11.5}{\pico\second}$.}
+				\label{fig:heatmap r d k 2 v 0.35}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[15.0]_t_0[0.7, 6.05, 0.05].pdf}
+				\caption{$R=\SI{15}{\nano\metre}$.}
+				\label{fig:heatmap t0 d k 2 v 0.35}
+			\end{subfigure}\hfill
+			%%%%
+			\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, $k=2$, $v=0.35$ pulses.}
+			\label{fig:heatmaps r d k 2 v 0.35}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Detuning vs $R$ vs $t_0$ (extreme)}
+		\begin{figure}
+			\centering\hfill
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_R_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.75].pdf}
+				\caption{$t_0=\SI{0.75}{\pico\second}$.}
+				\label{fig:heatmap r d k 2 v 0.35 deeper}
+			\end{subfigure}\hfill
+			%
+			\begin{subfigure}[t]{0.48\textwidth}
+				\centering
+				\includegraphics[width=\textwidth]{../scripts/python/plots/bulk_plot_t_0_d_bulk_sol_k2_v0.35_d[0.01, 1.01, 0.01]_T_1[800.0]_T_2[300.0]_N[20]_R[11.0]_t_0[0.7, 6.05, 0.05].pdf}
+				\caption{$R=\SI{11}{\nano\metre}$.}
+				\label{fig:heatmap t0 d k 2 v 0.35 deeper}
+			\end{subfigure}\hfill
+			%%%%
+			\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, for $k=2$, $v=0.35$ pulses. We observe again that too brief pulses allow population inversion even in the realm of higher detuning and lower interparticle distance.}
+			\label{fig:heatmaps r d k 2 v 0.35 deeper}
+		\end{figure}
+	\end{frame}
+	
+	\section{Discussion \& Future Work}
+	
+	\begin{frame}{Discussion}
+		\begin{itemize}[<+->]
+			\item In this work, we have explored the analytical derivation and design of optimal "on-off" pulses for a SQD-MNP system, generalizing a previous approach \cite{Stefanatos2019ResonantSA, Stefanatos2019SpeedingUA}.
+			\item We have shown that with those pulses under certain conditions the exciton state can be effectively generated, in the presence of decays such as spontaneous emission and dephasing.
+			\item We have also explored the effect of various parameters of the SQD-MNP system and its interaction with the external field on population inversion and its fidelity, in particular, those of:
+			\begin{itemize}
+				\item Interparticle distance, $R$;
+				\item Detuning, $\delta$;
+				\item Pulse (half-)duration, $t_0$.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Future Work}
+		Future work could explore, among others, the following dimensions:
+		\begin{itemize}[<+->]
+			\item \textbf{Experimental Implementation,} which we consider feasible given the multitude of "on-off" pulse configurations that can be used to drive the system.
+			\item \textbf{Additional Complexity,} which could stem, e.g., from different cases of metal nanoparticles (gold nanorods or silver nanocubes) and / or more forms of decays (environmental noise).
+			\item \textbf{Further Analysis,} which could focus on several dimensions, e.g.:
+			\begin{itemize}
+				\item The effect of chirp, which has been shown in previous works to be symmetry breaking \cite{Paspalakis2013ControlgEP}.
+				\item The possibility that the analytical derivation of the "on-off" pulses also includes the non-linearities introduced by the MNP, e.g., as in \cite{Hall2015}.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}[standout]
+		Questions?
+	\end{frame}
+	
+	%	\section{References}
+	
+	\begin{frame}[allowframebreaks]{References}
+		%		\newrefsection \nocite{*}
+		\printbibliography[heading=none]
+	\end{frame}
+	
+\end{document}

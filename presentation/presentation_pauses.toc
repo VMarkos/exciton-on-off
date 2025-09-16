@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{Motivation: The SQD-MNP System}{2}{0}{1}
+\beamer@sectionintoc {2}{Modified Roland-Cerf Protocol}{13}{0}{2}
+\beamer@sectionintoc {3}{Application on the SQD-MNP System}{69}{0}{3}
+\beamer@sectionintoc {4}{Discussion \& Future Work}{80}{0}{4}

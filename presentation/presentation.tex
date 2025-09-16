@@ -52,14 +52,17 @@
 			\item The SQD-MNP system Hamiltonian reads:
 			\[H=\hbar\omega_0\ket{1}\bra{1}-\mu\esqd\pn{\ket{0}\bra{1}+\ket{1}\bra{0}}.\]
 			\item $\esqd$ captures the total field sensed by the SQD in the presence of the MNP, while $\mu$ is the corresponding dipole moment.
-			\item Assuming that the SQD acts as a dipole, we can approximate $\esqd$ by:
+			\item Assuming that the MNP acts as a dipole, we can approximate $\esqd$ by:
 			\[\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}},\]
 			where $\pmnp$ is the polarization of the MNP.
 			\item By carefully splitting the positive and negative frequency contributions in $\pmnp$ we can write it as \cite{Artuso2010StronglyCQ,Landau1984ElectrodynamicsCM}:
 			\[\pmnp=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^-e^{i(\omega t+\phi(t))}}.\]
+			\item As with $\esqd$, we can express $\emnp$ in a split form as follows:
+			\[\emnp=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3},\]
+			where $\psqd$ is the polarization of the SQD.
 			\item Then, we substitute:
 			\[\pmnp=\mu(\sigma_{01}+\sigma_{10}),\]
-			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off-diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation) \cite{Stefanatos2022EfficientEG}.
+			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off-diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation) \cite{Stefanatos2022EfficientEG}.\\[4em]
 			\item This yields:
 			\[\esqd(t)=\frac{\hbar}{\mu}\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\cc\]
 			\item In the above, $\Omega_0$ is the complex Rabi frequency amplitude, while $G_1$ captures first order (dipole) interference:
@@ -248,7 +251,7 @@
 	\begin{frame}{Shape of the Optimal Control}
 		\begin{itemize}
 			\item We can re-write $H_c$ as:
-			\[H_c=\ip{\vec{m}}{\vec{s}\times\vec{\lambda}}+\mu u+\lambda_0.\]
+			\[H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0=\ip{\vec{m}}{\vec{s}\times\vec{\lambda}}+\mu u+\lambda_0.\]
 			\item Substituting $\vec{m}$ and grouping terms together, we get:
 			\[H_c=\lambda_0+\frac{1}{\hbar}\phi_z+(\mu-\phi_y)u,\]
 			where $\vec{\phi}:=\vec{s}\times\vec{\lambda}=\qn{\phi_x,\phi_y,\phi_z}$.
@@ -349,7 +352,7 @@
 
 	\begin{frame}{Computing $u(\tau)$}
 		\begin{itemize}
-			\item Using the corresponding propagators, we can re-write the above as:
+			\item Using the corresponding propagators, we can re-write the above at $\tau=\tau_1+\tau_2$:
 			\begin{align*}
 				\mu&=\bra{\vec{\lambda}(\tau_1+\tau_2)}U_2\ket{\vecy\times\pn{U_2^\dagger\vec{s}(\tau_1+\tau_2)}}=\\
 				&=\ip{\vec{\lambda}(\tau_1+\tau_2)}{\vecy\times\vec{s}(\tau_1+\tau_2)}=\\
@@ -405,7 +408,7 @@
 				\int_0^Td u(\tau)\tau=\theta_i-\theta_f\Leftrightarrow\boxed{\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.}
 			\end{equation}
 			So, Eq.~\eqref{eq:opt cot} can be used alongside Eq.~\eqref{eq:int constr} to express $\tau_1$ and $\tau_2$ in terms of $\tau_3$.
-			\item The third equation to fully determine $\tau_i$ stems from the demand that the propagator at the final time $T$ is diagonal.
+			\item The third equation to fully determine $\tau_i$ stems from the demand that the propagator at the final time $T$ is diagonal, for propagation inversion to be possible.
 			\item Expressing $U_T$ in terms of the Pauli matrices, i.e.:
 			\[U_T=a_II_2+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z,\]
 			this is equivalent to:
@@ -431,7 +434,7 @@
 			for some known complex coefficients $c_{\alpha}^{i,\beta}\in\Co$.
 			\item Also, since:
 			\begin{equation}
-				a_\beta=\frac{1}{2}\tr\pn{\sigma_\beta U_T},
+				a_\beta=\frac{1}{2}\tr\pn{\sigma_\beta U_T},\quad \beta\in\mathcal{A},
 			\end{equation}
 			determining $a_x$, $a_y$ reduces to computing $\tr\pn{\sigma_\beta U_T}$, which reads, given trace invariance under cyclic permutations:
 			\begin{equation}
@@ -501,7 +504,7 @@
 			\begin{figure}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf}
-				\caption{Normalized pulse envelopes for various optimal $(k,v)$ configurations.}
+				\caption{Normalized pulse envelopes for various optimal $(k,v)$ configurations for a CdSe SQD and a gold MNP.}
 			\end{figure}
 		\end{minipage}
 	\end{frame}
@@ -547,7 +550,7 @@
 		\begin{figure}
 			\centering
 			\includegraphics[height=0.7\textheight]{../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
-			\caption{$R\in[10,20]$ with a step of $\SI{0.5}{\nano\metre}$, and $t_0\in[0.7,12]$, with a step of $\SI{0.05}{\pico\second}$.}
+			\caption{$R\in[10,20]$ with a step of $\SI{0.5}{\nano\metre}$, and $t_0\in[0.7,12]$, with a step of $\SI{0.05}{\pico\second}$ ($k=2$, $v=0.35$).}
 		\end{figure}
 	\end{frame}
 	
@@ -638,18 +641,40 @@
 	\section{Discussion \& Future Work}
 	
 	\begin{frame}{Discussion}
-		
+		\begin{itemize}
+			\item In this work, we have explored the analytical derivation and design of optimal "on-off" pulses for a SQD-MNP system, generalizing a previous approach \cite{Stefanatos2019ResonantSA, Stefanatos2019SpeedingUA}.
+			\item We have shown that with those pulses under certain conditions the exciton state can be effectively generated, in the presence of decays such as spontaneous emission and dephasing.
+			\item We have also explored the effect of various parameters of the SQD-MNP system and its interaction with the external field on population inversion and its fidelity, in particular, those of:
+			\begin{itemize}
+				\item Interparticle distance, $R$;
+				\item Detuning, $\delta$;
+				\item Pulse (half-)duration, $t_0$.
+			\end{itemize}
+		\end{itemize}
 	\end{frame}
 
 	\begin{frame}{Future Work}
-		
+		Future work could explore, among others, the following dimensions:
+		\begin{itemize}
+			\item \textbf{Experimental Implementation,} which we consider feasible given the multitude of "on-off" pulse configurations that can be used to drive the system.
+			\item \textbf{Additional Complexity,} which could stem, e.g., from different cases of metal nanoparticles (gold nanorods or silver nanocubes) and / or more forms of decays (environmental noise).
+			\item \textbf{Further Analysis,} which could focus on several dimensions, e.g.:
+			\begin{itemize}
+				\item The effect of chirp, which has been shown in previous works to be symmetry breaking \cite{Paspalakis2013ControlgEP}.
+				\item The possibility that the analytical derivation of the "on-off" pulses also includes the non-linearities introduced by the MNP, e.g., as in \cite{Hall2015}.
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+
+	\begin{frame}[standout]
+		Questions?
 	\end{frame}
 
 %	\section{References}
 	
-	\begin{frame}[allowframebreaks]
+	\begin{frame}[allowframebreaks]{References}
 %		\newrefsection \nocite{*}
-		\printbibliography
+		\printbibliography[heading=none]
 	\end{frame}
 	
 \end{document}

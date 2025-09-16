@@ -1,41 +1,41 @@
-\beamer@slide {eq:sigma 00}{10}
-\beamer@slide {eq:sigma 01}{10}
-\beamer@slide {eq:sigma 10}{10}
-\beamer@slide {eq:sigma 11}{10}
-\beamer@slide {eq:mu first}{27}
-\beamer@slide {eq:mu second}{27}
-\beamer@slide {eq:mu third}{27}
-\beamer@slide {eq:pre opt}{28}
-\beamer@slide {eq:pre opt first}{28}
-\beamer@slide {eq:pre opt second}{28}
-\beamer@slide {eq:opt det}{28}
-\beamer@slide {eq:opt cot}{29}
-\beamer@slide {eq:int constr}{30}
-\beamer@slide {eq:base ui formula}{31}
-\beamer@slide {eq:can formula}{31}
-\beamer@slide {eq:opt tau1}{34}
-\beamer@slide {eq:opt tau2}{34}
-\beamer@slide {eq:opt tau3}{34}
-\beamer@slide {fig:R 11 t0 5}{39}
-\beamer@slide {sub@fig:R 11 t0 5}{39}
-\beamer@slide {fig:R 11 t0 0.75}{39}
-\beamer@slide {sub@fig:R 11 t0 0.75}{39}
-\beamer@slide {fig:small times small R}{39}
-\beamer@slide {fig:delta 0.01}{41}
-\beamer@slide {sub@fig:delta 0.01}{41}
-\beamer@slide {fig:delta 0.05}{41}
-\beamer@slide {sub@fig:delta 0.05}{41}
-\beamer@slide {fig:delta 0.01 R11}{42}
-\beamer@slide {sub@fig:delta 0.01 R11}{42}
-\beamer@slide {fig:delta 0.05 R 11}{42}
-\beamer@slide {sub@fig:delta 0.05 R 11}{42}
-\beamer@slide {fig:heatmap r d k 2 v 0.35}{43}
-\beamer@slide {sub@fig:heatmap r d k 2 v 0.35}{43}
-\beamer@slide {fig:heatmap t0 d k 2 v 0.35}{43}
-\beamer@slide {sub@fig:heatmap t0 d k 2 v 0.35}{43}
-\beamer@slide {fig:heatmaps r d k 2 v 0.35}{43}
-\beamer@slide {fig:heatmap r d k 2 v 0.35 deeper}{44}
-\beamer@slide {sub@fig:heatmap r d k 2 v 0.35 deeper}{44}
-\beamer@slide {fig:heatmap t0 d k 2 v 0.35 deeper}{44}
-\beamer@slide {sub@fig:heatmap t0 d k 2 v 0.35 deeper}{44}
-\beamer@slide {fig:heatmaps r d k 2 v 0.35 deeper}{44}
+\beamer@slide {eq:sigma 00}{11}
+\beamer@slide {eq:sigma 01}{11}
+\beamer@slide {eq:sigma 10}{11}
+\beamer@slide {eq:sigma 11}{11}
+\beamer@slide {eq:mu first}{28}
+\beamer@slide {eq:mu second}{28}
+\beamer@slide {eq:mu third}{28}
+\beamer@slide {eq:pre opt}{29}
+\beamer@slide {eq:pre opt first}{29}
+\beamer@slide {eq:pre opt second}{29}
+\beamer@slide {eq:opt det}{29}
+\beamer@slide {eq:opt cot}{30}
+\beamer@slide {eq:int constr}{31}
+\beamer@slide {eq:base ui formula}{32}
+\beamer@slide {eq:can formula}{32}
+\beamer@slide {eq:opt tau1}{35}
+\beamer@slide {eq:opt tau2}{35}
+\beamer@slide {eq:opt tau3}{35}
+\beamer@slide {fig:R 11 t0 5}{40}
+\beamer@slide {sub@fig:R 11 t0 5}{40}
+\beamer@slide {fig:R 11 t0 0.75}{40}
+\beamer@slide {sub@fig:R 11 t0 0.75}{40}
+\beamer@slide {fig:small times small R}{40}
+\beamer@slide {fig:delta 0.01}{42}
+\beamer@slide {sub@fig:delta 0.01}{42}
+\beamer@slide {fig:delta 0.05}{42}
+\beamer@slide {sub@fig:delta 0.05}{42}
+\beamer@slide {fig:delta 0.01 R11}{43}
+\beamer@slide {sub@fig:delta 0.01 R11}{43}
+\beamer@slide {fig:delta 0.05 R 11}{43}
+\beamer@slide {sub@fig:delta 0.05 R 11}{43}
+\beamer@slide {fig:heatmap r d k 2 v 0.35}{44}
+\beamer@slide {sub@fig:heatmap r d k 2 v 0.35}{44}
+\beamer@slide {fig:heatmap t0 d k 2 v 0.35}{44}
+\beamer@slide {sub@fig:heatmap t0 d k 2 v 0.35}{44}
+\beamer@slide {fig:heatmaps r d k 2 v 0.35}{44}
+\beamer@slide {fig:heatmap r d k 2 v 0.35 deeper}{45}
+\beamer@slide {sub@fig:heatmap r d k 2 v 0.35 deeper}{45}
+\beamer@slide {fig:heatmap t0 d k 2 v 0.35 deeper}{45}
+\beamer@slide {sub@fig:heatmap t0 d k 2 v 0.35 deeper}{45}
+\beamer@slide {fig:heatmaps r d k 2 v 0.35 deeper}{45}
