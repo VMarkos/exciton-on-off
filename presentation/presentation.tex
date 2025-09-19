@@ -189,7 +189,7 @@
 
 	\begin{frame}{Roland-Cerf Protocol}
 		\begin{itemize}
-			\item Since $\hadt$ is independent of $\tau$, the time propagator $U_T$ at the final time $T$ reads\footnote{We consider $=1$ in analytical computations for simplicity.}:
+			\item Since $\hadt$ is independent of $\tau$, the time propagator $U_T$ at the final time $T$ reads:
 			\[U_T=\exp\pn{-i\hadt T}=\exp\pn{-\frac{iT}{2}\pn{\sigma_z- u\sigma_y}}.\]
 			\item Using Euler's identity for Pauli vectors, we ca re-write the above as:
 			\[U_T=I\cos\frac{\omega T}{2}-i\sin\frac{\omega T}{2}\pn{\frac{1}{\omega}\sigma_z-\frac{u}{\omega}\sigma_y},\]
@@ -289,7 +289,7 @@
 				\vec{s}^\prime&=\vec{m}\times\vec{s},\\
 				\vec{\lambda}^\prime&=-\pd{}{\vec{s}}H_c=\cdots=\vec{m}\times\vec{\lambda}.
 			\end{align*}
-			\item So, $\vec{\phi}$ is constraint on a sphere, $S$, and;
+			\item So, $\vec{\phi}$ is constrained on a sphere, $S$, and;
 			\item For time intervals such that $\vec{m}$ is constant (i.e, $u$ is either $0$ or $v$), it rotates on a circular arc around an axis parallel to $\vec{m}$ passing through the origin.
 		\end{itemize}
 	\end{frame}
@@ -326,7 +326,7 @@
 		In particular, letting:
 		\[\omega_1=\omega_3=\omega:=\sqrt{v^2+1},\quad \omega_2=1,\]
 		and:
-		\[M_1=M_3=M_+:=\tmatr{0}{-1}{-u}{1}{0}{0}{u}{0}{0},\quad M_2=M_-:=\tmatr{0}{-1}{0}{1}{0}{0}{0}{0}{0},\]
+		\[M_1=M_3=M_+:=\tmatr{0}{-1}{-v}{1}{0}{0}{v}{0}{0},\quad M_2=M_-:=\tmatr{0}{-1}{0}{1}{0}{0}{0}{0}{0},\]
 		the corresponding expressions for the propagators read:
 		\begin{align*}
 			U_1&=I_3+\frac{\sin\omega\tau_1}{\omega}M_++\frac{1-\cos\omega\tau_1}{\omega^2}M_+^2,\\
@@ -371,7 +371,7 @@
 					&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_3\ket{\vec{s}(\tau_1+\tau_2)},\label{eq:mu third}
 				\end{align}
 			\end{subequations}
-			where $Y_2=U_2YU_2^\dagger$ and $Y_3=U_3^\dagger yU_3$.
+			where $Y_2=U_2YU_2^\dagger$ and $Y_3=U_3^\dagger YU_3$.
 		\end{itemize}
 	\end{frame}
 
@@ -395,7 +395,7 @@
 	\begin{frame}{Computing $u(\tau)$}
 		Setting:
 		\begin{align*}
-			\vecy-\vecy_3&=\qn{a_1,a_2,a_3}^t,\\
+			\vecy-\vecy_3&=\qn{a_1,a_2,a_3}^T,\\
 			\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)=\qn{b_1,b_2,b_3}^T,
 		\end{align*}
 		we can write Eq.~\eqref{eq:opt det} as follows:
@@ -565,14 +565,14 @@
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\caption{$R=\SI{80}{\nano\metre}$, $\delta=\SI{0.01}{\per\pico\second}$}
 				\label{fig:delta 0.01}
 			\end{subfigure}\hfill
 			%
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf}
-				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\caption{$R=\SI{80}{\nano\metre}$, $\delta=\SI{0.5}{\per\pico\second}$}
 				\label{fig:delta 0.05}
 			\end{subfigure}\hfill
 			% \caption{Detuning variation for $R=\SI{80}{\nano\metre}$. As expected, in a virtually absent SQD-MNP interference, higher values of detuning deem population inversion impossible.}
@@ -585,14 +585,14 @@
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\caption{$R=\SI{11}{\nano\metre}$, $\delta=\SI{0.01}{\per\pico\second}$}
 				\label{fig:delta 0.01 R11}
 			\end{subfigure}\hfill
 			%
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf}
-				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\caption{$R=\SI{11}{\nano\metre}$, $\delta=\SI{0.5}{\per\pico\second}$}
 				\label{fig:delta 0.05 R 11}
 			\end{subfigure}\hfill
 			% \caption{Detuning variation for $R=\SI{11}{\nano\metre}$. High interference between the SQD and the MNP deems population inversion impossible regardless of detuning.}

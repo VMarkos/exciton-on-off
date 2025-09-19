@@ -22,7 +22,7 @@
 
 \title{Efficient Generation of the Exciton State in a Semiconductor Quantum Dot - Metal Nanoparticle Structure Using Specifically Designed "on-off" Pulses}
 
-\author{V. Markos\\{\scriptsize Presentation Committee: E. Paspalakis (Supervisor), D. Stefanatos, I. Thanopulos}}
+\author{V. Markos\\{\scriptsize Examination Committee: E. Paspalakis (Supervisor), D. Stefanatos, I. Thanopulos}}
 \institute{Demokritus University of Thrace, National Centre for Scientific Research "Demokritos"}
 \date{September 2025}
 
@@ -30,13 +30,17 @@
 	
 	\maketitle
 	
+	\begin{frame}{Contents}
+		\tableofcontents
+	\end{frame}
+	
 	\section{Motivation: The SQD-MNP System}	
 	
 	\begin{frame}{Motivation}
 		\begin{figure}
 			\centering
 			\include{assets/sqd_mnp.tex}%
-			\caption{The SQD-MNP system, frequently used in quantum computing and, in particular, qubit design. Notation and layout as in \cite{Stefanatos2022EfficientEG}.}
+			% \caption{The SQD-MNP system, frequently used in quantum computing and, in particular, qubit design. Notation and layout as in \cite{Stefanatos2022EfficientEG}.}
 		\end{figure}
 	\end{frame}
 	
@@ -55,14 +59,14 @@
 			\item Assuming that the MNP acts as a dipole, we can approximate $\esqd$ by:
 			\[\esqd=\frac{1}{\epseffs}\pn{\eext+\frac{1}{4\pi\epsenv}\frac{s_a\pmnp}{R^3}},\]
 			where $\pmnp$ is the polarization of the MNP.
-			\item By carefully splitting the positive and negative frequency contributions in $\pmnp$ we can write it as \cite{Artuso2010StronglyCQ,Landau1984ElectrodynamicsCM}:
+			\item By carefully splitting the positive and negative frequency contributions in $\pmnp$ we can write it as:
 			\[\pmnp=4\pi\epsenv a^3\pn{\gamma\emnp^+e^{-i(\omega t+\phi(t))}+\gamma^*\emnp^-e^{i(\omega t+\phi(t))}}.\]
 			\item As with $\esqd$, we can express $\emnp$ in a split form as follows:
 			\[\emnp=\eext+\frac{1}{4\pi\epsenv}\frac{s_a\psqd}{\epseffs R^3},\]
 			where $\psqd$ is the polarization of the SQD.
 			\item Then, we substitute:
-			\[\pmnp=\mu(\sigma_{01}+\sigma_{10}),\]
-			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off-diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation) \cite{Stefanatos2022EfficientEG}.\\[4em]
+			\[\psqd=\mu(\sigma_{01}+\sigma_{10}),\]
+			where $\sigma_{01}$, $\sigma_{10}$ are the two slowly varying off-diagonal elements of the Hamiltonian under the Rotating Wave Approximation (see next for an explicit derivation).\\[4em]
 			\item This yields:
 			\[\esqd(t)=\frac{\hbar}{\mu}\pn{\frac{\Omega_0}{2}+G_1\sigma_{10}(t)}e^{-i(\omega t+\phi(t))}+\cc\]
 			\item In the above, $\Omega_0$ is the complex Rabi frequency amplitude, while $G_1$ captures first order (dipole) interference:
@@ -73,7 +77,7 @@
 	\begin{frame}{Higher Order Interference}
 		\begin{itemize}
 			\item The SQD-MNP interference can be approximated at various levels of accuracy by taking into account not only dipole interference, but also quadrupole, octapole and higher order interference.
-			\item Taking into account all such orders results to the following expression for the interference coefficient, $G$ \cite{Yariv1989QuantumE, Mie1908BeitrageOM}:
+			\item Taking into account all such orders results to the following expression for the interference coefficient, $G$:
 			\[G=\sum_{k=1}^\infty\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_k\alpha^{2k+1}\mu^2}{\hbar\epseffs^2 R^{2k+4}}.\]
 			\item A truncated version of this, taking into account terms up to order $N$, $G_N$, useful for numerical computations, reads:
 			\[G_N=\sum_{k=1}^N\frac{1}{4\pi\epsenv}\frac{(k+1)^2\gamma_k\alpha^{2k+1}\mu^2}{\hbar\epseffs^2 R^{2k+4}}.\]
@@ -113,13 +117,13 @@
 	
 	\begin{frame}{Simplified Dynamics}
 		\begin{itemize}
-			\item Under the RWA, we can make the following simplifications, omitting rapidly oscillating terms \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG, Artuso2010StronglyCQ}:
-			\begin{subequations}
-				\begin{align}
-					\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}&\approx\frac{\Omega(t)}{2}+G_N\sigma_{10}(t),\\
-					\frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}&\approx\frac{\Omega^*(t)}{2}+G_N^*\sigma_{01}(t).
-				\end{align}
-			\end{subequations}
+			\item Under the RWA, we can omit rapidly oscillating terms.
+			%			\begin{subequations}
+				%				\begin{align}
+					%					\frac{\mu}{\hbar}\esqd(t)e^{i(\omega t+\phi(t))}&\approx\frac{\Omega(t)}{2}+G_N\sigma_{10}(t),\\
+					%					\frac{\mu}{\hbar}\esqd(t)e^{-i(\omega t+\phi(t))}&\approx\frac{\Omega^*(t)}{2}+G_N^*\sigma_{01}(t).
+					%				\end{align}
+				%			\end{subequations}
 			\item Then, SQD-MNP dynamics omitting any decays are simplified to:
 			\begin{subequations}
 				\begin{align}
@@ -162,7 +166,7 @@
 	
 	\begin{frame}{Roland-Cerf Protocol}
 		\begin{itemize}[<+->]
-			\item Consider a simple two-level system with constant real Rabi frequency time dependent detuning:
+			\item Consider a simple two-level system with constant real Rabi frequency time dependent detuning\footnote{In the sequel we let $\hbar=1$ for simplicity.}:
 			\[H(t)=\frac{\Delta(t)}{2}\sigma_z+\frac{\Omega}{2}\sigma_x.\]
 			\item Let $\theta(t)$ denote the polar angle:
 			\[\cot\theta(t)=\frac{\Delta(t)}{\Omega}.\]
@@ -174,22 +178,22 @@
 	\begin{frame}{Roland-Cerf Protocol}
 		\begin{itemize}[<+->]
 			\item In the adiabatic reference frame, the system Hamiltonian reads:
-			\[\had=\frac{\Omega}{2\sin\theta}\sigma_z+\frac{\hbar}{2}\dot{\theta}\sigma_y.\]
+			\[\had=\frac{\Omega}{2\sin\theta}\sigma_z+\frac{1}{2}\dot{\theta}\sigma_y.\]
 			\item Under the time rescaling $d\tau=\frac{\Omega}{\sin\theta}dt$, the above reads:
-			\[\hadt=\frac{1}{2}\sigma_z+\frac{\hbar}{2}\theta^\prime\sigma_y,\]
+			\[\hadt=\frac{1}{2}\sigma_z+\frac{1}{2}\theta^\prime\sigma_y,\]
 			where $\theta^\prime=\dd{\theta}{\tau}$.
 			\item Letting $u=-\theta^\prime>0$ be the constant rate of change for $\theta$ in the rescaled time, the Hamiltonian reads:
-			\[\hadt=\frac{1}{2}\sigma_z-\frac{\hbar u}{2}\sigma_y.\]
+			\[\hadt=\frac{1}{2}\sigma_z-\frac{ u}{2}\sigma_y.\]
 		\end{itemize}
 	\end{frame}
 	
 	\begin{frame}{Roland-Cerf Protocol}
 		\begin{itemize}[<+->]
 			\item Since $\hadt$ is independent of $\tau$, the time propagator $U_T$ at the final time $T$ reads:
-			\[U_T=\exp\pn{-i\hadt T}=\exp\pn{-\frac{iT}{2}\pn{\sigma_z-\hbar u\sigma_y}}.\]
+			\[U_T=\exp\pn{-i\hadt T}=\exp\pn{-\frac{iT}{2}\pn{\sigma_z- u\sigma_y}}.\]
 			\item Using Euler's identity for Pauli vectors, we ca re-write the above as:
 			\[U_T=I\cos\frac{\omega T}{2}-i\sin\frac{\omega T}{2}\pn{\frac{1}{\omega}\sigma_z-\frac{u}{\omega}\sigma_y},\]
-			where $\omega=\sqrt{1+\hbar^2u^2}$.
+			where $\omega=\sqrt{1+u^2}$.
 			\item Assuming that at $\tau=0$ we start at $\ket{\phi_+}=\qn{1,0}$ in the adiabatic frame, at $\tau=T$ we would like to return to $\ket{\phi_+}$, so any off-diagonal contributions in $U_T$ should vanish, i.e.:
 			\[\frac{u}{\omega}\sin\frac{\omega T}{2}=0\Leftrightarrow T:=T_k=\frac{2k\pi}{\omega}.\]
 		\end{itemize}
@@ -200,21 +204,21 @@
 			\item Since we start from and return to $\ket{\phi_+}$, $\theta$ should vary from $\theta_i\approx\pi$ to $\theta_f\approx 0$ in a duration of $T$, i.e.:
 			\[-u=\theta^\prime=\frac{\Delta\theta}{\Delta\tau}=\frac{\theta_f-\theta_i}{T}\Rightarrow u=\frac{\theta_i-\theta_f}{T}.\]
 			\item Using the optimal durations $T_k$ from above, we obtain the corresponding optimal values for $u$:
-			\[u_k=\frac{\theta_i-\theta_f}{\hbar\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}}.\]
+			\[u_k=\frac{\theta_i-\theta_f}{\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}}.\]
 			\item Then, $T_k$ in terms of $\theta_i$, $\theta_f$ reads:
-			\[T_k=\hbar\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}.\]
+			\[T_k=\sqrt{4k^2\pi^2-(\theta_i-\theta_f)^2}.\]
 		\end{itemize}
 	\end{frame}
 	
 	\begin{frame}{Modified Roland-Cerf Protocol}
 		\begin{itemize}[<+->]
-			\item So far, we have assumed that $\theta$ varies constantly with time \cite{Stefanatos2019SpeedingUA,Stefanatos2019ResonantSA}. We now assume that the polar angle rate of change is time-dependent and bounded, i.e.:
+			\item So far, we have assumed that $\theta$ varies constantly with time. We now assume that the polar angle rate of change is time-dependent and bounded, i.e.:
 			\[u(\tau)\in[0,v],\quad v>0.\]
 			\item Transitioning to the Bloch sphere, system dynamics read:
 			\begin{subequations}
 				\begin{align}
-					s_x^\prime&=\frac{1}{\hbar}s_y-us_z,\\
-					s_y^\prime&=\frac{1}{\hbar}s_x,\\
+					s_x^\prime&=s_y-us_z,\\
+					s_y^\prime&=s_x,\\
 					s_z^\prime&=us_x.
 				\end{align}
 			\end{subequations}
@@ -223,20 +227,21 @@
 	
 	\begin{frame}{Modified Roland-Cerf Protocol}
 		Introducing the coefficient (time dependent) matrix:
-		\[M:=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},\]
+		\[M:=\tmatr{0}{-1}{-u}{1}{0}{0}{u}{0}{0},\]
 		we can re-write system dynamics more compactly, as:
 		\[\vec{s}^\prime=M\vec{s},\quad \vec{s}:=\qn{s_x,s_y,s_z}^T,\]
 		which, since $M$ is skew-symmetric, also reads:
 		\[\vec{s}^\prime=\vec{m}\times\vec{s},\]
-		with $\vec{m}=\qn{0,-u,\frac{1}{\hbar}}^T$.
+		with $\vec{m}=\qn{0,-u,1}^T$.
 	\end{frame}
 	
 	\begin{frame}{Formalization as an Optimal Control Problem}
-		To compute $u(\tau)$, we describe our system's dynamics as an optimal control problem \cite{Boscain2021IntroductionPMP}:
+		To compute $u(\tau)$, we describe our system's dynamics as an optimal control problem:
 		\begin{itemize}
 			\item System dynamics: $f(\vec{s}):=\vec{m}\times\vec{s}=M\vec{s}$;
 			\item Object function: $f_0\equiv 1$, since we seek to minimize $T=\int_0^T1d\tau$;
 			\item Integral constraint: $\int_0^Tu(\tau)d\tau=\theta_i-\theta_f$.
+			\item Target state: $\vec{s}(T)=\vec{s}(0)$.
 		\end{itemize}
 		We also introduce the following Lagrange coefficients:
 		\begin{itemize}
@@ -244,7 +249,7 @@
 			\item $\lambda_0\leq0$ corresponding to $f_0$, and;
 			\item $\mu\in\R$ corresponding to the integral constraint.
 		\end{itemize}
-		Given the above, as per Pontryagin's Maximum Principle (PMP) \cite{Boscain2021IntroductionPMP}, we seek to maximize the following \textit{pre-Hamiltonian}:
+		Given the above, as per Pontryagin's Maximum Principle (PMP), we seek to maximize the following \textit{pre-Hamiltonian}:
 		\[H_c:=\ip{\vec{\lambda}}{f(\vec{s})}+\lambda_0f_0(\vec{s})+\mu u=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0\]
 	\end{frame}
 	
@@ -253,13 +258,13 @@
 			\item We can re-write $H_c$ as:
 			\[H_c=\ip{\vec{\lambda}}{\vec{m}\times\vec{s}}+\mu u+\lambda_0=\ip{\vec{m}}{\vec{s}\times\vec{\lambda}}+\mu u+\lambda_0.\]
 			\item Substituting $\vec{m}$ and grouping terms together, we get:
-			\[H_c=\lambda_0+\frac{1}{\hbar}\phi_z+(\mu-\phi_y)u,\]
+			\[H_c=\lambda_0+\phi_z+(\mu-\phi_y)u,\]
 			where $\vec{\phi}:=\vec{s}\times\vec{\lambda}=\qn{\phi_x,\phi_y,\phi_z}$.
 			\item Since $H_c$ is a linear function of $u$, maximizing it reduces to studying the sign and roots of $\hat{\phi}_y:=\mu-\phi_y$:
-			\begin{itemize}
+			\begin{itemize}[<+->]
 				\item $\hat{\phi}_y>0\Rightarrow u(\tau)=v$ (maximum value);
 				\item $\hat{\phi}_y<0\Rightarrow u(\tau)=0$ (minimum value);
-				\item $\hat{\phi}_y=0$ at a singular point $\tau_0$ implies that $u(\tau)$ rapidly shifts between $0$ and $v$, and;
+				\item $\hat{\phi}_y=0$ and $\phi^\prime(\tau_0)\neq0$ implies that $u(\tau)$ rapidly shifts between $0$ and $v$, and;
 				\item $\hat{\phi}_y=0$ for some interval or set of non-isolated values of $\tau$ cannot be captured by PMP.
 			\end{itemize}
 		\end{itemize}
@@ -271,7 +276,7 @@
 			\resizebox{\textwidth}{!}{%
 				\input{assets/u_shape.tex}%
 			}
-			\caption{Shape of the optimal control function $u$ in the rescaled time $\tau$ and its dependence on the sign of $\hat{\phi}_y$. The characterization as a "bang-bang" solution is due to the rapid changes between the two extreme values, $0$ ("off" pulse), and $v$ ("on" pulse).}
+			% \caption{Shape of the optimal control function $u$ in the rescaled time $\tau$ and its dependence on the sign of $\hat{\phi}_y$. The characterization as a "bang-bang" solution is due to the rapid changes between the two extreme values, $0$ ("off" pulse), and $v$ ("on" pulse).}
 		\end{figure}
 	\end{frame}
 	
@@ -284,7 +289,7 @@
 				\vec{s}^\prime&=\vec{m}\times\vec{s},\\
 				\vec{\lambda}^\prime&=-\pd{}{\vec{s}}H_c=\cdots=\vec{m}\times\vec{\lambda}.
 			\end{align*}
-			\item So, $\vec{\phi}$ is constraint on a sphere, $S$, and;
+			\item So, $\vec{\phi}$ is constrained on a sphere, $S$, and;
 			\item For time intervals such that $\vec{m}$ is constant (i.e, $u$ is either $0$ or $v$), it rotates on a circular arc around an axis parallel to $\vec{m}$ passing through the origin.
 		\end{itemize}
 	\end{frame}
@@ -319,13 +324,13 @@
 	
 	\begin{frame}{Computing $u(\tau)$}
 		In particular, letting:
-		\[\omega_1=\omega_3=\omega:=\sqrt{v^2+\frac{1}{\hbar^2}},\quad \omega_2=\frac{1}{\hbar},\]
+		\[\omega_1=\omega_3=\omega:=\sqrt{v^2+1},\quad \omega_2=1,\]
 		and:
-		\[M_1=M_3=M_+:=\tmatr{0}{-\frac{1}{\hbar}}{-u}{\frac{1}{\hbar}}{0}{0}{u}{0}{0},\quad M_2=M_-:=\tmatr{0}{-\frac{1}{\hbar}}{0}{\frac{1}{\hbar}}{0}{0}{0}{0}{0},\]
+		\[M_1=M_3=M_+:=\tmatr{0}{-1}{-v}{1}{0}{0}{v}{0}{0},\quad M_2=M_-:=\tmatr{0}{-1}{0}{1}{0}{0}{0}{0}{0},\]
 		the corresponding expressions for the propagators read:
 		\begin{align*}
 			U_1&=I_3+\frac{\sin\omega\tau_1}{\omega}M_++\frac{1-\cos\omega\tau_1}{\omega^2}M_+^2,\\
-			U_2&=I_3+\hbar\sin\frac{\tau_2}{\hbar}M_-+\hbar^2\pn{1-\cos\frac{\tau_2}{\hbar}}M_-^2,\\
+			U_2&=I_3+\sin{\tau_2}M_-+\pn{1-\cos{\tau_2}}M_-^2,\\
 			U_3&=I_3+\frac{\sin\omega\tau_3}{\omega}M_++\frac{1-\cos\omega\tau_3}{\omega^2}M_+^2.
 		\end{align*}
 	\end{frame}
@@ -366,7 +371,7 @@
 					&=\bra{\vec{\lambda}(\tau_1+\tau_2)}Y_3\ket{\vec{s}(\tau_1+\tau_2)},\label{eq:mu third}
 				\end{align}
 			\end{subequations}
-			where $Y_2=U_2YU_2^\dagger$ and $Y_3=U_3^\dagger yU_3$.
+			where $Y_2=U_2YU_2^\dagger$ and $Y_3=U_3^\dagger YU_3$.
 		\end{itemize}
 	\end{frame}
 	
@@ -379,7 +384,7 @@
 					\ip{\vec{\lambda}(\tau_1+\tau_2)}{(\vecy-\vecy_3)\times\vec{s}(\tau_1+\tau_2)}&=0,\label{eq:pre opt second}.
 				\end{align}
 			\end{subequations}
-			\item Geometrically, Eqs.~\eqref{eq:pre opt} imply that $\vec{\lambda}(\tau_1+\tau_2)$ is perpendicular\footnote{$\vec{\lambda}$ is non-vanishing, as demanded by PMP \cite{Boscain2021IntroductionPMP}} on both planes defined by $(\vecy-\vecy_2)$, $\vec{s}(\tau_1+\tau_2)$ and $(\vecy-\vecy_3)$, $\vec{s}(\tau_1+\tau_2)$. So, $\vecy-\vecy_2$, $\vecy-\vecy_3$ and $\vec{s}(\tau_1+\tau_2)$ are coplanar, i.e.:
+			\item Geometrically, Eqs.~\eqref{eq:pre opt} imply that $\vec{\lambda}(\tau_1+\tau_2)$ is perpendicular\footnote{$\vec{\lambda}$ is non-vanishing, as demanded by PMP.} on both planes defined by $(\vecy-\vecy_2)$, $\vec{s}(\tau_1+\tau_2)$ and $(\vecy-\vecy_3)$, $\vec{s}(\tau_1+\tau_2)$. So, $\vecy-\vecy_2$, $\vecy-\vecy_3$ and $\vec{s}(\tau_1+\tau_2)$ are coplanar, i.e.:
 			\begin{equation}\label{eq:opt det}
 				\boxed{\det\pn{\vecy-\vecy_2;\vecy-\vecy_3;\vec{s}(\tau_1+\tau_2)}=0.}
 			\end{equation}
@@ -390,12 +395,12 @@
 	\begin{frame}{Computing $u(\tau)$}
 		Setting:
 		\begin{align*}
-			\vecy-\vecy_3&=\qn{a_1,a_2,a_3}^t,\\
+			\vecy-\vecy_3&=\qn{a_1,a_2,a_3}^T,\\
 			\vec{s}(\tau_1+\tau_2)&=U_2U_1\vec{s}(0)=\qn{b_1,b_2,b_3}^T,
 		\end{align*}
 		we can write Eq.~\eqref{eq:opt det} as follows:
 		\begin{equation}\label{eq:opt cot}
-			\boxed{\cot\frac{\tau_2}{2\hbar}=-\frac{B}{A},}
+			\boxed{\cot\frac{\tau_2}{2}=-\frac{B}{A},}
 		\end{equation}
 		where:
 		\[A=\det\qmatr{a_2}{b_2}{a_3}{b_3},\quad B=\det\qmatr{a_1}{b_1}{a_3}{-b_3}.\]
@@ -405,7 +410,7 @@
 		\begin{itemize}[<+->]
 			\item By the integral constraint we obtain:
 			\begin{equation}\label{eq:int constr}
-				\int_0^Td u(\tau)\tau=\theta_i-\theta_f\Leftrightarrow\boxed{\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.}
+				\int_0^T u(\tau)d\tau=\theta_i-\theta_f\Leftrightarrow\boxed{\tau_1=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3}.}
 			\end{equation}
 			So, Eq.~\eqref{eq:opt cot} can be used alongside Eq.~\eqref{eq:int constr} to express $\tau_1$ and $\tau_2$ in terms of $\tau_3$.
 			\item The third equation to fully determine $\tau_i$ stems from the demand that the propagator at the final time $T$ is diagonal, for propagation inversion to be possible.
@@ -464,12 +469,12 @@
 			\begin{subequations}
 				\begin{align}
 					\tau_1&=\frac{1}{2}\pn{\frac{\theta_i-\theta_f}{v}-(k-1)\tau_3},\label{eq:opt tau1}\\
-					\cot\frac{\tau_2}{2\hbar}&=-\frac{B}{A},\label{eq:opt tau2}\\
+					\cot\frac{\tau_2}{2}&=-\frac{B}{A},\label{eq:opt tau2}\\
 					\abs{a_x+ia_y}&=0.\label{eq:opt tau3}
 				\end{align}
 			\end{subequations}
 			\item To solve them we:
-			\begin{itemize}
+			\begin{itemize}[<+->]
 				\item substitute Eq.~\eqref{eq:opt tau1} to Eq~\eqref{eq:opt tau2} to obtain $\tau_2$ as a function of $\tau_3$;
 				\item solve Eq.~\eqref{eq:opt tau3} for $\tau_3$ and then compute $\tau_1$ and $\tau_2$.
 			\end{itemize}
@@ -494,17 +499,17 @@
 	\begin{frame}{Control By Optimal "On-Off" Pulses}
 		\begin{minipage}[t]{0.4\textwidth}
 			In the case of the SQD-MNP system, the polar angle, $\theta$, reads:
-			\[\cot\theta(t)=\frac{\Omega(t)}{\delta_0(t)},\]
+			\[\cot\theta(t)=\frac{\abs{\Omega(t)}}{\delta_0(t)},\]
 			where $\delta_0(t)=\delta+\dot{\phi}(t)$ denotes the "chirped" detuning
 			and $\Omega(t)=\Omega_0f(t)$.
 			
-			Hence, we can express $f(t)$ in terms of\footnote{Also, as in \cite{Paspalakis2013ControlgEP, Stefanatos2022EfficientEG}, we always choose $\Omega_0=\Omega_0(R)$ such that we have a $\pi$ pulse.} $\theta(t)$.
+			Hence, we can express $f(t)$ in terms of\footnote{Also, we always choose $\Omega_0=\Omega_0(R)$ such that we have a $\pi$ pulse.} $\theta(t)$.
 		\end{minipage}\hfill
 		\begin{minipage}[t]{0.58\textwidth}
 			\begin{figure}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/envelopes_k1-2-3-4-5_t_011.5_t_p11.5_R80_T_1800.0_T_2300.0_detuning0.01.pdf}
-				\caption{Normalized pulse envelopes for various optimal $(k,v)$ configurations for a CdSe SQD and a gold MNP.}
+				% \caption{Normalized pulse envelopes for various optimal $(k,v)$ configurations for a CdSe SQD and a gold MNP.}
 			\end{figure}
 		\end{minipage}
 	\end{frame}
@@ -519,7 +524,7 @@
 			\begin{figure}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1inf_T_2inf_detuning0.001.pdf}
-				\caption{Population difference for $t_0=\SI{11.5}{\pico\second}$, $T_1,T_2\to\infty$, $R=\SI{80}{\nano\metre}$ ($G\to0$), $\delta_0=\SI{0}{\pico\second}$, for various $(k,v)$ configurations.}
+				% \caption{Population difference for $t_0=\SI{11.5}{\pico\second}$, $T_1,T_2\to\infty$, $R=\SI{80}{\nano\metre}$ ($G\to0$), $\delta_0=\SI{0}{\pico\second}$, for various $(k,v)$ configurations.}
 			\end{figure}
 		\end{minipage}
 	\end{frame}
@@ -541,7 +546,7 @@
 				\label{fig:R 11 t0 0.75}
 			\end{subfigure}\hfill%
 			%%%%%%%%%%%%
-			\caption{Population difference evolution for various $(k,v)$ configurations for $R=\SI{11}{\nano\metre}$. As pulse duration reduces, the presence of the MNP appears to make no significant difference, confirming results for other similar pulse shapes in other works \cite{Paspalakis2013ControlgEP}.}
+			% \caption{Population difference evolution for various $(k,v)$ configurations for $R=\SI{11}{\nano\metre}$. As pulse duration reduces, the presence of the MNP appears to make no significant difference, confirming results for other similar pulse shapes in other works \cite{Paspalakis2013ControlgEP}.}
 			\label{fig:small times small R}
 		\end{figure}
 	\end{frame}
@@ -550,7 +555,7 @@
 		\begin{figure}
 			\centering
 			\includegraphics[height=0.7\textheight]{../scripts/python/plots/bulk_plot_t_0_R_bulk_sol_k2_v0.35_d[0.001]_T_1[800.0]_T_2[300.0]_N[20]_R[10.0, 20.5, 0.5]_t_0[0.7, 12.05, 0.05].pdf}
-			\caption{$R\in[10,20]$ with a step of $\SI{0.5}{\nano\metre}$, and $t_0\in[0.7,12]$, with a step of $\SI{0.05}{\pico\second}$ ($k=2$, $v=0.35$).}
+			% \caption{$R\in[10,20]$ with a step of $\SI{0.5}{\nano\metre}$, and $t_0\in[0.7,12]$, with a step of $\SI{0.05}{\pico\second}$ ($k=2$, $v=0.35$).}
 		\end{figure}
 	\end{frame}
 	
@@ -560,17 +565,17 @@
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\caption{$R=\SI{80}{\nano\metre}$, $\delta=\SI{0.01}{\per\pico\second}$}
 				\label{fig:delta 0.01}
 			\end{subfigure}\hfill
 			%
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R80.0_T_1800.0_T_2300.0_detuning0.5.pdf}
-				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\caption{$R=\SI{80}{\nano\metre}$, $\delta=\SI{0.5}{\per\pico\second}$}
 				\label{fig:delta 0.05}
 			\end{subfigure}\hfill
-			\caption{Detuning variation for $R=\SI{80}{\nano\metre}$. As expected, in a virtually absent SQD-MNP interference, higher values of detuning deem population inversion impossible.}
+			% \caption{Detuning variation for $R=\SI{80}{\nano\metre}$. As expected, in a virtually absent SQD-MNP interference, higher values of detuning deem population inversion impossible.}
 		\end{figure}
 	\end{frame}
 	
@@ -580,17 +585,17 @@
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.01.pdf}
-				\caption{$\delta=\SI{0.01}{\per\pico\second}$}
+				\caption{$R=\SI{11}{\nano\metre}$, $\delta=\SI{0.01}{\per\pico\second}$}
 				\label{fig:delta 0.01 R11}
 			\end{subfigure}\hfill
 			%
 			\begin{subfigure}{0.48\textwidth}
 				\centering
 				\includegraphics[width=\textwidth]{../scripts/python/plots/evolution_over_k1-2-3-4-5_t_011.5_t_p11.5_R11.0_T_1800.0_T_2300.0_detuning0.5.pdf}
-				\caption{$\delta=\SI{0.5}{\per\pico\second}$}
+				\caption{$R=\SI{11}{\nano\metre}$, $\delta=\SI{0.5}{\per\pico\second}$}
 				\label{fig:delta 0.05 R 11}
 			\end{subfigure}\hfill
-			\caption{Detuning variation for $R=\SI{11}{\nano\metre}$. High interference between the SQD and the MNP deems population inversion impossible regardless of detuning.}
+			% \caption{Detuning variation for $R=\SI{11}{\nano\metre}$. High interference between the SQD and the MNP deems population inversion impossible regardless of detuning.}
 		\end{figure}
 	\end{frame}
 	
@@ -611,7 +616,7 @@
 				\label{fig:heatmap t0 d k 2 v 0.35}
 			\end{subfigure}\hfill
 			%%%%
-			\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, $k=2$, $v=0.35$ pulses.}
+			% \caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, $k=2$, $v=0.35$ pulses.}
 			\label{fig:heatmaps r d k 2 v 0.35}
 		\end{figure}
 	\end{frame}
@@ -633,7 +638,7 @@
 				\label{fig:heatmap t0 d k 2 v 0.35 deeper}
 			\end{subfigure}\hfill
 			%%%%
-			\caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, for $k=2$, $v=0.35$ pulses. We observe again that too brief pulses allow population inversion even in the realm of higher detuning and lower interparticle distance.}
+			% \caption{Population difference at pulse end, $w(2t_0)$, as a function of both detuning, $\delta$, and interparticle distance, $R$, and pulse half--duration, $t_0$, for $k=2$, $v=0.35$ pulses. We observe again that too brief pulses allow population inversion even in the realm of higher detuning and lower interparticle distance.}
 			\label{fig:heatmaps r d k 2 v 0.35 deeper}
 		\end{figure}
 	\end{frame}
@@ -642,10 +647,10 @@
 	
 	\begin{frame}{Discussion}
 		\begin{itemize}[<+->]
-			\item In this work, we have explored the analytical derivation and design of optimal "on-off" pulses for a SQD-MNP system, generalizing a previous approach \cite{Stefanatos2019ResonantSA, Stefanatos2019SpeedingUA}.
+			\item In this work, we have explored the analytical derivation and design of optimal "on-off" pulses for a SQD-MNP system, generalizing a previous approach.
 			\item We have shown that with those pulses under certain conditions the exciton state can be effectively generated, in the presence of decays such as spontaneous emission and dephasing.
 			\item We have also explored the effect of various parameters of the SQD-MNP system and its interaction with the external field on population inversion and its fidelity, in particular, those of:
-			\begin{itemize}
+			\begin{itemize}[<+->]
 				\item Interparticle distance, $R$;
 				\item Detuning, $\delta$;
 				\item Pulse (half-)duration, $t_0$.
@@ -659,9 +664,9 @@
 			\item \textbf{Experimental Implementation,} which we consider feasible given the multitude of "on-off" pulse configurations that can be used to drive the system.
 			\item \textbf{Additional Complexity,} which could stem, e.g., from different cases of metal nanoparticles (gold nanorods or silver nanocubes) and / or more forms of decays (environmental noise).
 			\item \textbf{Further Analysis,} which could focus on several dimensions, e.g.:
-			\begin{itemize}
-				\item The effect of chirp, which has been shown in previous works to be symmetry breaking \cite{Paspalakis2013ControlgEP}.
-				\item The possibility that the analytical derivation of the "on-off" pulses also includes the non-linearities introduced by the MNP, e.g., as in \cite{Hall2015}.
+			\begin{itemize}[<+->]
+				\item The effect of chirp, which has been shown in previous works to be symmetry breaking.
+				\item The possibility that the analytical derivation of the "on-off" pulses also includes the non-linearities introduced by the MNP.
 			\end{itemize}
 		\end{itemize}
 	\end{frame}
@@ -672,9 +677,9 @@
 	
 	%	\section{References}
 	
-	\begin{frame}[allowframebreaks]{References}
-		%		\newrefsection \nocite{*}
-		\printbibliography[heading=none]
-	\end{frame}
+	%	\begin{frame}[allowframebreaks]{References}
+		%%		\newrefsection \nocite{*}
+		%		\printbibliography[heading=none]
+		%	\end{frame}
 	
 \end{document}
